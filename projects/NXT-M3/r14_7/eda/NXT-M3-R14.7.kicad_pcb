@@ -90,6 +90,12 @@
 		)
 	)
 	(property "QUALIFICATION" "HOLD")
+	(variants
+		(variant
+			(name "HV_PROTO")
+			(description "Full HV prototype, partial top SMT, assembly review")
+		)
+	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "0251499e-cabd-496a-aa9c-873e80087d40")
@@ -823,6 +829,10 @@
 			(net "HV_FB_3")
 			(uuid "96cbe8e1-e282-4efb-bcbe-a1a55d713736")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
 			(offset
@@ -1167,6 +1177,10 @@
 			(net "GND")
 			(uuid "cb644b5d-0357-4dfe-9538-b4c462c4b9a8")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -1405,6 +1419,10 @@
 			(roundrect_rratio 0.15)
 			(net "CUT_TIMER")
 			(uuid "f92eb421-2e30-460e-937d-968bcfeb1fe2")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 	)
@@ -2649,6 +2667,10 @@
 			(net "GND")
 			(uuid "40cc221e-839d-4040-b0f9-b77df9c52fb8")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65.step"
 			(offset
@@ -3840,6 +3862,10 @@
 			(roundrect_rratio 0.25)
 			(net "CUT_OVLO")
 			(uuid "b1d31324-f570-4c57-a3b3-4f8b48c2ca93")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -8503,6 +8529,10 @@
 			(net "BIAS_FB")
 			(uuid "89496a76-5da4-4078-9092-1c8946aedd35")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -10501,6 +10531,10 @@
 			(net "BIAS_SW")
 			(uuid "ecc0f76e-538d-4b29-a70f-c8dc4d01a3a1")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
 			(offset
@@ -10855,6 +10889,10 @@
 			(net "SW_HV")
 			(uuid "698c4982-09f5-4f72-a017-99553303edbd")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Coilcraft_MSS1278-XXX.step"
 			(offset
@@ -11026,6 +11064,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "aef6638f-9492-40c0-abfd-2fe7607d7a9d")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -11826,6 +11868,10 @@
 			(net "GND")
 			(uuid "a63e3477-75c6-41e6-b725-8a00dbca16b0")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -12169,6 +12215,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "137fab2a-a3fe-42e8-a2c6-fc6529e93cfd")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -13094,6 +13144,10 @@
 			(net "5V_HV")
 			(uuid "49753bdf-7afb-4517-b2cc-7c803568a43d")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
 			(offset
@@ -13373,6 +13427,10 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "BIAS_SW")
 			(uuid "fcbf8bb0-9b7d-4b0d-8ab8-674d1b2de54d")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Bourns-SRN4018.step"
@@ -14342,6 +14400,10 @@
 			(net "HV_FB_2")
 			(uuid "5a82b328-c12a-46fc-8c68-fcb83a8a0b63")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
 			(offset
@@ -14513,6 +14575,10 @@
 			(roundrect_rratio 0.204082)
 			(net "GND")
 			(uuid "e961eebe-c1ac-4c62-9dd1-0d075cab87ec")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
@@ -15395,6 +15461,10 @@
 			(net "GND")
 			(uuid "82966a9f-2068-4648-b40f-a35fed39f9b1")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -15567,6 +15637,10 @@
 			(net "HV_FB_1")
 			(uuid "4dfb39d6-7dea-4116-bed7-ba2494487319")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
 			(offset
@@ -15738,6 +15812,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "7a6ec814-7056-4498-8ce2-59948d789c74")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -16276,6 +16354,10 @@
 			(roundrect_rratio 0.25)
 			(net "PWM_RAW")
 			(uuid "4ef7ca64-ba05-4611-8d41-49f12667f03b")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step"
@@ -18239,6 +18321,18 @@
 			(net "HV_ISOLATE_IN")
 			(uuid "f3e71b91-e0d9-461f-8d13-f52c49e40b13")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+			(field
+				(name "MPN")
+				(value "RC1206JR-070RL")
+			)
+			(field
+				(name "Value")
+				(value "0R")
+			)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
 			(offset
@@ -19184,6 +19278,10 @@
 			(net "GND")
 			(uuid "b9b6f61f-cf49-4e9f-af9c-9af0d1530f0b")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -19699,6 +19797,10 @@
 			(roundrect_rratio 0.217391)
 			(net "GND")
 			(uuid "0a8b081b-4700-44c5-9e91-95ceea3e57fc")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
@@ -24791,6 +24893,10 @@
 			(net "HV_ISENSE")
 			(uuid "878605ed-0e02-4ea0-b4d3-3f2c18510f6a")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/TO-252-2.step"
 			(offset
@@ -25813,6 +25919,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "0feddd4c-6001-4262-910e-4e56f5db6ca4")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -27472,6 +27582,10 @@
 			(roundrect_rratio 0.217391)
 			(net "GND")
 			(uuid "84ce2790-068c-4a50-bae3-0feeb2ae2881")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
@@ -30954,6 +31068,10 @@
 			(net "SW_HV")
 			(uuid "7acbbe70-0795-4a38-a39c-addc35492a00")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMC.step"
 			(offset
@@ -31469,6 +31587,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "6e5aadc8-3418-4d8c-943e-e35018205139")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -32315,6 +32437,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "c9320934-e3fd-4154-b42b-3e3deecd0d23")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -33643,6 +33769,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "a209e822-cc07-47cb-b8ef-b1a8a75c8699")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
@@ -35880,6 +36010,10 @@
 			(roundrect_rratio 0.204082)
 			(net "HV_FB")
 			(uuid "1d76fc72-7bd9-436e-9efc-b6d8cfa542dd")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
@@ -38766,6 +38900,10 @@
 			(net "COMP_Z")
 			(uuid "4ca6d96c-c355-4769-8e5b-74285ddb5f58")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -39741,6 +39879,10 @@
 			(roundrect_rratio 0.25)
 			(net "HV_ISENSE")
 			(uuid "634e69e5-9140-4b0b-bc0e-53031fbdbda6")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -40888,6 +41030,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "c55cbe6f-204c-48a4-8c86-ef69017a2066")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -46138,6 +46284,10 @@
 			(net "GND")
 			(uuid "eae251d6-e12a-48b3-bb8b-3e4864f676d3")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -47116,6 +47266,10 @@
 			(net "GND")
 			(uuid "347e4a25-82f4-486c-aab8-c7512f266299")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 	)
 	(footprint "R14_4:Jingdao_MMBTA42_nominal"
@@ -47721,6 +47875,10 @@
 			(net "HV_CS")
 			(uuid "11bd054a-a327-4a3f-8e24-6ccb95b50933")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -48080,6 +48238,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "d8d9dad7-4883-4a4d-ab1c-77c51ba5af72")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -49104,6 +49266,10 @@
 			(roundrect_rratio 0.25)
 			(net "HV_UVLO")
 			(uuid "6be09377-4fee-4d2d-bfa6-8433c1543306")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -50487,6 +50653,10 @@
 			(roundrect_rratio 0.25)
 			(net "GATE_HV")
 			(uuid "b9ee7d59-b40a-4956-b1f7-74aa949eab32")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -52598,6 +52768,10 @@
 			(net "GND")
 			(uuid "68c18998-85c8-4fc6-8f08-4735bf8ec14e")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
 			(offset
@@ -53772,6 +53946,10 @@
 			(net "GATE_HV")
 			(uuid "9fbdc8d0-3d95-46de-ac03-e160f6191b4d")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
 			(offset
@@ -54927,6 +55105,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "2e5b19a0-c6b3-4ec3-b048-f339846caaa1")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -57435,6 +57617,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "e0dbf55f-b705-48f3-bfbe-e3663c69b2b0")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
@@ -61390,6 +61576,10 @@
 			(net "GND")
 			(uuid "3aeac0e4-cab0-49ec-8887-3c0251681588")
 		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
+		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
@@ -63497,6 +63687,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "4d6c8a50-a8ec-4ddb-91c0-987f03f01a87")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -65771,6 +65965,10 @@
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "3e96b8c2-3331-499d-86e3-cca716c773ba")
+		)
+		(variant
+			(name "HV_PROTO")
+			(dnp no)
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
@@ -84808,6 +85006,14 @@
 		(uuid "08916469-8571-4f15-a137-d31a370b2d98")
 	)
 	(segment
+		(start 91.2 98.2)
+		(end 91.2 98.1)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "08f0ab84-69bf-5482-ad59-3ed4830672a7")
+	)
+	(segment
 		(start 102.4 126.1)
 		(end 102.4 126.2)
 		(width 0.5)
@@ -84822,6 +85028,14 @@
 		(layer "F.Cu")
 		(net "HV_BUS")
 		(uuid "2065a5fd-d4f1-570d-a860-6f23bf499d8f")
+	)
+	(segment
+		(start 84.7 101.3)
+		(end 88.2 101.3)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "265fd5c1-8c4a-51aa-b6ef-fef36e520001")
 	)
 	(segment
 		(start 102.35 126.25)
@@ -84840,6 +85054,14 @@
 		(uuid "39d90e53-3256-5e13-b8a3-1e4ce9085565")
 	)
 	(segment
+		(start 91.1 98.3)
+		(end 91.2 98.2)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "411c4566-b7a5-50db-bcab-2e7d2da921f0")
+	)
+	(segment
 		(start 102.45 126.05)
 		(end 102.4 126.1)
 		(width 0.5)
@@ -84854,6 +85076,22 @@
 		(layer "F.Cu")
 		(net "HV_BUS")
 		(uuid "4378ae63-ce01-528b-adca-b8b65d21f996")
+	)
+	(segment
+		(start 92 97)
+		(end 92.1 97)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "4b7e4f1f-712e-5f82-a0f4-29e4422faaa0")
+	)
+	(segment
+		(start 91.4 97.7)
+		(end 91.5 97.6)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "4bee5b63-35ba-5e44-9a44-c56f1e544f80")
 	)
 	(segment
 		(start 146.25 89.5)
@@ -84880,6 +85118,14 @@
 		(uuid "590294f0-1728-5c81-bcc6-f8369d231c9d")
 	)
 	(segment
+		(start 91.1 98.4)
+		(end 91.1 98.3)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "599bc11c-a1dc-5dc3-8f6e-97fea003ec76")
+	)
+	(segment
 		(start 132.75 120.25)
 		(end 132.75 125.75)
 		(width 0.3)
@@ -84902,6 +85148,14 @@
 		(layer "F.Cu")
 		(net "HV_BUS")
 		(uuid "5c1be153-0cb6-5572-9fda-7ae8ca6fceab")
+	)
+	(segment
+		(start 91.5 97.6)
+		(end 91.5 97.5)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "6d62d25f-9040-5245-99eb-3b63fd2d621f")
 	)
 	(segment
 		(start 102.25 126.8)
@@ -84960,6 +85214,14 @@
 		(uuid "9ab2f833-2502-5839-ba0e-f9712be9a313")
 	)
 	(segment
+		(start 88.2 101.3)
+		(end 91.1 98.4)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "9ccc880f-6214-577b-a3d5-49f6c72ec037")
+	)
+	(segment
 		(start 146.25 84.875)
 		(end 146.25 89.5)
 		(width 0.3)
@@ -84976,12 +85238,44 @@
 		(uuid "a4f17ccc-3571-4262-ac70-1f634bd2dbb0")
 	)
 	(segment
+		(start 91.4 97.8)
+		(end 91.4 97.7)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "b168fb3f-ea1d-5df1-a98e-96af51858afa")
+	)
+	(segment
+		(start 91.5 97.5)
+		(end 92 97)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "b51d4238-2477-5409-8ea5-19f3a079727c")
+	)
+	(segment
+		(start 91.2 98.1)
+		(end 91.3 98)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "b5ac4bd7-26e0-56e2-bf63-f65b01d123fb")
+	)
+	(segment
 		(start 146.25 90.75)
 		(end 148 90.75)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "HV_BUS")
 		(uuid "b6bc2e2e-6cad-44f4-8bf6-86152c81b25b")
+	)
+	(segment
+		(start 91.3 98)
+		(end 91.3 97.9)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "c7c33570-3a7e-5f2d-82e3-2d1ef0e1fc84")
 	)
 	(segment
 		(start 129.8 118.2)
@@ -85038,6 +85332,22 @@
 		(layer "F.Cu")
 		(net "HV_BUS")
 		(uuid "f0be92d5-76cc-5da7-91e8-ce4e29ee347d")
+	)
+	(segment
+		(start 91.3 97.9)
+		(end 91.4 97.8)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "HV_BUS")
+		(uuid "fa5fb11b-ae43-566f-ac49-fb1122445616")
+	)
+	(via
+		(at 92.1 97)
+		(size 0.65)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "HV_BUS")
+		(uuid "116b5386-59b1-5f21-8d30-8f21d5eb97ae")
 	)
 	(via
 		(at 102.3 127.35)
@@ -85384,6 +85694,22 @@
 		(uuid "0a3131a5-1233-50ca-beea-4b4458d4115f")
 	)
 	(segment
+		(start 91.5 97.5)
+		(end 91.5 97.6)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "0ac2354e-0309-554d-bbbe-78c3112c58da")
+	)
+	(segment
+		(start 91 99.3)
+		(end 91.1 99.4)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "10a9c23f-79b2-5a85-9089-0826e3d853ac")
+	)
+	(segment
 		(start 102.75 125.5)
 		(end 102.75 125.45)
 		(width 0.5)
@@ -85398,6 +85724,14 @@
 		(layer "In2.Cu")
 		(net "HV_BUS")
 		(uuid "1524d55e-cbb5-5db8-9525-b25417ef8262")
+	)
+	(segment
+		(start 91.2 98.2)
+		(end 91.1 98.3)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "193f260b-e608-5a42-9c00-746e6793af53")
 	)
 	(segment
 		(start 102.4 126.2)
@@ -85416,6 +85750,14 @@
 		(uuid "23860b03-9afa-5832-aa15-a843f85eb321")
 	)
 	(segment
+		(start 92.1 97)
+		(end 92 97)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "2641dc55-6087-591d-9340-b56207cb471f")
+	)
+	(segment
 		(start 102.6 125.75)
 		(end 102.6 125.7)
 		(width 0.5)
@@ -85432,12 +85774,28 @@
 		(uuid "350bc5d4-f360-50a0-9e85-fa618ab13fef")
 	)
 	(segment
+		(start 91.5 97.6)
+		(end 91.4 97.7)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "3bf4d22c-653a-5091-8c2c-fc36e96a669d")
+	)
+	(segment
 		(start 102.45 126)
 		(end 102.5 125.95)
 		(width 0.5)
 		(layer "In2.Cu")
 		(net "HV_BUS")
 		(uuid "3c4e5794-4db9-58aa-83ba-0fa29b0bfae4")
+	)
+	(segment
+		(start 91.4 100.4)
+		(end 91.4 100.5)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "48fd063f-c714-559e-8dcb-0c854fb44371")
 	)
 	(segment
 		(start 102.25 127.2)
@@ -85448,6 +85806,14 @@
 		(uuid "4a557c37-d2ee-5a9a-8e3f-cd4951e009e4")
 	)
 	(segment
+		(start 91.2 98.1)
+		(end 91.2 98.2)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "4e0e2fd9-7698-510a-beeb-d730e1b4205d")
+	)
+	(segment
 		(start 102.3 126.75)
 		(end 102.3 126.45)
 		(width 0.5)
@@ -85456,12 +85822,44 @@
 		(uuid "52ea9c2f-4319-5dc4-bfae-cd1b64394886")
 	)
 	(segment
+		(start 98.3 107.5)
+		(end 98.3 111.9)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "5412602a-4596-5024-a2b9-b49d0d1ee4ff")
+	)
+	(segment
+		(start 91.1 99.4)
+		(end 91.1 99.9)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "55307a12-6231-5b99-93ed-d9fc8eb6d27a")
+	)
+	(segment
+		(start 91.3 97.9)
+		(end 91.3 98)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "57ea3048-1f90-5cac-a843-66f04cd4d3df")
+	)
+	(segment
 		(start 102.5 125.95)
 		(end 102.5 125.85)
 		(width 0.5)
 		(layer "In2.Cu")
 		(net "HV_BUS")
 		(uuid "6765c25f-aa29-5046-a7b1-c94784676fef")
+	)
+	(segment
+		(start 91.1 98.8)
+		(end 91 98.9)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "69ca7a1e-de19-55ce-9f1b-9c0c4c6f950a")
 	)
 	(segment
 		(start 102.3 127.35)
@@ -85504,12 +85902,36 @@
 		(uuid "9330c1c5-d442-5ebe-961b-f16775e0767f")
 	)
 	(segment
+		(start 91.5 100.7)
+		(end 98.3 107.5)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "9aaf9a42-bcd4-554b-9390-77c5b16f3082")
+	)
+	(segment
 		(start 102.45 126.05)
 		(end 102.45 126)
 		(width 0.5)
 		(layer "In2.Cu")
 		(net "HV_BUS")
 		(uuid "a9452da7-6f1a-571a-b89f-a70a872a23e4")
+	)
+	(segment
+		(start 92 97)
+		(end 91.5 97.5)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "b23c7a3c-c6f2-5a9f-9db6-54545e98dc80")
+	)
+	(segment
+		(start 91.3 100.3)
+		(end 91.4 100.4)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "b6b4eaea-677e-5c0a-948e-07f2a8742669")
 	)
 	(segment
 		(start 102.65 125.65)
@@ -85528,6 +85950,54 @@
 		(uuid "be598815-16a6-589e-bec8-c2646fb78e3c")
 	)
 	(segment
+		(start 91.4 97.8)
+		(end 91.3 97.9)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "bf4b4c01-d18b-59bd-96c1-3f93b2321e58")
+	)
+	(segment
+		(start 91.4 100.5)
+		(end 91.5 100.6)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "cfd4c70c-b619-5de2-8581-b81345b126e1")
+	)
+	(segment
+		(start 91.2 100.1)
+		(end 91.3 100.2)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "d73c5746-ac0f-55d3-b4df-4c83a51772a2")
+	)
+	(segment
+		(start 91.2 100)
+		(end 91.2 100.1)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "d90c6cc1-b525-5c11-ab98-3c6881b7b9d5")
+	)
+	(segment
+		(start 91.5 100.6)
+		(end 91.5 100.7)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "daae09d0-f924-5907-b1c8-c7d270996243")
+	)
+	(segment
+		(start 91 98.9)
+		(end 91 99.3)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "ded29c1a-ebdf-5034-952a-5b4c7d261b5a")
+	)
+	(segment
 		(start 102.3 127.25)
 		(end 102.25 127.2)
 		(width 0.5)
@@ -85544,12 +86014,60 @@
 		(uuid "eb405626-26eb-56ec-bf26-195dbc22592d")
 	)
 	(segment
+		(start 91.3 100.2)
+		(end 91.3 100.3)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "ecec1aaa-e4ac-57dd-921b-43ee5887a4b7")
+	)
+	(segment
+		(start 91.4 97.7)
+		(end 91.4 97.8)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "ee02a3f5-f817-5d35-9690-c30748f70b28")
+	)
+	(segment
+		(start 98.3 111.9)
+		(end 107 120.6)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "f19f81b9-647d-560b-a992-7478e7a76ac0")
+	)
+	(segment
 		(start 121.55 118.65)
 		(end 125.6 114.6)
 		(width 0.5)
 		(layer "In2.Cu")
 		(net "HV_BUS")
 		(uuid "f30232a9-ed8a-5892-9781-f9373f42d21b")
+	)
+	(segment
+		(start 91.1 99.9)
+		(end 91.2 100)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "fac62cd5-da80-5c03-9e3e-59e4105f328e")
+	)
+	(segment
+		(start 91.3 98)
+		(end 91.2 98.1)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "fbb90466-c4b7-5ee5-b972-753944a876aa")
+	)
+	(segment
+		(start 91.1 98.3)
+		(end 91.1 98.8)
+		(width 0.5)
+		(layer "In2.Cu")
+		(net "HV_BUS")
+		(uuid "fefc4cb3-c766-5ced-a30b-90ec83cc3262")
 	)
 	(segment
 		(start 138.9625 120)
@@ -87094,6 +87612,14 @@
 		(layer "F.Cu")
 		(net "3V3")
 		(uuid "d1a562bb-d09b-55c2-89a1-09068da20807")
+	)
+	(segment
+		(start 104.6 69.8)
+		(end 105.4 69.8)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "3V3")
+		(uuid "d239a13d-c995-5741-a180-a1852299ae59")
 	)
 	(segment
 		(start 87.5 69.75)

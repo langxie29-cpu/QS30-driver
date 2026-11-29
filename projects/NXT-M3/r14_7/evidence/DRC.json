@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-29T13:43:07",
+    "date": "2026-11-29T14:00:33",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -152,12 +152,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "走线 [GND] (F.Cu), 长度: 0.2500 mm",
+                    "description": "走线 [GND] (F.Cu), 长度: 2.2500 mm",
                     "pos": {
                         "x": 83.75,
-                        "y": 62.5
+                        "y": 60.25
                     },
-                    "uuid": "39dfc054-250d-424f-8b27-002624a23194"
+                    "uuid": "097ba100-69f7-44a4-ad2c-527e8c1426cc"
                 },
                 {
                     "description": "F.Cu 上 U1 的焊盘 8 [GND]",
@@ -321,12 +321,12 @@
                     "uuid": "e564710f-b411-43b5-a10e-9637927b019a"
                 },
                 {
-                    "description": "F.Cu 上 C31 的焊盘 1 [CS_FILT]",
+                    "description": "走线 [CS_FILT] (F.Cu), 长度: 0.3363 mm",
                     "pos": {
                         "x": 135.225,
                         "y": 76.0
                     },
-                    "uuid": "35afaec3-9e40-4fb5-ad89-0acdc7843cb8"
+                    "uuid": "8ff9899f-4a49-4f8f-895f-da6702650bdc"
                 }
             ],
             "severity": "error",
@@ -336,12 +336,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "走线 [CUT_OVLO] (B.Cu), 长度: 2.4000 mm",
+                    "description": "过孔 [CUT_OVLO] (F.Cu - B.Cu)",
                     "pos": {
                         "x": 139.6,
                         "y": 55.6
                     },
-                    "uuid": "c89827ef-a945-5b51-a5fb-e9d80f3c5345"
+                    "uuid": "68006e71-5eb4-5b56-adc2-73ff0462b710"
                 },
                 {
                     "description": "F.Cu 上 U11 的焊盘 2 [CUT_OVLO]",
@@ -482,12 +482,12 @@
                     "uuid": "0444c893-ceae-475b-9f74-91bee1c48aaf"
                 },
                 {
-                    "description": "走线 [5V_PROT] (F.Cu), 长度: 2.5000 mm",
+                    "description": "走线 [5V_PROT] (F.Cu), 长度: 0.2500 mm",
                     "pos": {
-                        "x": 84.75,
+                        "x": 82.25,
                         "y": 65.25
                     },
-                    "uuid": "3cc8a984-2b69-4824-88fb-d9669f9bbd2c"
+                    "uuid": "40965fc3-a65d-45d9-969a-aa6a5677fde2"
                 }
             ],
             "severity": "error",
@@ -505,12 +505,12 @@
                     "uuid": "6b80264e-e63c-4c62-a188-509ef51dc7d8"
                 },
                 {
-                    "description": "走线 [OCP_REF] (In2.Cu), 长度: 3.2527 mm",
+                    "description": "走线 [OCP_REF] (In2.Cu), 长度: 5.3000 mm",
                     "pos": {
                         "x": 145.5,
-                        "y": 74.9
+                        "y": 69.6
                     },
-                    "uuid": "c3fc3cd2-4bdc-4790-8fee-b85872f1c0f6"
+                    "uuid": "29249097-4f40-40b7-9a27-d0807cf9c85d"
                 }
             ],
             "severity": "error",
@@ -612,12 +612,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "走线 [HV_UVLO] (B.Cu), 长度: 4.0000 mm",
+                    "description": "走线 [HV_UVLO] (B.Cu), 长度: 0.2500 mm",
                     "pos": {
-                        "x": 173.0,
+                        "x": 169.0,
                         "y": 62.0
                     },
-                    "uuid": "988e7c97-86b4-4109-ae04-082d3842e36f"
+                    "uuid": "f2568b5d-2ee5-4bec-a83c-8d28bd2dc9cd"
                 },
                 {
                     "description": "F.Cu 上 U17 的焊盘 12 [HV_UVLO]",
@@ -635,20 +635,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "F.Cu 上 R304 的焊盘 1 [HV_BUS]",
+                    "description": "F.Cu 上 U25 的焊盘 10 [3V3]",
                     "pos": {
-                        "x": 99.0375,
-                        "y": 116.0
+                        "x": 105.4,
+                        "y": 75.0
                     },
-                    "uuid": "027ab471-0a07-4648-9064-729822ed0b1b"
+                    "uuid": "b7a33b84-a484-48d6-ad52-d1288cdf4a21"
                 },
                 {
-                    "description": "F.Cu 上 R302 的焊盘 1 [HV_BUS]",
+                    "description": "F.Cu 上 U25 的焊盘 6 [3V3]",
                     "pos": {
-                        "x": 83.9625,
-                        "y": 101.6
+                        "x": 105.4,
+                        "y": 77.0
                     },
-                    "uuid": "9913f084-432f-4bdf-93b9-a07cc2e73681"
+                    "uuid": "d962ee68-86e4-4293-a9df-cc784894abb4"
                 }
             ],
             "severity": "error",
@@ -657,6 +657,14 @@
         {
             "description": "Missing connection between items",
             "items": [
+                {
+                    "description": "F.Cu 上 U25 的焊盘 6 [3V3]",
+                    "pos": {
+                        "x": 105.4,
+                        "y": 77.0
+                    },
+                    "uuid": "d962ee68-86e4-4293-a9df-cc784894abb4"
+                },
                 {
                     "description": "走线 [3V3] (B.Cu), 长度: 2.7500 mm",
                     "pos": {
@@ -664,14 +672,6 @@
                         "y": 77.25
                     },
                     "uuid": "54668ee8-e633-44bd-8ef6-9cd262b28a55"
-                },
-                {
-                    "description": "F.Cu 上 U25 的焊盘 6 [3V3]",
-                    "pos": {
-                        "x": 105.4,
-                        "y": 77.0
-                    },
-                    "uuid": "d962ee68-86e4-4293-a9df-cc784894abb4"
                 }
             ],
             "severity": "error",
@@ -680,60 +680,6 @@
         {
             "description": "Missing connection between items",
             "items": [
-                {
-                    "description": "F.Cu 上 U25 的焊盘 6 [3V3]",
-                    "pos": {
-                        "x": 105.4,
-                        "y": 77.0
-                    },
-                    "uuid": "d962ee68-86e4-4293-a9df-cc784894abb4"
-                },
-                {
-                    "description": "F.Cu 上 U25 的焊盘 10 [3V3]",
-                    "pos": {
-                        "x": 105.4,
-                        "y": 75.0
-                    },
-                    "uuid": "b7a33b84-a484-48d6-ad52-d1288cdf4a21"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "走线 [3V3] (B.Cu), 长度: 2.7500 mm",
-                    "pos": {
-                        "x": 104.25,
-                        "y": 70.0
-                    },
-                    "uuid": "f9cd0d03-d031-43cc-b3c4-77ac03182909"
-                },
-                {
-                    "description": "F.Cu 上 U15 的焊盘 5 [3V3]",
-                    "pos": {
-                        "x": 105.8,
-                        "y": 70.1125
-                    },
-                    "uuid": "d3b5b939-fdb0-4147-a18d-d9e2e7fb5cf8"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "F.Cu 上 U13 的焊盘 8 [3V3]",
-                    "pos": {
-                        "x": 146.2,
-                        "y": 75.525
-                    },
-                    "uuid": "ab2018b9-aa47-41b0-92b8-06932896eda3"
-                },
                 {
                     "description": "过孔 [3V3] (F.Cu - B.Cu)",
                     "pos": {
@@ -741,6 +687,14 @@
                         "y": 79.2
                     },
                     "uuid": "be9916dd-a72c-5c25-a0d3-ca4c86ddfd01"
+                },
+                {
+                    "description": "F.Cu 上 U13 的焊盘 8 [3V3]",
+                    "pos": {
+                        "x": 146.2,
+                        "y": 75.525
+                    },
+                    "uuid": "ab2018b9-aa47-41b0-92b8-06932896eda3"
                 }
             ],
             "severity": "error",
@@ -865,12 +819,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "走线 [AUX2_GPIO] (B.Cu), 长度: 0.1414 mm",
+                    "description": "走线 [AUX2_GPIO] (B.Cu), 长度: 0.3000 mm",
                     "pos": {
                         "x": 76.2,
-                        "y": 75.6
+                        "y": 75.9
                     },
-                    "uuid": "a256e13d-8ecc-5296-886b-85025d0a80db"
+                    "uuid": "d3fc799f-4132-54f3-b018-ede79f130ba2"
                 },
                 {
                     "description": "B.Cu 上 C63 的焊盘 1 [AUX2_GPIO]",
@@ -1011,12 +965,12 @@
                     "uuid": "de53c958-cfad-425c-9e01-867aca2253fc"
                 },
                 {
-                    "description": "F.Cu 上 J5 的焊盘 4 [AUX1]",
+                    "description": "走线 [AUX1] (F.Cu), 长度: 0.7198 mm",
                     "pos": {
                         "x": 62.625,
                         "y": 90.95
                     },
-                    "uuid": "a1467954-efb3-49bf-94e4-0b0df961737b"
+                    "uuid": "24c30863-2850-4c58-8fd5-11919b86c2ee"
                 }
             ],
             "severity": "error",
@@ -1126,12 +1080,12 @@
                     "uuid": "786aadb7-4779-4fe8-abf4-5ed0d99087ad"
                 },
                 {
-                    "description": "走线 [OLED_SCL] (F.Cu), 长度: 0.2625 mm",
+                    "description": "J3 的PTH 焊盘 3 [OLED_SCL]",
                     "pos": {
                         "x": 112.92,
                         "y": 71.0
                     },
-                    "uuid": "eff4bce1-d9a8-44d1-86a9-b3bb3cf892af"
+                    "uuid": "62154fef-691e-43b0-a53f-81584794f91b"
                 }
             ],
             "severity": "error",
@@ -1189,29 +1143,6 @@
             "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
             "items": [
                 {
-                    "description": "B.Cu 上 Q23 的焊盘 1 [BASE_22]",
-                    "pos": {
-                        "x": 152.45,
-                        "y": 108.25
-                    },
-                    "uuid": "17832374-5477-4bee-b00e-7bd5898be427"
-                },
-                {
-                    "description": "B.Cu 上 Q23 的焊盘 3 [K3_2]",
-                    "pos": {
-                        "x": 151.5,
-                        "y": 106.25
-                    },
-                    "uuid": "b3c9d365-886b-40cf-87f1-82b721ac130f"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
-            "items": [
-                {
                     "description": "B.Cu 上 Q25 的焊盘 1 [BASE_24]",
                     "pos": {
                         "x": 167.45,
@@ -1226,6 +1157,29 @@
                         "y": 106.25
                     },
                     "uuid": "85ab9a17-d23d-408a-893a-2cdadb02f67e"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
+            "items": [
+                {
+                    "description": "B.Cu 上 Q23 的焊盘 1 [BASE_22]",
+                    "pos": {
+                        "x": 152.45,
+                        "y": 108.25
+                    },
+                    "uuid": "17832374-5477-4bee-b00e-7bd5898be427"
+                },
+                {
+                    "description": "B.Cu 上 Q23 的焊盘 3 [K3_2]",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 106.25
+                    },
+                    "uuid": "b3c9d365-886b-40cf-87f1-82b721ac130f"
                 }
             ],
             "severity": "error",
@@ -1272,29 +1226,6 @@
                         "y": 106.25
                     },
                     "uuid": "560d07b7-24cd-4c6a-8047-c7ee0973996e"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
-            "items": [
-                {
-                    "description": "B.Cu 上 Q23 的焊盘 2 [GND]",
-                    "pos": {
-                        "x": 150.55,
-                        "y": 108.25
-                    },
-                    "uuid": "5f0236b2-e646-4fd5-816c-1b845eb43ca6"
-                },
-                {
-                    "description": "B.Cu 上 Q23 的焊盘 3 [K3_2]",
-                    "pos": {
-                        "x": 151.5,
-                        "y": 106.25
-                    },
-                    "uuid": "b3c9d365-886b-40cf-87f1-82b721ac130f"
                 }
             ],
             "severity": "error",
@@ -1364,6 +1295,29 @@
                         "y": 108.25
                     },
                     "uuid": "83aefe69-d21c-45d6-b510-dd246fd06bff"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
+            "items": [
+                {
+                    "description": "B.Cu 上 Q23 的焊盘 2 [GND]",
+                    "pos": {
+                        "x": 150.55,
+                        "y": 108.25
+                    },
+                    "uuid": "5f0236b2-e646-4fd5-816c-1b845eb43ca6"
+                },
+                {
+                    "description": "B.Cu 上 Q23 的焊盘 3 [K3_2]",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 106.25
+                    },
+                    "uuid": "b3c9d365-886b-40cf-87f1-82b721ac130f"
                 }
             ],
             "severity": "error",
@@ -1649,29 +1603,6 @@
             "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
             "items": [
                 {
-                    "description": "B.Cu 上 Q22 的焊盘 3 [K3_1]",
-                    "pos": {
-                        "x": 144.0,
-                        "y": 106.25
-                    },
-                    "uuid": "4ee1683c-8916-4a46-9920-169feacd0443"
-                },
-                {
-                    "description": "B.Cu 上 Q22 的焊盘 2 [GND]",
-                    "pos": {
-                        "x": 143.05,
-                        "y": 108.25
-                    },
-                    "uuid": "c0e73d63-2ae8-409b-ab15-8f85f127f0f0"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
-            "items": [
-                {
                     "description": "B.Cu 上 Q17 的焊盘 2 [GND]",
                     "pos": {
                         "x": 105.55,
@@ -1686,6 +1617,29 @@
                         "y": 119.75
                     },
                     "uuid": "3f86f8cb-28fc-4775-b540-f13dc485099c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
+            "items": [
+                {
+                    "description": "B.Cu 上 Q22 的焊盘 3 [K3_1]",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 106.25
+                    },
+                    "uuid": "4ee1683c-8916-4a46-9920-169feacd0443"
+                },
+                {
+                    "description": "B.Cu 上 Q22 的焊盘 2 [GND]",
+                    "pos": {
+                        "x": 143.05,
+                        "y": 108.25
+                    },
+                    "uuid": "c0e73d63-2ae8-409b-ab15-8f85f127f0f0"
                 }
             ],
             "severity": "error",
@@ -1741,29 +1695,6 @@
             "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
             "items": [
                 {
-                    "description": "B.Cu 上 Q28 的焊盘 3 [K3_7]",
-                    "pos": {
-                        "x": 151.5,
-                        "y": 119.75
-                    },
-                    "uuid": "81001204-ad03-4408-aabd-ad9ef540ca08"
-                },
-                {
-                    "description": "B.Cu 上 Q28 的焊盘 1 [BASE_27]",
-                    "pos": {
-                        "x": 152.45,
-                        "y": 121.75
-                    },
-                    "uuid": "ce0f51b1-2e41-46d1-953a-3a78d1bf6dcc"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
-            "items": [
-                {
                     "description": "B.Cu 上 Q2 的焊盘 3 [K1_1]",
                     "pos": {
                         "x": 71.0,
@@ -1778,6 +1709,29 @@
                         "y": 108.25
                     },
                     "uuid": "c7b31377-3eb8-4267-8089-c5a0e9bdc064"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
+            "items": [
+                {
+                    "description": "B.Cu 上 Q28 的焊盘 3 [K3_7]",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 119.75
+                    },
+                    "uuid": "81001204-ad03-4408-aabd-ad9ef540ca08"
+                },
+                {
+                    "description": "B.Cu 上 Q28 的焊盘 1 [BASE_27]",
+                    "pos": {
+                        "x": 152.45,
+                        "y": 121.75
+                    },
+                    "uuid": "ce0f51b1-2e41-46d1-953a-3a78d1bf6dcc"
                 }
             ],
             "severity": "error",
@@ -1902,29 +1856,6 @@
             "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
             "items": [
                 {
-                    "description": "B.Cu 上 Q3 的焊盘 3 [K1_2]",
-                    "pos": {
-                        "x": 78.5,
-                        "y": 106.25
-                    },
-                    "uuid": "01ccd812-7e42-4610-9180-121bfdb359d8"
-                },
-                {
-                    "description": "B.Cu 上 Q3 的焊盘 1 [BASE_02]",
-                    "pos": {
-                        "x": 79.45,
-                        "y": 108.25
-                    },
-                    "uuid": "2c847b81-b50a-418a-9dfe-5677e0a48747"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
-            "items": [
-                {
                     "description": "B.Cu 上 Q19 的焊盘 1 [BASE_18]",
                     "pos": {
                         "x": 122.45,
@@ -1939,6 +1870,29 @@
                         "y": 119.75
                     },
                     "uuid": "a0a1ee36-660d-444e-8efe-033962ff75a0"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
+            "items": [
+                {
+                    "description": "B.Cu 上 Q3 的焊盘 3 [K1_2]",
+                    "pos": {
+                        "x": 78.5,
+                        "y": 106.25
+                    },
+                    "uuid": "01ccd812-7e42-4610-9180-121bfdb359d8"
+                },
+                {
+                    "description": "B.Cu 上 Q3 的焊盘 1 [BASE_02]",
+                    "pos": {
+                        "x": 79.45,
+                        "y": 108.25
+                    },
+                    "uuid": "2c847b81-b50a-418a-9dfe-5677e0a48747"
                 }
             ],
             "severity": "error",
@@ -2224,29 +2178,6 @@
             "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
             "items": [
                 {
-                    "description": "B.Cu 上 Q6 的焊盘 1 [BASE_05]",
-                    "pos": {
-                        "x": 64.45,
-                        "y": 121.75
-                    },
-                    "uuid": "199ce6dc-04a0-4ef7-8445-39e5dbcffb18"
-                },
-                {
-                    "description": "B.Cu 上 Q6 的焊盘 3 [K1_5]",
-                    "pos": {
-                        "x": 63.5,
-                        "y": 119.75
-                    },
-                    "uuid": "54c7cc8b-7c9c-4ad8-b308-73d603a20ac2"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
-            "items": [
-                {
                     "description": "B.Cu 上 Q15 的焊盘 3 [K2_4]",
                     "pos": {
                         "x": 129.0,
@@ -2261,6 +2192,29 @@
                         "y": 108.25
                     },
                     "uuid": "dfb7f97c-6601-4781-be97-7e6af73140e4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
+            "items": [
+                {
+                    "description": "B.Cu 上 Q6 的焊盘 1 [BASE_05]",
+                    "pos": {
+                        "x": 64.45,
+                        "y": 121.75
+                    },
+                    "uuid": "199ce6dc-04a0-4ef7-8445-39e5dbcffb18"
+                },
+                {
+                    "description": "B.Cu 上 Q6 的焊盘 3 [K1_5]",
+                    "pos": {
+                        "x": 63.5,
+                        "y": 119.75
+                    },
+                    "uuid": "54c7cc8b-7c9c-4ad8-b308-73d603a20ac2"
                 }
             ],
             "severity": "error",
@@ -2316,6 +2270,29 @@
             "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
             "items": [
                 {
+                    "description": "B.Cu 上 Q8 的焊盘 2 [GND]",
+                    "pos": {
+                        "x": 77.55,
+                        "y": 121.75
+                    },
+                    "uuid": "55616834-9ff7-4819-9550-dfc20b266f78"
+                },
+                {
+                    "description": "B.Cu 上 Q8 的焊盘 3 [K1_7]",
+                    "pos": {
+                        "x": 78.5,
+                        "y": 119.75
+                    },
+                    "uuid": "e69c3b8c-b73d-480e-99fd-d5c3534b1ea9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
+            "items": [
+                {
                     "description": "B.Cu 上 Q18 的焊盘 3 [K2_7]",
                     "pos": {
                         "x": 114.0,
@@ -2353,29 +2330,6 @@
                         "y": 121.75
                     },
                     "uuid": "8f0573c3-fd8c-494f-a46c-4c0c230f61d9"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "间距违规 (规则 'HV bus and display conservative creepage screen' 间距 2.0000 mm; 实际 1.1102 mm)",
-            "items": [
-                {
-                    "description": "B.Cu 上 Q8 的焊盘 2 [GND]",
-                    "pos": {
-                        "x": 77.55,
-                        "y": 121.75
-                    },
-                    "uuid": "55616834-9ff7-4819-9550-dfc20b266f78"
-                },
-                {
-                    "description": "B.Cu 上 Q8 的焊盘 3 [K1_7]",
-                    "pos": {
-                        "x": 78.5,
-                        "y": 119.75
-                    },
-                    "uuid": "e69c3b8c-b73d-480e-99fd-d5c3534b1ea9"
                 }
             ],
             "severity": "error",

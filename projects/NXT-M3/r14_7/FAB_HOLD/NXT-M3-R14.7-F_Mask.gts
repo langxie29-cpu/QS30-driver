@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*%
-%TF.CreationDate,2026-11-29T13:43:12+08:00*%
+%TF.CreationDate,2026-11-29T14:00:38+08:00*%
 %TF.ProjectId,NXT-M3-R14.7,4e58542d-4d33-42d5-9231-342e372e6b69,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.8) date 2026-11-29 13:43:12*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-11-29 14:00:38*
 %MOMM*%
 %LPD*%
 G01*
