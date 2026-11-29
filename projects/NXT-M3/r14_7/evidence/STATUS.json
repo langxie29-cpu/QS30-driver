@@ -1,0 +1,640 @@
+{
+  "kicad": "10.0.8",
+  "pcb_sha256": "44fe573c05fc15be7dda86b27ced36babe76aa8645fcfe2eba959bf553b4285d",
+  "erc_exit": 0,
+  "drc_exit": 5,
+  "unconnected": 50,
+  "schematic_parity": 0,
+  "violations": {
+    "clearance": 62,
+    "track_dangling": 3,
+    "via_dangling": 3
+  },
+  "clearance_categories": {
+    "MMBTA42": 60,
+    "switch_package": 2
+  },
+  "cathode_channels": 30,
+  "tube_wiring_pins": 33,
+  "cathode_pairs": 180,
+  "shift_register_pairs": [
+    {
+      "check": "SER1",
+      "from": "U20.9",
+      "to": "U21.14",
+      "connected": true
+    },
+    {
+      "check": "SER2",
+      "from": "U21.9",
+      "to": "U22.14",
+      "connected": true
+    },
+    {
+      "check": "SER3",
+      "from": "U22.9",
+      "to": "U23.14",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 8",
+      "from": "U20.8",
+      "to": "U21.8",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 8",
+      "from": "U20.8",
+      "to": "U22.8",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 8",
+      "from": "U20.8",
+      "to": "U23.8",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 10",
+      "from": "U20.10",
+      "to": "U21.10",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 10",
+      "from": "U20.10",
+      "to": "U22.10",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 10",
+      "from": "U20.10",
+      "to": "U23.10",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 11",
+      "from": "U20.11",
+      "to": "U21.11",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 11",
+      "from": "U20.11",
+      "to": "U22.11",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 11",
+      "from": "U20.11",
+      "to": "U23.11",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 12",
+      "from": "U20.12",
+      "to": "U21.12",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 12",
+      "from": "U20.12",
+      "to": "U22.12",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 12",
+      "from": "U20.12",
+      "to": "U23.12",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 13",
+      "from": "U20.13",
+      "to": "U21.13",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 13",
+      "from": "U20.13",
+      "to": "U22.13",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 13",
+      "from": "U20.13",
+      "to": "U23.13",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 16",
+      "from": "U20.16",
+      "to": "U21.16",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 16",
+      "from": "U20.16",
+      "to": "U22.16",
+      "connected": true
+    },
+    {
+      "check": "595 common pin 16",
+      "from": "U20.16",
+      "to": "U23.16",
+      "connected": true
+    }
+  ],
+  "protection_pairs": [
+    {
+      "check": "ovp_high",
+      "from": "R60.1",
+      "to": "C47.1",
+      "connected": true
+    },
+    {
+      "check": "ovp_1",
+      "from": "R60.2",
+      "to": "R61.1",
+      "connected": true
+    },
+    {
+      "check": "ovp_2",
+      "from": "R61.2",
+      "to": "R62.1",
+      "connected": true
+    },
+    {
+      "check": "ovp_3",
+      "from": "R62.2",
+      "to": "R63.1",
+      "connected": true
+    },
+    {
+      "check": "ovp_sense",
+      "from": "R63.2",
+      "to": "R64.1",
+      "connected": true
+    },
+    {
+      "check": "ovp_comp",
+      "from": "R64.1",
+      "to": "U13.2",
+      "connected": true
+    },
+    {
+      "check": "ovp_cap",
+      "from": "C35.1",
+      "to": "U13.2",
+      "connected": true
+    },
+    {
+      "check": "ovp_return",
+      "from": "R64.2",
+      "to": "U13.4",
+      "connected": true
+    },
+    {
+      "check": "feedback_high",
+      "from": "R81.1",
+      "to": "C47.1",
+      "connected": true
+    },
+    {
+      "check": "feedback_1",
+      "from": "R81.2",
+      "to": "R82.1",
+      "connected": true
+    },
+    {
+      "check": "feedback_2",
+      "from": "R82.2",
+      "to": "R83.1",
+      "connected": true
+    },
+    {
+      "check": "feedback_3",
+      "from": "R83.2",
+      "to": "R84.1",
+      "connected": true
+    },
+    {
+      "check": "feedback_comp",
+      "from": "R84.2",
+      "to": "U17.8",
+      "connected": true
+    },
+    {
+      "check": "feedback_bottom",
+      "from": "R84.2",
+      "to": "R85.1",
+      "connected": true
+    },
+    {
+      "check": "feedback_return",
+      "from": "R85.2",
+      "to": "U17.7",
+      "connected": true
+    },
+    {
+      "check": "rectifier_switch",
+      "from": "D3.2",
+      "to": "Q32.2",
+      "connected": true
+    },
+    {
+      "check": "inductor_switch",
+      "from": "L3.2",
+      "to": "Q32.2",
+      "connected": true
+    },
+    {
+      "check": "rectifier_bus",
+      "from": "D3.1",
+      "to": "C47.1",
+      "connected": true
+    },
+    {
+      "check": "bus_return",
+      "from": "C47.2",
+      "to": "R79.2",
+      "connected": true
+    },
+    {
+      "check": "switch_snubber",
+      "from": "D3.2",
+      "to": "R86.1",
+      "connected": true
+    },
+    {
+      "check": "snubber_cap",
+      "from": "R86.2",
+      "to": "C48.1",
+      "connected": true
+    },
+    {
+      "check": "snubber_return",
+      "from": "C48.2",
+      "to": "R79.2",
+      "connected": true
+    },
+    {
+      "check": "watchdog_logger",
+      "from": "U3.17",
+      "to": "U25.7",
+      "connected": false
+    },
+    {
+      "check": "contact",
+      "from": "J6.1",
+      "to": "R509.1",
+      "connected": true
+    },
+    {
+      "check": "ESD",
+      "from": "J6.1",
+      "to": "D15.1",
+      "connected": true
+    },
+    {
+      "check": "gate",
+      "from": "R509.2",
+      "to": "Q35.1",
+      "connected": true
+    },
+    {
+      "check": "gate_bias",
+      "from": "R510.2",
+      "to": "Q35.1",
+      "connected": true
+    },
+    {
+      "check": "gate_cap",
+      "from": "C64.1",
+      "to": "Q35.1",
+      "connected": true
+    },
+    {
+      "check": "loop_return",
+      "from": "J6.2",
+      "to": "Q35.2",
+      "connected": true
+    },
+    {
+      "check": "latch_return",
+      "from": "J6.2",
+      "to": "U8.4",
+      "connected": true
+    },
+    {
+      "check": "gate_supply",
+      "from": "R510.1",
+      "to": "U8.8",
+      "connected": true
+    },
+    {
+      "check": "fault",
+      "from": "Q35.3",
+      "to": "U9.2",
+      "connected": true
+    },
+    {
+      "check": "fault_watchdog",
+      "from": "U25.8",
+      "to": "U9.2",
+      "connected": true
+    },
+    {
+      "check": "fault_ovp",
+      "from": "U13.1",
+      "to": "U9.2",
+      "connected": true
+    },
+    {
+      "check": "fault_ocp",
+      "from": "U13.7",
+      "to": "U9.2",
+      "connected": true
+    },
+    {
+      "check": "fault_log",
+      "from": "Q35.3",
+      "to": "U3.9",
+      "connected": true
+    },
+    {
+      "check": "latch_reset",
+      "from": "U9.4",
+      "to": "U8.6",
+      "connected": true
+    },
+    {
+      "check": "latch_clock",
+      "from": "J4.2",
+      "to": "U8.1",
+      "connected": true
+    },
+    {
+      "check": "latch_preset",
+      "from": "U8.7",
+      "to": "U8.8",
+      "connected": true
+    },
+    {
+      "check": "latch_vdd",
+      "from": "U8.8",
+      "to": "U9.5",
+      "connected": true
+    },
+    {
+      "check": "reset_supervisor",
+      "from": "U4.1",
+      "to": "U9.1",
+      "connected": true
+    },
+    {
+      "check": "residual_pullup",
+      "from": "R28.2",
+      "to": "U8.2",
+      "connected": true
+    },
+    {
+      "check": "residual_observer",
+      "from": "U14.1",
+      "to": "U8.2",
+      "connected": true
+    },
+    {
+      "check": "clear_to_cutoff_en",
+      "from": "U8.5",
+      "to": "U11.1",
+      "connected": true
+    },
+    {
+      "check": "clear_to_pwm_gate",
+      "from": "U8.5",
+      "to": "U15.1",
+      "connected": true
+    },
+    {
+      "check": "bias_comp",
+      "from": "U14.7",
+      "to": "U15.2",
+      "connected": true
+    },
+    {
+      "check": "pwm_gate_supply",
+      "from": "U15.5",
+      "to": "U8.8",
+      "connected": false
+    },
+    {
+      "check": "pwm_gate_return",
+      "from": "U15.3",
+      "to": "J6.2",
+      "connected": true
+    },
+    {
+      "check": "pwm_to_blanking",
+      "from": "U15.4",
+      "to": "U19.1",
+      "connected": true
+    },
+    {
+      "check": "pwm_to_converter",
+      "from": "U15.4",
+      "to": "R77.1",
+      "connected": true
+    },
+    {
+      "check": "ready_to_blanking",
+      "from": "U17.11",
+      "to": "U19.2",
+      "connected": false
+    },
+    {
+      "check": "blanking_to_request_gate",
+      "from": "U19.4",
+      "to": "U10.1",
+      "connected": true
+    },
+    {
+      "check": "display_request",
+      "from": "U3.7",
+      "to": "U10.2",
+      "connected": true
+    },
+    {
+      "check": "blanking_gate",
+      "from": "U10.4",
+      "to": "Q31.1",
+      "connected": true
+    },
+    {
+      "check": "blanking_pulldown",
+      "from": "Q31.1",
+      "to": "R25.1",
+      "connected": true
+    },
+    {
+      "check": "blanking_source_return",
+      "from": "Q31.2",
+      "to": "J6.2",
+      "connected": false
+    },
+    {
+      "check": "blanking_pulldown_return",
+      "from": "R25.2",
+      "to": "J6.2",
+      "connected": true
+    },
+    {
+      "check": "blanking_oe_pullup",
+      "from": "Q31.3",
+      "to": "R24.2",
+      "connected": true
+    },
+    {
+      "check": "blanking_u20",
+      "from": "Q31.3",
+      "to": "U20.13",
+      "connected": true
+    },
+    {
+      "check": "blanking_u21",
+      "from": "Q31.3",
+      "to": "U21.13",
+      "connected": true
+    },
+    {
+      "check": "blanking_u22",
+      "from": "Q31.3",
+      "to": "U22.13",
+      "connected": true
+    },
+    {
+      "check": "blanking_u23",
+      "from": "Q31.3",
+      "to": "U23.13",
+      "connected": true
+    },
+    {
+      "check": "efuse_input",
+      "from": "R40.2",
+      "to": "U11.5",
+      "connected": true
+    },
+    {
+      "check": "efuse_output_cap",
+      "from": "U11.6",
+      "to": "C28.1",
+      "connected": true
+    },
+    {
+      "check": "efuse_output_converter",
+      "from": "U11.6",
+      "to": "U17.1",
+      "connected": false
+    },
+    {
+      "check": "efuse_ground",
+      "from": "U11.8",
+      "to": "C27.2",
+      "connected": false
+    },
+    {
+      "check": "efuse_ovlo_high",
+      "from": "U11.2",
+      "to": "R41.2",
+      "connected": false
+    },
+    {
+      "check": "efuse_ovlo_low",
+      "from": "U11.2",
+      "to": "R42.1",
+      "connected": false
+    },
+    {
+      "check": "efuse_ilim",
+      "from": "U11.9",
+      "to": "R43.1",
+      "connected": false
+    },
+    {
+      "check": "efuse_timer",
+      "from": "U11.10",
+      "to": "C26.1",
+      "connected": false
+    },
+    {
+      "check": "efuse_dvdt",
+      "from": "U11.7",
+      "to": "C25.1",
+      "connected": true
+    },
+    {
+      "check": "efuse_pgth",
+      "from": "U11.4",
+      "to": "R44.1",
+      "connected": true
+    }
+  ],
+  "baseline_connected_pad_losses": [],
+  "dnp": [
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "D14",
+    "D2",
+    "D3",
+    "J5",
+    "L2",
+    "L3",
+    "Q32",
+    "R21",
+    "R22",
+    "R40",
+    "R41",
+    "R42",
+    "R43",
+    "R44",
+    "R45",
+    "R508",
+    "R70",
+    "R71",
+    "R72",
+    "R73",
+    "R74",
+    "R75",
+    "R76",
+    "R77",
+    "R78",
+    "R79",
+    "R80",
+    "R81",
+    "R82",
+    "R83",
+    "R84",
+    "R85",
+    "R86",
+    "U11",
+    "U16",
+    "U17",
+    "U18"
+  ],
+  "fabrication_release": false,
+  "high_voltage_enable": false
+}
