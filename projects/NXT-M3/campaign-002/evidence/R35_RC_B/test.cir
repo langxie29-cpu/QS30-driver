@@ -1,0 +1,14 @@
+R35 base, subcircuit include and transient wave
+.include /input/first_order.lib
+VIN in 0 DC 3.3
+XRC in out first_order RVAL=1000 CVAL=1u
+.tran 10u 5m 0 10u uic
+.control
+run
+meas tran tau_v FIND v(out) AT=1m
+meas tran final_v FIND v(out) AT=5m
+print tau_v final_v
+set wr_vecnames
+wrdata /output/wave.tsv v(out)
+.endc
+.end

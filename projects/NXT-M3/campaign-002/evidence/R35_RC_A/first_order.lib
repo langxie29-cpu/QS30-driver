@@ -1,0 +1,5 @@
+* Measured test fixture, not a converter controller
+.subckt first_order in out params: RVAL=1000 CVAL=1u
+R1 in out {RVAL}
+C1 out 0 {CVAL} ic=0
+.ends first_order

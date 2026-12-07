@@ -1,2 +1,7 @@
-scope,model,sessions,generation_attempts,with_usage,unknown_usage,input_tokens,cache_hit_tokens,output_tokens,separate_search_reserved,worker_tool_calls,peak_no_cache_ceiling_cny,notes
-campaign_002_first_snapshot,deepseek-flash,3,14,13,1,42162,30848,3789,11,24,2.390436,Includes one full-context reservation after TLS failure; provider invoice unavailable
+scope,model,sessions,generation_attempts,with_usage,unknown_usage,input_tokens,cache_hit_tokens,output_tokens,separate_search_reserved,worker_tool_calls,time_s,first_pass,verdict,notes
+R31_reference,deepseek-flash,1,5,4,1,11175,7808,796,6,12,18.854,0/1,OFFLINE_SOURCE_VERIFIED,Two new primary documents; TLS request holds 1100000 input and 2600 output
+R38_counterexamples,deepseek-flash,2,9,9,0,30987,23040,2993,5,12,32.452,0/1,LEAD_ONLY,One session denied before upstream generation; one TI lead independently corroborated
+R41_supply,deepseek-flash,1,8,8,0,33431,23424,4603,3,12,30.232,0/1,OFFLINE_EXTRACTED,Three submission attempts; wrong MPN caught in offline replay; no complete landed quote
+CAMPAIGN002_TOTAL,deepseek-flash,4,22,21,1,75593,54272,8392,14,36,81.538,0/3,ESTIMATED,Peak known cache-aware CNY 0.18194888 including search reserves; maximum used plus held CNY 2.509122; invoice unavailable
+HISTORICAL_R23,DeepSeek,2,2,2,0,2572,,3098,,,18.819,0/1,ONE_VALIDATED,Fixed seeded DCM comparison via ORC; number of Codex direct calls and file bytes unavailable
+HISTORICAL_R25,DeepSeek,2,2,2,0,2895,,4710,,,25.901,0/1,NO_VALIDATED_WORKER_OUTPUT,Seeded sourcing task; local deterministic cost replay; historical direct Codex calls and file bytes unavailable

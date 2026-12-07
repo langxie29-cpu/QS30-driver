@@ -1,0 +1,165 @@
+{
+  "component_sources": {
+    "stock_snapshot": [
+      {
+        "MPN": "LM5155DSSR",
+        "catalog": "C545416",
+        "source": "https://www.lcsc.com/product-detail/C545416.html",
+        "sha256": "ef60b57491b7a137380b4b160b62957df5370256e4854c9648f3af65d05ffb4e",
+        "stock_displayed": 11242,
+        "MOQ_displayed": 1,
+        "reel_units": 3000,
+        "tiers_USD": {
+          "1": 1.9137,
+          "10": 1.6342,
+          "30": 1.482,
+          "100": 1.3084,
+          "500": 1.2306,
+          "1000": 1.1975
+        },
+        "tax_shipping_checkout": null
+      },
+      {
+        "MPN": "SRP1038A-100M",
+        "catalog": "C780184",
+        "source": "https://item.szlcsc.com/832151.html",
+        "sha256": "c3b1f60d68ff96469ccca27db1e4170c1444ff87a1186cf39c4d09c9c20e45dc",
+        "supplier_Guangdong_displayed_units": 2281,
+        "MOQ_displayed": 1,
+        "reel_units": 500,
+        "mainland_listed_base_price_CNY": 2.65,
+        "other_tiers_tax_shipping_checkout": null,
+        "fit": "raw effective inductance already lower than 12 uH nominal 15 uH tolerance edge; no substitution qualified"
+      }
+    ],
+    "wrong_entity_rejected": {
+      "claimed": "SRP1038A-100M",
+      "actual": "RLR05C2001FPRE6",
+      "source": "https://item.szlcsc.com/3987137.html",
+      "sha256": "ce9a5dbd0100f60309c3cc8a4a5e98a1f5b0fba56e86e3e34d9525dfa8162f71"
+    },
+    "partial_comparison": {
+      "one_research_module": {
+        "installed_quantity_each": 1,
+        "MOQ_each": [
+          1,
+          1
+        ],
+        "mixed_region_planning_subtotal_cny": "16.43",
+        "mainland_landed_subtotal": null
+      },
+      "formal_R9": {
+        "installed_quantity_each": 3,
+        "MOQ_each": [
+          1,
+          1
+        ],
+        "mixed_region_planning_subtotal_cny": "49.29",
+        "mainland_landed_subtotal": null
+      }
+    }
+  },
+  "configuration_estimates": {
+    "inherited_comparisons": [
+      {
+        "round": "R17",
+        "scope": "station_study",
+        "candidate": "custom_single_oled",
+        "installed_low_cny": "280.57",
+        "installed_high_cny": "400.57",
+        "first_self_low_cny": "353.64",
+        "first_self_high_cny": "573.64",
+        "basis": "R16 frozen plus independent rational replay"
+      },
+      {
+        "round": "R20",
+        "scope": "formal_R9",
+        "candidate": "R14_7_native_detailed",
+        "installed_low_cny": "1245.83",
+        "installed_high_cny": "2110.03",
+        "first_self_low_cny": "1423.07",
+        "first_self_high_cny": "2438.27",
+        "basis": "R15.2 full detailed estimate with separate cash reconstruction"
+      },
+      {
+        "round": "R20",
+        "scope": "formal_R9",
+        "candidate": "compact_local_flyback",
+        "installed_low_cny": "630.96",
+        "installed_high_cny": "835.96",
+        "first_self_low_cny": "698.21",
+        "first_self_high_cny": "1034.21",
+        "basis": "R16 allowances plus three ESP32-S3 and three OLED; no hardware quote"
+      },
+      {
+        "round": "R20",
+        "scope": "formal_R9",
+        "candidate": "compact_local_modules",
+        "installed_low_cny": "916.04",
+        "installed_high_cny": "1109.04",
+        "first_self_low_cny": "983.30",
+        "first_self_high_cny": "1307.30",
+        "basis": "R16 allowance contrast with Guangzhou NCH8200HV"
+      },
+      {
+        "round": "R20",
+        "scope": "station_study",
+        "candidate": "NCH6300HV_wired",
+        "installed_low_cny": "419.07",
+        "installed_high_cny": "551.07",
+        "first_self_low_cny": "499.15",
+        "first_self_high_cny": "754.15",
+        "basis": "module and 1 station OLED; qualified shared ingress unresolved"
+      },
+      {
+        "round": "R25",
+        "scope": "station_study",
+        "candidate": "custom_alt_contacts_low",
+        "installed_low_cny": "325.97",
+        "installed_high_cny": "",
+        "first_self_low_cny": "399.51",
+        "first_self_high_cny": "",
+        "basis": "other baselines fixed; alternate 100-pack"
+      },
+      {
+        "round": "R25",
+        "scope": "station_study",
+        "candidate": "custom_alt_contacts_and_EU_retail_sensitivity",
+        "installed_low_cny": "340.75",
+        "installed_high_cny": "",
+        "first_self_low_cny": "414.28",
+        "first_self_high_cny": "",
+        "basis": "sensitivity only; China taxes plus landed charges unverified"
+      },
+      {
+        "round": "R25",
+        "scope": "formal_R9",
+        "candidate": "incomplete_public_basket",
+        "installed_low_cny": "361.45",
+        "installed_high_cny": "",
+        "first_self_low_cny": "",
+        "first_self_high_cny": "",
+        "basis": "three ESP32-S3 and OLED plus 90 driver transistors 12 shift registers and 99 pins; not a complete BOM"
+      },
+      {
+        "round": "R26",
+        "scope": "relative_to_R14_7",
+        "candidate": "100k_bleeder_ECO_savings_per_three_tube_module",
+        "installed_low_cny": "50.31",
+        "installed_high_cny": "",
+        "first_self_low_cny": "",
+        "first_self_high_cny": "",
+        "basis": "R15.2 price anchors plus independently tested ECO; already credited in R16"
+      }
+    ],
+    "flyback_R9_minus_single_screen_planning_cny": {
+      "installed_low_cny": "350.39",
+      "installed_high_cny": "435.39",
+      "first_self_low_cny": "344.57",
+      "first_self_high_cny": "460.57"
+    },
+    "current_full_landed_cost": null,
+    "scope": "same tube and approved 5 V source exclusion as inherited planning; include each actual configuration's controls and protection",
+    "no_double_count": "100k bleeder historical savings already incorporated into inherited compact costs"
+  }
+}

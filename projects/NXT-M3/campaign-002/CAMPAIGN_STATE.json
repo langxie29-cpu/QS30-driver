@@ -1,0 +1,59 @@
+{
+  "campaign": "CAMPAIGN-002",
+  "research_range": "R29–R44",
+  "state": "offline_research_converged_physical_inputs_pending",
+  "stopping_condition": "C",
+  "branch": "xl/nxt-campaign-002",
+  "inherited_branch": "xl/nxt-campaign-001",
+  "inherited_checkpoint_commit": "6a8451db7a923550270ab34f0382150329215c86",
+  "local_research_commit": "e824f440b82005201031b188a9761bca456e5ce3",
+  "physical_design_baseline": "R14.7",
+  "research_preference": "R14.7-local-three-digit boost with independent protection ECO",
+  "conditional_backup": "local coupled flyback with a finished characterized transformer",
+  "other_comparator": "NCH6300HV, catalog and benchmark only",
+  "retired_at_existing_conditions": [
+    "single 5 V inlet central station with retained ingress",
+    "one 5 V inlet for all three autonomous controllers at studied pressure",
+    "unchanged 15 uH ±20% and shunt-only ECO under 65% and original OCP coordination",
+    "UCC3803 and UC3843 direct low-voltage substitutes",
+    "unchanged NCH8200HV station at nine-digit stress"
+  ],
+  "completed_rounds": ["R29", "R30", "R31", "R32", "R33", "R34", "R35", "R36",
+                      "R37", "R38", "R39", "R40", "R41", "R42", "R43", "R44"],
+  "known_scope_limits": [
+    "closed-loop NXT controller qualification incomplete",
+    "no physical low-voltage evidence",
+    "full mainland landed BOM unavailable",
+    "no same-scope Codex efficiency baseline",
+    "unattended post-session continuation not verified"
+  ],
+  "holds": ["FAB", "EVT", "HV_POWER_ON", "MANUFACTURING"],
+  "budget": {
+    "provider": "DeepSeek Flash",
+    "authorized_sessions": 24,
+    "used_sessions": 4,
+    "remaining_sessions": 20,
+    "authorized_requests": 160,
+    "used_or_reserved_requests": 22,
+    "remaining_requests": 138,
+    "input_tokens_used": 75593,
+    "input_tokens_reserved_unknown": 1100000,
+    "input_tokens_remaining_after_reservation": 824407,
+    "output_tokens_used": 8392,
+    "output_tokens_reserved_unknown": 2600,
+    "output_tokens_remaining_after_reservation": 389008,
+    "peak_no_cache_cny_consumed_or_reserved": 2.509122,
+    "cny_ceiling_remaining": 7.490878,
+    "actual_invoice_cny": null,
+    "campaign_001_separate_remaining_requests": 1,
+    "simultaneous_workers_original_limit": 3,
+    "simultaneous_workers_local_policy": 1,
+    "child_codex": 0
+  },
+  "next": [
+    "Obtain authorization and perform independent unenergized-and-low-voltage fixture measurements",
+    "Obtain hot inductance and saturation vs current, switching/cutoff timing, and backfeed limits",
+    "Repeat the R44 tolerance intersection with measured parameters and evaluate the flyback contingency if needed",
+    "Determine whether the formal R9 cost target requires a product decision after complete same-function quotes"
+  ]
+}

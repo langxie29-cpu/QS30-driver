@@ -1,0 +1,14 @@
+R40 and R43 ideal one-path discharge and constant injection
+CSTORE rail 0 3.63u ic=195
+RBLEED rail 0 500960
+IBACK 0 rail DC 100u
+.tran 500u 8 0 500u uic
+.control
+run
+meas tran at2 FIND v(rail) AT=2
+meas tran trip WHEN v(rail)=55.87 FALL=1
+print at2 trip
+set wr_vecnames
+wrdata /output/wave.tsv v(rail)
+.endc
+.end

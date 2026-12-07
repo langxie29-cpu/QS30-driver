@@ -1,0 +1,8 @@
+reference,evidence,status,transfer,qualification_remaining
+TI LM5155 Rev E R_T 220k,85–115kHz; 90/93/96% Dmax and 93–107mV CS,SOURCE_VERIFIED,pessimistic separate DCM bounds; ignore slope assistance,real high-temp SENSE including propagation and blanking and duty at actual BIAS; feedback
+TB053,9V supply and 170V for three digits,SOURCE_VERIFIED,DCM software control concept,different minimum input must be verified from zero
+TI SLVA559,8–24V input; 5V 2.5A output in Table 1,SOURCE_VERIFIED,magnetics and clamp method; overload recovery discriminator,model with target voltages winding full power gate and protection
+ADI AN118 Fig17,5V to 200V with cascode and published waveforms,SOURCE_VERIFIED,practical external high-voltage switch and short protection contrast,4.30V load readiness start no-tube STOP and hot stress
+ADI AN118 Fig22/23,250V waveform decays about 2V before hysteretic restart,SOURCE_VERIFIED,concrete ripple risk from burst control,1Vpp screen excludes direct waveform equivalence; new variant must measure skip interval
+TI UC3843,listed 8.4V/7.6V UVLO and 100% duty option,SOURCE_VERIFIED,raw 5V direct feed unsuitable,dedicated higher bias is a different architecture and adds qualification
+NCH6300HV,inherited OEM claimed 40mA at 3.7V and 60mA at 5V,MODEL_LIMITED,complete supply comparator,controller pin 4.30V with specific dynamic 0–11.3mA plus independent off and backfeed
