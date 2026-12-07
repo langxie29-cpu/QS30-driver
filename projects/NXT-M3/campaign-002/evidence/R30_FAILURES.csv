@@ -1,0 +1,13 @@
+route,cause,evidence,classification,decision
+LM5155 saved R14.7,independent OCP and controller tolerance conflict,R28 Rsense <=40.33 mOhm for operation vs >=44.21 mOhm for controller-first at nominal OCP,ENGINEERING_FAIL,drop L-and-shunt-only ECO; keep controller and architecture research if protection coordination is demonstrated
+LM5155 factory model,compatibility and runtime,original COMP initial-state issues; compatibility low-line ended at 2.164 ms far short of 65 ms,MODEL_LIMITED/SOLVER_BLOCKED,retain raw no full closed-loop verdict
+R11 LM5155 proxy,incomplete dynamic realism and inadequate DC point at studied setting,extended replay reached 65 ms with 155.740 V time-weighted and 1.347 Vpp,MODEL_LIMITED,proxy screen fails; no component electrical disqualification
+LM3488 OEM model,PSpice language and numerical discontinuity,44.2 default unsupported if; 46/47 as drawn stopped at 8.44 us around COMP/drive; exact part stress guarantee missing,MODEL_LIMITED/SOLVER_BLOCKED,stop repeat macro trial; retain public bench result under its own 4.61 V 179.5 V 19.2 mA conditions
+LM3488 original MOSFET,device guarantee and reference mismatch,IRFH7185 Rds(on) guaranteed at 10 V only; older simulated and physical BOM also differ,MODEL_LIMITED,exclude low-gate guarantee with this switch; other flyback implementations open
+UCC3803 boost,independent cold-start operating mismatch and macro issue,4.50 V worst start >4.30 V pin screen; parser unsupported if; compatibility abort 2.508 ms,ENGINEERING_FAIL/SOLVER_BLOCKED,exclude unchanged guaranteed low-line start
+LT3757A R6/R7,scope/model mismatch,170.056 V and 0.282 Vpp from 12 V proxy only,MODEL_LIMITED,do not apply to 5 V
+LT3757A QS30-9 R1,numerical budget and actual model-level electrical counterexamples,120 s failed to finish; extended original 24 V model SENSE 0.524 V and 2.431 Vpp,ENGINEERING_FAIL in old model scope,transfer failure mechanisms only
+LT3757 flyback option,qualification and supply,Kicad-independent reference has 1:10 DA2032-ALB; ¥62.77 historical controller observation,PROCUREMENT_UNVERIFIED,keep source-bound comparison only
+LTspice host startup,test environment,24/26 Wine runs did not pass independent RC smoke,SOLVER_BLOCKED,stop use without independent smoke success
+NCH8200HV nine digits,documented load ceiling,30 mA at 5 V vs 29.7 mA tubes plus 1.4 mA study ancillary,ENGINEERING_FAIL at stress screen,exclude as unchanged shared supply; local tests remain possible
+central single 5 V path,input budget under prior conditions,R18 4.164 V power pin even at 92.5% efficiency in high logic case,ENGINEERING_FAIL at retained boundary,only revisit with measurable input/fault-domain redesign and owner-approved product scope
