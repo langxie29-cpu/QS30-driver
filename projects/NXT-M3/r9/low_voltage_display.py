@@ -1,7 +1,7 @@
 """Host-only NXT R9 transaction model. Times are integer reference-clock ms."""
 
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Protocol, cast
 
 
 FIRST_LEASE_MS = 1_000
@@ -12,17 +12,22 @@ MAX_LATE_MS = 10
 MAX_TTL_MS = 60_000
 
 
-class Display(Protocol):
-    """Segment LEDs and OLED driver boundary for the isolated fixture."""
+class DigitDisplay(Protocol):
+    """Digit and inhibit boundary for the isolated fixture."""
 
     def blank_digits(self) -> None: ...
+    def latch(self, bitmask: int) -> None: ...
+    def enable_digits(self) -> None: ...
+    def inhibit_power(self) -> None: ...
+
+
+class Display(DigitDisplay, Protocol):
+    """Legacy fixture with additional OLED methods."""
+
     def hide_oled(self) -> bool: ...
     def write_hidden(self, frame: "Frame", slot: int, count: int) -> bool: ...
     def show_oled(self) -> bool: ...
     def power_off_oled(self) -> None: ...
-    def latch(self, bitmask: int) -> None: ...
-    def enable_digits(self) -> None: ...
-    def inhibit_power(self) -> None: ...
 
 
 @dataclass(frozen=True)
@@ -91,13 +96,14 @@ class Node:
     """One authenticated configuration/session, replaced on reset or regroup."""
 
     def __init__(
-        self, module_id: str, display: Display, session: str,
-        group_id: str, members: tuple[str, ...],
+        self, module_id: str, display: DigitDisplay, session: str,
+        group_id: str, members: tuple[str, ...], *, headless: bool = False,
     ):
         if len(members) not in (1, 2, 3) or len(set(members)) != len(members):
             raise ValueError("invalid configured membership")
         self.module_id = module_id
         self.display = display
+        self.panel = None if headless else cast(Display, display)
         self.session = session
         self.group_id = group_id
         self.members = members
@@ -116,9 +122,11 @@ class Node:
 
     def blank(self) -> bool:
         self.display.blank_digits()
-        oled_hidden = self.display.hide_oled()
-        if not oled_hidden:
-            self.display.power_off_oled()
+        oled_hidden = True
+        if self.panel is not None:
+            oled_hidden = self.panel.hide_oled()
+            if not oled_hidden:
+                self.panel.power_off_oled()
         self.pending = self.active = None
         self.committed = False
         self.lease_until = self.lease_round = 0
@@ -134,6 +142,7 @@ class Node:
             tx.session == self.session and tx.members == self.members
             and frame.module_id == self.module_id and frame.group_id == self.group_id
             and frame.valid(now, 3 * len(self.members))
+            and (self.panel is not None or frame.decimal_scale == 0)
         ):
             return False
         if tx == self.pending or tx == self.active:
@@ -146,8 +155,8 @@ class Node:
         ):
             return False
         self.sequence = frame.sequence
-        if not self.blank() or not self.display.write_hidden(
-            frame, self.slot, len(self.members)
+        if not self.blank() or (
+            self.panel is not None and not self.panel.write_hidden(frame, self.slot, len(self.members))
         ):
             self.blank()
             return False
@@ -177,7 +186,7 @@ class Node:
             return
         if (not self.committed or now - tx.apply_at > MAX_LATE_MS
                 or now + self.uncertainty_ms >= tx.frame.expires
-                or not self.display.show_oled()):
+                or (self.panel is not None and not self.panel.show_oled())):
             self.blank()
             return
         self.active, self.pending = tx, None

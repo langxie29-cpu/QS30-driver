@@ -9,3 +9,5 @@
 CAMPAIGN-002 剩 20 个会话、138 个请求，保守费用上限尚余 ¥7.490878。一笔未知使用状态继续预留。CAMPAIGN-001 的单次余额单独封存。GitHub 工程快照从已经发布的 R14.7 历史接续。研究分支、完整历史、账本及运行原始归档保存本地。 [模型用量](MODEL_USAGE.csv) · [来源和哈希](SOURCE_MANIFEST.json)
 
 FAB、EVT、HV_POWER_ON、MANUFACTURING 全部 HOLD。
+
+R9 产品需求继续由 [CHANGE-002 最新 checkpoint](../r9/change-002/LATEST_CHECKPOINT.md) 跟踪。CAMPAIGN-002 的实体资格证据和电源结论按本 checkpoint 继承。

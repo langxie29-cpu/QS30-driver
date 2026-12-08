@@ -1,0 +1,88 @@
+{
+  "source_commit": "c79c844b5157cf137e9861b956230fed8867e04d",
+  "source_path": "projects/NXT-M3/r14_7/evidence/netlist.xml",
+  "new_dnp_per_board": 14,
+  "already_dnp": [
+    "R21",
+    "R22"
+  ],
+  "pcb_footprints_confirmed": [
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "D1",
+    "J3",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "U5",
+    "U6",
+    "U7"
+  ],
+  "nonshared_fanout": {
+    "MCU_SCL": [
+      "R20",
+      "U3",
+      "U6"
+    ],
+    "MCU_SDA": [
+      "R19",
+      "U3",
+      "U6"
+    ],
+    "OLED_3V3": [
+      "C15",
+      "C16",
+      "J3",
+      "R18",
+      "R21",
+      "R22",
+      "U5",
+      "U6"
+    ],
+    "OLED_CT": [
+      "C13",
+      "U5"
+    ],
+    "OLED_ON": [
+      "U5",
+      "U6",
+      "U7"
+    ],
+    "OLED_QOD": [
+      "R18",
+      "U5"
+    ],
+    "OLED_REQ": [
+      "R17",
+      "U3",
+      "U7"
+    ],
+    "OLED_SCL": [
+      "D1",
+      "J3",
+      "R22",
+      "U6"
+    ],
+    "OLED_SDA": [
+      "D1",
+      "J3",
+      "R21",
+      "U6"
+    ]
+  },
+  "independent_control_nets": [
+    "ARMED",
+    "ARM_STROBE",
+    "DIGITS_REQ",
+    "FAULT_N",
+    "HV_READY",
+    "RESIDUAL_OK",
+    "STOP_LOOP"
+  ]
+}
