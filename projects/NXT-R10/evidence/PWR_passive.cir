@@ -1,0 +1,16 @@
+NXT-R10 isolated passive discharge and initial branch short screen
+* Assumed upper capacitance, 195 V stress point, both/one bleed chain.
+* No live converter, fuse clearing, harness parasitics or output arc.
+Cboth both 0 5.74u IC=195
+Rboth both 0 222.2k
+Cone one 0 5.74u IC=195
+Rone one 0 444.4k
+Cshort short 0 5.74u IC=195
+Rpath short node 95
+Vshort node 0 0
+.tran 0.2m 5 UIC
+.meas tran two_t60 WHEN v(both)=60 FALL=1
+.meas tran one_t60 WHEN v(one)=60 FALL=1
+.meas tran initial_i FIND i(Vshort) AT=10u
+.meas tran short_i2t INTEG par('i(Vshort)*i(Vshort)') FROM=0 TO=10m
+.end
