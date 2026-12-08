@@ -54,6 +54,7 @@ class Board:
             "10n": ("CC0603KRX7R9BB103", "0603_1608", "generic"),
             "22n": ("CC0603KRX7R9BB223", "0603_1608", "generic"),
             "47n": ("CC0603KRX7R9BB473", "0603_1608", "generic"),
+            "470n": ("GRM188R71H474KA12D", "0603_1608", "generic"),
             "100n": ("CC0603KRX7R9BB104", "0603_1608", "generic"),
             "100n/630V": ("C3216X7T2J104K160AA", "1206_3216", "hvpassive"),
             "1u": ("GRM188R71H105KAALD", "0603_1608", "generic"),
@@ -98,6 +99,12 @@ class Board:
 PINS = {
     "R": "1 2", "C": "1 2", "CP": "+ -", "L": "1 2", "F": "1 2",
     "D": "K A", "D_Z": "A NC:n K", "P": "PWR:po",
+    "Q_MPS": "E:p B:i C:p",
+    "D_LED": "K A",
+    "U_LOAD": "VIN:pi GND:pi ON:i CT:p QOD:p VOUT:po",
+    "U_TLC": ("GND:pi SIN:i SCLK:i LAT:i " + " ".join(f"OUT{i}:p" for i in range(16)) +
+              " BLANK:i SOUT:o IREF:p VCC:pi"),
+    "U_HCS165": "LOAD_N:i CLK:i E:i F:i G:i H:i QHN:o GND:pi QH:o SER:i A:i B:i C:i D:i INH:i VCC:pi",
     "Q_NPN": "B:i E:p C:p", "Q_MOS": "G:i S:p D:p",
     "Q_TO220": "G:i D:p S:p",
     "U_BUCK": "BOOT:o VIN:pi EN:i SS:i RT:i PGOOD:od FB:i COMP:o GND:pi PH:o EP:p",
@@ -126,6 +133,8 @@ PINS = {
 }
 
 PWR_LINK = ("+5V", "GND", "RUN_EN", "ARM_CLK", "HV_READY", "GND")
+PANEL_LINK = ("+5V", "GND", "PANEL_SIN", "PANEL_SCLK", "GND", "PANEL_LAT",
+              "PANEL_REQ", "GND", "PANEL_LIGHT", "KEY_CLK", "KEY_LOAD_N", "KEY_DATA", "GND")
 DRV_LINK = ("+5V", "GND", "DATA", "CLK", "GND", "LATCH", "SHOW", "GND")
 QS30_PINS = (3, 13, 12, 11, 10, 9, 7, 6, 5, 4)
 HC_Q_PINS = (15, 1, 2, 3, 4, 5, 6, 7)
@@ -226,7 +235,7 @@ def pwr():
            "BOOST_FB", "BOOST_SS", "BOOST_RT", None, "BOOST_UVLO", "GND"), "boost")
     b.cap("100n", "BOOST_BIAS")
     b.cap("2.2u", "GATE_BIAS")
-    b.cap("22n", "BOOST_SS")
+    b.cap("470n", "BOOST_SS")
     b.r("220k", "BOOST_RT", "GND")
     b.r("120k", "BOOST_IN", "BOOST_UVLO")
     b.r("10k", "BOOST_UVLO", "GND")
@@ -243,7 +252,7 @@ def pwr():
     b.add("L", "SRR1260-221K", "Inductor_SMD:L_Bourns_SRR1260",
           ("BOOST_IN", "BOOST_SW"), "boost_l")
     b.add("D", "STTH3R04S", "Diode_SMD:D_SMC", ("HV_BUS", "BOOST_SW"), "rectifier")
-    b.r("22k", "BOOST_COMP", "BOOST_Z")
+    b.r("33k", "BOOST_COMP", "BOOST_Z")
     b.cap("47n", "BOOST_Z")
     b.cap("100p", "BOOST_COMP")
 
@@ -271,6 +280,30 @@ def pwr():
     b.add("CP", "250BXC4R7M8X11.5", "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
           ("HV_BUS", "GND"), "electrolytic", value="4.7u/250V")
     b.cap("100n/630V", "HV_BUS")
+    b.section("Loss of a previously established HV bus")
+    b.add("U_DFF", "SN74LVC1G74DCTR", "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm",
+          ("BUS_QUALIFIED", "PWR_3V3", None, "GND", "SEEN_BUS", "ARMED", "PWR_3V3", "PWR_3V3"), "dff")
+    b.bypass("PWR_3V3")
+    b.r("10k", "BUS_OK", "BUS_DELAYED")
+    b.cap("10n", "BUS_DELAYED")
+    b.add("U_SCHMITT", "SN74LVC1G17DBVR", SOT23_5,
+          (None, "BUS_DELAYED", "GND", "BUS_QUALIFIED", "PWR_3V3"), "gate")
+    b.bypass("PWR_3V3")
+    b.add("U_SCHMITT", "SN74LVC1G14DBVR", SOT23_5,
+          (None, "BUS_QUALIFIED", "GND", "BUS_LOW", "PWR_3V3"), "gate")
+    b.bypass("PWR_3V3")
+    b.add("U_AND", "SN74LVC1G08DBVR", SOT23_5,
+          ("SEEN_BUS", "BUS_LOW", "GND", "LOST_BUS", "PWR_3V3"), "gate")
+    b.bypass("PWR_3V3")
+    b.r("10k", "LOST_BUS", "LOSS_FILTER")
+    b.cap("10n", "LOSS_FILTER")
+    b.add("U_SCHMITT", "SN74LVC1G17DBVR", SOT23_5,
+          (None, "LOSS_FILTER", "GND", "LOSS_TRIP", "PWR_3V3"), "gate")
+    b.bypass("PWR_3V3")
+    b.r("4.7k", "LOSS_TRIP", "LOSS_BASE")
+    b.r("22k", "LOSS_BASE", "GND")
+    b.add("Q_NPN", "MMBT3904-7-F", SOT23, ("LOSS_BASE", "GND", "CLR_N"), "signal_bjt")
+    b.section("HV discharge and branch feeds")
     for branch in ("A", "B"):
         b.r("220k", "HV_BUS", f"BLEED_{branch}", case="1206", cost="hvpassive")
         b.r("220k", f"BLEED_{branch}", "GND", case="1206", cost="hvpassive")
@@ -301,7 +334,7 @@ def ctrl():
     b.bypass("CTRL_3V3")
     b.r("1k", "HEARTBEAT", "GND")
     b.add("J2", "61300211121", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
-          ("HEARTBEAT", "WDI"), "tft_header")
+          ("HEARTBEAT", "WDI"), "service_header")
     b.r("47k", "RUN_EN", "GND")
     b.r("47k", "ARM_CLK", "GND")
     b.r("47k", "HV_READY", "GND")
@@ -313,8 +346,9 @@ def ctrl():
     b.section("ESP32-S3 and programming")
     gpio = {4: "DATA1", 5: "DATA2", 6: "DATA3", 7: "CLK_COMMON", 8: "LATCH_COMMON",
             9: "SHOW_REQ", 10: "RUN_EN", 11: "ARM_CLK", 12: "HV_READY",
-            13: "HEARTBEAT", 14: "ARM_BUTTON_N", 15: "TFT_CS", 16: "TFT_RESET",
-            17: "TFT_DC", 18: "TFT_MOSI", 21: "TFT_SCK", 0: "BOOT_N"}
+            13: "HEARTBEAT", 14: "ARM_BUTTON_N", 15: "PANEL_LAT", 16: "PANEL_SHOW",
+            17: "KEY_LOAD_N", 18: "PANEL_SIN", 21: "PANEL_SCLK",
+            38: "KEY_CLK", 39: "KEY_DATA", 1: "PANEL_LIGHT", 0: "BOOT_N"}
     esp = {}
     for index, pin in enumerate(PINS["U_ESP"].split(), 1):
         name = pin.split(":")[0]
@@ -329,13 +363,17 @@ def ctrl():
     b.r("47k", "CTRL_3V3", "UART_RX")
     b.r("10k", "CTRL_3V3", "ARM_BUTTON_N")
     b.xh(("ARM_BUTTON_N", "GND"))
-    b.section("Display and three logic harnesses")
-    b.add("J9", "61300911121", "Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical",
-          ("+5V", "GND", "TFT_CS", "TFT_RESET", "TFT_DC", "TFT_MOSI", "TFT_SCK",
-           "CTRL_3V3", None), "tft_header")
-    b.r("10k", "TFT_CS", "CTRL_3V3")
-    b.r("10k", "TFT_RESET", "CTRL_3V3")
-    b.cap("100n", "+5V")
+    b.section("Screenless panel and three logic harnesses")
+    b.r("47k", "PANEL_SHOW", "GND")
+    b.add("U_AND", "SN74LVC1G08DBVR", SOT23_5,
+          ("PANEL_SHOW", "ESP_EN", "GND", "PANEL_REQ", "CTRL_3V3"), "gate")
+    b.bypass("CTRL_3V3")
+    outbound = set(PANEL_LINK) - {"+5V", "GND", "KEY_DATA"}
+    for signal in dict.fromkeys(PANEL_LINK):
+        if signal in outbound:
+            b.r("33", signal, f"TX_{signal}")
+    b.r("47k", "KEY_DATA", "GND")
+    b.xh(tuple(f"TX_{net}" if net in outbound else net for net in PANEL_LINK))
     for ch in (1, 2, 3):
         b.r("33", f"DATA{ch}", f"TX_DATA{ch}")
         for signal in ("CLK", "LATCH", "SHOW"):
@@ -401,11 +439,91 @@ def drv():
             tube_pins[pin - 1] = k
             b.r("3.3k", f"BIT{channel:02}", base)
             b.r("22k", base, "GND")
-            b.add("Q_NPN", "MMBTA42", SOT23, (base, "GND", k), "mmbta42")
+            b.add("Q_MPS", "MPSA42G", "R10_Review:MPSA42_Formed_Review", ("GND", base, k), "mpsa42")
         b.add("J_TUBE", "GZC13-F", "R10_Review:QS30-1_Wire_Terminations",
               tube_pins, "socket", value=f"QS30-1 socket {tube}")
     return b
 
 
+PANEL_LEDS = ("NANO", "MICRO", "MILLI", "KILO", "MEGA", "DEG", "C", "HZ",
+              "S", "A", "V", "OHM", "PCT", "J", "DOT0", "DOT1", "DOT2", "DOT3",
+              "VALID", "UPDATE", "MODE0", "MODE1", "MODE2")
+AUX_LEDS = ("BAR_A", "BAR_B", "TRIANGLE")
+
+def panel():
+    b = Board("PANEL")
+    b.section("Input, local reset, fresh latch and hardware blank")
+    b.xh(PANEL_LINK)
+    b.flag("+5V")
+    b.flag("GND")
+    b.ldo("PANEL_3V3")
+    b.supervisor("PANEL_3V3", "PANEL_RESET_N")
+    b.r("10k", "PANEL_3V3", "PANEL_RESET_N")
+    for signal in ("PANEL_SIN", "PANEL_SCLK", "PANEL_LAT", "PANEL_REQ", "PANEL_LIGHT", "KEY_CLK", "KEY_LOAD_N"):
+        b.r("47k", signal, "GND")
+    # Ioff buffers prevent unpowered panel injection through the input harness.
+    for pairs in ((("PANEL_SIN", "SIN"), ("PANEL_SCLK", "SCLK"), ("PANEL_LAT", "LAT"), ("PANEL_REQ", "REQ")),
+                  (("KEY_CLK", "KCLK"), ("KEY_LOAD_N", "KLOAD_N"), ("Q_KEYS", "KDATA"), ("PANEL_LIGHT", "LIGHT"))):
+        (a, y), (c, d), (e, f), (g, h) = pairs
+        b.add("U_BUFFER", "SN74LVC125APWR", "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+              ("GND", a, y, "GND", c, d, "GND", f, e, "GND", h, g, "GND", "PANEL_3V3"), "buffer")
+        b.bypass("PANEL_3V3")
+    b.r("33", "KDATA", "KEY_DATA")
+    b.add("U_DFF", "SN74LVC1G74DCTR", "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm",
+          ("LAT", "PANEL_3V3", None, "GND", "FRESH", "PANEL_RESET_N", "PANEL_3V3", "PANEL_3V3"), "dff")
+    b.bypass("PANEL_3V3")
+    b.add("U_AND", "SN74LVC1G08DBVR", SOT23_5,
+          ("REQ", "FRESH", "GND", "LED_ON", "PANEL_3V3"), "gate")
+    b.bypass("PANEL_3V3")
+    b.r("47k", "LED_ON", "GND")
+    b.add("U_AND", "SN74LVC1G08DBVR", SOT23_5,
+          ("LED_ON", "LIGHT", "GND", "SINK_ON", "PANEL_3V3"), "gate")
+    b.bypass("PANEL_3V3")
+    b.r("47k", "SINK_ON", "GND")
+    b.r("10k", "SINK_ON", "BLANK_BASE")
+    b.r("47k", "BLANK_BASE", "GND")
+    b.add("Q_NPN", "MMBT3904-7-F", SOT23, ("BLANK_BASE", "GND", "BLANK"), "signal_bjt")
+    b.r("10k", "PANEL_3V3", "BLANK")
+    b.add("U_LOAD", "TPS22918DBVR", SOT23_6,
+          ("+5V", "GND", "LED_ON", "LED_CT", "LED_5V", "LED_5V"), "panel_load")
+    b.cap("1n", "LED_CT")
+    b.cap("10u", "LED_5V")
+    b.cap("22u", "+5V")
+
+    leds = [f"L{row}_{name}" for row in range(1, 4) for name in PANEL_LEDS] + list(AUX_LEDS)
+    for stage in range(5):
+        b.section(f"Constant-current stage {stage + 1} and LEDs")
+        channels = (leds[stage*16:(stage+1)*16] + [None]*16)[:16]
+        b.add("U_TLC", "TLC59283PW", "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+              ("GND", "SIN" if stage == 0 else f"LED_SER{stage}", "SCLK", "LAT",
+               *channels, "BLANK", f"LED_SER{stage+1}" if stage < 4 else None,
+               f"IREF{stage}", "PANEL_3V3"), "tlc")
+        b.r("20k", f"IREF{stage}", "GND")  # 1.208 V × 43.8 / 20 kΩ ≈ 2.65 mA
+        b.bypass("PANEL_3V3")
+        for net in channels:
+            if net is not None:
+                b.add("D_LED", "KP-1608SYCK", "LED_SMD:LED_0603_1608Metric", (net, "LED_5V"), "amber")
+
+    for stage in range(2):
+        b.section(f"Mode keys stage {stage + 1}")
+        inputs = [f"KEY{key}" if key < 9 else "PANEL_3V3" for key in range(stage*8, (stage+1)*8)]
+        a, c, d, e, f, g, h, j = inputs
+        b.add("U_HCS165", "SN74HCS165PWR", "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
+              ("KLOAD_N", "KCLK", f, g, h, j, None, "GND",
+               "KEY_SER" if stage == 0 else "Q_KEYS", "PANEL_3V3" if stage == 0 else "KEY_SER",
+               a, c, d, e, "GND", "PANEL_3V3"), "hcs165")
+        b.bypass("PANEL_3V3")
+        for key in inputs:
+            if key == "PANEL_3V3":
+                break
+            b.r("10k", "PANEL_3V3", key)
+            b.cap("10n", key)
+            b.add("SW", "B3F-4055", "Button_Switch_THT:SW_SPST_Omron_B3F-40xx", (key, "GND"), "mode_key")
+    return b
+
+
+SOT23_6 = "Package_TO_SOT_SMD:SOT-23-6"
+
+
 def boards():
-    return pwr(), ctrl(), drv()
+    return pwr(), ctrl(), drv(), panel()

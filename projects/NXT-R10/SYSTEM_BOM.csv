@@ -1,5 +1,4 @@
 ref,category,make_model,qty,installed_low_cny,installed_high_cny,first_low_cny,first_high_cny,scope,source,note
-X1,Display,LCDWiki MSP2401,1,29.90,36.00,29.90,36.00,core,https://www.chuangzaomi.com/product/94562.html,Comparable CZM1608 listing at CNY 29.90; exact MSP2401 orderability and pin equivalence pending
 X2,Connectors and sockets,Tensility 10-02878,1,8.00,20.00,8.00,20.00,core,https://shop.app/products/7604791443519/10-02878,48 V DC panel jack with leads
 X3,Protection and inhibit,Omron D2F-L-A,1,4.00,12.00,4.00,12.00,core,https://www.tme.eu/en/details/d2f-l-a/microswitches-with-lever/omron-electronic-components/,NO in installation closes under lid compression; price estimate
 X4,Protection and inhibit,Vishay NTCLE100E3103JB0,1,1.30,3.80,1.30,3.80,core,https://www.vishay.com/docs/29049/ntcle100.pdf,Remote sensor and integrated hot/open window
@@ -9,16 +8,30 @@ X7,Connectors and sockets,JST VHR-4N,6,2.40,6.60,3.20,10.00,core,https://www.szl
 X8,Connectors and sockets,JST SVH-21T-P1.1,12,1.44,5.40,2.40,9.00,core,https://www.szlcsc.com/info/13106.html,Two terminals per housing only
 X9,Connectors and sockets,Alpha Wire 3051 22AWG UL1007 300V,1,6.00,16.00,15.00,44.00,core,https://www.alphawire.com/products/wire/hook-up-wire/standard-hook-up-wire/3051/,Three two-core 0.22 m branches plus 99 socket conductors up to 0.1 m with strain relief
 X10,Connectors and sockets,JST XHP-8 ×6 / XHP-6 ×2 / XHP-2 ×3 and SXH-001T-P0.6,1,7.50,20.00,9.00,25.00,core,https://www.szlcsc.com/info/13106.html,Three logic harnesses 1 PWR harness and 3 external switches/sensor harness legs
-X11,Connectors and sockets,UL1061 AWG26 plus 2.54mm 8-wire TFT harness,1,4.00,9.00,8.00,20.00,core,,LV cable and TFT connector
 X12,Enclosure,Owner FDM shell 180–280g and electricity,1,9.00,22.00,0.00,0.00,core,,Existing stock and machine; charged at consumption value
 X13,Enclosure,Palram PALSUN FR 1.5 mm sheet offcut,1,12.00,32.00,18.00,55.00,core,https://iq.ul.com/ul/cert.aspx?ULID=101037663,Lot and thickness traceability pending
 X14,Enclosure,3M FP-301 600V heat shrink and clamps,1,5.00,15.00,9.00,23.00,core,,Socket sleeves and tie-down
 X15,Enclosure,M3 fasteners insulated standoffs and strain relief,1,5.00,14.00,7.00,18.00,core,,Tool-only fixed shield fasteners
-X16,PCB,JLCPCB 2L planned 5/5/5 then consume 1/1/3,1,10.00,24.00,30.00,72.00,core,https://www.jlc.com/,No order quote; low assumes coupons and no split routing
 X17,External adapter,Mean Well GST25A24-P1J,1,65.00,83.00,65.00,83.00,adapter,https://www.maidianyuan.com/index.php/wap/product-752.html,Domestic retail CNY65 public floor
 X18,External adapter,IEC C13 CCC 3 × 0.75 mm² cord,1,8.00,16.00,8.00,16.00,adapter,,Adapter ships without AC cord
-X19,Logistics,China inbound consolidations,1,0.00,0.00,12.00,35.00,logistics,,2–4 parcels; import not included
-X20,Assembly self,Solder flux wick IPA and tool wear,1,8.00,18.00,8.00,18.00,self,,Manual 4–7h time modeled separately
-X21,Assembly vendor,3 SKU SMT setup stencil and SMT placement then HV/THT/fixture,1,225.00,460.00,250.00,540.00,vendor,https://www.jlc.com/,Planning allowance; supplier workmanship and exact lot quote pending
-X22,Tube replacement,Nanchang QS30-1 NOS,9,0.00,0.00,0.00,0.00,owned_tubes,https://www.nocrotec.com/shop/produkt/qs30-1-nixie-roehre-nanchang-version-3-np-nos-new-old-stock/,Incremental cost assumes 9 usable tubes available; replacement overlay reported separately in EUR
-X23,PCB,JLCPCB 4L planned 5/5/5 then consume 1/1/3,1,18.00,50.00,50.00,150.00,four_layer,https://www.jlc.com/portal/server_guide_65083.html,Substitute X16 only; coupon configuration dependent
+X22,Owned tubes,Nanchang QS30-1 NOS,9,0.00,0.00,0.00,0.00,owned_tubes,https://www.nocrotec.com/shop/produkt/qs30-1-nixie-roehre-nanchang-version-3-np-nos-new-old-stock/,Incremental cost assumes 9 usable tubes available; replacement overlay reported separately in EUR
+X11,Wire harness,13-way keyed LV panel cable and terminations,1,5.00,14.00,8.00,20.00,core,https://www.jst-mfg.com/product/index.php?series=277,Star returns and LV-only routing
+X16,Bare PCB,JLCPCB planning four board shapes six installed two-layer,6,18.00,48.00,80.00,180.00,core,https://www.jlc.com/,Four five-piece lots screened; board area and slot premium open
+X19,Logistics,Inbound China sourcing and PCB parcels,1,12.00,38.00,12.00,38.00,logistics,,Freight carried on complete routes
+X20,Reflow supplies,Flux solder paste wick masks and consumables,1,9.00,22.00,9.00,22.00,self,,Labor and stencil separate
+X21,SMT,Local SMT on CTRL and PANEL only,2,100.00,205.00,110.00,260.00,partial,https://m.jlc.com/portal/newV2/smt.jsp,No duplication with vendor route
+X23,Bare PCB,Alternative 4-layer bare-board lots,6,35.00,100.00,120.00,350.00,four_layer,https://www.jlc.com/,Substitutes X16 only
+X24,Aluminium front,Al alloy coupon-derived CNC/laser and finish allowance,1,25.00,105.00,25.00,105.00,core,,Dimensions and vendor quote open
+X25,Optical and insulation,Light cells diffuser legend films and separators,1,10.00,35.00,15.00,50.00,core,,Opaque optical walls have no HV insulation credit
+X26,Mode keys,Replaceable beige caps actuators and guides,9,7.20,27.00,10.00,40.00,core,,Experimental allowance for mechanism separate from switches
+X27,Insulation,Collector sleeves and forming setup allowance,90,4.50,18.00,7.00,24.00,core,,Geometry needs qualification
+X28,Stencil,Self-reflow stencil lots,4,12.00,42.00,48.00,120.00,self,,Amortized installed allocation versus first cash
+X29,Labor,Self-reflow plus manual forming soldering wiring QA,1,180.00,320.00,0.00,0.00,self_labor,,4.5–8 h at 40 CNY/h illustrative non-cash
+X30,Labor,Manual work with partial SMT,1,128.00,248.00,0.00,0.00,partial_labor,,3.2–6.2 h at 40 CNY/h non-cash
+X31,SMT,Full eligible SMT four shapes including per-job fees,4,200.00,460.00,220.00,540.00,vendor,https://m.jlc.com/portal/newV2/smt.jsp,THT and vendor manual labor in X32
+X32,Labor,Vendor manual through-hole forming wiring and QA,1,120.00,290.00,120.00,290.00,vendor,,Actual assembly quote absent
+X33,Neon,NE-2 A1A lamps,12,12.00,42.00,14.00,55.00,neon,https://vcclite.com/_pdf/Neon%20Indicator%20Lamps_7_%26_8.pdf,Alternate only
+X34,Electronics,Neon transistors ballasts two LV shift registers and inhibit,1,11.00,35.00,15.00,48.00,neon,,C2 branch topology estimate
+X35,Insulation and harness,Independent covered HV decimal carrier and connections,1,12.00,52.00,18.00,75.00,neon,,Additional clearances and barrier
+X36,Labor,Neon alternative custom mounting and HV harness,1,20.00,58.00,0.00,0.00,neon_labor,,Incremental non-cash self assembly
+X37,Reflow supplies,Local SMT manual rework THT supplies,1,5.00,16.00,5.00,16.00,partial,,Separate from SMT service

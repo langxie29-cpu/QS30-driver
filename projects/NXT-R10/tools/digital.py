@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from design import HC_Q_PINS, QS30_PINS, boards
+from design import AUX_LEDS, HC_Q_PINS, PANEL_LEDS, PANEL_LINK, QS30_PINS, boards
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
@@ -55,7 +55,7 @@ def shift(bits):
 def audit_display(drv, parts):
     registers = [p for p in parts if p.kind == "U_HC"]
     tubes = [p for p in parts if p.kind == "J_TUBE"]
-    transistors = [p for p in parts if p.kind == "Q_NPN"]
+    transistors = [p for p in parts if p.kind == "Q_MPS"]
     resistors = [p for p in parts if p.kind == "R"]
     assert len(registers) == 4 and len(transistors) == 30 and len(tubes) == 3
     for stage, ic in enumerate(registers):
@@ -69,10 +69,10 @@ def audit_display(drv, parts):
         position, digit = divmod(channel, 10)
         sr_pin = HC_Q_PINS[bit]
         sr_net = drv[registers[stage].ref, sr_pin]
-        base = drv[transistor.ref, 1]
+        base = drv[transistor.ref, 2]
         k = drv[transistor.ref, 3]
         tube_pin = QS30_PINS[digit]
-        assert drv[transistor.ref, 2] == "GND"
+        assert drv[transistor.ref, 1] == "GND"
         assert drv[tubes[position].ref, tube_pin] == k
         assert any(p.value == "3.3k" and p.nets == (sr_net, base) for p in resistors)
         assert any(p.value == "22k" and p.nets == (base, "GND") for p in resistors)
@@ -124,6 +124,32 @@ def interface_audit(connectivity):
             assert ctrl[f"J{ch+5}", pin] == expected
 
 
+def audit_panel(ctrl, panel, parts):
+    for pin, net in enumerate(PANEL_LINK, 1):
+        assert panel["J1", pin] == net
+        assert ctrl["J5", pin] == (net if net in {"+5V", "GND", "KEY_DATA"} else f"TX_{net}")
+    led_nets = [f"L{row}_{name}" for row in range(1, 4) for name in PANEL_LEDS] + list(AUX_LEDS)
+    sinks = [p for p in parts if p.kind == "U_TLC"]
+    for i, sink in enumerate(sinks):
+        assert panel[sink.ref, 2] == ("SIN" if i == 0 else f"LED_SER{i}")
+        assert panel[sink.ref, 22] == (f"LED_SER{i+1}" if i < 4 else None)
+        assert panel[sink.ref, 21] == "BLANK"
+    outputs = [panel[sink.ref, pin] for sink in sinks for pin in range(5, 21)]
+    assert outputs == led_nets + [None]*8
+    leds = [p for p in parts if p.kind == "D_LED"]
+    assert len(leds) == 72 and {p.nets for p in leds} == {(led, "LED_5V") for led in led_nets}
+    keys = [p for p in parts if p.kind == "U_HCS165"]
+    assert keys[0].nets[8] == keys[1].nets[9] == "KEY_SER"
+    assert keys[1].nets[8] == "Q_KEYS"
+    key_pins = (11, 12, 13, 14, 3, 4, 5, 6)
+    assert [p.nets[pin-1] for p in keys for pin in key_pins] == [
+        *(f"KEY{i}" for i in range(9)), *(["PANEL_3V3"]*7)]
+    with (EVIDENCE / "PANEL_LED_MAP.csv").open("w", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(("bit_0_nearest", "clock_index_0", "net"))
+        writer.writerows((i, 79-i, net) for i, net in enumerate(led_nets))
+
+
 def main():
     results = {}
     nets = {}
@@ -132,8 +158,9 @@ def main():
         results[board.name], nets[board.name] = audit_board(board)
     interface_audit(nets)
     audit_display(nets["DRV"], bs[2].parts)
-    output = {"kicad": results, "interface_pin_comparison": "PASS", "board_types": 3,
-              "installed_boards": 5, "installed_static_cathodes": 90,
+    audit_panel(nets["CTRL"], nets["PANEL"], bs[3].parts)
+    output = {"kicad": results, "interface_pin_comparison": "PASS", "candidate_board_types": 4,
+              "candidate_installed_boards": 6, "panel_outputs": 72, "mode_inputs": 9, "installed_static_cathodes": 90,
               "shift_registers": 12, "digit_patterns_per_board": 1331,
               "boolean_state_cases": verify_control_model(),
               "scope": "native net topology and abstract digital state; no PCB routing or physical claims"}

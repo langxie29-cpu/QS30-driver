@@ -3,11 +3,12 @@ core,Protection and inhibit,0451001.MRL,fuse,1,1,1.50,4.20,1.50,4.20
 core,Connectors and sockets,1715721,jack,1,1,1.90,5.20,1.90,5.20
 core,HV converter,250BXC4R7M8X11.5,electrolytic,1,1,0.90,2.40,0.90,2.40
 core,Protection and inhibit,2N7002-7-F,blank_mos,3,5,0.45,1.35,0.75,2.25
-core,Connectors and sockets,61300211121,tft_header,1,1,0.55,1.50,0.55,1.50
-core,Connectors and sockets,61300911121,tft_header,1,1,0.55,1.50,0.55,1.50
+core,Connectors and sockets,61300211121,service_header,1,1,0.55,1.50,0.55,1.50
 core,Static cathodes,74HC595PW,hc595,12,12,3.60,10.80,3.60,10.80
 core,Low voltage,AP7361C-33E-13,ctrl_ldo,1,1,0.95,2.50,0.95,2.50
+core,Connectors and sockets,B13B-XH-A(LF)(SN),xh,2,2,0.96,2.40,0.96,2.40
 core,Connectors and sockets,B2B-XH-A(LF)(SN),xh,3,3,1.44,3.60,1.44,3.60
+core,Mode keys,B3F-4055,mode_key,9,9,10.80,31.50,10.80,31.50
 core,Connectors and sockets,B4P-VH(LF)(SN),vh,6,6,5.70,13.80,5.70,13.80
 core,Connectors and sockets,B5B-XH-A(LF)(SN),xh,1,1,0.48,1.20,0.48,1.20
 core,Connectors and sockets,B6B-XH-A(LF)(SN),xh,2,2,0.96,2.40,0.96,2.40
@@ -15,41 +16,45 @@ core,Connectors and sockets,B8B-XH-A(LF)(SN),xh,6,6,2.88,7.20,2.88,7.20
 core,Protection and inhibit,BZX84C3V9-7-F,clamp,3,5,0.45,1.35,0.75,2.25
 core,HV and power passives,C3216X7T2J104K160AA,hvpassive,1,5,0.21,0.85,1.05,4.25
 core,Passives,CC0603JRNPO9BN101,generic,3,10,0.105,0.39,0.350,1.30
-core,Passives,CC0603KRX7R9BB103,generic,2,10,0.070,0.26,0.350,1.30
-core,Passives,CC0603KRX7R9BB104,generic,41,50,1.435,5.33,1.750,6.50
+core,Passives,CC0603KRX7R9BB102,generic,1,10,0.035,0.13,0.350,1.30
+core,Passives,CC0603KRX7R9BB103,generic,13,20,0.455,1.69,0.700,2.60
+core,Passives,CC0603KRX7R9BB104,generic,59,60,2.065,7.67,2.100,7.80
 core,Passives,CC0603KRX7R9BB222,generic,1,10,0.035,0.13,0.350,1.30
-core,Passives,CC0603KRX7R9BB223,generic,2,10,0.070,0.26,0.350,1.30
+core,Passives,CC0603KRX7R9BB223,generic,1,10,0.035,0.13,0.350,1.30
 core,Passives,CC0603KRX7R9BB473,generic,1,10,0.035,0.13,0.350,1.30
-core,LV passives,CL21A106KPFNNNE,lvpassive,4,5,0.68,2.60,0.85,3.25
+core,LV passives,CL21A106KPFNNNE,lvpassive,5,5,0.85,3.25,0.85,3.25
 core,Protection and inhibit,CRCW251211K0FKEGHP,anode,18,20,11.70,27.90,13.00,31.00
 core,ESP32-S3,ESP32-S3-WROOM-1-N8,esp,1,1,19.33,25.50,19.33,25.50
 core,Passives,GRM188R71H105KAALD,generic,1,10,0.035,0.13,0.350,1.30
-core,LV passives,GRM21BR71H225KA73L,lvpassive,9,10,1.53,5.85,1.70,6.50
-core,LV passives,GRM31CR71C226KE11L,lvpassive,4,5,0.68,2.60,0.85,3.25
+core,Passives,GRM188R71H474KA12D,generic,1,10,0.035,0.13,0.350,1.30
+core,LV passives,GRM21BR71H225KA73L,lvpassive,11,15,1.87,7.15,2.55,9.75
+core,LV passives,GRM31CR71C226KE11L,lvpassive,5,5,0.85,3.25,0.85,3.25
 core,LV passives,GRM31CR71H475KA12L,lvpassive,4,5,0.68,2.60,0.85,3.25
-core,Connectors and sockets,GZC13-F,socket,9,9,54.00,153.00,54.00,153.00
+core,Tube sockets,GZC13-F,socket,9,9,54.00,153.00,54.00,153.00
+core,LED,KP-1608SYCK,amber,72,80,13.68,46.80,15.20,52.00
 core,HV converter,L78L12ACZ,bias_reg,1,1,0.95,2.50,0.95,2.50
 core,HV converter,LM51551DSST,boost,1,1,6.50,14.00,6.50,14.00
-core,Protection and inhibit,MMBT3904-7-F,signal_bjt,1,5,0.08,0.30,0.40,1.50
-core,Static cathodes,MMBTA42,mmbta42,90,90,7.380,15.30,7.380,15.30
+core,Protection and inhibit,MMBT3904-7-F,signal_bjt,3,5,0.24,0.90,0.40,1.50
+core,Electronics,MPSA42G,mpsa42,90,90,27.00,81.00,27.00,81.00
 core,Protection and inhibit,NFR25H0001000JR500,fusible,3,5,1.95,4.80,3.25,8.00
 core,Passives,RC0603FR-071000L,generic,1,10,0.035,0.13,0.350,1.30
 core,Passives,RC0603FR-071001L,generic,1,10,0.035,0.13,0.350,1.30
-core,Passives,RC0603FR-071002L,generic,19,20,0.665,2.47,0.700,2.60
+core,Passives,RC0603FR-071002L,generic,31,40,1.085,4.03,1.400,5.20
 core,Passives,RC0603FR-071003L,generic,1,10,0.035,0.13,0.350,1.30
 core,Passives,RC0603FR-071203L,generic,1,10,0.035,0.13,0.350,1.30
 core,Passives,RC0603FR-071372L,generic,1,10,0.035,0.13,0.350,1.30
 core,Passives,RC0603FR-071383L,generic,1,10,0.035,0.13,0.350,1.30
+core,Passives,RC0603FR-072002L,generic,5,10,0.175,0.65,0.350,1.30
 core,Passives,RC0603FR-072201L,generic,1,10,0.035,0.13,0.350,1.30
 core,Passives,RC0603FR-072202L,generic,92,100,3.220,11.96,3.500,13.00
 core,Passives,RC0603FR-072203L,generic,2,10,0.070,0.26,0.350,1.30
 core,Passives,RC0603FR-072492L,generic,1,10,0.035,0.13,0.350,1.30
 core,Passives,RC0603FR-073301L,generic,90,90,3.150,11.70,3.150,11.70
-core,Passives,RC0603FR-073302L,generic,1,10,0.035,0.13,0.350,1.30
-core,Passives,RC0603FR-0733R0L,generic,13,20,0.455,1.69,0.700,2.60
+core,Passives,RC0603FR-073302L,generic,2,10,0.070,0.26,0.350,1.30
+core,Passives,RC0603FR-0733R0L,generic,21,30,0.735,2.73,1.050,3.90
 core,Passives,RC0603FR-074023L,generic,2,10,0.070,0.26,0.350,1.30
-core,Passives,RC0603FR-074701L,generic,1,10,0.035,0.13,0.350,1.30
-core,Passives,RC0603FR-074702L,generic,24,30,0.840,3.12,1.050,3.90
+core,Passives,RC0603FR-074701L,generic,2,10,0.070,0.26,0.350,1.30
+core,Passives,RC0603FR-074702L,generic,36,40,1.260,4.68,1.400,5.20
 core,Passives,RC0603FR-075232L,generic,1,10,0.035,0.13,0.350,1.30
 core,HV and power passives,RC1206FR-072203L,hvpassive,4,5,0.84,3.40,1.05,4.25
 core,HV and power passives,RC1206FR-07442KL,hvpassive,3,5,0.63,2.55,1.05,4.25
@@ -57,11 +62,13 @@ core,Protection and inhibit,RT0603BRD0710KL,divider,2,5,0.44,1.90,1.10,4.75
 core,Protection and inhibit,RT1206BRD07499KL,divider,3,5,0.66,2.85,1.10,4.75
 core,Protection and inhibit,RT1206BRD07576KL,divider,3,5,0.66,2.85,1.10,4.75
 core,HV and power passives,SMBJ26A-13-F,hvpassive,1,5,0.21,0.85,1.05,4.25
-core,Protection and inhibit,SN74LVC125APWR,buffer,3,3,4.20,10.50,4.20,10.50
+core,Electronics,SN74HCS165PWR,hcs165,2,2,1.90,6.00,1.90,6.00
+core,Protection and inhibit,SN74LVC125APWR,buffer,5,5,7.00,17.50,7.00,17.50
 core,Protection and inhibit,SN74LVC1G07DBVR,gate,1,1,0.55,1.70,0.55,1.70
-core,Protection and inhibit,SN74LVC1G08DBVR,gate,5,5,2.75,8.50,2.75,8.50
-core,Protection and inhibit,SN74LVC1G17DBVR,gate,1,1,0.55,1.70,0.55,1.70
-core,Protection and inhibit,SN74LVC1G74DCTR,dff,4,4,5.00,12.00,5.00,12.00
+core,Protection and inhibit,SN74LVC1G08DBVR,gate,9,9,4.95,15.30,4.95,15.30
+core,Protection and inhibit,SN74LVC1G14DBVR,gate,1,1,0.55,1.70,0.55,1.70
+core,Protection and inhibit,SN74LVC1G17DBVR,gate,3,3,1.65,5.10,1.65,5.10
+core,Protection and inhibit,SN74LVC1G74DCTR,dff,6,6,7.50,18.00,7.50,18.00
 core,HV converter,SRR1260-221K,boost_l,1,1,4.00,9.00,4.00,9.00
 core,Low voltage,SRR1260-470M,buck_l,1,1,3.00,6.00,3.00,6.00
 core,LV passives,SS14-13-F,lvpassive,3,5,0.51,1.95,0.85,3.25
@@ -69,15 +76,16 @@ core,LV passives,SS16-13-F,lvpassive,2,5,0.34,1.30,0.85,3.25
 core,HV and power passives,SS36-E3/57T,hvpassive,2,5,0.42,1.70,1.05,4.25
 core,HV converter,STP7NM60N,mos,1,1,2.80,6.50,2.80,6.50
 core,HV converter,STTH3R04S,rectifier,1,1,1.20,3.00,1.20,3.00
+core,Electronics,TLC59283PW,tlc,5,5,15.00,42.50,15.00,42.50
 core,Protection and inhibit,TLV3011BIDBVR,comp,3,3,5.40,14.10,5.40,14.10
 core,Protection and inhibit,TLV3012BIDBVR,comp,1,1,1.80,4.70,1.80,4.70
-core,Low voltage,TLV75533PDBVR,ldo,4,4,4.40,8.80,4.40,8.80
-core,Protection and inhibit,TLV803EA29VDBZR,supervisor,4,4,3.00,8.40,3.00,8.40
+core,Low voltage,TLV75533PDBVR,ldo,5,5,5.50,11.00,5.50,11.00
+core,Protection and inhibit,TLV803EA29VDBZR,supervisor,5,5,3.75,10.50,3.75,10.50
+core,Electronics,TPS22918DBVR,panel_load,1,1,1.45,4.20,1.45,4.20
 core,Protection and inhibit,TPS26600PWPR,efuse,1,1,6.50,18.00,6.50,18.00
 core,Protection and inhibit,TPS3828-33DBVR,watchdog,1,1,3.30,7.50,3.30,7.50
 core,Low voltage,TPS54260DGQR,buck,1,1,5.00,12.00,5.00,12.00
 core,HV converter,WSL2010R0910FEA,shunt,1,5,0.70,1.80,3.50,9.00
-core,Display,LCDWiki MSP2401,X1,1,see source / lot basis,29.90,36.00,29.90,36.00
 core,Connectors and sockets,Tensility 10-02878,X2,1,see source / lot basis,8.00,20.00,8.00,20.00
 core,Protection and inhibit,Omron D2F-L-A,X3,1,see source / lot basis,4.00,12.00,4.00,12.00
 core,Protection and inhibit,Vishay NTCLE100E3103JB0,X4,1,see source / lot basis,1.30,3.80,1.30,3.80
@@ -87,16 +95,30 @@ core,Connectors and sockets,JST VHR-4N,X7,6,see source / lot basis,2.40,6.60,3.2
 core,Connectors and sockets,JST SVH-21T-P1.1,X8,12,see source / lot basis,1.44,5.40,2.40,9.00
 core,Connectors and sockets,Alpha Wire 3051 22AWG UL1007 300V,X9,1,see source / lot basis,6.00,16.00,15.00,44.00
 core,Connectors and sockets,JST XHP-8 ×6 / XHP-6 ×2 / XHP-2 ×3 and SXH-001T-P0.6,X10,1,see source / lot basis,7.50,20.00,9.00,25.00
-core,Connectors and sockets,UL1061 AWG26 plus 2.54mm 8-wire TFT harness,X11,1,see source / lot basis,4.00,9.00,8.00,20.00
 core,Enclosure,Owner FDM shell 180–280g and electricity,X12,1,see source / lot basis,9.00,22.00,0.00,0.00
 core,Enclosure,Palram PALSUN FR 1.5 mm sheet offcut,X13,1,see source / lot basis,12.00,32.00,18.00,55.00
 core,Enclosure,3M FP-301 600V heat shrink and clamps,X14,1,see source / lot basis,5.00,15.00,9.00,23.00
 core,Enclosure,M3 fasteners insulated standoffs and strain relief,X15,1,see source / lot basis,5.00,14.00,7.00,18.00
-core,PCB,JLCPCB 2L planned 5/5/5 then consume 1/1/3,X16,1,see source / lot basis,10.00,24.00,30.00,72.00
 adapter,External adapter,Mean Well GST25A24-P1J,X17,1,see source / lot basis,65.00,83.00,65.00,83.00
 adapter,External adapter,IEC C13 CCC 3 × 0.75 mm² cord,X18,1,see source / lot basis,8.00,16.00,8.00,16.00
-logistics,Logistics,China inbound consolidations,X19,1,see source / lot basis,0.00,0.00,12.00,35.00
-self,Assembly self,Solder flux wick IPA and tool wear,X20,1,see source / lot basis,8.00,18.00,8.00,18.00
-vendor,Assembly vendor,3 SKU SMT setup stencil and SMT placement then HV/THT/fixture,X21,1,see source / lot basis,225.00,460.00,250.00,540.00
-owned_tubes,Tube replacement,Nanchang QS30-1 NOS,X22,9,see source / lot basis,0.00,0.00,0.00,0.00
-four_layer,PCB,JLCPCB 4L planned 5/5/5 then consume 1/1/3,X23,1,see source / lot basis,18.00,50.00,50.00,150.00
+owned_tubes,Owned tubes,Nanchang QS30-1 NOS,X22,9,see source / lot basis,0.00,0.00,0.00,0.00
+core,Wire harness,13-way keyed LV panel cable and terminations,X11,1,see source / lot basis,5.00,14.00,8.00,20.00
+core,Bare PCB,JLCPCB planning four board shapes six installed two-layer,X16,6,see source / lot basis,18.00,48.00,80.00,180.00
+logistics,Logistics,Inbound China sourcing and PCB parcels,X19,1,see source / lot basis,12.00,38.00,12.00,38.00
+self,Reflow supplies,Flux solder paste wick masks and consumables,X20,1,see source / lot basis,9.00,22.00,9.00,22.00
+partial,SMT,Local SMT on CTRL and PANEL only,X21,2,see source / lot basis,100.00,205.00,110.00,260.00
+four_layer,Bare PCB,Alternative 4-layer bare-board lots,X23,6,see source / lot basis,35.00,100.00,120.00,350.00
+core,Aluminium front,Al alloy coupon-derived CNC/laser and finish allowance,X24,1,see source / lot basis,25.00,105.00,25.00,105.00
+core,Optical and insulation,Light cells diffuser legend films and separators,X25,1,see source / lot basis,10.00,35.00,15.00,50.00
+core,Mode keys,Replaceable beige caps actuators and guides,X26,9,see source / lot basis,7.20,27.00,10.00,40.00
+core,Insulation,Collector sleeves and forming setup allowance,X27,90,see source / lot basis,4.50,18.00,7.00,24.00
+self,Stencil,Self-reflow stencil lots,X28,4,see source / lot basis,12.00,42.00,48.00,120.00
+self_labor,Labor,Self-reflow plus manual forming soldering wiring QA,X29,1,see source / lot basis,180.00,320.00,0.00,0.00
+partial_labor,Labor,Manual work with partial SMT,X30,1,see source / lot basis,128.00,248.00,0.00,0.00
+vendor,SMT,Full eligible SMT four shapes including per-job fees,X31,4,see source / lot basis,200.00,460.00,220.00,540.00
+vendor,Labor,Vendor manual through-hole forming wiring and QA,X32,1,see source / lot basis,120.00,290.00,120.00,290.00
+neon,Neon,NE-2 A1A lamps,X33,12,see source / lot basis,12.00,42.00,14.00,55.00
+neon,Electronics,Neon transistors ballasts two LV shift registers and inhibit,X34,1,see source / lot basis,11.00,35.00,15.00,48.00
+neon,Insulation and harness,Independent covered HV decimal carrier and connections,X35,1,see source / lot basis,12.00,52.00,18.00,75.00
+neon_labor,Labor,Neon alternative custom mounting and HV harness,X36,1,see source / lot basis,20.00,58.00,0.00,0.00
+partial,Reflow supplies,Local SMT manual rework THT supplies,X37,1,see source / lot basis,5.00,16.00,5.00,16.00

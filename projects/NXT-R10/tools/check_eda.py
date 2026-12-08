@@ -16,7 +16,7 @@ def run_eda(cli):
     subprocess.run([cli, "version"], check=True)
     with tempfile.TemporaryDirectory(prefix="nxt-r10-kicad-") as temporary:
         temp = Path(temporary)
-        for board in ("PWR", "CTRL", "DRV"):
+        for board in ("PWR", "CTRL", "DRV", "PANEL"):
             sheet = Path(board, f"NXT-{board}.kicad_sch")
             xml = temp / f"{board}.xml"
             erc = temp / f"{board}.erc.json"

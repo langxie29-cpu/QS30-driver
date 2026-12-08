@@ -24,13 +24,11 @@ def main():
         parts[key]["positions"].append(f'{row["board"]}:{row["ref"]}')
 
     scopes = defaultdict(lambda: [Decimal(0)] * 4)
-    category = defaultdict(lambda: [Decimal(0)] * 4)
     ledger = []
 
     def record(scope, group, item, key, qty, ordered, values):
         ledger.append((scope, group, item, key, qty, ordered, *values))
-        for mapping, map_key in ((scopes, scope), (category, group)):
-            mapping[map_key] = [a+b for a,b in zip(mapping[map_key], values, strict=True)]
+        scopes[scope] = [a+b for a,b in zip(scopes[scope], values, strict=True)]
 
     for (mpn, key), part in sorted(parts.items()):
         price = basis[key]
@@ -58,26 +56,45 @@ def main():
         return [sum(scopes[k][i] for k in keys) for i in range(4)]
 
     core = scopes["core"]
+    category_totals = defaultdict(lambda: [Decimal(0)] * 4)
+    item_categories = {"Wire harness": "Wire harness", "Bare PCB": "Bare PCB",
+                       "Tube sockets": "Tube sockets", "Aluminium front": "Aluminium front",
+                       "Optical and insulation": "Insulation and optics", "Insulation": "Insulation and optics",
+                       "Enclosure": "Insulation and optics", "Mode keys": "Mode keys", "LED": "LED"}
+    for scope, category, _, key, _, _, *values in ledger:
+        if scope != "core":
+            continue
+        group = "Wire harness" if key in {"X7","X8","X9","X10","X11"} else item_categories.get(category, "Electronics")
+        category_totals[group] = [a+b for a,b in zip(category_totals[group], values, strict=True)]
+    led_bom = basis["amber"]
+    removed_led_dots = [Decimal(led_bom["low_cny"])*12, Decimal(led_bom["high_cny"])*12,
+                        Decimal(led_bom["low_cny"])*20, Decimal(led_bom["high_cny"])*20]
+    neon_core = [a+b-c for a,b,c in zip(core, scopes["neon"], removed_led_dots, strict=True)]
     pcb2 = next(x[6:] for x in ledger if x[3] == "X16")
     four = [a-b+c for a,b,c in zip(core, pcb2, scopes["four_layer"], strict=True)]
     out = {
         "columns": ["installed_low", "installed_high", "first_cash_low", "first_cash_high"],
         "cny": {
-            "core_2L_owned_tubes": core,
-            "core_4L_owned_tubes": four,
-            "adapter_cord": scopes["adapter"],
-            "inbound_logistics": scopes["logistics"],
-            "self_assembly_consumables": scopes["self"],
-            "vendor_assembly": scopes["vendor"],
-            "core_and_self_no_adapter": total("core", "self", "logistics"),
-            "complete_self_with_adapter_owned_tubes": total("core", "self", "adapter", "logistics"),
-            "complete_vendor_with_adapter_owned_tubes": total("core", "vendor", "adapter", "logistics"),
+            "core_led_owned_tubes": core,
+            "core_led_4layer_owned_tubes": four,
+            "core_neon_owned_tubes": neon_core,
+            "led_self_complete": total("core", "self", "adapter", "logistics", "self_labor"),
+            "led_partial_smt_complete": total("core", "partial", "adapter", "logistics", "partial_labor"),
+            "led_vendor_complete": total("core", "vendor", "adapter", "logistics"),
+            "neon_self_complete": [
+                a+b+c-d for a,b,c,d in zip(
+                    total("core", "self", "adapter", "logistics", "self_labor"),
+                    scopes["neon"], scopes["neon_labor"], removed_led_dots, strict=True)],
         },
-        "engineering_material_target_margin_cny": {str(target): Decimal(target)-core[0]
-                                                 for target in (180, 250, 300, 350)},
-        "manual_hours": [4, 7], "manual_time_cny_illustration_at_40_per_hour": [160, 280],
-        "tube_replacement_eur_before_shipping": ["119.97", "141.66"],
-        "scope": "planning scenarios, no checkout quotes; existing nine working tubes required for zero incremental tube cash",
+        "core_led_breakdown_cny": category_totals,
+        "route_scopes_cny": {k: scopes[k] for k in ("adapter", "logistics", "self", "self_labor",
+                                                  "partial", "partial_labor", "vendor", "neon", "neon_labor")},
+        "engineering_material_targets_cny": {
+            str(target): {"led_headroom": Decimal(target)-core[0],
+                          "neon_headroom": Decimal(target)-neon_core[0]} for target in (250, 300, 350)},
+        "c1_core_installed_low_cny": Decimal("303.970"),
+        "delta_vs_c1_core_low_cny": core[0]-Decimal("303.970"),
+        "scope": "Planning ranges only, nine owned tubes. Installed complete includes attributed labor; first cash excludes unpaid owner labor.",
     }
     data = json.dumps(out, indent=2, default=str)
     (ROOT / "evidence/COST_TOTALS.json").write_text(data+"\n")

@@ -65,7 +65,7 @@ PWR,D5,SS16-13-F,SS16-13-F,Diode_SMD:D_SMA,173.8 V boost and feedback,1,lvpassiv
 PWR,U12,LM51551DSST,LM51551DSST,Package_SON:WSON-12-1EP_3x3mm_P0.5mm_EP1.5x2.5mm,173.8 V boost and feedback,1,boost,False
 PWR,C24,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,173.8 V boost and feedback,1,generic,False
 PWR,C25,2.2u,GRM21BR71H225KA73L,Capacitor_SMD:C_0805_2012Metric,173.8 V boost and feedback,1,lvpassive,False
-PWR,C26,22n,CC0603KRX7R9BB223,Capacitor_SMD:C_0603_1608Metric,173.8 V boost and feedback,1,generic,False
+PWR,C26,470n,GRM188R71H474KA12D,Capacitor_SMD:C_0603_1608Metric,173.8 V boost and feedback,1,generic,False
 PWR,R19,220k,RC0603FR-072203L,Resistor_SMD:R_0603_1608Metric,173.8 V boost and feedback,1,generic,False
 PWR,R20,120k,RC0603FR-071203L,Resistor_SMD:R_0603_1608Metric,173.8 V boost and feedback,1,generic,False
 PWR,R21,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,173.8 V boost and feedback,1,generic,False
@@ -80,7 +80,7 @@ PWR,R27,100,RC0603FR-071000L,Resistor_SMD:R_0603_1608Metric,173.8 V boost and fe
 PWR,C27,100p,CC0603JRNPO9BN101,Capacitor_SMD:C_0603_1608Metric,173.8 V boost and feedback,1,generic,False
 PWR,L2,SRR1260-221K,SRR1260-221K,Inductor_SMD:L_Bourns_SRR1260,173.8 V boost and feedback,1,boost_l,False
 PWR,D6,STTH3R04S,STTH3R04S,Diode_SMD:D_SMC,173.8 V boost and feedback,1,rectifier,False
-PWR,R28,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,173.8 V boost and feedback,1,generic,False
+PWR,R28,33k,RC0603FR-073302L,Resistor_SMD:R_0603_1608Metric,173.8 V boost and feedback,1,generic,False
 PWR,C28,47n,CC0603KRX7R9BB473,Capacitor_SMD:C_0603_1608Metric,173.8 V boost and feedback,1,generic,False
 PWR,C29,100p,CC0603JRNPO9BN101,Capacitor_SMD:C_0603_1608Metric,173.8 V boost and feedback,1,generic,False
 PWR,R29,576k,RT1206BRD07576KL,Resistor_SMD:R_1206_3216Metric,173.8 V boost and feedback,1,divider,False
@@ -101,16 +101,33 @@ PWR,U14,SN74LVC1G08DBVR,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,"HV sense, d
 PWR,C31,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,"HV sense, discharge and branch feeds",1,generic,False
 PWR,C32,4.7u/250V,250BXC4R7M8X11.5,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,"HV sense, discharge and branch feeds",1,electrolytic,False
 PWR,C33,100n/630V,C3216X7T2J104K160AA,Capacitor_SMD:C_1206_3216Metric,"HV sense, discharge and branch feeds",1,hvpassive,False
-PWR,R41,220k,RC1206FR-072203L,Resistor_SMD:R_1206_3216Metric,"HV sense, discharge and branch feeds",1,hvpassive,False
-PWR,R42,220k,RC1206FR-072203L,Resistor_SMD:R_1206_3216Metric,"HV sense, discharge and branch feeds",1,hvpassive,False
-PWR,R43,220k,RC1206FR-072203L,Resistor_SMD:R_1206_3216Metric,"HV sense, discharge and branch feeds",1,hvpassive,False
-PWR,R44,220k,RC1206FR-072203L,Resistor_SMD:R_1206_3216Metric,"HV sense, discharge and branch feeds",1,hvpassive,False
-PWR,R45,100R fusible,NFR25H0001000JR500,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"HV sense, discharge and branch feeds",1,fusible,False
-PWR,J5,B4P-VH(LF)(SN),B4P-VH(LF)(SN),Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical,"HV sense, discharge and branch feeds",1,vh,False
-PWR,R46,100R fusible,NFR25H0001000JR500,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"HV sense, discharge and branch feeds",1,fusible,False
-PWR,J6,B4P-VH(LF)(SN),B4P-VH(LF)(SN),Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical,"HV sense, discharge and branch feeds",1,vh,False
-PWR,R47,100R fusible,NFR25H0001000JR500,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"HV sense, discharge and branch feeds",1,fusible,False
-PWR,J7,B4P-VH(LF)(SN),B4P-VH(LF)(SN),Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical,"HV sense, discharge and branch feeds",1,vh,False
+PWR,U15,SN74LVC1G74DCTR,SN74LVC1G74DCTR,Package_SO:SSOP-8_2.95x2.8mm_P0.65mm,Loss of a previously established HV bus,1,dff,False
+PWR,C34,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,R41,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,C35,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,U16,SN74LVC1G17DBVR,SN74LVC1G17DBVR,Package_TO_SOT_SMD:SOT-23-5,Loss of a previously established HV bus,1,gate,False
+PWR,C36,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,U17,SN74LVC1G14DBVR,SN74LVC1G14DBVR,Package_TO_SOT_SMD:SOT-23-5,Loss of a previously established HV bus,1,gate,False
+PWR,C37,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,U18,SN74LVC1G08DBVR,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,Loss of a previously established HV bus,1,gate,False
+PWR,C38,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,R42,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,C39,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,U19,SN74LVC1G17DBVR,SN74LVC1G17DBVR,Package_TO_SOT_SMD:SOT-23-5,Loss of a previously established HV bus,1,gate,False
+PWR,C40,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,R43,4.7k,RC0603FR-074701L,Resistor_SMD:R_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,R44,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
+PWR,Q3,MMBT3904-7-F,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,Loss of a previously established HV bus,1,signal_bjt,False
+PWR,R45,220k,RC1206FR-072203L,Resistor_SMD:R_1206_3216Metric,HV discharge and branch feeds,1,hvpassive,False
+PWR,R46,220k,RC1206FR-072203L,Resistor_SMD:R_1206_3216Metric,HV discharge and branch feeds,1,hvpassive,False
+PWR,R47,220k,RC1206FR-072203L,Resistor_SMD:R_1206_3216Metric,HV discharge and branch feeds,1,hvpassive,False
+PWR,R48,220k,RC1206FR-072203L,Resistor_SMD:R_1206_3216Metric,HV discharge and branch feeds,1,hvpassive,False
+PWR,R49,100R fusible,NFR25H0001000JR500,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,HV discharge and branch feeds,1,fusible,False
+PWR,J5,B4P-VH(LF)(SN),B4P-VH(LF)(SN),Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical,HV discharge and branch feeds,1,vh,False
+PWR,R50,100R fusible,NFR25H0001000JR500,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,HV discharge and branch feeds,1,fusible,False
+PWR,J6,B4P-VH(LF)(SN),B4P-VH(LF)(SN),Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical,HV discharge and branch feeds,1,vh,False
+PWR,R51,100R fusible,NFR25H0001000JR500,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,HV discharge and branch feeds,1,fusible,False
+PWR,J7,B4P-VH(LF)(SN),B4P-VH(LF)(SN),Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical,HV discharge and branch feeds,1,vh,False
 CTRL,J1,B6B-XH-A(LF)(SN),B6B-XH-A(LF)(SN),Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,Power and watchdog,1,xh,False
 CTRL,U1,AP7361C-33E-13,AP7361C-33E-13,Package_TO_SOT_SMD:SOT-223-3_TabPin2,Power and watchdog,1,ctrl_ldo,False
 CTRL,C1,22u,GRM31CR71C226KE11L,Capacitor_SMD:C_1206_3216Metric,Power and watchdog,1,lvpassive,False
@@ -123,7 +140,7 @@ CTRL,C5,1u,GRM188R71H105KAALD,Capacitor_SMD:C_0603_1608Metric,Power and watchdog
 CTRL,U2,TPS3828-33DBVR,TPS3828-33DBVR,Package_TO_SOT_SMD:SOT-23-5,Power and watchdog,1,watchdog,False
 CTRL,C6,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Power and watchdog,1,generic,False
 CTRL,R3,1k,RC0603FR-071001L,Resistor_SMD:R_0603_1608Metric,Power and watchdog,1,generic,False
-CTRL,J2,61300211121,61300211121,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Power and watchdog,1,tft_header,False
+CTRL,J2,61300211121,61300211121,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Power and watchdog,1,service_header,False
 CTRL,R4,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,Power and watchdog,1,generic,False
 CTRL,R5,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,Power and watchdog,1,generic,False
 CTRL,R6,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,Power and watchdog,1,generic,False
@@ -136,25 +153,33 @@ CTRL,J3,B5B-XH-A(LF)(SN),B5B-XH-A(LF)(SN),Connector_JST:JST_XH_B5B-XH-A_1x05_P2.
 CTRL,R9,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,ESP32-S3 and programming,1,generic,False
 CTRL,R10,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,ESP32-S3 and programming,1,generic,False
 CTRL,J4,B2B-XH-A(LF)(SN),B2B-XH-A(LF)(SN),Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,ESP32-S3 and programming,1,xh,False
-CTRL,J5,61300911121,61300911121,Connector_PinHeader_2.54mm:PinHeader_1x09_P2.54mm_Vertical,Display and three logic harnesses,1,tft_header,False
-CTRL,R11,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R12,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,C8,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R13,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R14,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R15,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R16,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,J6,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Display and three logic harnesses,1,xh,False
-CTRL,R17,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R18,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R19,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R20,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,J7,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Display and three logic harnesses,1,xh,False
-CTRL,R21,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R22,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R23,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,R24,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Display and three logic harnesses,1,generic,False
-CTRL,J8,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Display and three logic harnesses,1,xh,False
+CTRL,R11,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,U5,SN74LVC1G08DBVR,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,Screenless panel and three logic harnesses,1,gate,False
+CTRL,C8,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R12,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R13,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R14,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R15,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R16,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R17,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R18,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R19,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,J5,B13B-XH-A(LF)(SN),B13B-XH-A(LF)(SN),Connector_JST:JST_XH_B13B-XH-A_1x13_P2.50mm_Vertical,Screenless panel and three logic harnesses,1,xh,False
+CTRL,R20,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R21,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R22,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R23,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,J6,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Screenless panel and three logic harnesses,1,xh,False
+CTRL,R24,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R25,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R26,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R27,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,J7,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Screenless panel and three logic harnesses,1,xh,False
+CTRL,R28,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R29,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R30,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,R31,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
+CTRL,J8,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Screenless panel and three logic harnesses,1,xh,False
 DRV,J1,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Logic interface and local blanking,3,xh,False
 DRV,J2,B4P-VH(LF)(SN),B4P-VH(LF)(SN),Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical,Logic interface and local blanking,3,vh,False
 DRV,D1,SS14-13-F,SS14-13-F,Diode_SMD:D_SMA,Logic interface and local blanking,3,lvpassive,False
@@ -191,98 +216,251 @@ DRV,R8,11k,CRCW251211K0FKEGHP,Resistor_SMD:R_2512_6332Metric,Tube 1 static catho
 DRV,R9,11k,CRCW251211K0FKEGHP,Resistor_SMD:R_2512_6332Metric,Tube 1 static cathodes and anode limiter,3,anode,False
 DRV,R10,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
 DRV,R11,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
-DRV,Q2,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 1 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q2,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 1 static cathodes and anode limiter,3,mpsa42,False
 DRV,R12,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
 DRV,R13,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
-DRV,Q3,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 1 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q3,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 1 static cathodes and anode limiter,3,mpsa42,False
 DRV,R14,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
 DRV,R15,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
-DRV,Q4,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 1 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q4,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 1 static cathodes and anode limiter,3,mpsa42,False
 DRV,R16,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
 DRV,R17,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
-DRV,Q5,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 1 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q5,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 1 static cathodes and anode limiter,3,mpsa42,False
 DRV,R18,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
 DRV,R19,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
-DRV,Q6,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 1 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q6,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 1 static cathodes and anode limiter,3,mpsa42,False
 DRV,R20,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
 DRV,R21,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
-DRV,Q7,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 1 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q7,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 1 static cathodes and anode limiter,3,mpsa42,False
 DRV,R22,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
 DRV,R23,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
-DRV,Q8,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 1 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q8,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 1 static cathodes and anode limiter,3,mpsa42,False
 DRV,R24,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
 DRV,R25,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
-DRV,Q9,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 1 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q9,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 1 static cathodes and anode limiter,3,mpsa42,False
 DRV,R26,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
 DRV,R27,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
-DRV,Q10,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 1 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q10,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 1 static cathodes and anode limiter,3,mpsa42,False
 DRV,R28,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
 DRV,R29,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 1 static cathodes and anode limiter,3,generic,False
-DRV,Q11,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 1 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q11,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 1 static cathodes and anode limiter,3,mpsa42,False
 DRV,J3,QS30-1 socket 1,GZC13-F,R10_Review:QS30-1_Wire_Terminations,Tube 1 static cathodes and anode limiter,3,socket,False
 DRV,R30,11k,CRCW251211K0FKEGHP,Resistor_SMD:R_2512_6332Metric,Tube 2 static cathodes and anode limiter,3,anode,False
 DRV,R31,11k,CRCW251211K0FKEGHP,Resistor_SMD:R_2512_6332Metric,Tube 2 static cathodes and anode limiter,3,anode,False
 DRV,R32,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
 DRV,R33,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
-DRV,Q12,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 2 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q12,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 2 static cathodes and anode limiter,3,mpsa42,False
 DRV,R34,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
 DRV,R35,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
-DRV,Q13,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 2 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q13,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 2 static cathodes and anode limiter,3,mpsa42,False
 DRV,R36,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
 DRV,R37,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
-DRV,Q14,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 2 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q14,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 2 static cathodes and anode limiter,3,mpsa42,False
 DRV,R38,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
 DRV,R39,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
-DRV,Q15,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 2 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q15,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 2 static cathodes and anode limiter,3,mpsa42,False
 DRV,R40,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
 DRV,R41,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
-DRV,Q16,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 2 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q16,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 2 static cathodes and anode limiter,3,mpsa42,False
 DRV,R42,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
 DRV,R43,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
-DRV,Q17,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 2 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q17,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 2 static cathodes and anode limiter,3,mpsa42,False
 DRV,R44,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
 DRV,R45,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
-DRV,Q18,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 2 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q18,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 2 static cathodes and anode limiter,3,mpsa42,False
 DRV,R46,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
 DRV,R47,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
-DRV,Q19,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 2 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q19,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 2 static cathodes and anode limiter,3,mpsa42,False
 DRV,R48,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
 DRV,R49,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
-DRV,Q20,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 2 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q20,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 2 static cathodes and anode limiter,3,mpsa42,False
 DRV,R50,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
 DRV,R51,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 2 static cathodes and anode limiter,3,generic,False
-DRV,Q21,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 2 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q21,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 2 static cathodes and anode limiter,3,mpsa42,False
 DRV,J4,QS30-1 socket 2,GZC13-F,R10_Review:QS30-1_Wire_Terminations,Tube 2 static cathodes and anode limiter,3,socket,False
 DRV,R52,11k,CRCW251211K0FKEGHP,Resistor_SMD:R_2512_6332Metric,Tube 3 static cathodes and anode limiter,3,anode,False
 DRV,R53,11k,CRCW251211K0FKEGHP,Resistor_SMD:R_2512_6332Metric,Tube 3 static cathodes and anode limiter,3,anode,False
 DRV,R54,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
 DRV,R55,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
-DRV,Q22,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 3 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q22,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 3 static cathodes and anode limiter,3,mpsa42,False
 DRV,R56,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
 DRV,R57,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
-DRV,Q23,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 3 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q23,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 3 static cathodes and anode limiter,3,mpsa42,False
 DRV,R58,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
 DRV,R59,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
-DRV,Q24,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 3 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q24,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 3 static cathodes and anode limiter,3,mpsa42,False
 DRV,R60,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
 DRV,R61,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
-DRV,Q25,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 3 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q25,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 3 static cathodes and anode limiter,3,mpsa42,False
 DRV,R62,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
 DRV,R63,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
-DRV,Q26,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 3 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q26,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 3 static cathodes and anode limiter,3,mpsa42,False
 DRV,R64,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
 DRV,R65,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
-DRV,Q27,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 3 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q27,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 3 static cathodes and anode limiter,3,mpsa42,False
 DRV,R66,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
 DRV,R67,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
-DRV,Q28,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 3 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q28,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 3 static cathodes and anode limiter,3,mpsa42,False
 DRV,R68,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
 DRV,R69,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
-DRV,Q29,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 3 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q29,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 3 static cathodes and anode limiter,3,mpsa42,False
 DRV,R70,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
 DRV,R71,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
-DRV,Q30,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 3 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q30,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 3 static cathodes and anode limiter,3,mpsa42,False
 DRV,R72,3.3k,RC0603FR-073301L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
 DRV,R73,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Tube 3 static cathodes and anode limiter,3,generic,False
-DRV,Q31,MMBTA42,MMBTA42,Package_TO_SOT_SMD:SOT-23,Tube 3 static cathodes and anode limiter,3,mmbta42,False
+DRV,Q31,MPSA42G,MPSA42G,R10_Review:MPSA42_Formed_Review,Tube 3 static cathodes and anode limiter,3,mpsa42,False
 DRV,J5,QS30-1 socket 3,GZC13-F,R10_Review:QS30-1_Wire_Terminations,Tube 3 static cathodes and anode limiter,3,socket,False
+PANEL,J1,B13B-XH-A(LF)(SN),B13B-XH-A(LF)(SN),Connector_JST:JST_XH_B13B-XH-A_1x13_P2.50mm_Vertical,"Input, local reset, fresh latch and hardware blank",1,xh,False
+PANEL,U1,TLV75533PDBVR,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,"Input, local reset, fresh latch and hardware blank",1,ldo,False
+PANEL,C1,2.2u,GRM21BR71H225KA73L,Capacitor_SMD:C_0805_2012Metric,"Input, local reset, fresh latch and hardware blank",1,lvpassive,False
+PANEL,C2,2.2u,GRM21BR71H225KA73L,Capacitor_SMD:C_0805_2012Metric,"Input, local reset, fresh latch and hardware blank",1,lvpassive,False
+PANEL,U2,TLV803EA29VDBZR,TLV803EA29VDBZR,Package_TO_SOT_SMD:SOT-23,"Input, local reset, fresh latch and hardware blank",1,supervisor,False
+PANEL,C3,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R1,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R2,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R3,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R4,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R5,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R6,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R7,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R8,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,U3,SN74LVC125APWR,SN74LVC125APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"Input, local reset, fresh latch and hardware blank",1,buffer,False
+PANEL,C4,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,U4,SN74LVC125APWR,SN74LVC125APWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,"Input, local reset, fresh latch and hardware blank",1,buffer,False
+PANEL,C5,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R9,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,U5,SN74LVC1G74DCTR,SN74LVC1G74DCTR,Package_SO:SSOP-8_2.95x2.8mm_P0.65mm,"Input, local reset, fresh latch and hardware blank",1,dff,False
+PANEL,C6,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,U6,SN74LVC1G08DBVR,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,"Input, local reset, fresh latch and hardware blank",1,gate,False
+PANEL,C7,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R10,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,U7,SN74LVC1G08DBVR,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,"Input, local reset, fresh latch and hardware blank",1,gate,False
+PANEL,C8,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R11,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R12,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,R13,47k,RC0603FR-074702L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,Q1,MMBT3904-7-F,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,"Input, local reset, fresh latch and hardware blank",1,signal_bjt,False
+PANEL,R14,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,U8,TPS22918DBVR,TPS22918DBVR,Package_TO_SOT_SMD:SOT-23-6,"Input, local reset, fresh latch and hardware blank",1,panel_load,False
+PANEL,C9,1n,CC0603KRX7R9BB102,Capacitor_SMD:C_0603_1608Metric,"Input, local reset, fresh latch and hardware blank",1,generic,False
+PANEL,C10,10u,CL21A106KPFNNNE,Capacitor_SMD:C_0805_2012Metric,"Input, local reset, fresh latch and hardware blank",1,lvpassive,False
+PANEL,C11,22u,GRM31CR71C226KE11L,Capacitor_SMD:C_1206_3216Metric,"Input, local reset, fresh latch and hardware blank",1,lvpassive,False
+PANEL,U9,TLC59283PW,TLC59283PW,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,Constant-current stage 1 and LEDs,1,tlc,False
+PANEL,R15,20k,RC0603FR-072002L,Resistor_SMD:R_0603_1608Metric,Constant-current stage 1 and LEDs,1,generic,False
+PANEL,C12,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Constant-current stage 1 and LEDs,1,generic,False
+PANEL,D1,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D2,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D3,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D4,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D5,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D6,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D7,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D8,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D9,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D10,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D11,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D12,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D13,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D14,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D15,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,D16,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 1 and LEDs,1,amber,False
+PANEL,U10,TLC59283PW,TLC59283PW,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,Constant-current stage 2 and LEDs,1,tlc,False
+PANEL,R16,20k,RC0603FR-072002L,Resistor_SMD:R_0603_1608Metric,Constant-current stage 2 and LEDs,1,generic,False
+PANEL,C13,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Constant-current stage 2 and LEDs,1,generic,False
+PANEL,D17,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D18,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D19,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D20,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D21,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D22,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D23,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D24,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D25,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D26,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D27,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D28,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D29,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D30,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D31,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,D32,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 2 and LEDs,1,amber,False
+PANEL,U11,TLC59283PW,TLC59283PW,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,Constant-current stage 3 and LEDs,1,tlc,False
+PANEL,R17,20k,RC0603FR-072002L,Resistor_SMD:R_0603_1608Metric,Constant-current stage 3 and LEDs,1,generic,False
+PANEL,C14,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Constant-current stage 3 and LEDs,1,generic,False
+PANEL,D33,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D34,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D35,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D36,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D37,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D38,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D39,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D40,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D41,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D42,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D43,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D44,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D45,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D46,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D47,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,D48,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 3 and LEDs,1,amber,False
+PANEL,U12,TLC59283PW,TLC59283PW,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,Constant-current stage 4 and LEDs,1,tlc,False
+PANEL,R18,20k,RC0603FR-072002L,Resistor_SMD:R_0603_1608Metric,Constant-current stage 4 and LEDs,1,generic,False
+PANEL,C15,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Constant-current stage 4 and LEDs,1,generic,False
+PANEL,D49,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D50,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D51,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D52,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D53,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D54,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D55,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D56,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D57,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D58,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D59,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D60,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D61,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D62,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D63,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,D64,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 4 and LEDs,1,amber,False
+PANEL,U13,TLC59283PW,TLC59283PW,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,Constant-current stage 5 and LEDs,1,tlc,False
+PANEL,R19,20k,RC0603FR-072002L,Resistor_SMD:R_0603_1608Metric,Constant-current stage 5 and LEDs,1,generic,False
+PANEL,C16,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Constant-current stage 5 and LEDs,1,generic,False
+PANEL,D65,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 5 and LEDs,1,amber,False
+PANEL,D66,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 5 and LEDs,1,amber,False
+PANEL,D67,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 5 and LEDs,1,amber,False
+PANEL,D68,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 5 and LEDs,1,amber,False
+PANEL,D69,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 5 and LEDs,1,amber,False
+PANEL,D70,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 5 and LEDs,1,amber,False
+PANEL,D71,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 5 and LEDs,1,amber,False
+PANEL,D72,KP-1608SYCK,KP-1608SYCK,LED_SMD:LED_0603_1608Metric,Constant-current stage 5 and LEDs,1,amber,False
+PANEL,U14,SN74HCS165PWR,SN74HCS165PWR,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,Mode keys stage 1,1,hcs165,False
+PANEL,C17,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,R20,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,C18,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,S1,B3F-4055,B3F-4055,Button_Switch_THT:SW_SPST_Omron_B3F-40xx,Mode keys stage 1,1,mode_key,False
+PANEL,R21,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,C19,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,S2,B3F-4055,B3F-4055,Button_Switch_THT:SW_SPST_Omron_B3F-40xx,Mode keys stage 1,1,mode_key,False
+PANEL,R22,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,C20,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,S3,B3F-4055,B3F-4055,Button_Switch_THT:SW_SPST_Omron_B3F-40xx,Mode keys stage 1,1,mode_key,False
+PANEL,R23,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,C21,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,S4,B3F-4055,B3F-4055,Button_Switch_THT:SW_SPST_Omron_B3F-40xx,Mode keys stage 1,1,mode_key,False
+PANEL,R24,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,C22,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,S5,B3F-4055,B3F-4055,Button_Switch_THT:SW_SPST_Omron_B3F-40xx,Mode keys stage 1,1,mode_key,False
+PANEL,R25,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,C23,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,S6,B3F-4055,B3F-4055,Button_Switch_THT:SW_SPST_Omron_B3F-40xx,Mode keys stage 1,1,mode_key,False
+PANEL,R26,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,C24,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,S7,B3F-4055,B3F-4055,Button_Switch_THT:SW_SPST_Omron_B3F-40xx,Mode keys stage 1,1,mode_key,False
+PANEL,R27,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,C25,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 1,1,generic,False
+PANEL,S8,B3F-4055,B3F-4055,Button_Switch_THT:SW_SPST_Omron_B3F-40xx,Mode keys stage 1,1,mode_key,False
+PANEL,U15,SN74HCS165PWR,SN74HCS165PWR,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,Mode keys stage 2,1,hcs165,False
+PANEL,C26,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 2,1,generic,False
+PANEL,R28,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,Mode keys stage 2,1,generic,False
+PANEL,C27,10n,CC0603KRX7R9BB103,Capacitor_SMD:C_0603_1608Metric,Mode keys stage 2,1,generic,False
+PANEL,S9,B3F-4055,B3F-4055,Button_Switch_THT:SW_SPST_Omron_B3F-40xx,Mode keys stage 2,1,mode_key,False

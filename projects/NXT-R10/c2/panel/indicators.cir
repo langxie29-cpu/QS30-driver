@@ -1,0 +1,30 @@
+NXT-R10-C2 decimal candidates: low-voltage LED and independent neon branch
+* Illustrative neon strike/hold model; darkness, gas aging and actual lots need validation.
+Vhv hv 0 173.8
+Vl l 0 5
+Vcmd cmd 0 PULSE(0 3.3 1m 100n 100n 2m 5m)
+Sled lk 0 cmd 0 SWLV
+.model SWLV SW(Ron=.5 Roff=1e10 Vt=1.5 Vh=.2)
+Rled l la 1k
+Dled la lk AMBER
+.model AMBER D(Is=1e-19 N=2 Rs=20 Cjo=30p)
+Rne1 hv ne12 100k
+Rne2 ne12 na 100k
+Sglow na ng na nk GLOW
+.model GLOW SW(Ron=500 Roff=1e11 Vt=72.5 Vh=17.5)
+Vhold ng nk 60
+Cne na nk 5p
+Rdark na nk 1G
+Rb cmd base 3.3k
+Rpd base 0 22k
+Qne nk base 0 QA42
+.model QA42 NPN(Is=1e-14 Bf=60 Vaf=40 Cje=10p Cjc=5p Tf=400p)
+.tran 500n 4.9m
+.meas tran LED_ON MAX i(Vl) FROM=1.2m TO=2.8m
+.meas tran LED_I FIND i(Vl) AT=2m
+.meas tran NEON_I FIND i(Vhv) AT=2m
+.meas tran NEON_OFF FIND i(Vhv) AT=.8m
+.meas tran NEON_RETURN_OFF FIND i(Vhv) AT=4.8m
+.meas tran NEON_CE_OFF FIND v(nk) AT=.8m
+.meas tran NEON_LAMP_ON FIND par('v(na)-v(nk)') AT=2m
+.end

@@ -45,7 +45,7 @@ def geometry(kind):
             left.append(number)
         else:
             right.append(number)
-    if kind in {"R", "C", "CP", "L", "D", "F", "SW"}:
+    if kind in {"R", "C", "CP", "L", "D", "D_LED", "F", "SW"}:
         left, right = [1], [2]
     height = max(len(left), len(right))
     width = 5.08 if kind in {"R", "C", "CP", "L", "D", "F", "SW"} else (12.7 if len(pinset) > 2 else 6.35)
@@ -74,7 +74,7 @@ def symbol(kind, footprint="", lib=False):
             lines.append(f'(polyline (pts (xy -2.54 1.40) (xy -2.54 2.54)) {stroke})')
         lines.append(f'(polyline (pts (xy {-width} 0) (xy -0.76 0)) {stroke})')
         lines.append(f'(polyline (pts (xy 0.76 0) (xy {width} 0)) {stroke})')
-    elif kind == "D":
+    elif kind in {"D", "D_LED"}:
         lines.append(f'(polyline (pts (xy -1.5 -1.6) (xy -1.5 1.6)) {stroke})')
         lines.append(f'(polyline (pts (xy -1.5 0) (xy 1.5 1.6) (xy 1.5 -1.6) (xy -1.5 0)) {stroke})')
         lines.append(f'(polyline (pts (xy {-width} 0) (xy -1.5 0)) {stroke})')
@@ -98,7 +98,7 @@ def schematic(board):
     root_id = uid(name)
     kinds = sorted({part.kind for part in board.parts})
     lines = [f'(kicad_sch (version 20250114) (generator "nxt_r10") (uuid {root_id}) (paper "A1")',
-             f'(title_block (title "{name} / engineering candidate") (rev "R10-C1")'
+             f'(title_block (title "{name} / engineering candidate") (rev "R10-C2")'
              ' (company "Sigma Laboratory") (comment 1 "DIGITAL DESIGN ONLY / FAB HOLD"))',
              "(lib_symbols", *[symbol(kind, lib=True) for kind in kinds], ")"]
     groups = defaultdict(list)
@@ -143,7 +143,9 @@ def schematic(board):
                              f' (uuid {uid(name, ref, number, "net")}))')
             x += 73.66
         y += row_depth + 15.24
-    if y >= 565:
+    if y >= 565 and board.name == "PANEL":
+        lines[0] = lines[0].replace('(paper "A1")', '(paper "A0")')
+    elif y >= 565:
         raise ValueError(f"{name} extends past the A1 drawing area ({y:.2f} mm)")
     lines.append(")")
     return "\n".join(lines) + "\n"
@@ -153,6 +155,7 @@ def generate():
     sections = boards()
     for b in sections:
         directory = ROOT / b.name
+        directory.mkdir(exist_ok=True)
         name = "NXT-" + b.name
         (directory / f"{name}.kicad_sch").write_text(schematic(b))
         (directory / f"{name}.kicad_pro").write_text("{}\n")

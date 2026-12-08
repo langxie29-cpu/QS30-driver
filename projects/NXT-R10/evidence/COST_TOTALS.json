@@ -6,78 +6,170 @@
     "first_cash_high"
   ],
   "cny": {
-    "core_2L_owned_tubes": [
-      "303.970",
-      "748.77",
-      "362.420",
-      "927.15"
+    "core_led_owned_tubes": [
+      "406.885",
+      "1165.74",
+      "518.900",
+      "1465.10"
     ],
-    "core_4L_owned_tubes": [
-      "311.970",
-      "774.77",
-      "382.420",
-      "1005.15"
+    "core_led_4layer_owned_tubes": [
+      "423.885",
+      "1217.74",
+      "558.900",
+      "1635.10"
     ],
-    "adapter_cord": [
+    "core_neon_owned_tubes": [
+      "439.605",
+      "1286.94",
+      "562.100",
+      "1630.10"
+    ],
+    "led_self_complete": [
+      "692.885",
+      "1686.74",
+      "660.900",
+      "1744.10"
+    ],
+    "led_partial_smt_complete": [
+      "724.885",
+      "1771.74",
+      "718.900",
+      "1878.10"
+    ],
+    "led_vendor_complete": [
+      "811.885",
+      "2052.74",
+      "943.900",
+      "2432.10"
+    ],
+    "neon_self_complete": [
+      "745.605",
+      "1865.94",
+      "704.100",
+      "1909.10"
+    ]
+  },
+  "core_led_breakdown_cny": {
+    "Electronics": [
+      "210.365",
+      "556.44",
+      "230.300",
+      "625.60"
+    ],
+    "Mode keys": [
+      "18.00",
+      "58.50",
+      "20.80",
+      "71.50"
+    ],
+    "Tube sockets": [
+      "54.00",
+      "153.00",
+      "54.00",
+      "153.00"
+    ],
+    "LED": [
+      "13.68",
+      "46.80",
+      "15.20",
+      "52.00"
+    ],
+    "Wire harness": [
+      "22.34",
+      "62.00",
+      "37.60",
+      "108.00"
+    ],
+    "Insulation and optics": [
+      "45.50",
+      "136.00",
+      "56.00",
+      "170.00"
+    ],
+    "Bare PCB": [
+      "18.00",
+      "48.00",
+      "80.00",
+      "180.00"
+    ],
+    "Aluminium front": [
+      "25.00",
+      "105.00",
+      "25.00",
+      "105.00"
+    ]
+  },
+  "route_scopes_cny": {
+    "adapter": [
       "73.00",
       "99.00",
       "73.00",
       "99.00"
     ],
-    "inbound_logistics": [
-      "0.00",
-      "0.00",
+    "logistics": [
       "12.00",
-      "35.00"
+      "38.00",
+      "12.00",
+      "38.00"
     ],
-    "self_assembly_consumables": [
-      "8.00",
-      "18.00",
-      "8.00",
-      "18.00"
+    "self": [
+      "21.00",
+      "64.00",
+      "57.00",
+      "142.00"
     ],
-    "vendor_assembly": [
-      "225.00",
-      "460.00",
-      "250.00",
-      "540.00"
+    "self_labor": [
+      "180.00",
+      "320.00",
+      "0.00",
+      "0.00"
     ],
-    "core_and_self_no_adapter": [
-      "311.970",
-      "766.77",
-      "382.420",
-      "980.15"
+    "partial": [
+      "105.00",
+      "221.00",
+      "115.00",
+      "276.00"
     ],
-    "complete_self_with_adapter_owned_tubes": [
-      "384.970",
-      "865.77",
-      "455.420",
-      "1079.15"
+    "partial_labor": [
+      "128.00",
+      "248.00",
+      "0.00",
+      "0.00"
     ],
-    "complete_vendor_with_adapter_owned_tubes": [
-      "601.970",
-      "1307.77",
-      "697.420",
-      "1601.15"
+    "vendor": [
+      "320.00",
+      "750.00",
+      "340.00",
+      "830.00"
+    ],
+    "neon": [
+      "35.00",
+      "129.00",
+      "47.00",
+      "178.00"
+    ],
+    "neon_labor": [
+      "20.00",
+      "58.00",
+      "0.00",
+      "0.00"
     ]
   },
-  "engineering_material_target_margin_cny": {
-    "180": "-123.970",
-    "250": "-53.970",
-    "300": "-3.970",
-    "350": "46.030"
+  "engineering_material_targets_cny": {
+    "250": {
+      "led_headroom": "-156.885",
+      "neon_headroom": "-189.605"
+    },
+    "300": {
+      "led_headroom": "-106.885",
+      "neon_headroom": "-139.605"
+    },
+    "350": {
+      "led_headroom": "-56.885",
+      "neon_headroom": "-89.605"
+    }
   },
-  "manual_hours": [
-    4,
-    7
-  ],
-  "manual_time_cny_illustration_at_40_per_hour": [
-    160,
-    280
-  ],
-  "tube_replacement_eur_before_shipping": [
-    "119.97",
-    "141.66"
-  ],
-  "scope": "planning scenarios, no checkout quotes; existing nine working tubes required for zero incremental tube cash"
+  "c1_core_installed_low_cny": "303.970",
+  "delta_vs_c1_core_low_cny": "102.915",
+  "scope": "Planning ranges only, nine owned tubes. Installed complete includes attributed labor; first cash excludes unpaid owner labor."
 }

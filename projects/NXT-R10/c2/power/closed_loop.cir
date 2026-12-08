@@ -1,0 +1,56 @@
+NXT-R10-C2 Boost switch-level startup and full-load step, behavioral LM51551
+* Piecewise switches/diode/L/C physical states. Generic switch and diode.
+* No eFuse limit, hiccup, inductance saturation or PCB/EMI qualification.
+.param FSW=100k TSW={1/FSW} RCOMP=33k CSS=470n
+Vsource vin 0 PWL(0 0 100u 0 4.24m 23.45)
+Rline vin in 0.28
+Cin in 0 4.7u
+L1 in ld 220u
+Rl ld sw 0.52
+* Smooth transition between measured-region R_on assumption and off conductance.
+Bfet sw s I={V(sw,s)*(1n+(.689655-1n)*(.5+.5*tanh((V(gate)-4)/.5)))}
+Rs s 0 .091
+Coss sw s 70p
+Rsw sw 0 10Meg
+Rcs s cs 100
+Ccs cs 0 100p
+D1 sw hv FAST
+.model FAST D(Is=10n N=1.5 Rs=.15 Cjo=24p Tt=0 Bv=400 Ibv=100u)
+Cout hv 0 4.7u
+Cfilm hv 0 .1u
+Rbleed hv 0 220k
+Rov hv 0 1507k
+Rready hv 0 1336k
+Rfb hv fb 1728k
+Rfb2 fb 0 10k
+Iload hv 0 PWL(0 0 115m 0 115.001m .0297 145m .0297 145.001m 0)
+* Gate latch is set by the clock and reset by the two current comparators.
+Vclk clk 0 PULSE(0 1 0 5n 5n 75n {TSW})
+Bsaw saw 0 V={time*FSW-floor(time*FSW)}
+Bss ss 0 V={min(1.06,max(0,10u*(time-3.60m)/CSS))}
+Bgm 0 comp I={min(180u,max(-180u,.002*(min(1,V(ss))-V(fb))))}
+Rcomp comp z {RCOMP}
+Ccomp z 0 47n IC=1.1
+Chf comp 0 100p IC=1.1
+Vlo lo 0 1.1
+Vhi hi 0 2.8
+Dlo lo comp DTIGHT
+Dhi comp hi DTIGHT
+.model DTIGHT D(Is=1u n=.01 Rs=.5)
+Bset drive 0 V={ternary_fcn(V(in)>19.5 && V(saw)<.93 && V(fb)<1.1 && ((V(clk)>.5 && .142*V(comp)>.17) || (V(state)>.5 && V(cs)+.003*V(saw)<.10 && V(cs)+.043*V(saw)<.142*V(comp)-.17)),1,0)}
+Rstate drive state 12
+Cstate state 0 2n IC=0
+Bgate gate 0 V={11*V(state)}
+.options reltol=.003 abstol=1n method=gear maxord=2
+.tran 1u 155m 0 200n UIC
+.meas tran ready WHEN v(hv)=165.93 RISE=1
+.meas tran reg WHEN v(hv)=172.8 RISE=1
+.meas tran vbootmax MAX v(hv) FROM=2m TO=115m
+.meas tran vmaxfull MAX v(hv) FROM=115m TO=145m
+.meas tran vminfull MIN v(hv) FROM=115.01m TO=145m
+.meas tran vripple_hi MAX v(hv) FROM=140m TO=144m
+.meas tran vripple_lo MIN v(hv) FROM=140m TO=144m
+.meas tran unload_peak MAX v(hv) FROM=145m TO=155m
+.meas tran switch_peak MAX v(sw)
+.meas tran il_peak MAX i(L1)
+.end
