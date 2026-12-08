@@ -1,0 +1,110 @@
+{
+  "geometry": {
+    "outline_mm": [
+      "130",
+      "80"
+    ],
+    "area_mm2": "10400",
+    "copper_layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "B.Cu"
+    ],
+    "segment_layers": {
+      "F.Cu": 2361,
+      "B.Cu": 2384,
+      "In1.Cu": 772,
+      "In2.Cu": 536
+    }
+  },
+  "nets": {
+    "HV_READY": [
+      "R53:2",
+      "U17:11",
+      "U19:2"
+    ],
+    "FAULT_N": [
+      "Q35:3",
+      "U13:1",
+      "U13:7",
+      "U25:8",
+      "U9:2"
+    ],
+    "HC_OE_N": [
+      "Q31:3",
+      "U20:13",
+      "U21:13",
+      "U22:13",
+      "U23:13"
+    ],
+    "RESIDUAL_OK": [
+      "U14:1",
+      "U8:2"
+    ],
+    "STOP_LOOP": [
+      "J6:1",
+      "R509:1"
+    ],
+    "ARMED": [
+      "U11:1",
+      "U15:1",
+      "U8:5"
+    ]
+  },
+  "findings": {
+    "ready": "R53 and U19 remain on READY when the U17 node is absent",
+    "common_fault_node": "U13 dual outputs, STOP path and watchdog share FAULT_N before U9",
+    "residual": "U14 also participates in fresh-arm truth; a candidate must show loss and false-low behavior",
+    "status": "connectivity comparison only; no physical stimulus or acceptance"
+  },
+  "functional_planning": {
+    "board_qualified": false,
+    "hardware_operations": 0,
+    "drive_ideal_plateau_w_9p9ma": "1.70775",
+    "converter_input_a_at_4p3v_65pct_excluding_lv_and_ancillary": "0.611"
+  },
+  "cash_sensitivity": {
+    "five_board_order_cash_including_four_unused_for_one_module": [
+      "90.00",
+      "240.00"
+    ],
+    "historic_a_three_module_material_c_low": "1098.56",
+    "four_high_cost_subsystems_historic_c_low": "841.44",
+    "floor_if_only_four_subsystems_catalogue_parts_are_free": "311.72",
+    "same_floor_for_three_independent_enclosures": "351.72",
+    "high_cost_catalogue_allowance_with_three_enclosures": {
+      "600": "248.28",
+      "450": "98.28",
+      "350": "-1.72",
+      "300": "-51.72",
+      "250": "-101.72",
+      "180": "-171.72"
+    },
+    "three_separate_enclosure_budget_delta": [
+      "40.00",
+      "220.00"
+    ],
+    "combined_first_cash_s1_case": "1273.19",
+    "initial_one_module_cash_s1_case": "627.41",
+    "inherited_one_vs_three_cash_low_difference_not_a_incremental_quote": "645.78",
+    "worst_case_rebuy_existing_PCB_baseline": [
+      "90.00",
+      "240.00"
+    ],
+    "s1_gap_to_800_before_physical_cost": "473.19",
+    "three_modules_dont_claim_shared_enclosure_in_standalone_budget": true
+  },
+  "discharge_sensitivity": [
+    {
+      "nominal_per_resistor_ohm": 100000,
+      "worst_one_chain_to_60V_s": "1.729",
+      "nominal_dual_chain_bleed_current_ma_at_195V": "0.975"
+    },
+    {
+      "nominal_per_resistor_ohm": 124000,
+      "worst_one_chain_to_60V_s": "2.143",
+      "nominal_dual_chain_bleed_current_ma_at_195V": "0.786"
+    }
+  ]
+}

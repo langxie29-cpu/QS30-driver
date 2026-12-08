@@ -1,0 +1,23 @@
+candidate,basket,scope,refs_or_assembly,qty_per_module,qty_nine,identity,disposition,evidence
+Baseline,A,MCU,U3,1,3,ESP32-S3-WROOM-1-N8,inherit,R14.7 native
+Baseline,A,Independent protection,R400–R407,8,24,Vishay CRCW2512124KFKEG,identity sourced from historical catalogue,R45
+Baseline,A,Independent protection,U25,1,3,TI TPS3430WDRCR,inherit,R45
+Baseline,A,Independent protection,U11,1,3,TI TPS259474LRPWR,retains functional separation from U1,R45
+Baseline,A,Low-voltage ingress,U1 U26,2,6,TI TPS259474LRPWR and ST STUSB4500LQTR,inherit,R45
+Baseline,A,High-voltage conversion,L3 Q32 U17,3,9,Coilcraft MSS1278-223MLD and ST STD13N60M2 and TI LM5155DSSR,inherit,R45
+Baseline,A,Static cathodes,Q1–Q30,30,90,Jingdao MMBTA42 C4749118,inherit pending clearance,R14.7
+Baseline,A,Static shift registers,U20–U23,4,12,74HC595 variants per allocation,inherit pending logic and assembly,R14.7 and R45
+Baseline,B,Tube seats,V1–V3,3,9,GZC13-F,unquoted per legacy reserve,R45
+Baseline,B,Touch exclusion and controls,enclosure STOP ARM buttons,1,3,exact mechanical SKU open,independent mechanical fit open,R61
+Baseline,C,Supply and cables,external source and LV cables,1,3,exact supply SKU open,unquoted,R62
+Baseline,C,Stock tubes,QS30-1,3,9,owner stock,zero incremental; replacement cost separate and open,owner instruction
+A_minimum_ECO,A,Reference base,all headless R14.7 parts,,,R45 per-ref private ledger,all baskets carried,R45
+A_minimum_ECO,A,Dual discharge,R400–R407,8,24,Vishay CRCW2512100KFKEG,conditional same-pad research replacement,R15.2
+B_compact_direct,A,Reference base,all retained parts,,,A subject to approved deltas,A full-intent cost proxy,ECO_CANDIDATES.md
+B_compact_direct,A,LV entry and fault coordination,U1 U11 U26 and passives,,,exact replacement open,unquoted; compare same parts first,FUNCTION_TRACEABILITY.csv
+B_compact_direct,A,Local direct converter,U16–U18 Q32 L3 C47 passives,,,inherited circuit blocks,hot and loaded evidence needed,../campaign-002/LATEST_CHECKPOINT.md
+B_compact_direct,A,True READY,U17 R53 U19 and circuit delta,,,independent detection implementation open,material increment open,R64
+B_compact_direct,B,Enclosure seats and controls,individual assemblies for each module,,,design and quote open,independent fit required,R61
+B_compact_direct,C,Supply and logistics,individual feeds and shared lots,,,unquoted,cost scope unchanged,R62
+C_local_flyback,A,Local power stage,condition alternative,1,3,controller magnetics switch diode clamp and storage open,unquoted,../campaign-002/LATEST_CHECKPOINT.md
+C_local_flyback,A,Other full-intent BOM,per-module requirements in full,,,same A B C boundaries,incremental interfaces and qualification open,FUNCTION_TRACEABILITY.csv

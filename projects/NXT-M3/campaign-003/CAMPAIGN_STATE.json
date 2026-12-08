@@ -1,0 +1,63 @@
+{
+  "campaign": "CAMPAIGN-003 DESIGN-TO-COST",
+  "branch": "xl/nxt-campaign-003",
+  "published_change002_base": "c80ec4cff52fa487ef6638928b2b4c7c8a50b9c3",
+  "local_change002_checkpoint": "9e2d78c",
+  "local_campaign002_checkpoint": "5aadfbf",
+  "r16_source_base": "709a353",
+  "gate_a_commit": "a0f7291487b3fa50043f8ca1dcf3c4e5d7db5e62",
+  "result_commit": "the commit containing this state file",
+  "gate": "E",
+  "research_rounds": "R45–R64",
+  "status": "COST_ROUTE_REVIEW_COMPLETE_DESIGN_IMPLEMENTATION_PAUSED",
+  "stop_condition": "C, scoped to the 350 CNY target in assessed candidates and retained scope",
+  "candidates": {
+    "A": "historical low-risk reference; China landed price open",
+    "B": "preferred research route; qualified BOM and purchase cash open",
+    "C": "conditional local flyback reference; physical and purchasing gates open"
+  },
+  "blocked": [
+    "qualified complete landed purchase quotes, including assembly",
+    "independently usable enclosure fitting",
+    "physical low-voltage facts and professional high-voltage qualification",
+    "owner decision on budget and implementation"
+  ],
+  "budget": {
+    "session_limit": 30,
+    "requests_limit": 200,
+    "input_token_limit": 2500000,
+    "output_token_limit": 500000,
+    "model_and_tool_limit_cny": 10,
+    "sessions_used": 8,
+    "requests_used": 57,
+    "input_used": 216267,
+    "output_used": 31073,
+    "sessions_left": 22,
+    "requests_left": 143,
+    "input_left": 2283733,
+    "output_left": 468927,
+    "peak_nocache_spent_or_outstanding_cny_at_close": "0.801118",
+    "fee_remaining_by_no_cache_ceiling_cny": "9.198882",
+    "unknown_usage_cny": 0,
+    "automatic_recharge": false
+  },
+  "resources": {
+    "worker_parallel_limit": 1,
+    "research_cpu_worker_max": 4,
+    "sandbox_memory_cap_gib": 6,
+    "archive_r63_public_pages_bytes": 11030320,
+    "free_disk_gib_observed_floor": 187,
+    "child_codex_sessions": 0,
+    "hardware_operations": 0,
+    "purchases": 0,
+    "fabrication_orders": 0,
+    "codex_full_session_tool_telemetry": null
+  },
+  "next": "Price PCB, sockets, enclosure and supplies as separate A/B/C items. Compare 600 CNY engineering bracket and validate low-voltage fixture upon separate authorization.",
+  "holds": {
+    "FAB": "HOLD",
+    "EVT": "HOLD",
+    "HV_POWER_ON": "HOLD",
+    "MANUFACTURING": "HOLD"
+  }
+}

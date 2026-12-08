@@ -43,7 +43,7 @@ def main():
             old.CAMPAIGN = ARCHIVE
         public = sys.modules["public_sources"]
         public.HOSTS |= frozenset((
-            "jlcpcb.com", "www.jlcpcb.com", "jlc.com", "www.jlc.com",
+            "cn.element14.com", "jlcpcb.com", "www.jlcpcb.com", "jlc.com", "www.jlc.com",
             "www.espressif.com", "espressif.com", "www.vishay.com", "vishay.com",
             "www.yageo.com", "yageo.com", "detail.1688.com",
         ))

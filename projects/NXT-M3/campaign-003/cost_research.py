@@ -70,8 +70,7 @@ def split(amount, labels):
     return [sign * (per_item + (i < remainder)) * CENT for i in range(len(labels))]
 
 
-def identify(part, group):
-    ref = part["ref"]
+def identify(part):
     if part["category"] == "Sockets, harness and mechanical":
         return "B", "Tube seats and contacts"
     return "A", RENAME.get(part["category"], part["category"])
@@ -140,7 +139,7 @@ def run(legacy):
                 for key in SCENARIOS}
     pareto, summaries, detail, groups_full = [], [], [], []
     audit = {"unassigned_mpn": [], "blank_historical_mpn_recovered": [], "potential_overlap": [],
-             "moq_observations": Counter(), "native_dnp_in_full_intent": []}
+             "moq_observations": Counter(), "native_dnp_in_full_intent": [], "unknown_manufacturer": []}
     public_groups = []
     for topology, label in SCENARIOS.items():
         for count in (1, 3):
@@ -170,7 +169,7 @@ def run(legacy):
                 if names:
                     assert not used.intersection(names) and len(names) == len(set(names))
                     used.update(names)
-                    baskets = {identify(refs[ref], name)[0] for ref in names}
+                    baskets = {identify(refs[ref])[0] for ref in names}
                     assert len(baskets) == 1
                     basket = baskets.pop()
                 else:
@@ -197,7 +196,7 @@ def run(legacy):
                     allocations[key] = split(D(row[key] or 0), names)
                 for i, ref in enumerate(names):
                     part = original[ref]
-                    _, category = identify(refs[ref], name)
+                    _, category = identify(refs[ref])
                     allocated = {key: values[i] for key, values in allocations.items()}
                     sub[category].append(allocated | {"status": row["status"]})
                     if count == 3:
@@ -206,7 +205,9 @@ def run(legacy):
                         if refs[ref]["dnp"] == "True" and label == "R14.7_headless":
                             audit["native_dnp_in_full_intent"].append(ref)
                         manufacturer = ("Vishay" if name in {"C2124938", "C2077706", "C844248"}
-                                        else part.get("F", ""))
+                                        else part.get("F") or "UNKNOWN")
+                        if manufacturer == "UNKNOWN" and label == "R14.7_headless":
+                            audit["unknown_manufacturer"].append([ref, mpn])
                         detail.append(dict(row, scenario=label, ref=ref, modules=count, basket=basket,
                                            subsystem=category, quantity_per_board=1, quantity_nine=count,
                                            original_mpn=part.get("E", ""), restored_mpn=mpn, manufacturer=manufacturer,
@@ -285,6 +286,11 @@ def run(legacy):
     dump(PRIVATE / "R45_REFERENCE_LEDGER.csv", detail)
     dump(PRIVATE / "R45_PURCHASE_GROUPS.csv", groups_full)
     dump(HERE / "COST_PARETO.csv", pareto)
+    for scenario in ("B_compact_direct", "C_local_flyback"):
+        for count in (1, 3):
+            for basket in "ABC":
+                summaries.append(dict(scenario=scenario, modules=count, basket=basket,
+                                      population="unpriced full-intent design research"))
     dump(HERE / "COST_COMPARISON.csv", summaries)
     (HERE / "R45_AUDIT.json").write_text(json.dumps(audit, indent=2) + "\n")
     plot_pareto(public_groups)
@@ -305,7 +311,7 @@ def run(legacy):
 
 def plot_pareto(rows):
     total_cost = sum(float(r["installed"]) for r in rows)
-    shown = rows[:20] + [{"mpn": "Other 56", "installed": sum(float(r["installed"]) for r in rows[20:])}]
+    shown = rows[:20] + [{"mpn": f"Other {len(rows) - 20}", "installed": sum(float(r["installed"]) for r in rows[20:])}]
     labels, bars, points = [], [], []
     running = 0
     for i, row in enumerate(shown):
