@@ -295,11 +295,14 @@ def main():
             print(json_text(smoke),end="")
             return
         with db() as con:
-            if con.execute("SELECT count(*) FROM campaign006_model").fetchone()[0] >= USAGE_CEILING:
-                con.execute("""UPDATE campaign006_tasks SET state='BLOCKED',
-                               next_action='Existing DeepSeek request ceiling exhausted; retain evidence and resume after owner authorization',
-                               updated_at=CURRENT_TIMESTAMP WHERE state != 'PASS'""")
-                raise SystemExit("Existing DeepSeek request ceiling reached")
+            exhausted = con.execute("SELECT count(*) FROM campaign006_model").fetchone()[0] >= USAGE_CEILING
+            if exhausted:
+                con.executemany("""UPDATE campaign006_tasks SET state='BLOCKED',
+                                   next_action='Existing DeepSeek request ceiling exhausted; retain evidence and resume after owner authorization',
+                                   updated_at=CURRENT_TIMESTAMP WHERE id=? AND state != 'PASS'""",
+                                ((job,) for job in tasks))
+        if exhausted:
+            raise SystemExit("Existing DeepSeek request ceiling reached")
         credential=configured_credential()
         with db() as con:
             states=dict(con.execute("SELECT id,state FROM campaign006_tasks"))
