@@ -230,7 +230,7 @@ def pwr():
     b.add("D", "SS16-13-F", "Diode_SMD:D_SMA", ("BOOST_BIAS", "BOOST_IN"), "lvpassive")
     b.add("D", "SS16-13-F", "Diode_SMD:D_SMA", ("GATE_BIAS", "BIAS_12V"), "lvpassive")
     b.flag("BOOST_BIAS")
-    b.add("U_BOOST", "LM51551DSST", "Package_SON:WSON-12-1EP_3x3mm_P0.5mm_EP1.5x2.5mm",
+    b.add("U_BOOST", "LM51551DSST", "R10_Review:TI_DSS0012B",
           ("BOOST_BIAS", "GATE_BIAS", "GATE_DRV", "GND", "BOOST_CS", "BOOST_COMP", "GND",
            "BOOST_FB", "BOOST_SS", "BOOST_RT", None, "BOOST_UVLO", "GND"), "boost")
     b.cap("100n", "BOOST_BIAS")

@@ -1,12 +1,90 @@
 {
-  "campaign": "CAMPAIGN-005 / SCREENLESS INSTRUMENT DEVELOPMENT",
-  "candidate": "NXT-R10-C2",
-  "branch": "xl/nxt-r10-centralized",
-  "base": "6ba456d69c6e1a2e43be11cb3c74ec467c813ab3",
-  "owner_id_revision": "dde80ad822b5cdc7ec6a46e2d90b0cffcf842d78",
+  "campaign": "CAMPAIGN-006 / AUTONOMOUS HARDWARE CONVERGENCE",
+  "candidate": "NXT-R10-C3",
+  "branch": "xl/nxt-r10-c3",
+  "base": "aabdca7e6e39036c62648f9234c6b82baf2837d6",
+  "owner_id_revision": "9c0edd9efec2dfdaa6dfcd9dfbd0816c9f174c8a",
   "checkpoint": "commit containing this state",
-  "state": "DIGITAL_ENGINEERING_CANDIDATE",
-  "work_packages": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08"],
+  "state": "PARTIAL_CHECKPOINT_DEEPSEEK_REQUEST_BUDGET_EXHAUSTED",
+  "work_packages": {
+    "WP01": {
+      "status": "PASS",
+      "depends_on": [],
+      "evidence": "C2 SHA matches origin; ID main 9c0edd9; isolated working branch",
+      "next": "Preserve branch and verify remote checkpoint"
+    },
+    "WP02": {
+      "status": "BLOCKED",
+      "depends_on": [
+        "WP01"
+      ],
+      "evidence": "Recommend formed MPSA42G as digital baseline; DPAK SMT qualification open",
+      "next": "Remeasure DPAK exposed conductors and test vendor qualified one-face mixed assembly"
+    },
+    "WP03": {
+      "status": "FAILED",
+      "depends_on": [
+        "WP01"
+      ],
+      "evidence": "47 Ω initial fault has no 250 ms independent trip",
+      "next": "Review independent startup deadline and eFuse PASS criteria; prove trip at startup fault and healthy start corners"
+    },
+    "WP04": {
+      "status": "BLOCKED",
+      "depends_on": [
+        "WP01"
+      ],
+      "evidence": "Native ERC and nets pass; vendor pin, reset and Ioff independent sign-off open",
+      "next": "Resolve pin/package programming, watchdog, reset and asymmetrical backfeed review with primary evidence"
+    },
+    "WP05": {
+      "status": "BLOCKED",
+      "depends_on": [
+        "WP01"
+      ],
+      "evidence": "Native 72 LED topology verified. Γ mapping and independent V/A status sync still pending",
+      "next": "Implement approved Γ net label and verify VA v0.4 independent lamps and max load"
+    },
+    "WP06": {
+      "status": "BLOCKED",
+      "depends_on": [
+        "WP01",
+        "WP02"
+      ],
+      "evidence": "C2 ledger recalculated. C3 confirmed quotes and qualified SMT delta absent",
+      "next": "Obtain verified items and priced labor/finishing scenarios using footprint counts"
+    },
+    "WP07": {
+      "status": "FAILED",
+      "depends_on": [
+        "WP03",
+        "WP04",
+        "WP05"
+      ],
+      "evidence": "C2 net/firmware tests pass. New 5V buck and PANEL SPICE decks fail to run",
+      "next": "Repair both SPICE decks in DeepSeek feedback loop; rerun with machine acceptance"
+    },
+    "WP08": {
+      "status": "BLOCKED",
+      "depends_on": [
+        "WP02",
+        "WP03",
+        "WP04",
+        "WP05",
+        "WP07"
+      ],
+      "evidence": "Zero native ERC, complete independent schematic review still open",
+      "next": "Close documented electrical and physical boundary dispositions and re-run ERC"
+    },
+    "WP09": {
+      "status": "BLOCKED",
+      "depends_on": [
+        "WP08"
+      ],
+      "evidence": "All 40 footprints resolve to numbered pads; physical land patterns, DRC, projects and placement unfinished",
+      "next": "Generate reviewed rules and prelayout with antenna zone, HV geometry and native DRC"
+    }
+  },
   "panel": {
     "generic_screens": 0,
     "channel_count": 3,
@@ -16,10 +94,19 @@
     "decimal_positions": 12,
     "mode_key_inputs": 9
   },
-  "pcb_electrical_candidate": {"PWR": 1, "CTRL": 1, "DRV": 3, "PANEL": 1},
+  "pcb_electrical_candidate": {
+    "PWR": 1,
+    "CTRL": 1,
+    "DRV": 3,
+    "PANEL": 1
+  },
   "preferred_power": "24 V LM51551 controlled boost",
-  "study_target_cny": [250, 300, 350],
-  "budget": "c2/evidence/RESEARCH_USAGE.json",
+  "study_target_cny": [
+    250,
+    300,
+    350
+  ],
+  "budget": "c3/evidence/DEEPSEEK_USAGE.json",
   "physical_operations": 0,
   "purchases": 0,
   "fabrication_orders": 0,
@@ -29,5 +116,18 @@
     "HV_POWER_ON": "HOLD",
     "PROCUREMENT": "HOLD",
     "MANUFACTURING": "HOLD"
+  },
+  "acceptance": {
+    "architecture": "C2_BASELINE_RETAINED_CONVERGENCE_OPEN",
+    "bom": "BASELINE_RECALCULATED",
+    "drv_single_side_smt": "PREFEASIBILITY_PHYSICAL_HOLD",
+    "simulation": "FAIL_OPEN",
+    "schematics": "NATIVE_ERC_PASS_SIGNOFF_OPEN",
+    "erc": "PASS",
+    "netlist": "PASS",
+    "footprints": "CONNECTED_PAD_NUMBER_PASS_LAND_REVIEW_OPEN",
+    "pcb_rules": "OPEN",
+    "prelayout": "OPEN",
+    "routing": "HOLD"
   }
 }

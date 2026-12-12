@@ -1,12 +1,18 @@
-# NXT-R10-C2 · CAMPAIGN-005 checkpoint
+# NXT-R10-C3 · CAMPAIGN-006
 
-接续 C1 6ba456d，采用所有者 ID-R10-001 的无屏设计，工程分支 xl/nxt-r10-centralized。完成 T01–T08 数字候选。 [工作包索引](README.md) · [状态](CAMPAIGN_STATE.json) · [所有者设计记录](https://github.com/langxie29-cpu/id/blob/dde80ad822b5cdc7ec6a46e2d90b0cffcf842d78/projects/nxt-nine-tube/R10-INDUSTRIAL-DESIGN-2026-12-08.md)
+C3 工程检查点从 C2 `aabdca7` 建立于 `xl/nxt-r10-c3`。同步核对 ID `9c0edd9` 内的 VA v0.4 双独立灯位和 Γ 角件要求。PANEL 原理图的 Γ 网络更名仍待实施。 [Campaign 状态及下一阶段任务图](CAMPAIGN_STATE.json) · [结构化决策](c3/orchestration/decisions.json)
 
-- 24 V Boost 使用 470 nF 软启动、33 kΩ + 47 nF 补偿，新增已建立母线的失压锁存。32 个模拟启动角点无 hiccup，典型 ngspice 满载阶跃最低 172.82 V。空载 DCM 角点最低相位裕度 52.6°。封装采用 MPSA42G 的成形套管候选，局部焊盘净距可复算。 [T01](c2/power/README.md)
-- PANEL 提供静态 72 灯位、九键及默认消隐。十二 LED 点位架构与氖灯对照电路同时有成本和仿真。Linux C++17 三通道显示及 5,994 个量程回归已运行。 [T02](c2/panel/T02.md) · [T03](c2/panel/T03.md) · [T04](c2/panel/T04.md) · [T05](c2/firmware/README.md)
-- 无整机外形冻结。完成低压两仓参数试片、国内管座寻源、装配工时与独立照明成本和历史资料索引。LED 与氖灯装机材料低端约 ¥406.89 和 ¥439.61，¥250/300/350 档均留有差额。 [T06](c2/optics/README.md) · [T07](c2/cost/README.md) · [T08](c2/history/README.md)
-- DeepSeek 调用一次，现有人民币余额满足 ¥0.10 预留，未充值。模型费用增量保守上界 ¥0.011852。供应及氖灯数据按一次来源重新核对。 [用量](c2/evidence/RESEARCH_USAGE.json) · [数字测试](c2/evidence/DIGITAL_TESTS.json)
+| 验收项 | 实际结果 |
+|---|---|
+| PWR | 更正 LM51551DSST 的 TI DSS0012B 2 × 3 mm 封装并重导原生网表和 BOM。47 Ω 启动前短路在 520 ms 内无独立切断，末端 22.187 V。按 250 ms 判据为 FAIL。 |
+| 四板原理图 | KiCad 9.0.2 原生 ERC 全部零违规。网表与源及 90 路物理映射一致，面板 72 灯位和 9 个模式输入。C++ 主机 5,994 个量程输入通过。原厂脚位、失供时序及整机签审仍开放。 |
+| 仿真 | 既有 ngspice Boost 与泄放复测保留。新 Buck 网表存在重复器件，PANEL 最大负载候选有未定义参数，两者均未完成仿真。 |
+| DRV 制造 | 继续用 C2 的成形 MPSA42G 数字基线。MJD340-13 DPAK 单面 SMT 保留候选，待查集电极裸露短脚、散热片、B/E 净距和装配工艺。三板基线共 288 个顶面有编号锡膏器件和 825 个有编号锡膏焊盘。 |
+| 成本 | 以同一 C2 价格基准复算，已拥有九支管的核心材料低值 ¥406.885，较 ¥350 高 ¥56.885。晶体管与套管即使按零成本计仍为 ¥375.385。替换合格后可少 90 次成形、套管及插装各一轮，少 270 个 THT 焊点。当前已实现节省 ¥0，贴装与供应报价待证。 |
+| 封装与布线 | 40 种封装已由 KiCad 加载并核对全部已连引脚的焊盘编号。封装尺寸复核、规则、预布局、DRC 和机械边界未完成，正式 PCB 布线 HOLD。 |
 
-保留目标端 GPIO、网络和实际数据源集成，设备实测、实物绝缘、最终 PCB 板框、装配和供应报价资格仍开放。 [验证缺口](VALIDATION.md)
+[短路波形及测量](c3/power/evidence/) · [失败的仿真候选](c3/sim/candidates/) · [网表和主机回归](c3/evidence/HOST_AND_NATIVE_NETLIST.json) · [封装编号审计](c3/evidence/FOOTPRINT_PIN_AUDIT.json) · [单面 SMT 比较](c3/driver/RESEARCH_CHECKPOINT.md) · [成本账](COST_LEDGER.csv)
+
+复用 XL-001 SQLite、bwrap、systemd 与 tmux，通过现有 DeepSeek 账户运行原生 API 工具调用。六个 Worker 首轮因只读挂载配置失败。修复后 Shell、Git、SQLite、KiCad 及 ngspice 冒烟检查通过。35 次继承请求额度已用完，模型调用暂停。按峰值费率估算本轮 ¥0.512。后续需要所有者批准新的有限请求额度才可恢复模型工作。 [任务定义](c3/orchestration/tasks.json) · [工具复核](c3/evidence/TOOL_PREFLIGHT.json) · [用量及执行证据](c3/evidence/DEEPSEEK_USAGE.json)
 
 **FAB — HOLD · EVT — HOLD · HV_POWER_ON — HOLD · PROCUREMENT — HOLD · MANUFACTURING — HOLD**

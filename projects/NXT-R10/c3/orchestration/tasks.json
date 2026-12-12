@@ -1,0 +1,38 @@
+{
+  "POWER": {
+    "turns": 3,
+    "owns": ["c3/power/"],
+    "task": "Reproduce and extend startup-short failure, eFuse coordination, branch propagation, no-HV->HV fault responses and bounded independent timeout candidate. Keep existing power architecture and report blocks. Write runnable c3/power/verify_faults.py and compact measured evidence. Current C2 switching model Case('pre_short', fault='short_47r', fault_at=0, seconds=.52) returns (values, rows). Independent trip is absent. Physical SOA, fuse, thermal, creepage remain HOLD. Preserve evidence. Do not modify shared schematic generator.",
+    "verify": "test -s c3/power/verify_faults.py && python3 c3/power/verify_faults.py"
+  },
+  "DRIVER": {
+    "turns": 3,
+    "owns": ["c3/driver/"],
+    "task": "Use shell and source tools to turn existing smt_candidate.py and confirmed research into real per-board 30/90 SMT screening and measured results. Verify sources and model pin-map. Retain C2 formed MPSA42G authoritative, evaluate exact MJD340-13 TO252 and single-face hybrid. Any clearance or exposed lead constraint unresolved is HOLD. Compare DPAK land geometry and tolerance, registered placement and costs (compare as a sensitivity), document exact reasons. Adopt sound seed files, make script runnable, write JSON. No board/editor authority.",
+    "verify": "test -s c3/driver/smt_candidate.py && python3 c3/driver/smt_candidate.py"
+  },
+  "DFMA": {
+    "turns": 3,
+    "owns": ["c3/cost/", "c3/knowledge/"],
+    "task": "Repair first draft installed cost script or replace bounded code. Compare historical C2, C3 self-build, DRV machine all SMD (Q SMT sensitivity), DRV low-risk hybrid with formed Q manual. Use real C2 cost ledger, native PCB BOM and local footprint library. Capture source availability and ambiguous tariffs with web tool, avoid quoting unverified prices. Complete cost_compare.py plus ledger, notes and transplant knowledge draft. No purchases or orders. Include 250/300/350 deltas, physical, mechanical, excess cash and labor separations.",
+    "verify": "test -s c3/cost/cost_compare.py && python3 c3/cost/cost_compare.py"
+  },
+  "EDA": {
+    "turns": 4,
+    "owns": ["tools/design.py", "tools/generate.py", "REQUIREMENTS.md", "INTERFACES.md", "PWR/", "CTRL/", "DRV/", "PANEL/", "PCB_BOM.csv", "c3/eda/", "evidence/"],
+    "task": "Implement approved C3 ECO with actual edits: R10-C3 schematic revision, keep .kicad_pro intact, name TRIANGLE -> STATUS_GAMMA at slot 71, requirement/links VA v0.4 and owner ID as in decisions. Preserve LM51551 approved correction. Run generate.py and check_eda.py KiCad native for all boards. Repair existing drafts layout/rules for actual XML nets and pads, implement staged prelayout and native DRC if enough turns. Library already available at /footprints and actual pcbnew API. Scope c3/eda/prelayout.py; prelayout should retain accurate board refs and nets, no routes, conservative rules, provisional bounds and antenna. No unverified schematic pin changes. Do not use failed draft ECO directly, it has wrong context. Unvalidated geometry report explicit. Standard footprint pin numbers and source bundle via /sources. Keep artifacts and test immediately within first tool turn.",
+    "verify": "python3 tools/generate.py && python3 tools/check_eda.py && grep -q STATUS_GAMMA evidence/PANEL_LED_MAP.csv && test -s PWR/NXT-PWR.kicad_pcb && test -s CTRL/NXT-CTRL.kicad_pcb && test -s DRV/NXT-DRV.kicad_pcb && test -s PANEL/NXT-PANEL.kicad_pcb"
+  },
+  "SIM": {
+    "turns": 3,
+    "owns": ["c3/sim/"],
+    "task": "Take existing ngspice panel_max.cir and buck_c3.cir candidate decks, execute, read measurements, debug, iterate, put reproducible decks and original text logs with compact machine verdicts in c3/sim. Preserve PWR and panel topology; show behavioral scope. Include actual 72 channels at 2.65mA max; model true global PWM blanking and component/source uncertainty. 5V load step response and fault reserve. Add verify.py with real thresholds and required measured output.",
+    "verify": "test -s c3/sim/verify.py && python3 c3/sim/verify.py"
+  },
+  "VERIFY": {
+    "turns": 3,
+    "owns": ["c3/verification/"],
+    "task": "Independent audit actual four-board C2 netlist and C3-approved deltas using manufacturer source pages in /sources, native design and data. Your seeds have known false pin claims: reject contradictions, verify AP7361C-33E tab/net, TPS3828 WDI behavior with empty shunt, MR, GPIO straps, TLC59283, TI supervisor VDBZ variant. Extend deterministic native/firmware regression workable on current C2 nets and switchable C3; test pin-to-pad and BOM round-trip, actual 90 and panel mapping, backfeed/blanking assumptions. Write c3/verification/verify_interfaces.py and findings. Do not modify authoritative boards. Document anything blocked. Run checks now.",
+    "verify": "test -s c3/verification/verify_interfaces.py && python3 c3/verification/verify_interfaces.py"
+  }
+}

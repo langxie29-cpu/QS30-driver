@@ -1,0 +1,30 @@
+[
+  {
+    "id": "C3-D01",
+    "task": "ALL",
+    "status": "DECIDED",
+    "evidence": "C2 aabdca7; id main 9c0edd9efec2dfdaa6dfcd9dfbd0816c9f174c8a, R10 industrial design sections 7–8",
+    "decision": "Retain nine QS30-1, LM51551 centralized 24 V boost, single ESP32-S3, three identical 30-channel DRVs, and LV PANEL. Status corner Γ replaces historical TRIANGLE at slot 71. Physical status semantics and mechanics remain open. V/A are independent approved VA v0.4. Preserve five physical HOLDs."
+  },
+  {
+    "id": "C3-D02",
+    "task": "EDA",
+    "status": "DECIDED",
+    "evidence": "TI LM51551 datasheet Rev E DSS0012B pages 45–46",
+    "decision": "Use TI_DSS0012B with 2 x 3 mm body for LM51551DSST; preserve its pin numbering. Existing authoritatively 3 x 3 mm pattern erroneous. No change to PCB fabrication or routing release."
+  },
+  {
+    "id": "C3-D03",
+    "task": "POWER",
+    "status": "DECIDED",
+    "evidence": "Cycle-resolved C2 47 Ω direct-bus t=0 fault, cutoff absent through 520 ms; 24 V passive path after switch inhibit",
+    "decision": "Classify existing startup-short independent cutoff FAIL. Evaluate a bounded independent startup deadline controlling eFuse/latch within existing boost architecture. Do not promote a behavioral deadline to physical qualification. Formal routing remains gated until a real schematic corrective design is reviewed and the remaining board constraints are satisfied."
+  },
+  {
+    "id": "C3-D04",
+    "task": "DRIVER",
+    "status": "DECIDED",
+    "evidence": "C1 SOT-23 1.11 mm, C2 MPSA42G local formed 2.16 mm with margin, SOT-223 center collector risk",
+    "decision": "Retain C2 formed MPSA42G as authoritative DRV circuit under physical HOLD. MJD340-13 and partial one-face SMT are evaluation paths. Never qualify assembly or insulation from package outline or copper-only screens."
+  }
+]

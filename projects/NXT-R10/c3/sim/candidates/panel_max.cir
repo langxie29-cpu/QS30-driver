@@ -1,0 +1,33 @@
+* PANEL max-load, ngspice 44 behavioral; IREF=20k (43.8*1.208/20k=2.646mA/ch)
+.param VUV=4.75 VOV=5 VREF=1.208 ICH=2.646m NCH=72 RROW=0.5
+.tran 200n 150u
+VIN vin 0 PULSE(0 {VOV} 5u 2u 2u 300u 400u)  ; TPS22918 ramp model (staged)
+VS sink_on 0 PWL(0 0 10u 0 11u 3.3 150u 3.3)
+VL light 0 3.3
+Bgate gate 0 V = (v(sink_on)>1.2 && v(light)>1.2) ? 3.3 : 0
+Rpd gate 0 47k
+Cct ct 0 1n
+Bctdrv ct 0 I = 1u*(v(gate)>1.5)        ; CT charge model only
+* backfeed boundary: reverse diode + 0.1uA leakage into unpowered source
+Dbf vin led5v DBF
+.model DBF D(Ron=0.5 Vfwd=0.2)           ; symbolic clamp, not datasheet
+Ileak 0 vin 100n
+Cl5 led5v 0 10u
+Cl5b led5v 0 22u IC=0
+Bled led5v 0 I = Bmin(t)                    ; load step 63->72 channels
+Iload led5v 0 PWL(0 0 20u 0 20.1u {NCH*ICH*0.30} 60u {NCH*ICH*0.30} 60.1u {NCH*ICH} 150u {NCH*ICH})
+Rrow led5v ledd {RROW*NCH}                 ; row/harness bound
+Rsense ledd 0 1                         ; sensing only
+; BLANK via 10k pull-up, Q_NPN model
+Rbp 3v3 blank 10k
+V3 3v3 0 3.3
+Qbl blank 0 0 QB                       ; collector open in model
+.model QB NPN(Is=1e-14 Bf=100)
+* logical independent gates: FRESH-AND via NMOS model
+Bfresh fresh 0 V = (v(sink_on)>1.2 && v(light)>1.2) ? 1.0 : 0
+Cbl blank 0 10n
+.meas tran VOUT_MIN MIN v(led5v) FROM=20u TO=60u
+.meas tran VOUT_MAX MAX v(led5v)
+.meas tran INRUSH_PEAK MAX i(VIN) FROM=5u TO=25u
+.meas tran ILOAD_MAX MAX i(Iload) FROM=70u TO=150u
+.meas tran CH_CURRENT FIND i(Iload)/NCH AT=100u

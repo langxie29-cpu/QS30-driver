@@ -1,0 +1,7 @@
+{
+  "status": "EXIT",
+  "exit": 0,
+  "seconds": 2.791,
+  "stdout": "{\n  \"kicad\": {\n    \"PWR\": {\n      \"components\": 129,\n      \"pin_connections\": 360,\n      \"erc\": {}\n    },\n    \"CTRL\": {\n      \"components\": 52,\n      \"pin_connections\": 189,\n      \"erc\": {}\n    },\n    \"DRV\": {\n      \"components\": 131,\n      \"pin_connections\": 416,\n      \"erc\": {}\n    },\n    \"PANEL\": {\n      \"components\": 153,\n      \"pin_connections\": 500,\n      \"erc\": {}\n    }\n  },\n  \"interface_pin_comparison\": \"PASS\",\n  \"candidate_board_types\": 4,\n  \"candidate_installed_boards\": 6,\n  \"panel_outputs\": 72,\n  \"mode_inputs\": 9,\n  \"installed_static_cathodes\": 90,\n  \"shift_registers\": 12,\n  \"digit_patterns_per_board\": 1331,\n  \"boolean_state_cases\": 1024,\n  \"scope\": \"native net topology and abstract digital state; no PCB routing or physical claims\"\n}\nmkdir -p \"/tmp/nxt-c3-build\"\ng++ -O2 -Wall -Wextra -Wconversion -Werror -pedantic -std=c++17 host.cpp display.cpp -o \"/tmp/nxt-c3-build/nxt-host\"\ng++ -O2 -Wall -Wextra -Wconversion -Werror -pedantic -std=c++17 test.cpp display.cpp -o \"/tmp/nxt-c3-build/nxt-test\"\n/tmp/nxt-c3-build/nxt-test\n5994 auto-range inputs passed\nnumeric / channel validity / wire mapping / keys / blanking passed\n",
+  "stderr": ""
+}
