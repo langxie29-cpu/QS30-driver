@@ -1,0 +1,77 @@
+{
+  "endpoint": "https://open.bigmodel.cn/api/anthropic/v1/messages",
+  "pricing": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+  "budget_cny": "1",
+  "reserved_cny": "0.406324",
+  "estimated_usage_cny": "0.0061300",
+  "sandbox_evidence_exit": 0,
+  "models": {
+    "glm-5.3-flash": {
+      "status": "PASS",
+      "native_tool_round_trip": true,
+      "structured_result": {
+        "verdict": "FAIL",
+        "window_ms": 520,
+        "physical": "HOLD"
+      }
+    },
+    "glm-5.4": {
+      "status": "PASS",
+      "native_tool_round_trip": true,
+      "structured_result": {
+        "verdict": "FAIL",
+        "window_ms": 520,
+        "physical": "HOLD"
+      }
+    }
+  },
+  "requests": [
+    {
+      "model": "glm-5.3-flash",
+      "http": 200,
+      "response_model": "glm-5.3-flash",
+      "usage": {
+        "input_tokens": 202,
+        "output_tokens": 44,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "model": "glm-5.3-flash",
+      "http": 200,
+      "response_model": "glm-5.3-flash",
+      "usage": {
+        "input_tokens": 276,
+        "output_tokens": 23,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "model": "glm-5.4",
+      "http": 400,
+      "response_model": null,
+      "usage": null
+    },
+    {
+      "model": "glm-5.4",
+      "http": 200,
+      "response_model": "glm-5.4",
+      "usage": {
+        "input_tokens": 202,
+        "output_tokens": 44,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "model": "glm-5.4",
+      "http": 200,
+      "response_model": "glm-5.4",
+      "usage": {
+        "input_tokens": 276,
+        "output_tokens": 18,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ],
+  "scope": "Interface verification using existing C3 evidence. No paid engineering run."
+}

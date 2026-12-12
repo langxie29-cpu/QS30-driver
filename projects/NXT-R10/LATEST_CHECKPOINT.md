@@ -13,6 +13,8 @@ C3 工程检查点从 C2 `aabdca7` 建立于 `xl/nxt-r10-c3`。同步核对 ID `
 
 [短路波形及测量](c3/power/evidence/) · [失败的仿真候选](c3/sim/candidates/) · [网表和主机回归](c3/evidence/HOST_AND_NATIVE_NETLIST.json) · [封装编号审计](c3/evidence/FOOTPRINT_PIN_AUDIT.json) · [单面 SMT 比较](c3/driver/RESEARCH_CHECKPOINT.md) · [成本账](COST_LEDGER.csv)
 
-复用 XL-001 SQLite、bwrap、systemd 与 tmux，通过现有 DeepSeek 账户运行原生 API 工具调用。六个 Worker 首轮因只读挂载配置失败。修复后 Shell、Git、SQLite、KiCad 及 ngspice 冒烟检查通过。35 次继承请求额度已用完，模型调用暂停。按峰值费率估算本轮 ¥0.512。后续需要所有者批准新的有限请求额度才可恢复模型工作。 [任务定义](c3/orchestration/tasks.json) · [工具复核](c3/evidence/TOOL_PREFLIGHT.json) · [用量及执行证据](c3/evidence/DEEPSEEK_USAGE.json)
+复用 XL-001 SQLite、bwrap、systemd 与 tmux，通过现有 DeepSeek 账户运行原生 API 工具调用。六个 Worker 首轮因只读挂载配置失败。修复后 Shell、Git、SQLite、KiCad 及 ngspice 冒烟检查通过。35 次继承请求额度已用完，模型调用暂停。按峰值费率估算本轮 ¥0.512。DeepSeek 请求配额维持关闭。 [任务定义](c3/orchestration/tasks.json) · [工具复核](c3/evidence/TOOL_PREFLIGHT.json) · [用量及执行证据](c3/evidence/DEEPSEEK_USAGE.json)
+
+GLM-5.3-Flash 与 GLM-5.4 已通过复用 Messages 接口的原生工具往返和结构化回执测试。GLM-5.4 首次关闭思考被接口拒绝，保留默认思考后通过。共 5 次请求，按返回用量估算 ¥0.00613，累计保守预留 ¥0.406324。WP03 的启动前短路证据已逐字节复现，正式 GLM 研发等待预算授权。 [接口测试](c3/evidence/GLM_SMOKE.json)
 
 **FAB — HOLD · EVT — HOLD · HV_POWER_ON — HOLD · PROCUREMENT — HOLD · MANUFACTURING — HOLD**

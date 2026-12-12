@@ -5,7 +5,7 @@
   "base": "aabdca7e6e39036c62648f9234c6b82baf2837d6",
   "owner_id_revision": "9c0edd9efec2dfdaa6dfcd9dfbd0816c9f174c8a",
   "checkpoint": "commit containing this state",
-  "state": "PARTIAL_CHECKPOINT_DEEPSEEK_REQUEST_BUDGET_EXHAUSTED",
+  "state": "PARTIAL_CHECKPOINT_AWAITING_RESEARCH_BUDGET_AUTHORIZATION",
   "work_packages": {
     "WP01": {
       "status": "PASS",
@@ -129,5 +129,17 @@
     "pcb_rules": "OPEN",
     "prelayout": "OPEN",
     "routing": "HOLD"
+  },
+  "glm_interface": {
+    "status": "PASS",
+    "models": [
+      "glm-5.3-flash",
+      "glm-5.4"
+    ],
+    "scope": "Native tools and structured reply; closed initial interface test only.",
+    "initial_budget_cny": "1",
+    "paid_engineering": "AWAITING_AUTHORIZATION",
+    "report": "c3/evidence/GLM_SMOKE.json",
+    "next_work_package": "WP03"
   }
 }

@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import sqlite3
+import stat
 import subprocess
 import sys
 from urllib.parse import urlencode, urlparse
@@ -28,6 +29,9 @@ STATE = XL / "artifacts/orchestration/CAMPAIGN-006"
 FOOTPRINTS = Path(os.environ.get("C3_KICAD_FOOTPRINTS", STATE / "kicad/usr/share/kicad/footprints"))
 BASE = "aabdca7e6e39036c62648f9234c6b82baf2837d6"
 MODEL = "deepseek-flash"
+GLM_MODELS = {"glm-5.3-flash": (800_000, 2_800_000), "glm-5.4": (8_000_000, 28_000_000)}
+GLM_HOST = "open.bigmodel.cn"
+GLM_PATH = "/api/anthropic/v1/messages"
 USAGE_CEILING = 35
 OUTPUT_LIMIT = 5800
 TOOL_TEXT_MAX = 11500
@@ -102,6 +106,32 @@ TOOLS = [
      "input_schema":{"type":"object","properties":{"query":{"type":"string"},"url":{"type":"string"},"page":{"type":"integer"}}}},
 ]
 
+def request_messages(host, path, key, raw):
+    with closing(http.client.HTTPSConnection(host, timeout=120)) as conn:
+        conn.request("POST", path, body=raw, headers={
+            "Content-Type":"application/json","Accept":"application/json",
+            "x-api-key":key,"anthropic-version":"2023-06-01"})
+        response = conn.getresponse()
+        payload = response.read(1048577)
+    if len(payload) > 1048576 or key.encode() in payload:
+        raise ValueError("Provider response exceeds limits or contains a credential")
+    try:
+        return response.status, json.loads(payload)
+    except ValueError:
+        return response.status, {}
+
+def glm_credential():
+    path = Path.home() / ".config/xl/glm.key"
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise ValueError("GLM credential must be an owner-only regular file")
+        raw = stream.read(513).strip()
+    if not re.fullmatch(rb"[a-zA-Z0-9._-]{16,512}", raw):
+        raise ValueError("Invalid GLM credential format")
+    return raw.decode("ascii")
+
 def provider(job, key, messages, out):
     system = (
         "You are the DeepSeek engineering executor of a real NXT-R10 project. Use native tools NOW; "
@@ -123,13 +153,7 @@ def provider(job, key, messages, out):
     answer = {}
     path = out / f"request-{ticket}.json"
     try:
-        with closing(http.client.HTTPSConnection("api.deepseek.com", timeout=120)) as conn:
-            conn.request("POST", "/anthropic/v1/messages", body=raw, headers={
-                "Content-Type":"application/json","Accept":"application/json",
-                "x-api-key":key,"anthropic-version":"2023-06-01"})
-            response = conn.getresponse()
-            status = response.status
-            answer = json.loads(response.read(1048576))
+        status, answer = request_messages("api.deepseek.com", "/anthropic/v1/messages", key, raw)
         atomic_json(path, answer)
         if status != 200 or not isinstance(answer.get("content"),list):
             raise ValueError(f"DeepSeek HTTP {status}: {answer.get('error',{}).get('type','response')}")
@@ -278,7 +302,9 @@ def worker(job, spec, key):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers",type=int,choices=range(1,7),default=6)
-    parser.add_argument("--preflight",action="store_true",help="Verify shell, Git, SQLite, and EDA tools without billing")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preflight",action="store_true",help="Verify shell, Git, SQLite, and EDA tools without billing")
+    mode.add_argument("--glm-smoke",action="store_true",help="Use the separate, bounded GLM interface-test allowance")
     args=parser.parse_args()
     tasks=load(STATE/"tasks.json")
     init(tasks)
@@ -286,6 +312,9 @@ def main():
     from fcntl import flock, LOCK_EX, LOCK_NB
     with daemon.open("a") as lock:
         flock(lock,LOCK_EX|LOCK_NB)
+        if args.glm_smoke:
+            from glm_smoke import smoke_test
+            return smoke_test()
         _, root = checkout("POWER", tasks["POWER"])
         smoke = shell(root, {"command": "set -e; test -r tools/design.py; git rev-parse --is-inside-work-tree; sqlite3 :memory: 'select 1'; python3 --version; ngspice --version; kicad-cli version; test -r /sources/TPS2660.pdf; test -d /footprints", "timeout":25})
         atomic_json(STATE/"preflight.json",smoke)
@@ -321,4 +350,4 @@ def main():
                     states=dict(con.execute("SELECT id,state FROM campaign006_tasks"))
 
 if __name__=="__main__":
-    main()
+    raise SystemExit(main())
