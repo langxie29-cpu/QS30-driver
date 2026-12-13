@@ -21,8 +21,8 @@ class Inputs:
     drv_paid: int = 5
     pwr_moq: int = 2
     bare_board_moq: int = 5
-    cathode_mpn: str = "MMBTA42 (provisional)"
-    cathode_footprint: str = "Package_TO_SOT_SMD:SOT-23"
+    cathode_mpn: str = "Jingdao MMBTA42 (conditional)"
+    cathode_footprint: str = "Issue7:Jingdao_MMBTA42_nominal"
     cathode_low: D = D("0.18")
     cathode_high: D = D("0.90")
     cathode_pack: int = 10
@@ -197,6 +197,13 @@ def calculate(inputs=Inputs()):
     system={r["ref"]:r for r in read("SYSTEM_BOM.csv")}
     with (OUT/"footprint_lands.json").open() as src:
         lands=json.load(src)["land_patterns"]
+    if inputs.cathode_footprint==Inputs.cathode_footprint:
+        with (OUT/"drv_smt_issue7.json").open() as src:
+            provisional=json.load(src)["candidate"]
+        if provisional["footprint"]!=inputs.cathode_footprint or provisional["back_paste_pads"]!=0:
+            raise ValueError("The conditional DRV assembly evidence changed")
+        lands[inputs.cathode_footprint]={"pads":[{"number":str(i+1),"front_paste":True,"back_paste":False}
+                                              for i in range(provisional["numbered_front_paste_pads"])]}
     retained=candidate_bom(replace(inputs,pwr_bom=None))
     candidates=candidate_bom(inputs) if inputs.pwr_bom is not None else retained
     drv=top_smt(retained,lands,"DRV")
@@ -212,6 +219,8 @@ def calculate(inputs=Inputs()):
                 "installed_high_removed":ACTIVE_TUBES*D(basis["socket"]["high_cny"]),
                 "explanation":"Socket rows excluded from new board-part packs; one separate socket lot replaces them."},
             "pwr_max_smt_status":"parameterized provisional scenario; retained BOM unless explicit override supplied",
+            "drv_candidate":{"mpn":inputs.cathode_mpn,"footprint":inputs.cathode_footprint,
+                             "price_band_unquoted_cny":[inputs.cathode_low,inputs.cathode_high]},
             "targets":{"project_first_cash":1000,"installed_core_with_shell":350},
             "scenarios":scenarios}
 

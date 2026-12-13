@@ -1,0 +1,24 @@
+{
+  "engineering_state": "OPEN",
+  "release": "HOLD",
+  "bounded_trial": "Early cold-start window, 1.4 ms; exact retained source device model and local compatible options",
+  "model_sha256": "337d5c5f5f35468678e31a4d2fe6749e01ad71b1c47bafe42b66e9b489a2fa11",
+  "exit_code": 0,
+  "measurements": {
+    "early_out": 1.114966,
+    "early_ss": 0.2756715
+  },
+  "full_cold_start_reference": {
+    "minimum_v": 4.194472,
+    "maximum_v": 5.136125,
+    "final_v": 4.984747,
+    "duration_seconds": 423.665,
+    "minimum_screen_v": 4.75,
+    "log": "vendor-buck/c4-exact-cold.log"
+  },
+  "remaining": "Solve early-load droop and qualify switching across startup, load, fault and stability. Averaged-model evidence remains separately scoped.",
+  "command": "timeout 55s ngspice --define=ngbehavior=psa -b early.cir",
+  "raw_log_sha256": "fc5e9f01f1bc020aef91fb8c7f7ab2e7256162a3f22b682a6ad842ebf1f84f03",
+  "published_log_sha256": "eeec77e515e5f483fc2054520534d991f73da6e4f72cb802471bb2d954a99a42",
+  "transcript_normalization": "Split ngspice progress carriage returns into lines and trimmed whitespace; raw retained in the Issue #7 runtime evidence."
+}

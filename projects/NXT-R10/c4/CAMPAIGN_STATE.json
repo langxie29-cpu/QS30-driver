@@ -7,8 +7,9 @@
   "work_packages": {
     "WP02_DRV": {
       "status": "HOLD",
-      "evidence": "96 top SMT placements, 275 numbered paste pads per identical DRV. Diodes MJD340 exposed center lead screen is below 2.00 mm.",
-      "remaining": "Qualify formed MPSA42G and assembly leakage/spacing, or qualify a different single-face SMT device."
+      "evidence": "Conditional Jingdao MMBTA42 candidate: 30 top-side cathode devices per DRV. ERC 0 and 402 mapped connected pins preserved after B/E renumbering.",
+      "remaining": "Qualify exposed terminals, PCB/system insulation, operating margins and supplier process/quote. No formal routing.",
+      "artifact": "evidence/drv_smt_issue7.json"
     },
     "WP03_STARTUP_SHORT": {
       "status": "CANDIDATE_DIGITAL_PASS",
@@ -27,12 +28,13 @@
     },
     "WP06_COST": {
       "status": "TARGET_MISSED",
-      "evidence": "Same-scope nine-digit low estimate CNY 423.2623 against 406.885 baseline. Public tariffs and benchmarked procurement only.",
-      "remaining": "Order quantity quotes, confirmed area, panelization and component qualification."
+      "evidence": "Recalculated first buy for 3 active/5 paid DRV and one active PWR. Low installed core 391.4623 CNY, low outsourced-PWR cash 887.8646 CNY with tentative MOQ two.",
+      "remaining": "Confirm paid MOQ, final area, price/rates and professional inspection. Proposed targets are planning values.",
+      "artifact": "evidence/evt_cost_issue7.json"
     },
     "WP07_DIGITAL_REGRESSION": {
       "status": "BUCK_SWITCHING_QUALIFICATION_OPEN",
-      "evidence": "Four-board KiCad and inherited C2 regression passed, original failing Buck retained, tightened C4 Buck averaged model 59 corners 4.757747 to 5.211880 V.",
+      "evidence": "Four-board KiCad and inherited C2 regression passed, original failing Buck retained, tightened C4 Buck averaged model 59 corners 4.757747 to 5.211880 V. Exact vendor cold run is too low at the early load window (4.194472 V minimum); bounded unaided early window completed. Switching qualification OPEN.",
       "remaining": "Switching COMP, load, startup, ripple, stability and current-limit review against final schematic."
     },
     "WP08_SCHEMATIC": {
@@ -42,8 +44,9 @@
     },
     "WP09_PCB": {
       "status": "HOLD",
-      "evidence": "42 footprints loaded, connected pad numbering and geometry inventoried. Reference geometry only.",
-      "remaining": "Owner mechanical envelope, approved isolation dimensions, board layouts, routing, final DRC and design-to-PCB netlist verification."
+      "evidence": "Four editable KiCad footprint staging boards with native net equivalence. No Edge.Cuts, tracks or routing qualification.",
+      "remaining": "Owner mechanical envelope, actual socket and isolation qualification, formal layout and routing sign-off.",
+      "artifact": "evidence/geometry_issue7.json"
     }
   },
   "checkpoints": {
@@ -57,5 +60,16 @@
     "HV_POWER_ON": "HOLD",
     "PROCUREMENT": "HOLD",
     "MANUFACTURING": "HOLD"
+  },
+  "owner_confirmed_first_build": {
+    "input_vdc": 24,
+    "controller": "one ESP32-S3",
+    "panel": "screenless",
+    "active_tubes": 9,
+    "active_drv_boards": 3,
+    "paid_identical_drv_boards": 5,
+    "spare_drv_boards": 2,
+    "socket_harness_conductors": 99,
+    "additional_interfaces": "two inactive provisions, electrical and physical qualifications pending"
   }
 }

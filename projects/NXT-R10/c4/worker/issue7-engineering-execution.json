@@ -1,0 +1,431 @@
+{
+  "buck_worker_outcome": "DeepSeek returned parser source with self-reported OPEN (untested). Distinct x.l local acceptance loaded exact source, passed actual cold-start and five negative cases, and produced verified code. Physical qualification OPEN.",
+  "charged_usage": {
+    "charged_microcny": 643102,
+    "completed_http_calls": 71
+  },
+  "codex_paid_cli_attempts_for_issue": 0,
+  "first_plan_sha256": "a928463ed65a863c1c6e557b5fbe7d18985d2da672794f149fe7337ccdc1a913",
+  "geometry_diagnostic": {
+    "NXT-C007-XFER-R-071f1fb698-pcb-prelayout": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "failure": {
+            "fingerprint": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-071f1fb698-pcb-prelayout.json']",
+            "model": "deepseek-flash",
+            "reason": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-071f1fb698-pcb-prelayout.json']"
+          },
+          "tools": [
+            {
+              "exit": 0,
+              "log": "a1-tool-0-0.json",
+              "sha256": "31e872e4504545c384ba128f86c223b6edddb0826a0890158cd7f996929e0379"
+            },
+            {
+              "exit": 128,
+              "log": "a1-tool-0-1.json",
+              "sha256": "bdba5eb3ed0d0044575980c6fa9c8825c1686e05f5cd1aee64e28ae8774b232b"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-1-0.json",
+              "sha256": "65507d6050bd051f5d600ce12ec79b27337977d412ce236ad0a05004acb3732f"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-1-1.json",
+              "sha256": "6250f11d60d9242e7fe62d509bfbc3b47f68c5b54c2cef9baf5e416ebc7a85a3"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-2-0.json",
+              "sha256": "dd001c1791d289dc63ac27a663499b958e165d02ee6a2183e33d949feaa14c2b"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-2-1.json",
+              "sha256": "0af612ec0cc2c988db3fb32c062955580fa44018f59d2b71980f1e68b5c82227"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-3-0.json",
+              "sha256": "3c5930955d67a87dbbe1a1f3bd93b537e93eda6003b7dd0b500d640514562f85"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-3-1.json",
+              "sha256": "2d27c8fb1b4149cb93797e792ecaa8d3b0dd65d93d7d7922299146cdf4f49537"
+            }
+          ],
+          "verifier_logs": []
+        },
+        {
+          "attempt": 2,
+          "failure": {
+            "fingerprint": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-071f1fb698-pcb-prelayout.json']",
+            "model": "glm-5.3-flash",
+            "reason": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-071f1fb698-pcb-prelayout.json']"
+          },
+          "tools": [
+            {
+              "exit": 0,
+              "log": "a2-tool-0-0.json",
+              "sha256": "f21f3a10cb14a3cc6582be57384782fc1c795b5513428632d781e1add9e654ac"
+            },
+            {
+              "exit": 0,
+              "log": "a2-tool-1-0.json",
+              "sha256": "2e87fecac8e196b510b13f323714d9560ce5e521dd1d8546ca44a80af29c952d"
+            },
+            {
+              "exit": 0,
+              "log": "a2-tool-2-0.json",
+              "sha256": "916b7545feaeedf4778b4cf488c1fecb5b3d6a8f6ebf93cf46e07df041f7542f"
+            },
+            {
+              "exit": 0,
+              "log": "a2-tool-2-1.json",
+              "sha256": "dc372feb14a85b381c30b42fc496b07a72105a8f02f7f6931517285592b98a1a"
+            }
+          ],
+          "verifier_logs": []
+        }
+      ],
+      "base": "8f3a68b0bf03e4b9567f55e7d81c7d12cc87d08a",
+      "required": [
+        "projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-071f1fb698-pcb-prelayout.json"
+      ],
+      "results": [
+        {
+          "name": "auto-lands.json",
+          "sha256": "bb59de067d4f40020bfe9a0c5cddd586bd2ee4d6a1de2a1065ebde9a819f189a"
+        }
+      ],
+      "sandbox_cwd": "/work",
+      "state": "HOLD",
+      "verify": "set -eu\npython3 projects/NXT-R10/c4/eda/check_footprints.py /usr/share/kicad/footprints /results/auto-lands.json\ncmp /results/auto-lands.json projects/NXT-R10/c4/evidence/footprint_lands.json\npython3 /policy/receipt.py projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-071f1fb698-pcb-prelayout.json geometry projects/NXT-R10/c4/evidence/footprint_lands.json PASS OPEN FAIL HOLD"
+    },
+    "NXT-C007-XFER-R-gh-2-geometry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "failure": {
+            "fingerprint": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-gh-2-geometry.json']",
+            "model": "deepseek-flash",
+            "reason": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-gh-2-geometry.json']"
+          },
+          "tools": [
+            {
+              "exit": 0,
+              "log": "a1-tool-0-1.json",
+              "sha256": "1628270f196c6916b4eb866483a4fd609ff4eb38ebd4428f9ed51626168f72ea"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-1-1.json",
+              "sha256": "79c4da41784764ab6190f9231f73b674430139d11c2163bfdd93e8680de540b5"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-2-0.json",
+              "sha256": "576ace39a3b0eb6715ddfec6553f1b72df6ed3cb99aaf46f18db6fd17b646838"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-3-0.json",
+              "sha256": "434e0439da3f807026bdc31bd7dce1162394c506d1e3db41ab666893d119e0eb"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-4-0.json",
+              "sha256": "f26f4e5235ac698588031d8dcc36de45aaf60d7ecf63c6fbb6f77654b27cd702"
+            }
+          ],
+          "verifier_logs": []
+        },
+        {
+          "attempt": 2,
+          "failure": {
+            "fingerprint": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-gh-2-geometry.json']",
+            "model": "glm-5.3-flash",
+            "reason": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-gh-2-geometry.json']"
+          },
+          "tools": [
+            {
+              "exit": 0,
+              "log": "a2-tool-0-1.json",
+              "sha256": "cb03d8934134d84713816536e4fb8f06ed886cf1015cfdffc6114ac8c55871bb"
+            },
+            {
+              "exit": 0,
+              "log": "a2-tool-2-1.json",
+              "sha256": "ddd94c4e4083b904a753052b74ef308dfbfbe239ab153b39acd0475788c08de9"
+            }
+          ],
+          "verifier_logs": []
+        }
+      ],
+      "base": "8f3a68b0bf03e4b9567f55e7d81c7d12cc87d08a",
+      "required": [
+        "projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-gh-2-geometry.json"
+      ],
+      "results": [
+        {
+          "name": "intake-lands.json",
+          "sha256": "bb59de067d4f40020bfe9a0c5cddd586bd2ee4d6a1de2a1065ebde9a819f189a"
+        }
+      ],
+      "sandbox_cwd": "/work",
+      "state": "HOLD",
+      "verify": "set -eu\npython3 projects/NXT-R10/c4/eda/check_footprints.py /usr/share/kicad/footprints /results/intake-lands.json\ncmp /results/intake-lands.json projects/NXT-R10/c4/evidence/footprint_lands.json\npython3 /policy/intake-receipt.py projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-gh-2-geometry.json projects/NXT-R10/c4/evidence/footprint_lands.json"
+    },
+    "NXT-C007-XFER-R-i1-pcb-geometry": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "failure": {
+            "fingerprint": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-i1-pcb-geometry.json']",
+            "model": "deepseek-flash",
+            "reason": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-i1-pcb-geometry.json']"
+          },
+          "tools": [
+            {
+              "exit": 0,
+              "log": "a1-tool-0-0.json",
+              "sha256": "aeb198dbc844c34b80d1cb9f416f9320289f66b45ac71b9ae699155b0ac22dc1"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-1-0.json",
+              "sha256": "8d5448af3c30fce1f32b935abb4d5a364cb888d82c451a41a32ad791ac56cb35"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-1-1.json",
+              "sha256": "56b7d3a6eef830f4ef2a647693419184fa1c51c975910ae536f5160cd7f57eb4"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-2-0.json",
+              "sha256": "caea858bf5d0c9faf88be0486c3500d3c590d410f9c7890e122e7c7eeaa9d53d"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-3-0.json",
+              "sha256": "650e56fe3e56b1c342c2e85945c40f94ff3df21666f9acafa882261f1f9eb648"
+            },
+            {
+              "exit": 0,
+              "log": "a1-tool-4-0.json",
+              "sha256": "e72cd29ebd3ab064e766e49573e84554cb2bdebecdbaeab973d5b9cdc4b64efb"
+            }
+          ],
+          "verifier_logs": []
+        },
+        {
+          "attempt": 2,
+          "failure": {
+            "fingerprint": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-i1-pcb-geometry.json']",
+            "model": "glm-5.3-flash",
+            "reason": "ValueError: Required changes missing: ['projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-i1-pcb-geometry.json']"
+          },
+          "tools": [
+            {
+              "exit": 0,
+              "log": "a2-tool-0-0.json",
+              "sha256": "636a54d886678e4f0fc551578fdcbade1c1cedc63b6650055baf56dd07062895"
+            },
+            {
+              "exit": 0,
+              "log": "a2-tool-1-1.json",
+              "sha256": "50e02bb6145b26871fd6ec486de8aeb1e961cf3324275d59358228e32b437afe"
+            },
+            {
+              "exit": 0,
+              "log": "a2-tool-2-0.json",
+              "sha256": "248c03e6d4337ddc6d58bb3dcdeaf65cefb98e3e660846432bf6749031a30e07"
+            },
+            {
+              "exit": 0,
+              "log": "a2-tool-2-1.json",
+              "sha256": "85fa8db60fc38b8f2e23f4da8890fd2e61688c9926cd0ff4a7116f70d2c2fcbb"
+            },
+            {
+              "exit": 0,
+              "log": "a2-tool-3-0.json",
+              "sha256": "b58c91b1157b9217692335dec977cd415de7fda44bae1a9e3df2141c5be09455"
+            },
+            {
+              "exit": 0,
+              "log": "a2-tool-3-1.json",
+              "sha256": "51b2c59740a1b90549b734f1b6ffd2288b1e7ddd5f86e211d56499c6251cf8ab"
+            }
+          ],
+          "verifier_logs": []
+        }
+      ],
+      "base": "8f3a68b0bf03e4b9567f55e7d81c7d12cc87d08a",
+      "required": [
+        "projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-i1-pcb-geometry.json"
+      ],
+      "results": [
+        {
+          "name": "i1-footprint-lands.json",
+          "sha256": "bb59de067d4f40020bfe9a0c5cddd586bd2ee4d6a1de2a1065ebde9a819f189a"
+        }
+      ],
+      "sandbox_cwd": "/work",
+      "state": "HOLD",
+      "verify": "set -eu\npython3 projects/NXT-R10/c4/eda/check_footprints.py /usr/share/kicad/footprints /results/i1-footprint-lands.json\ncmp /results/i1-footprint-lands.json projects/NXT-R10/c4/evidence/footprint_lands.json\npython3 /policy/issue-receipt.py projects/NXT-R10/c4/worker/auto/nxt-c007-xfer-r-i1-pcb-geometry.json result projects/NXT-R10/c4/evidence/footprint_lands.json"
+    }
+  },
+  "implementation_commits": {
+    "cost": "5da8d41d003d4418889c77f804850cbae0e44ea2",
+    "geometry_pwr_drv": "39cecb83a62d53818f308e39296c6a4ddf0c8252",
+    "plan": "5f33fce4b022557f8029b6ecd12867833d0f782b"
+  },
+  "initial_worker_outcome": "DeepSeek initial attempts and one corrected implementation-first dispatch exhausted without required file writes. Codex escalated deterministic cost, PWR, geometry and DRV work in the candidate branch. Original worker outcomes retained.",
+  "issue": 7,
+  "release": "HOLD",
+  "rollout": "systemd intake now journals snapshots, invokes existing Codex quota-gated CLI with schema, validates plan coverage and dispatches real DeepSeek tasks. Issue 7 used authenticated interactive Codex, then real DeepSeek/model and deterministic x.l jobs. Full unattended upstream Codex call waits for existing rolling quota.",
+  "source_snapshot_sha256": "a37090d570585a26209537a9975ad1fb67c639e9cda9a6d53ed6123aca569f89",
+  "worker_history": [
+    {
+      "attempt": 2,
+      "calls": [
+        {
+          "cost_microcny": 136766,
+          "model": "deepseek-flash",
+          "requests": 18
+        }
+      ],
+      "checkpoint": null,
+      "id": "NXT-C007-XFER-R-GH7-COST",
+      "model": "deepseek-flash",
+      "next": "Dispatch routes exhausted or workspace unavailable: ValueError: Required changes missing: ['projects/NXT-R10/c4/cost/compare_evt_issue7.py', 'projects/NXT-R10/c4/cost/test_compare_evt_issue7.py', 'projects/NXT-R10/c4/evidence/evt_cost_issue7.csv', 'projects/NXT-R10/c4/evidence/evt_cost_issue7.json']",
+      "state": "HOLD",
+      "validator_exits": []
+    },
+    {
+      "attempt": 2,
+      "calls": [
+        {
+          "cost_microcny": 164606,
+          "model": "deepseek-flash",
+          "requests": 17
+        }
+      ],
+      "checkpoint": null,
+      "id": "NXT-C007-XFER-R-GH7-PWR",
+      "model": "deepseek-flash",
+      "next": "Dispatch routes exhausted or workspace unavailable: Task budget cannot cover request bound (370448 µCNY)",
+      "state": "HOLD",
+      "validator_exits": []
+    },
+    {
+      "attempt": 2,
+      "calls": [
+        {
+          "cost_microcny": 177136,
+          "model": "deepseek-flash",
+          "requests": 18
+        }
+      ],
+      "checkpoint": null,
+      "id": "NXT-C007-XFER-R-GH7-GEOMETRY",
+      "model": "deepseek-flash",
+      "next": "Dispatch routes exhausted or workspace unavailable: ValueError: Required changes missing: ['projects/NXT-R10/c4/eda/generate_issue7_geometry.py', 'projects/NXT-R10/c4/eda/prelayout_issue7/CTRL.kicad_pcb', 'projects/NXT-R10/c4/eda/prelayout_issue7/DRV.kicad_pcb', 'projects/NXT-R10/c4/eda/prelayout_issue7/PANEL.kicad_pcb', 'projects/NXT-R10/c4/eda/prelayout_issue7/PWR.kicad_pcb', 'projects/NXT-R10/c4/evidence/geometry_issue7.json']",
+      "state": "HOLD",
+      "validator_exits": []
+    },
+    {
+      "attempt": 2,
+      "calls": [
+        {
+          "cost_microcny": 146170,
+          "model": "deepseek-flash",
+          "requests": 16
+        }
+      ],
+      "checkpoint": null,
+      "id": "NXT-C007-XFER-R-GH7-DRV",
+      "model": "deepseek-flash",
+      "next": "Dispatch routes exhausted or workspace unavailable: Task budget cannot cover request bound (375112 µCNY)",
+      "state": "HOLD",
+      "validator_exits": []
+    },
+    {
+      "attempt": 1,
+      "calls": [
+        {
+          "cost_microcny": 7828,
+          "model": "deepseek-flash",
+          "requests": 1
+        }
+      ],
+      "checkpoint": "d9ebb28075fed19decc987bdb5d9143f53ead904",
+      "id": "NXT-C007-XFER-R-GH7-COST-VERIFY",
+      "model": "deepseek-flash",
+      "next": "Owner-provided verifier passed",
+      "state": "PASS",
+      "validator_exits": [
+        {
+          "exit": 0,
+          "log": "a1-verify.json"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "calls": [],
+      "checkpoint": "b6bca6b528256097fbc7aa498ddfd65ebd1fbfb0",
+      "id": "NXT-C007-XFER-R-GH7-CTRL-PANEL",
+      "model": null,
+      "next": "Owner-provided verifier passed",
+      "state": "PASS",
+      "validator_exits": [
+        {
+          "exit": 0,
+          "log": "a2-verify.json"
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "calls": [
+        {
+          "cost_microcny": 10596,
+          "model": "deepseek-flash",
+          "requests": 1
+        }
+      ],
+      "checkpoint": null,
+      "id": "NXT-C007-XFER-R-GH7-BUCK-PARSER",
+      "model": "deepseek-flash",
+      "next": "Dispatch routes exhausted or workspace unavailable: ValueError: Verifier failed (EXIT/1): Traceback (most recent call last):\n  File \"/policy/parse-accept.py\", line 4, in <module>\n    assert r['status']=='PASS'\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "state": "HOLD",
+      "validator_exits": [
+        {
+          "exit": 1,
+          "log": "a1-verify.json"
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "calls": [],
+      "checkpoint": "f0b257b330f0d3aae22aefb6a8389af6c7143ae1",
+      "id": "NXT-C007-XFER-R-GH7-BUCK-ACCEPT",
+      "model": null,
+      "next": "Owner-provided verifier passed",
+      "state": "PASS",
+      "validator_exits": [
+        {
+          "exit": 0,
+          "log": "a1-verify.json"
+        }
+      ]
+    }
+  ]
+}
