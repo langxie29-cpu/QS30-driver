@@ -35,11 +35,11 @@ class Board:
         return ref
 
     def r(self, value, a, b, *, suffix=None, case="0603", cost="generic", dnp=False):
-        codes = {"0": "0000", "33": "33R0", "100": "1000", "1k": "1001",
+        codes = {"0": "0000", "33": "33R0", "100": "1000", "330": "3300", "1k": "1001",
                  "2.2k": "2201", "3.3k": "3301", "4.7k": "4701", "10k": "1002", "11k": "1102",
                  "13.7k": "1372", "15k": "1502", "20k": "2002", "22k": "2202", "24.9k": "2492",
                  "33k": "3302", "47k": "4702", "52.3k": "5232", "100k": "1003", "120k": "1203",
-                 "138k": "1383", "220k": "2203", "402k": "4023", "443k": "4433",
+                 "138k": "1383", "220k": "2203", "330k": "3303", "402k": "4023", "443k": "4433",
                  "499k": "4993", "576k": "5763", "0.091": "R091"}
         mpn = suffix or f"RC{case}FR-07{codes[value]}L"
         return self.add("R", mpn, "Resistor_SMD:R_" + {"0603": "0603_1608", "1206": "1206_3216",
@@ -172,9 +172,9 @@ def pwr():
     b.flag("+5V")
     b.r("52.3k", "+5V", "BUCK_FB")
     b.r("10k", "BUCK_FB", "GND")
-    b.r("33k", "BUCK_COMP", "BUCK_Z")
+    b.r("10k", "BUCK_COMP", "BUCK_Z")
     b.cap("4.7u/50V", "VIN_SW")
-    b.cap("2.2n", "BUCK_Z")
+    b.cap("22n", "BUCK_Z")
     b.cap("100p", "BUCK_COMP")
     b.ldo("PWR_3V3")
     b.xh(PWR_LINK)
@@ -311,6 +311,21 @@ def pwr():
         b.add("R", "NFR25H0001000JR500", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
               ("HV_BUS", f"HV{ch}"), "fusible", value="100R fusible")
         b.hv(f"HV{ch}")
+    b.section("Independent startup deadline")
+    b.r("330k", "PWR_3V3", "START_TIMER")
+    b.add("C", "B32520C0105J000", "Capacitor_THT:C_Rect_L10.3mm_W5.0mm_P7.50mm_MKS4",
+          ("START_TIMER", "GND"), "start_film", value="1u/63V film 5%")
+    b.r("330", "START_TIMER", "TIMER_CLAMP")
+    b.add("U_OD", "SN74LVC1G07DBVR", SOT23_5,
+          (None, "ARMED", "GND", "TIMER_CLAMP", "PWR_3V3"), "gate")
+    b.bypass("PWR_3V3")
+    b.r("4.7k", "SEEN_BUS", "TIMER_BASE")
+    b.r("22k", "TIMER_BASE", "GND")
+    b.add("Q_NPN", "MMBT3904-7-F", SOT23,
+          ("TIMER_BASE", "GND", "TIMER_CLAMP"), "signal_bjt")
+    b.add("U_COMP", "TLV3011BIDBVR", "Package_TO_SOT_SMD:SOT-23-6",
+          ("CLR_N", "GND", "TIMER_REF", "START_TIMER", "TIMER_REF", "PWR_3V3"), "comp")
+    b.bypass("PWR_3V3")
     return b
 
 
@@ -341,14 +356,14 @@ def ctrl():
     b.r("47k", "SHOW_REQ", "GND")
     b.r("47k", "SHOW_COMMON", "GND")
     b.add("U_AND", "SN74LVC1G08DBVR", SOT23_5,
-          ("HV_READY", "SHOW_REQ", "GND", "SHOW_COMMON", "CTRL_3V3"), "gate")
+          ("HV_READY_LOCAL", "SHOW_REQ", "GND", "SHOW_COMMON", "CTRL_3V3"), "gate")
     b.bypass("CTRL_3V3")
     b.section("ESP32-S3 and programming")
     gpio = {4: "DATA1", 5: "DATA2", 6: "DATA3", 7: "CLK_COMMON", 8: "LATCH_COMMON",
-            9: "SHOW_REQ", 10: "RUN_EN", 11: "ARM_CLK", 12: "HV_READY",
+            9: "SHOW_REQ", 10: "RUN_EN", 11: "ARM_CLK", 12: "HV_READY_LOCAL",
             13: "HEARTBEAT", 14: "ARM_BUTTON_N", 15: "PANEL_LAT", 16: "PANEL_SHOW",
             17: "KEY_LOAD_N", 18: "PANEL_SIN", 21: "PANEL_SCLK",
-            38: "KEY_CLK", 39: "KEY_DATA", 1: "PANEL_LIGHT", 0: "BOOT_N"}
+            38: "KEY_CLK", 39: "KEY_DATA_LOCAL", 1: "PANEL_LIGHT", 0: "BOOT_N"}
     esp = {}
     for index, pin in enumerate(PINS["U_ESP"].split(), 1):
         name = pin.split(":")[0]
@@ -380,6 +395,11 @@ def ctrl():
             b.r("33", f"{signal}_COMMON", f"TX_{signal}{ch}")
         b.xh(tuple(f"TX_{signal}{ch}" if signal in ("DATA", "CLK", "LATCH", "SHOW") else signal
                    for signal in DRV_LINK))
+    b.section("Ioff receivers for independently powered boards")
+    for signal in ("HV_READY", "KEY_DATA"):
+        b.add("U_SCHMITT", "SN74LVC1G17DBVR", SOT23_5,
+              (None, signal, "GND", f"{signal}_LOCAL", "CTRL_3V3"), "gate")
+        b.bypass("CTRL_3V3")
     return b
 
 
@@ -448,7 +468,7 @@ def drv():
 PANEL_LEDS = ("NANO", "MICRO", "MILLI", "KILO", "MEGA", "DEG", "C", "HZ",
               "S", "A", "V", "OHM", "PCT", "J", "DOT0", "DOT1", "DOT2", "DOT3",
               "VALID", "UPDATE", "MODE0", "MODE1", "MODE2")
-AUX_LEDS = ("BAR_A", "BAR_B", "TRIANGLE")
+AUX_LEDS = ("BAR_A", "BAR_B", "STATUS_GAMMA")
 
 def panel():
     b = Board("PANEL")

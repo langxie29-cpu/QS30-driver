@@ -1,0 +1,41 @@
+NXT-R10 C4 TPS54260 5 V buck / averaged CCM dynamic model
+* TI SLVSA86D: OTA gm=310uS, gmps=10.5S, Eq. 11 RT 402k -> 308.1kHz.
+* The power-path current loop is an approximation with one switching-period pole.
+* Continuous-conduction averaging omits Eco-mode, switching ripple, current
+* limit/foldback details, diode recovery, power-up and silicon tolerances.
+.param VIN=24
+.param COUT=30u
+.param LBUCK=47u RCOIL=86m VF=0.45 FSW=308.1k
+Vinput source 0 {VIN}
+Rsource source vin 0.1
+Cin vin 0 7u
+Rhi out fb 52.3k
+Rlo fb 0 10k
+Vss ss 0 0.8
+Bea 0 comp I = 310u*(v(ss)-v(fb))
+Rea comp 0 103meg
+Cea comp 0 5.71p
+Rc comp cz 10k
+Cc cz 0 22n
+Cp comp 0 100p
+* COMP-to-current offset cancels in the linearized load regulation study.
+Bcommand command 0 V = min(2.5,max(0,10.5*(v(comp)-0.7)))
+* The catch diode contributes -VF during the off fraction of a cycle.
+Bduty duty 0 V = min(0.95,max(0,(v(out)+{VF}+{RCOIL}*i(L1)+{LBUCK*FSW}*(v(command)-i(L1)))/(max(v(vin),0.01)+{VF})))
+Bin vin 0 I = i(L1)*v(duty)
+Bphase phase 0 V = v(duty)*(v(vin)+{VF})-{VF}
+L1 phase dcr {LBUCK}
+Rdcr dcr out {RCOIL}
+Resr out co 8m
+Co co 0 {COUT}
+Rbase out load 26.3
+Istep out load PWL(0 0 8m 0 8.02m 0.63 11m 0.63 11.02m 0)
+Vsense load 0 0
+.options reltol=0.001 method=gear
+.tran 200n 15m 0 300n
+.meas tran v_min MIN v(out) from=7m to=15m
+.meas tran v_max MAX v(out) from=7m to=15m
+.meas tran v_final AVG v(out) from=14.8m to=15m
+.meas tran i_max MAX i(L1) from=7m to=15m
+.meas tran load_peak MAX i(Vsense) from=8.5m to=10.8m
+.end

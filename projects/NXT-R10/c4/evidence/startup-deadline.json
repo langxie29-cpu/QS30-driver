@@ -1,0 +1,114 @@
+{
+  "scope": "RC and cycle-model candidate only. Physical and single-fault qualification open.",
+  "timer_assumptions": {
+    "nominal": {
+      "rail": 3.3,
+      "resistance": 330000.0,
+      "capacitance": 1e-06,
+      "leakage": 0,
+      "threshold": 1.242
+    },
+    "fast": {
+      "rail": 3.4,
+      "resistance": 326700.0,
+      "capacitance": 9e-07,
+      "leakage": -2e-07,
+      "threshold": 1.205
+    },
+    "slow": {
+      "rail": 2.85,
+      "resistance": 333300.0,
+      "capacitance": 1.1e-06,
+      "leakage": 2e-07,
+      "threshold": 1.28
+    }
+  },
+  "timer": {
+    "nominal": {
+      "initial": 0.003695856,
+      "timer_peak": 1.773302,
+      "clear_min": 0.0,
+      "cutoff_ms": 155.462
+    },
+    "fast": {
+      "initial": 0.003920188,
+      "timer_peak": 2.006234,
+      "clear_min": 0.0,
+      "cutoff_ms": 125.30199999999999
+    },
+    "slow": {
+      "initial": 0.00308639,
+      "timer_peak": 1.392723,
+      "clear_min": 0.0,
+      "cutoff_ms": 225.42200000000003
+    },
+    "seen_before_deadline": {
+      "initial": 0.003920188,
+      "timer_peak": 0.727935,
+      "clear_min": 3.3
+    }
+  },
+  "pre_start_47_ohm_faults": {
+    "21": {
+      "ready_ms": null,
+      "reg_ms": null,
+      "post_window_min_v": 0,
+      "post_window_max_v": 21.283882690755025,
+      "last_outside_171_177_ms": 519.99,
+      "steady_min_v": 1.113605e-317,
+      "steady_max_v": 1.113605e-317,
+      "steady_pp": 0.0,
+      "peak_v": 21.283882690755025,
+      "peak_i": 0.6473705103799721,
+      "limiting_cycles": 0,
+      "ccm_cycles": 2088,
+      "hiccup_events": 0,
+      "efuse_latch": false,
+      "independent_trip_ms": 225.43,
+      "trip_reason": "startup_deadline",
+      "final_v": 1.113605e-317
+    },
+    "24": {
+      "ready_ms": null,
+      "reg_ms": null,
+      "post_window_min_v": 0,
+      "post_window_max_v": 23.064107993848683,
+      "last_outside_171_177_ms": 519.99,
+      "steady_min_v": 1.1236426e-317,
+      "steady_max_v": 1.1236426e-317,
+      "steady_pp": 0.0,
+      "peak_v": 23.064107993848683,
+      "peak_i": 0.7677142095513251,
+      "limiting_cycles": 0,
+      "ccm_cycles": 1122,
+      "hiccup_events": 0,
+      "efuse_latch": false,
+      "independent_trip_ms": 225.43,
+      "trip_reason": "startup_deadline",
+      "final_v": 1.1236426e-317
+    },
+    "26": {
+      "ready_ms": null,
+      "reg_ms": null,
+      "post_window_min_v": 0,
+      "post_window_max_v": 24.39413619808925,
+      "last_outside_171_177_ms": 519.99,
+      "steady_min_v": 1.1219435e-317,
+      "steady_max_v": 1.1219435e-317,
+      "steady_pp": 0.0,
+      "peak_v": 24.39413619808925,
+      "peak_i": 0.8518663670632559,
+      "limiting_cycles": 0,
+      "ccm_cycles": 168,
+      "hiccup_events": 0,
+      "efuse_latch": true,
+      "independent_trip_ms": 225.43,
+      "trip_reason": "startup_deadline",
+      "final_v": 1.1219435e-317
+    }
+  },
+  "healthy_corners": 32,
+  "latest_healthy_ready_ms": 63.29565217391305,
+  "established_short_ms": 125.2,
+  "independent_ovp_ms": 126.0
+}

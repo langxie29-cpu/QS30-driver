@@ -16,9 +16,9 @@ PWR,C5,22u,GRM31CR71C226KE11L,Capacitor_SMD:C_1206_3216Metric,5 V buck and contr
 PWR,C6,22u,GRM31CR71C226KE11L,Capacitor_SMD:C_1206_3216Metric,5 V buck and control rail,1,lvpassive,False
 PWR,R2,52.3k,RC0603FR-075232L,Resistor_SMD:R_0603_1608Metric,5 V buck and control rail,1,generic,False
 PWR,R3,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,5 V buck and control rail,1,generic,False
-PWR,R4,33k,RC0603FR-073302L,Resistor_SMD:R_0603_1608Metric,5 V buck and control rail,1,generic,False
+PWR,R4,10k,RC0603FR-071002L,Resistor_SMD:R_0603_1608Metric,5 V buck and control rail,1,generic,False
 PWR,C7,4.7u/50V,GRM31CR71H475KA12L,Capacitor_SMD:C_1206_3216Metric,5 V buck and control rail,1,lvpassive,False
-PWR,C8,2.2n,CC0603KRX7R9BB222,Capacitor_SMD:C_0603_1608Metric,5 V buck and control rail,1,generic,False
+PWR,C8,22n,CC0603KRX7R9BB223,Capacitor_SMD:C_0603_1608Metric,5 V buck and control rail,1,generic,False
 PWR,C9,100p,CC0603JRNPO9BN101,Capacitor_SMD:C_0603_1608Metric,5 V buck and control rail,1,generic,False
 PWR,U2,TLV75533PDBVR,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,5 V buck and control rail,1,ldo,False
 PWR,C10,2.2u,GRM21BR71H225KA73L,Capacitor_SMD:C_0805_2012Metric,5 V buck and control rail,1,lvpassive,False
@@ -128,6 +128,16 @@ PWR,R50,100R fusible,NFR25H0001000JR500,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5
 PWR,J6,B4P-VH(LF)(SN),B4P-VH(LF)(SN),Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical,HV discharge and branch feeds,1,vh,False
 PWR,R51,100R fusible,NFR25H0001000JR500,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,HV discharge and branch feeds,1,fusible,False
 PWR,J7,B4P-VH(LF)(SN),B4P-VH(LF)(SN),Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical,HV discharge and branch feeds,1,vh,False
+PWR,R52,330k,RC0603FR-073303L,Resistor_SMD:R_0603_1608Metric,Independent startup deadline,1,generic,False
+PWR,C41,1u/63V film 5%,B32520C0105J000,Capacitor_THT:C_Rect_L10.3mm_W5.0mm_P7.50mm_MKS4,Independent startup deadline,1,start_film,False
+PWR,R53,330,RC0603FR-073300L,Resistor_SMD:R_0603_1608Metric,Independent startup deadline,1,generic,False
+PWR,U20,SN74LVC1G07DBVR,SN74LVC1G07DBVR,Package_TO_SOT_SMD:SOT-23-5,Independent startup deadline,1,gate,False
+PWR,C42,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Independent startup deadline,1,generic,False
+PWR,R54,4.7k,RC0603FR-074701L,Resistor_SMD:R_0603_1608Metric,Independent startup deadline,1,generic,False
+PWR,R55,22k,RC0603FR-072202L,Resistor_SMD:R_0603_1608Metric,Independent startup deadline,1,generic,False
+PWR,Q4,MMBT3904-7-F,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,Independent startup deadline,1,signal_bjt,False
+PWR,U21,TLV3011BIDBVR,TLV3011BIDBVR,Package_TO_SOT_SMD:SOT-23-6,Independent startup deadline,1,comp,False
+PWR,C43,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Independent startup deadline,1,generic,False
 CTRL,J1,B6B-XH-A(LF)(SN),B6B-XH-A(LF)(SN),Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical,Power and watchdog,1,xh,False
 CTRL,U1,AP7361C-33E-13,AP7361C-33E-13,Package_TO_SOT_SMD:SOT-223-3_TabPin2,Power and watchdog,1,ctrl_ldo,False
 CTRL,C1,22u,GRM31CR71C226KE11L,Capacitor_SMD:C_1206_3216Metric,Power and watchdog,1,lvpassive,False
@@ -180,6 +190,10 @@ CTRL,R29,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and
 CTRL,R30,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
 CTRL,R31,33,RC0603FR-0733R0L,Resistor_SMD:R_0603_1608Metric,Screenless panel and three logic harnesses,1,generic,False
 CTRL,J8,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Screenless panel and three logic harnesses,1,xh,False
+CTRL,U6,SN74LVC1G17DBVR,SN74LVC1G17DBVR,Package_TO_SOT_SMD:SOT-23-5,Ioff receivers for independently powered boards,1,gate,False
+CTRL,C9,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Ioff receivers for independently powered boards,1,generic,False
+CTRL,U7,SN74LVC1G17DBVR,SN74LVC1G17DBVR,Package_TO_SOT_SMD:SOT-23-5,Ioff receivers for independently powered boards,1,gate,False
+CTRL,C10,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Ioff receivers for independently powered boards,1,generic,False
 DRV,J1,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Logic interface and local blanking,3,xh,False
 DRV,J2,B4P-VH(LF)(SN),B4P-VH(LF)(SN),Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical,Logic interface and local blanking,3,vh,False
 DRV,D1,SS14-13-F,SS14-13-F,Diode_SMD:D_SMA,Logic interface and local blanking,3,lvpassive,False

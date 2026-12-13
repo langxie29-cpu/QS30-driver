@@ -104,7 +104,7 @@ def cycle(i, v, u, comp, load, d, switching, jam=False):
     return i, v, peak, (q_on+q_off)*d.freq, hit, i > 1e-5 and on > 0, on*d.freq
 
 
-def model(d, c):
+def model(d, c, *, startup_deadline=None):
     period = 1/d.freq
     i = v = u = ss = 0.0
     integ = comp = 1.10
@@ -221,6 +221,8 @@ def model(d, c):
                 trip_reason = fault
             elif d.loss_latch and below_since >= 0.0002:
                 trip_reason = "established_bus_lost"
+            elif startup_deadline is not None and not seen_bus and t >= startup_deadline:
+                trip_reason = "startup_deadline"
             if trip_reason:
                 latch, trip_time = True, t
         if ready_at is None and v >= READY and not latch:

@@ -98,7 +98,7 @@ def schematic(board):
     root_id = uid(name)
     kinds = sorted({part.kind for part in board.parts})
     lines = [f'(kicad_sch (version 20250114) (generator "nxt_r10") (uuid {root_id}) (paper "A1")',
-             f'(title_block (title "{name} / engineering candidate") (rev "R10-C2")'
+             f'(title_block (title "{name} / engineering candidate") (rev "R10-C4")'
              ' (company "Sigma Laboratory") (comment 1 "DIGITAL DESIGN ONLY / FAB HOLD"))',
              "(lib_symbols", *[symbol(kind, lib=True) for kind in kinds], ")"]
     groups = defaultdict(list)

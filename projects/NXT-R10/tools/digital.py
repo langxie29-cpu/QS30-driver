@@ -38,6 +38,18 @@ def audit_board(board):
             "erc": {"/".join(key): value for key, value in violations.items()}}, connectivity
 
 
+def audit_bom(boards_to_check):
+    with (ROOT / "PCB_BOM.csv").open(newline="") as file:
+        rows = list(csv.DictReader(file))
+    actual = {(row["board"], row["ref"]): (row["value"], row["mpn"], row["footprint"],
+                                          int(row["system_qty"]), row["dnp"])
+              for row in rows}
+    expected = {(board.name, part.ref): (part.value, part.mpn, part.footprint,
+                                         3 if board.name == "DRV" else 1, str(part.dnp))
+                for board in boards_to_check for part in board.parts if part.kind != "P"}
+    assert len(actual) == len(rows) and actual == expected
+
+
 def frame(digits):
     if len(digits) != 3 or any(x is not None and (type(x) is not int or not 0 <= x <= 9) for x in digits):
         raise ValueError("each field must be a digit 0–9 or blank")
@@ -110,10 +122,15 @@ def verify_control_model():
     return cases
 
 
-def interface_audit(connectivity):
+def interface_audit(connectivity, ctrl_parts):
     pwr, ctrl, drv = (connectivity[name] for name in ("PWR", "CTRL", "DRV"))
     for pin in range(1, 7):
         assert pwr["J3", pin] == ctrl["J1", pin]
+    esp, = (part for part in ctrl_parts if part.kind == "U_ESP")
+    for signal, gpio_pad in (("HV_READY", 20), ("KEY_DATA", 32)):
+        buffer, = (part for part in ctrl_parts
+                   if part.mpn == "SN74LVC1G17DBVR" and ctrl[part.ref, 2] == signal)
+        assert ctrl[buffer.ref, 4] == ctrl[esp.ref, gpio_pad] == f"{signal}_LOCAL"
     for ch in range(1, 4):
         assert pwr[f"J{ch+4}", 1] == f"HV{ch}"
         assert [pwr[f"J{ch+4}", pin] for pin in (2, 3, 4)] == [None, None, "GND"]
@@ -156,10 +173,12 @@ def main():
     bs = boards()
     for board in bs:
         results[board.name], nets[board.name] = audit_board(board)
-    interface_audit(nets)
+    audit_bom(bs)
+    interface_audit(nets, bs[1].parts)
     audit_display(nets["DRV"], bs[2].parts)
     audit_panel(nets["CTRL"], nets["PANEL"], bs[3].parts)
-    output = {"kicad": results, "interface_pin_comparison": "PASS", "candidate_board_types": 4,
+    output = {"kicad": results, "bom_native_netlist_comparison": "PASS",
+              "interface_pin_comparison": "PASS", "candidate_board_types": 4,
               "candidate_installed_boards": 6, "panel_outputs": 72, "mode_inputs": 9, "installed_static_cathodes": 90,
               "shift_registers": 12, "digit_patterns_per_board": 1331,
               "boolean_state_cases": verify_control_model(),
