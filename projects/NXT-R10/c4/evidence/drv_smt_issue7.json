@@ -1,0 +1,43 @@
+{
+  "engineering_state": "OPEN",
+  "release": "HOLD",
+  "cathode_placements_board": 30,
+  "populated_paid": 150,
+  "active_drvs": 3,
+  "spare_drvs": 2,
+  "candidate": {
+    "manufacturer": "Jingdao",
+    "mpn": "MMBTA42",
+    "supplier_listing": "https://www.lcsc.com/product-detail/C4749118.html",
+    "footprint": "Issue7:Jingdao_MMBTA42_nominal",
+    "pin_functions": {
+      "1": "B",
+      "2": "E",
+      "3": "C"
+    },
+    "footprint_history": "https://github.com/langxie29-cpu/QS30-driver/blob/8299214dc48a22ca21cc551b5db41485cfb35fba/projects/NXT-M3/r14_4/MMBTA42_PAD_INTEGRATION.csv",
+    "qualification_history": "https://github.com/langxie29-cpu/QS30-driver/blob/8299214dc48a22ca21cc551b5db41485cfb35fba/projects/NXT-M3/r14_5/CATHODE_30_CHANNEL_AUDIT.csv",
+    "measured_nominal_copper_gaps_mm": {
+      "B-E": 1.1,
+      "C-B": 1.11018,
+      "C-E": 1.11018
+    },
+    "basis": "Prior nominal metric pad model is a digital candidate; toleranced device terminal, solder and board assembly gaps remain unmeasured.",
+    "numbered_front_paste_pads": 3,
+    "back_paste_pads": 0
+  },
+  "native_candidate": {
+    "schematic": "../eda/drv_smt_issue7/NXT-DRV.kicad_sch",
+    "bom": "../eda/drv_smt_issue7/PCB_BOM.csv",
+    "netlist": "../eda/drv_smt_issue7/DRV.xml",
+    "erc": "../eda/drv_smt_issue7/erc.json",
+    "erc_violations": 0,
+    "unchanged_named_ref_pin_functions_after_be_remap": 402
+  },
+  "remaining_qualification": [
+    "Exact manufacturer lot, 150-device SMT landed quote and verified part geometry tolerances",
+    "Low-current drive, hot leakage, ghosting, actual worst-case voltage stress and protection behavior",
+    "Board/package/system insulation paths, solder, tolerance, load/environment and physical qualification",
+    "No part proved materially better in the bounded wave; 2.00 mm engineering screen remains in force"
+  ]
+}
