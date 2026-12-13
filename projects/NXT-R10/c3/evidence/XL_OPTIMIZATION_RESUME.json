@@ -1,0 +1,70 @@
+{
+  "input": "2d4d45d73ec68d00179b8670c094ad400fab6526",
+  "holds": {
+    "FAB": "HOLD",
+    "EVT": "HOLD",
+    "HV_POWER_ON": "HOLD",
+    "PROCUREMENT": "HOLD",
+    "MANUFACTURING": "HOLD"
+  },
+  "checkpoint_receipts": {
+    "NXT-C006-WP03-reproduce": {
+      "changed": [],
+      "commit": "d77ba7db0b27b11e6061aa8e15af73a5cb11b9b5",
+      "input": "94f3cb2bcffe9b46a4dc960167ae2a1b39a564bb",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tree": "09e188601b38e8d33658548af07c49867c138b40"
+    },
+    "NXT-C006-WP07-reproduce": {
+      "changed": [],
+      "commit": "91b51763e508cf068d2d624a65f778e46b28c4ab",
+      "input": "0f8efff43e4f90ed8b26cc6e3d5caf02e615f4ff",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tree": "9347de41033f21fa844a424e258673f894e5ba60"
+    },
+    "NXT-C006-WP07a-verified": {
+      "changed": [
+        "projects/NXT-R10/c3/sim/panel_max_trial.cir"
+      ],
+      "commit": "7b33b4166d1a7c9ee9ae9ceebca89af8ee819f5a",
+      "input": "24b2bed3e8a2d4b277e0806911ae1e550a30363a",
+      "sha256": "a06d1026a855d45afc5b4de10af4f791b43013de956b062918c27a8e486ca4ec",
+      "tree": "9de241ca6a37a2827807aa238e87d3433eecd4c9"
+    }
+  },
+  "startup_short": {
+    "baseline": "C2 aabdca7",
+    "case": "47 ohm direct-bus short before startup",
+    "model": "C2 cycle-resolved with approximate control/eFuse",
+    "window_ms": 520,
+    "startup_cutoff_target_ms": 250,
+    "metrics": {
+      "ready_ms": null,
+      "reg_ms": null,
+      "post_window_min_v": 0,
+      "post_window_max_v": 23.064107993848683,
+      "last_outside_171_177_ms": 519.99,
+      "steady_min_v": 22.184401321359733,
+      "steady_max_v": 22.189056690298347,
+      "steady_pp": 0.0046553689386144015,
+      "peak_v": 23.064107993848683,
+      "peak_i": 0.7677142095513251,
+      "limiting_cycles": 0,
+      "ccm_cycles": 2618,
+      "hiccup_events": 0,
+      "efuse_latch": false,
+      "independent_trip_ms": null,
+      "trip_reason": null,
+      "final_v": 22.187229795017977
+    },
+    "verdict": "FAIL",
+    "physical": "HOLD"
+  },
+  "panel_behavioral_trial": {
+    "led_supply_v": 4.980949,
+    "load_blanked_a": 0.0,
+    "load_enabled_a": 0.190512,
+    "load_sink_off_a": 0.0
+  },
+  "prior_failed_panel_generation": "NXT-C006-WP07a-panel failed file ownership; original task retained"
+}

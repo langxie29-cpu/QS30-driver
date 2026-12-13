@@ -5,7 +5,7 @@
   "base": "aabdca7e6e39036c62648f9234c6b82baf2837d6",
   "owner_id_revision": "9c0edd9efec2dfdaa6dfcd9dfbd0816c9f174c8a",
   "checkpoint": "commit containing this state",
-  "state": "PARTIAL_CHECKPOINT_AWAITING_RESEARCH_BUDGET_AUTHORIZATION",
+  "state": "DIGITAL_RESEARCH_RESUMED",
   "work_packages": {
     "WP01": {
       "status": "PASS",
@@ -26,7 +26,7 @@
       "depends_on": [
         "WP01"
       ],
-      "evidence": "47 Ω initial fault has no 250 ms independent trip",
+      "evidence": "47 \u03a9 initial fault has no 250 ms independent trip",
       "next": "Review independent startup deadline and eFuse PASS criteria; prove trip at startup fault and healthy start corners"
     },
     "WP04": {
@@ -42,8 +42,8 @@
       "depends_on": [
         "WP01"
       ],
-      "evidence": "Native 72 LED topology verified. Γ mapping and independent V/A status sync still pending",
-      "next": "Implement approved Γ net label and verify VA v0.4 independent lamps and max load"
+      "evidence": "Native 72 LED topology verified. \u0393 mapping and independent V/A status sync still pending",
+      "next": "Implement approved \u0393 net label and verify VA v0.4 independent lamps and max load"
     },
     "WP06": {
       "status": "BLOCKED",
@@ -141,5 +141,11 @@
     "paid_engineering": "AWAITING_AUTHORIZATION",
     "report": "c3/evidence/GLM_SMOKE.json",
     "next_work_package": "WP03"
+  },
+  "runtime_resume": {
+    "directive": "XL-OPTIMIZATION-001",
+    "campaign_input": "2d4d45d73ec68d00179b8670c094ad400fab6526",
+    "ledger": "XL-HARNESS-002 existing authorization",
+    "evidence": "c3/evidence/XL_OPTIMIZATION_RESUME.json"
   }
 }

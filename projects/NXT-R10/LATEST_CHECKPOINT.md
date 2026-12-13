@@ -18,3 +18,9 @@ C3 工程检查点从 C2 `aabdca7` 建立于 `xl/nxt-r10-c3`。同步核对 ID `
 GLM-5.3-Flash 与 GLM-5.4 已通过复用 Messages 接口的原生工具往返和结构化回执测试。GLM-5.4 首次关闭思考被接口拒绝，保留默认思考后通过。共 5 次请求，按返回用量估算 ¥0.00613，累计保守预留 ¥0.406324。WP03 的启动前短路证据已逐字节复现，正式 GLM 研发等待预算授权。 [接口测试](c3/evidence/GLM_SMOKE.json)
 
 **FAB — HOLD · EVT — HOLD · HV_POWER_ON — HOLD · PROCUREMENT — HOLD · MANUFACTURING — HOLD**
+
+## XL-OPTIMIZATION-001 恢复数字研发
+
+从 `2d4d45d` 恢复。运行时逐字节复现 WP03 的启动前短路失败，独立切断时间仍为空。原文件中 WP07 的 Buck 重复器件与 PANEL 未定义参数也已复现。
+
+新增独立的 PANEL 5 V 行为试验。ngspice 得到 72 路合计 190.512 mA，两种禁止窗口均为 0 A。模型假设为理想负载和逻辑。原网表、WP03/07 总体验收、制造与实体门禁继续按状态文件管理。 [续研证据](c3/evidence/XL_OPTIMIZATION_RESUME.json)

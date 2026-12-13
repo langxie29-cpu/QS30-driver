@@ -1,0 +1,16 @@
+* NXT C3 PANEL 5 V behavioral trial. Ideal load/logic and illustrative rail only.
+* No source qualification, physical transition, hardware, or overall WP07 sign-off.
+.param CHANNELS=72 CHANNEL_CURRENT=2.646m
+Vinput vin 0 PULSE(0 5 5u 2u 2u 200u 400u)
+Rfeed vin led5v 0.1
+Cfeed led5v 0 10u
+Vsink gate_sink 0 PWL(0 0 19u 0 20u 3.3 100u 3.3 101u 0 150u 0)
+Vlight gate_light 0 PWL(0 0 39u 0 40u 3.3 150u 3.3)
+Bload led5v load_return I = {CHANNELS*CHANNEL_CURRENT} * (V(gate_sink)>1.2) * (V(gate_light)>1.2)
+Vsense load_return 0 0
+.tran 200n 150u
+.meas tran load_blanked_a AVG I(Vsense) FROM=25u TO=35u
+.meas tran load_enabled_a AVG I(Vsense) FROM=65u TO=95u
+.meas tran load_sink_off_a AVG I(Vsense) FROM=110u TO=140u
+.meas tran led_supply_v MIN V(led5v) FROM=65u TO=95u
+.end
