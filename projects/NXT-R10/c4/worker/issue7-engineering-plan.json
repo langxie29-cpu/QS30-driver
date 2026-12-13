@@ -1,0 +1,320 @@
+{
+  "design_commit": "eec2ece6d45d08d356f4da66d5dd0bd5dc0b6632",
+  "escalation": "One DeepSeek attempt each first-wave task. Inspect failed artifacts/logs before bounded repair. No automatic paid quota increase. OPEN or HOLD cannot satisfy engineering qualification. Only typed independent evidence can unlock a digital integration input.",
+  "first_wave": [
+    {
+      "attempts": 1,
+      "bounded_dispatch": true,
+      "budget": 780000,
+      "compact_context": true,
+      "deps": [],
+      "goal": "Priority cost implementation. Create the versioned successor, leave legacy CLI/output unchanged. Output required code, tests and generated JSON+CSV. Extract exact field names via cat /policy/verify-issue7.py early. Baseline use compare_evt.compare(); historical low core with shell 423.2623 and historical scenarios 3 minus 1 is 99.93; distinguish earlier-baseline delta 16.3773. Model four scenarios historical 3/3, five populated DRV SMT + PWR manual, plus professionally assembled existing PWR and maximally SMT-compatible pending evidence (retain same counts until substitutions substantiated, separate process/quote case). Use Decimal from source, subtract exact historic nine-socket system-BOM line then insert 9×3 installed, 1×3 spare and 5 freight (35 first cash, pro-rata freight disclosed). 99-wire loom stays. Replace MPSA42G Q2-Q31 with one provisional MMBTA42 SOT-23 cost model and 3 paste pads per ref, preserve Q1, recalculate SMT placements/pads/MPNs from BOM/lands. All per-board populated parts on paid quantities (five DRV, PWR one active configurable MOQ), aggregate exact MPNs before pack rounding, no extra tubes/sockets for spare boards. Itemize bare PCB, stencil, setup/feeder/pad fee, part pack/spares, service/inspection, manual effort, rework, logistics, adapter, consumables, use estimates and disclose quote gaps. Show shipment/quantity/price sensitivity, monotonic extra DRV cash and deterministic repeatability tests. CLI --output-dir outputs named files. Explicitly expose PWR and DRV model parameters for rerun after candidate selection. Compare 1000 first cash and 350 installed core. Use CSV scenario/band/first_cash_with_shell and other useful fields. Read historical values instead of inventing exact quote. Do not edit legacy model or tests.\nImplement via shell in /work. Run the independent verifier before your final response. No submission receipt is required. Read the relevant issue snapshot in /policy as source evidence. All formal and physical gates remain HOLD. No fabrication assets, ordering, formal routing or physical work.",
+      "id": "NXT-C007-XFER-R-GH7-COST",
+      "inputs": [],
+      "issues": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "kind": "engineer",
+      "output_tokens": 6200,
+      "owned": [
+        "projects/NXT-R10/c4/cost/compare_evt_issue7.py",
+        "projects/NXT-R10/c4/cost/test_compare_evt_issue7.py",
+        "projects/NXT-R10/c4/evidence/evt_cost_issue7.json",
+        "projects/NXT-R10/c4/evidence/evt_cost_issue7.csv"
+      ],
+      "paths": [
+        "projects/NXT-R10",
+        "docs/source_scans"
+      ],
+      "priority": 120,
+      "related": [
+        "projects/NXT-R10/c4/cost/compare_evt.py",
+        "projects/NXT-R10/SYSTEM_BOM.csv",
+        "projects/NXT-R10/PCB_BOM.csv",
+        "projects/NXT-R10/PRICE_BASIS.csv",
+        "projects/NXT-R10/c4/evidence/evt_cost.json",
+        "projects/NXT-R10/c4/evidence/footprint_lands.json"
+      ],
+      "required": [
+        "projects/NXT-R10/c4/cost/compare_evt_issue7.py",
+        "projects/NXT-R10/c4/cost/test_compare_evt_issue7.py",
+        "projects/NXT-R10/c4/evidence/evt_cost_issue7.json",
+        "projects/NXT-R10/c4/evidence/evt_cost_issue7.csv"
+      ],
+      "risk": "low",
+      "route": [
+        "deepseek-flash"
+      ],
+      "timeout": 120,
+      "turns": 8,
+      "verify": "set -eu\npython3 -B /policy/verify-issue7.py cost"
+    },
+    {
+      "attempts": 1,
+      "bounded_dispatch": true,
+      "budget": 520000,
+      "compact_context": true,
+      "deps": [],
+      "goal": "Implement deterministic per-ref PWR audit from actual BOM, native netlist and KiCad footprint lands; read acceptance schema with cat /policy/verify-issue7.py. Include DNP and manual; distinct numbered paste pads vs unnumbered stencil apertures; assembly class, post-SMT hand work, source evidence and candidate footprint decisions. For TPS54260DGQR, LM51551DSST and TPS26600PWPR preserve professional top SMT and inspection requirements, separately review other power MOSFET fuse diode magnetics capacitors and connectors and mark substitutions only supported by evidence. Retain copper layer freedom, no assumptions about final routing, downstream geometry separate. Retain protection and switching qualification OPEN. Quote gaps and first-cash process inputs including per-ref residual dependencies. Reuse verified critical footprint evidence. Generate files by running your script. No formal design changes.\nImplement via shell in /work. Run the independent verifier before your final response. No submission receipt is required. Read the relevant issue snapshot in /policy as source evidence. All formal and physical gates remain HOLD. No fabrication assets, ordering, formal routing or physical work.",
+      "id": "NXT-C007-XFER-R-GH7-PWR",
+      "inputs": [],
+      "issues": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "kind": "engineer",
+      "output_tokens": 6200,
+      "owned": [
+        "projects/NXT-R10/c4/eda/audit_pwr_issue7.py",
+        "projects/NXT-R10/c4/evidence/pwr_assembly_issue7.csv",
+        "projects/NXT-R10/c4/evidence/pwr_assembly_issue7.json"
+      ],
+      "paths": [
+        "projects/NXT-R10",
+        "docs/source_scans"
+      ],
+      "priority": 110,
+      "related": [
+        "projects/NXT-R10/PCB_BOM.csv",
+        "projects/NXT-R10/PWR/NXT-PWR.kicad_sch",
+        "projects/NXT-R10/evidence/PWR.xml",
+        "projects/NXT-R10/c4/evidence/footprint_lands.json",
+        "projects/NXT-R10/c4/MECHANICAL_AND_DFM.md",
+        "projects/NXT-R10/c4/ENGINEERING_REVIEW.md"
+      ],
+      "required": [
+        "projects/NXT-R10/c4/eda/audit_pwr_issue7.py",
+        "projects/NXT-R10/c4/evidence/pwr_assembly_issue7.csv",
+        "projects/NXT-R10/c4/evidence/pwr_assembly_issue7.json"
+      ],
+      "risk": "low",
+      "route": [
+        "deepseek-flash"
+      ],
+      "timeout": 120,
+      "turns": 8,
+      "verify": "set -eu\npython3 -B /policy/verify-issue7.py pwr"
+    },
+    {
+      "attempts": 1,
+      "bounded_dispatch": true,
+      "budget": 570000,
+      "compact_context": true,
+      "deps": [],
+      "goal": "Fix the actual geometry handoff. /policy/geometry-attempts.json summarizes preserved logs. The historic snapshot rejected missing owned receipt before verifier, while sandbox native land inventory succeeded. Implement deterministic KiCad pcbnew generator with project-local inputs and explicit output directory, plus --validate PATH rejecting missing, malformed, stale and interim/receipt-only results. Produce four editable unrouted, outline-free, NON-RELEASE footprint staging boards, all BOM refs, using native library and coordinates on an explicitly arbitrary viewing grid (not mechanical dimensions); retain loaded net/pin info where feasible, two copper layers and top paste only as relevant. Emit machine JSON release HOLD engineering_state OPEN, BOM SHA-256, board summaries, exact minimal actual owner measurement requests, and old failure stage/input provenance. Read /policy/verify-issue7.py for expected contract. Run both baseline native audit and new validator. No DRC bypass, no board outline or fabrication candidates.\nImplement via shell in /work. Run the independent verifier before your final response. No submission receipt is required. Read the relevant issue snapshot in /policy as source evidence. All formal and physical gates remain HOLD. No fabrication assets, ordering, formal routing or physical work.",
+      "id": "NXT-C007-XFER-R-GH7-GEOMETRY",
+      "inputs": [],
+      "issues": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "kind": "engineer",
+      "output_tokens": 6200,
+      "owned": [
+        "projects/NXT-R10/c4/eda/generate_issue7_geometry.py",
+        "projects/NXT-R10/c4/evidence/geometry_issue7.json",
+        "projects/NXT-R10/c4/eda/prelayout_issue7/PWR.kicad_pcb",
+        "projects/NXT-R10/c4/eda/prelayout_issue7/DRV.kicad_pcb",
+        "projects/NXT-R10/c4/eda/prelayout_issue7/CTRL.kicad_pcb",
+        "projects/NXT-R10/c4/eda/prelayout_issue7/PANEL.kicad_pcb"
+      ],
+      "paths": [
+        "projects/NXT-R10",
+        "docs/source_scans"
+      ],
+      "priority": 105,
+      "related": [
+        "projects/NXT-R10/c4/eda/check_footprints.py",
+        "projects/NXT-R10/c4/evidence/footprint_lands.json",
+        "projects/NXT-R10/PCB_BOM.csv",
+        "projects/NXT-R10/c4/MECHANICAL_AND_DFM.md"
+      ],
+      "required": [
+        "projects/NXT-R10/c4/eda/generate_issue7_geometry.py",
+        "projects/NXT-R10/c4/evidence/geometry_issue7.json",
+        "projects/NXT-R10/c4/eda/prelayout_issue7/PWR.kicad_pcb",
+        "projects/NXT-R10/c4/eda/prelayout_issue7/DRV.kicad_pcb",
+        "projects/NXT-R10/c4/eda/prelayout_issue7/CTRL.kicad_pcb",
+        "projects/NXT-R10/c4/eda/prelayout_issue7/PANEL.kicad_pcb"
+      ],
+      "risk": "low",
+      "route": [
+        "deepseek-flash"
+      ],
+      "timeout": 120,
+      "turns": 8,
+      "verify": "set -eu\npython3 -B /policy/verify-issue7.py geometry"
+    },
+    {
+      "attempts": 1,
+      "bounded_dispatch": true,
+      "budget": 520000,
+      "compact_context": true,
+      "deps": [],
+      "goal": "Bounded DRV downselect. Build evidence-linked ranked alternatives Nexperia/Diodes/Jingdao MMBTA42, PXTA42-Q, SXTA42, PZTA42-Q, MJD340-13 using exact manufacturer identity. Look at attached policy manufacturer source manifest, BOM and native land evidence. When evidence absent, mark OPEN instead of inventing geometry, rank or price. Separate manufacturer VCEO, package pads and exposed metal, PCB/system insulation, switching/leakage, reliability/physical qualification and 150-device supplier quote. MMBTA42 conditional digital fallback if no better evidence; Q2–Q31 only, Q1 untouched, reconcile exact E/B/C pin mapping before native CAD stage. Five built, three active, two spare, 150 switching devices, no return to THT. Emit deliverables independently of PWR and cost. Read /policy/verify-issue7.py for CSV and JSON shape.\nImplement via shell in /work. Run the independent verifier before your final response. No submission receipt is required. Read the relevant issue snapshot in /policy as source evidence. All formal and physical gates remain HOLD. No fabrication assets, ordering, formal routing or physical work.",
+      "id": "NXT-C007-XFER-R-GH7-DRV",
+      "inputs": [],
+      "issues": [
+        2,
+        5,
+        6,
+        7
+      ],
+      "kind": "engineer",
+      "output_tokens": 6200,
+      "owned": [
+        "projects/NXT-R10/c4/evidence/drv_smt_issue7.csv",
+        "projects/NXT-R10/c4/evidence/drv_smt_issue7.json"
+      ],
+      "paths": [
+        "projects/NXT-R10",
+        "docs/source_scans"
+      ],
+      "priority": 100,
+      "related": [
+        "projects/NXT-R10/PCB_BOM.csv",
+        "projects/NXT-R10/evidence/DRV.xml",
+        "projects/NXT-R10/c4/evidence/footprint_lands.json",
+        "projects/NXT-R10/c4/MECHANICAL_AND_DFM.md"
+      ],
+      "required": [
+        "projects/NXT-R10/c4/evidence/drv_smt_issue7.csv",
+        "projects/NXT-R10/c4/evidence/drv_smt_issue7.json"
+      ],
+      "risk": "low",
+      "route": [
+        "deepseek-flash"
+      ],
+      "timeout": 120,
+      "turns": 8,
+      "verify": "set -eu\npython3 -B /policy/verify-issue7.py drv"
+    }
+  ],
+  "fixed_verifier_sha256": "62902037e8a587d14173346fb583d134f8334ce6a561104168f98f3cc4051463",
+  "following_wave": [
+    {
+      "acceptance": "Verify manufacturer E/B/C correspondence against exported native netlist, 30 exact substitutions in isolated DRV schematic and BOM, nets unchanged modulo pin mapping, ERC outputs, qualification OPEN",
+      "after": [
+        "NXT-C007-XFER-R-GH7-DRV"
+      ],
+      "id": "NXT-C007-XFER-R-GH7-DRV-CAD",
+      "write_paths": [
+        "projects/NXT-R10/DRV/NXT-DRV.kicad_sch",
+        "projects/NXT-R10/PCB_BOM.csv",
+        "projects/NXT-R10/evidence/DRV.xml"
+      ]
+    },
+    {
+      "acceptance": "Rerun cost for supported candidate and declared MOQ, regenerate byte-identical CSV/JSON; leave pending quotes explicit",
+      "after": [
+        "NXT-C007-XFER-R-GH7-COST",
+        "NXT-C007-XFER-R-GH7-DRV-CAD",
+        "NXT-C007-XFER-R-GH7-PWR"
+      ],
+      "id": "NXT-C007-XFER-R-GH7-COST-REFRESH",
+      "write_paths": [
+        "projects/NXT-R10/c4/evidence/evt_cost_issue7.json",
+        "projects/NXT-R10/c4/evidence/evt_cost_issue7.csv"
+      ]
+    },
+    {
+      "acceptance": "Reproduce native bounded cold-start using packaged ngspice and retained netlist; independently measure actual switching window, sequence and fault flags; timeout remains OPEN",
+      "after": [],
+      "id": "NXT-C007-XFER-R-GH7-BUCK",
+      "write_paths": [
+        "projects/NXT-R10/c4/evidence/buck_issue7.json",
+        "projects/NXT-R10/c4/evidence/buck_issue7.log"
+      ]
+    },
+    {
+      "acceptance": "Native behavioral PANEL and independent fail-closed CTRL simulations; compare existing accepted vectors, no hardware qualification",
+      "after": [],
+      "id": "NXT-C007-XFER-R-GH7-CTRL-PANEL",
+      "write_paths": [
+        "projects/NXT-R10/c4/evidence/ctrl_panel_issue7.json",
+        "projects/NXT-R10/c4/sim/ctrl_panel_issue7.py"
+      ]
+    },
+    {
+      "acceptance": "Compare native ERC/BOM/netlist and cross-board mapping; 24 V, one ESP32-S3, nine active tubes, 99 conductors, 5 built DRV, two inactive interfaces, no physical gates advanced",
+      "after": [
+        "NXT-C007-XFER-R-GH7-COST-REFRESH",
+        "NXT-C007-XFER-R-GH7-GEOMETRY",
+        "NXT-C007-XFER-R-GH7-CTRL-PANEL"
+      ],
+      "id": "NXT-C007-XFER-R-GH7-INTEGRATION",
+      "write_paths": [
+        "projects/NXT-R10/c4/evidence/integration_issue7.json"
+      ]
+    }
+  ],
+  "issues": {
+    "1": {
+      "sha256": "9e2142fc125183d0ec87425b3f9e7f2213ec839d6ddb07b34b6df4c2e61442b5",
+      "title": "CAMPAIGN-007 / Owner directive: resume C4, five-DRV procurement and expansion interfaces",
+      "url": "https://github.com/langxie29-cpu/QS30-driver/issues/1"
+    },
+    "2": {
+      "sha256": "dab075d8e9353e28fdfecbd1a05812dca3bb63cfeb1d520056322827da30688e",
+      "title": "CAMPAIGN-008 / SMT DRV convergence and unblock digital PCB preparation",
+      "url": "https://github.com/langxie29-cpu/QS30-driver/issues/2"
+    },
+    "3": {
+      "sha256": "e855af069e733bb475b5d98856f12dc60ee1004a62cd768c53f441da8bb87642",
+      "title": "CAMPAIGN-008 / Parallel PWR single-sided SMT DFM and sourcing study",
+      "url": "https://github.com/langxie29-cpu/QS30-driver/issues/3"
+    },
+    "4": {
+      "sha256": "fe5042287529607a3cc44145727da2ec6075d3dec03cd95a8133076bfa6abe30",
+      "title": "XL-RUNTIME / Issue ACK and lifecycle status comments",
+      "url": "https://github.com/langxie29-cpu/QS30-driver/issues/4"
+    },
+    "5": {
+      "sha256": "fd7433d978e6a38f70e1ef864333d979efe08700285259e6b46f898402b0b708",
+      "title": "CAMPAIGN-008 / P0 geometry failure root-cause repair and PWR evidence publication",
+      "url": "https://github.com/langxie29-cpu/QS30-driver/issues/5"
+    },
+    "6": {
+      "sha256": "fad27c36b010b23eebf47c1cc2df81d6c16fb0c4738582ec2b4bdaea41adc281",
+      "title": "CAMPAIGN-009 / Autonomous engineering delivery and evidence-driven convergence",
+      "url": "https://github.com/langxie29-cpu/QS30-driver/issues/6"
+    },
+    "7": {
+      "sha256": "a37090d570585a26209537a9975ad1fb67c639e9cda9a6d53ed6123aca569f89",
+      "title": "XL / P0 Codex-led issue planning, DeepSeek execution — resume NXT engineering",
+      "url": "https://github.com/langxie29-cpu/QS30-driver/issues/7"
+    }
+  },
+  "reconciliation": {
+    "campaign_state_sha256": "c7d908422fba5f30f123a335408edbe3e39ccfaf87cc8ae8b28307d973e4a7ec",
+    "issue2": "All four attempts stopped at missing owned receipt before fixed verification. Native footprint inventory exists under /results; receipt failure was presnapshot handoff, independent of unmeasured mechanical constraints.",
+    "issue3": "a5d101c406f94266dc2d10241bebbf2b206a74ca contained the intake JSON only; published by 8639e556. No per-reference audit in that commit.",
+    "issue6": "Historic worker policy title/body match authenticated source byte-for-byte; receipt substituted title, 12V, 4 paid DRV and WP01_ELEC without source support. Quarantine receipt engineering claims.",
+    "issue6_legacy_policy_sha256": "75ef7108100a36ba2e39e4cfc4d6532444c2d6fe87abc34e7a73d3340c9525dc",
+    "reuse": [
+      "PANEL behavioral native load accepted; rail/LED and physical qualification OPEN",
+      "Accepted footprint lands and pin checks; preserve current clearances",
+      "Buck averaged 59-corner and exact cold-start log; switching qualification OPEN",
+      "Existing five-interface evidence; two disabled and qualification-pending",
+      "Historical C4 24 V single ESP32-S3 and screenless panel baseline"
+    ]
+  },
+  "release": {
+    "EVT": "HOLD",
+    "FAB": "HOLD",
+    "FAB_READY": "HOLD",
+    "HV_POWER_ON": "HOLD",
+    "MANUFACTURING": "HOLD",
+    "PCB_ROUTING": "HOLD",
+    "PROCUREMENT": "HOLD",
+    "SCHEMATIC_FREEZE": "HOLD"
+  },
+  "source": "Official Codex interactive planning session, using the owner's issue snapshots. The unattended CLI follows its existing rolling quota."
+}
