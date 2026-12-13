@@ -1,0 +1,18 @@
+{
+  "task": "NXT-C007-XFER-R-gh-4-intake",
+  "issue": "https://github.com/langxie29-cpu/QS30-driver/issues/4",
+  "issue_class": "infrastructure / dispatcher communication, independent of NXT engineering gates",
+  "source_policy_sha256": "e7337f388a7bcd101147b6ae146ce208cf28df2c18a48aaa775c280ee34ad24c",
+  "source_evidence": "projects/NXT-R10/c4/CAMPAIGN_STATE.json",
+  "checks": {
+    "intake": {
+      "status": "OPEN",
+      "finding": "Issue #4 asks for ACK/lifecycle feedback in the existing 75-second dispatcher, which is outside CAMPAIGN_STATE.json: the NXT-C007 campaign lists 7 work packages (WP02_DRV..WP07) and 5 physical holds, none for dispatcher/issue tooling and no issue-to-task mapping. Supported fact: all 3 engineering checkpoints (SCHEMATIC_FREEZE, PCB_ROUTING, FAB_READY) are HOLD and FAB/EVT/HV_POWER_ON/PROCUREMENT/MANUFACTURING are HOLD, so any dispatcher DONE comment must not be derived from this file. WP02_DRV is the only blocked work package, held on MJD340 exposed center-lead screen <2.00 mm (96 SMT placements / 275 paste pads per DRV). No ACK timestamp or runtime revision for issue #4 exists in any c4 artifact, so the 'actual receipt timestamp, task IDs, runtime revision' fields of the ACK are unverified gaps. No engineering gate is changed by this intake.",
+      "evidence": [
+        "projects/NXT-R10/c4/CAMPAIGN_STATE.json",
+        "/policy/github-issue.json"
+      ]
+    }
+  },
+  "next_action": "Reproducible digital check: run a read-only script that, for a synthetic enqueued issue, asserts the outbox emits exactly one ACK containing issue number, ISO-8601 timestamp with timezone, task ID, runtime revision and queue status, and emits zero ACK when only polling succeeds; store its output as evidence beside this file. Owner decision/dependency: xlnx-cpu identity provisioning and least-privilege GitHub Issues read/write token must be confirmed by the owner before any real comment is posted; no comment, fabricate or gate change is performed here."
+}
