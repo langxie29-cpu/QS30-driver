@@ -24,3 +24,5 @@ GLM-5.3-Flash 与 GLM-5.4 已通过复用 Messages 接口的原生工具往返�
 从 `2d4d45d` 恢复。运行时逐字节复现 WP03 的启动前短路失败，独立切断时间仍为空。原文件中 WP07 的 Buck 重复器件与 PANEL 未定义参数也已复现。
 
 新增独立的 PANEL 5 V 行为试验。ngspice 得到 72 路合计 190.512 mA，两种禁止窗口均为 0 A。模型假设为理想负载和逻辑。原网表、WP03/07 总体验收、制造与实体门禁继续按状态文件管理。 [续研证据](c3/evidence/XL_OPTIMIZATION_RESUME.json)
+
+已在发布后的运行时复测 CTRL、DRV、PANEL、PWR 四板原生 ERC，均为 0 错误和 0 警告。测试加载原 KiCad 库和本项目的 R10_Review 封装库。之前缺少库配置的失败已保留。 [四板 ERC 记录](c3/evidence/XL_OPTIMIZATION_RESUME.json)
