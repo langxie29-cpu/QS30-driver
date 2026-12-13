@@ -1,6 +1,6 @@
-# R10-C2 产品需求
+# R10-C4 产品需求
 
-2026-12-08 工业设计记录内 CONFIRMED 意图优先于 C1 冲突要求。 [所有者决策](https://github.com/langxie29-cpu/id/blob/dde80ad822b5cdc7ec6a46e2d90b0cffcf842d78/projects/nxt-nine-tube/R10-INDUSTRIAL-DESIGN-2026-12-08.md)
+工业设计以已确认的所有者记录为准，包括后续批准的 Γ 状态角件和独立 V/A 灯位。 [所有者决策及 VA v0.4](https://github.com/langxie29-cpu/id/blob/9c0edd9/projects/nxt-nine-tube/R10-INDUSTRIAL-DESIGN-2026-12-08.md) · [形态约束](https://github.com/langxie29-cpu/id/blob/9c0edd9/projects/nxt-nine-tube/FORM-XII-REJECTION-2026-12-10.md)
 
 | ID | 当前要求 |
 |---|---|
@@ -8,7 +8,7 @@
 | SYS-02 | 无 TFT、LCD、OLED。辉光管承担数值，实体字符表示单位，实体灯和按键分别承担状态与模式选择。 |
 | SYS-03 | 单 ESP32-S3、集中 24 V Boost 候选、多板静态 90 阴极。维持 PWR、CTRL、DRV×3 电气基线，增加独立 LV 面板电气候选。 |
 | SYS-04 | 每行独立 n、µ、m、k、M 与 °、C、Hz、s、A、V、Ω、%、J。°C 和 A+V 允许，两种功率类型由数据源区分。无词头时全部词头关闭。 |
-| SYS-05 | 每行四个数字灯位，未激活不误读。一行三个或更多实体模式键和独立 VALID、UPDATE。行间柔光和三角窗保留独立控制路径。 |
+| SYS-05 | 每行四个小数点灯位，未激活不误读。一行三个或更多实体模式键和独立 VALID、UPDATE。行间柔光与 Γ 状态角件保持独立控制。 |
 | SYS-06 | 控制与面板掉电、数据过期和 HV 就绪丢失后消隐有效数字，严重故障锁存停机。Wi-Fi 仅承担本地数据/管理，网络无硬件 ARM。 |
 | SYS-07 | 无屏成本分别计入 PCB、电子件、LED、氖灯、按键、面板、绝缘、线束、适配器、物流和装配。保留 ¥250/300/350 研究档。 |
 | SYS-08 | 整机长宽厚、管中心距、数字/单位间距、字符位置/版式、圆角/切角、柔光宽度、按键位置、最终板框/固定孔均留给所有者。 |

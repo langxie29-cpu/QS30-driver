@@ -6,12 +6,14 @@ NXT-R10 C4 TPS54260 5 V buck / averaged CCM dynamic model
 .param VIN=24
 .param COUT=30u
 .param LBUCK=47u RCOIL=86m VF=0.45 FSW=308.1k
+.param VREF=0.800 RFB_HI=52.3k RFB_LO=10k
+.param BULK=100u ESR_BULK=300m
 Vinput source 0 {VIN}
 Rsource source vin 0.1
 Cin vin 0 7u
-Rhi out fb 52.3k
-Rlo fb 0 10k
-Vss ss 0 0.8
+Rhi out fb {RFB_HI}
+Rlo fb 0 {RFB_LO}
+Vss ss 0 {VREF}
 Bea 0 comp I = 310u*(v(ss)-v(fb))
 Rea comp 0 103meg
 Cea comp 0 5.71p
@@ -28,6 +30,8 @@ L1 phase dcr {LBUCK}
 Rdcr dcr out {RCOIL}
 Resr out co 8m
 Co co 0 {COUT}
+Rbulk out cb {ESR_BULK}
+Cbulk cb 0 {BULK}
 Rbase out load 26.3
 Istep out load PWL(0 0 8m 0 8.02m 0.63 11m 0.63 11.02m 0)
 Vsense load 0 0

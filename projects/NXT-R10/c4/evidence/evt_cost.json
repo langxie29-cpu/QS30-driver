@@ -1,0 +1,111 @@
+{
+  "units": "CNY; planning sensitivities, not order quotations",
+  "scope": "Owned nine QS30-1; all PWR/CTRL/PANEL shared. DRV top SMT only; formed Q and connectors installed by hand.",
+  "baseline_nine_digit_core": "406.8850",
+  "cost_change_nine_digit_core_low": "16.3773",
+  "nine_digit_gap_to_targets": {
+    "350": "73.2623",
+    "300": "123.2623",
+    "250": "173.2623"
+  },
+  "drv_smt_placements_per_board": 96,
+  "drv_smt_numbered_paste_pads_per_board": 275,
+  "drv_smt_distinct_mpns": 17,
+  "nine_digit_full_self_reference": {
+    "attributed_low": "709.2623",
+    "attributed_high": "1713.5923",
+    "first_cash_low": "677.9623",
+    "first_cash_high": "1773.8923"
+  },
+  "smt_public_basis": [
+    "https://m.jlc.com/portal/newV2/smt.jsp",
+    "https://www.jlc.com/portal/server_guide_26.html",
+    "https://m.jlc.com/portal/server_guide_51484.html"
+  ],
+  "scenarios": {
+    "1": {
+      "active_drvs": 1,
+      "drv_smt_purchased": 2,
+      "cases": {
+        "low": {
+          "core_no_shell": "289.3323",
+          "core_with_shell": "323.3323",
+          "bare_pcb_attributed": "12.0000",
+          "bare_pcb_first_cash": "80.0000",
+          "drv_smt": "55.8000",
+          "drv_smt_stencil": "0.0000",
+          "hand_assembly_stencil_first_cash": "36.0000",
+          "estimated_first_cash_no_shell": "626.7523",
+          "estimated_first_cash_with_shell": "651.7523",
+          "attributed_labor": "110.0000",
+          "full_evt_with_labor_no_shell": "558.1323",
+          "full_evt_with_labor_with_shell": "592.1323",
+          "outer_shell_and_aluminium_front_delta": "34.0000",
+          "outer_shell_and_aluminium_front_cash_delta": "25.0000",
+          "fee_extension_count_assumed": 0,
+          "fee_per_pad_assumed": "0.0100"
+        },
+        "high": {
+          "core_no_shell": "778.6256",
+          "core_with_shell": "905.6256",
+          "bare_pcb_attributed": "32.0000",
+          "bare_pcb_first_cash": "180.0000",
+          "drv_smt": "205.0000",
+          "drv_smt_stencil": "0.0000",
+          "hand_assembly_stencil_first_cash": "90.0000",
+          "estimated_first_cash_no_shell": "1643.3923",
+          "estimated_first_cash_with_shell": "1748.3923",
+          "attributed_labor": "180.0000",
+          "full_evt_with_labor_no_shell": "1354.1256",
+          "full_evt_with_labor_with_shell": "1481.1256",
+          "outer_shell_and_aluminium_front_delta": "127.0000",
+          "outer_shell_and_aluminium_front_cash_delta": "105.0000",
+          "fee_extension_count_assumed": 5,
+          "fee_per_pad_assumed": "0.1000"
+        }
+      }
+    },
+    "3": {
+      "active_drvs": 3,
+      "drv_smt_purchased": 3,
+      "cases": {
+        "low": {
+          "core_no_shell": "389.2623",
+          "core_with_shell": "423.2623",
+          "bare_pcb_attributed": "18.0000",
+          "bare_pcb_first_cash": "80.0000",
+          "drv_smt": "58.7000",
+          "drv_smt_stencil": "0.0000",
+          "hand_assembly_stencil_first_cash": "36.0000",
+          "estimated_first_cash_no_shell": "699.6623",
+          "estimated_first_cash_with_shell": "724.6623",
+          "attributed_labor": "140.0000",
+          "full_evt_with_labor_no_shell": "690.9623",
+          "full_evt_with_labor_with_shell": "724.9623",
+          "outer_shell_and_aluminium_front_delta": "34.0000",
+          "outer_shell_and_aluminium_front_cash_delta": "25.0000",
+          "fee_extension_count_assumed": 0,
+          "fee_per_pad_assumed": "0.0100"
+        },
+        "high": {
+          "core_no_shell": "1065.5923",
+          "core_with_shell": "1192.5923",
+          "bare_pcb_attributed": "48.0000",
+          "bare_pcb_first_cash": "180.0000",
+          "drv_smt": "232.5000",
+          "drv_smt_stencil": "0.0000",
+          "hand_assembly_stencil_first_cash": "90.0000",
+          "estimated_first_cash_no_shell": "1871.3923",
+          "estimated_first_cash_with_shell": "1976.3923",
+          "attributed_labor": "240.0000",
+          "full_evt_with_labor_no_shell": "1728.5923",
+          "full_evt_with_labor_with_shell": "1855.5923",
+          "outer_shell_and_aluminium_front_delta": "127.0000",
+          "outer_shell_and_aluminium_front_cash_delta": "105.0000",
+          "fee_extension_count_assumed": 5,
+          "fee_per_pad_assumed": "0.1000"
+        }
+      }
+    }
+  }
+}

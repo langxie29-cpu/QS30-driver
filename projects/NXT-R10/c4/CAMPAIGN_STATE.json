@@ -1,0 +1,61 @@
+{
+  "campaign": "NXT CAMPAIGN-007 / DESIGN TO FABRICATION",
+  "candidate": "NXT-R10-C4",
+  "input_project": "4f145ee",
+  "production_runtime": "a95d7e9",
+  "owner_industrial_design": "9c0edd9",
+  "work_packages": {
+    "WP02_DRV": {
+      "status": "HOLD",
+      "evidence": "96 top SMT placements, 275 numbered paste pads per identical DRV. Diodes MJD340 exposed center lead screen is below 2.00 mm.",
+      "remaining": "Qualify formed MPSA42G and assembly leakage/spacing, or qualify a different single-face SMT device."
+    },
+    "WP03_STARTUP_SHORT": {
+      "status": "CANDIDATE_DIGITAL_PASS",
+      "evidence": "Legacy defeat reproduced byte for byte. 225.43 ms modeled against unchanged 250 ms on direct 47-ohm and 47-ohm plus branch resistance. 32 healthy starts, independent OVP and established-bus loss preserved.",
+      "remaining": "Single fault, asynchronous clear, brownout, residual ready and physical interrupt qualification."
+    },
+    "WP04_CTRL": {
+      "status": "NATIVE_NETS_PASS_SIGNOFF_OPEN",
+      "evidence": "Two powered-off Ioff receivers and exact connector/pin checks.",
+      "remaining": "Brownout, programming service lead, hardware watchdog fixture and on-device firmware integration."
+    },
+    "WP05_PANEL": {
+      "status": "MAPPING_AND_LOAD_TRIAL_PASS",
+      "evidence": "Gamma bit 71, independent A/V lamp outputs, 72 places and 9 keys. Inherited blanking and full-lamp trial is repeatable.",
+      "remaining": "Actual fixture and optics, real rail transitions and mid-frame loss."
+    },
+    "WP06_COST": {
+      "status": "TARGET_MISSED",
+      "evidence": "Same-scope nine-digit low estimate CNY 423.2623 against 406.885 baseline. Public tariffs and benchmarked procurement only.",
+      "remaining": "Order quantity quotes, confirmed area, panelization and component qualification."
+    },
+    "WP07_DIGITAL_REGRESSION": {
+      "status": "BUCK_SWITCHING_QUALIFICATION_OPEN",
+      "evidence": "Four-board KiCad and inherited C2 regression passed, original failing Buck retained, tightened C4 Buck averaged model 59 corners 4.757747 to 5.211880 V.",
+      "remaining": "Switching COMP, load, startup, ripple, stability and current-limit review against final schematic."
+    },
+    "WP08_SCHEMATIC": {
+      "status": "HOLD",
+      "evidence": "Native ERC errors and warnings both zero; BOM and native nets agree.",
+      "remaining": "Outstanding power and part decisions, manufacturer dimensional dispositions, mechanical inputs and independent final sign-off."
+    },
+    "WP09_PCB": {
+      "status": "HOLD",
+      "evidence": "42 footprints loaded, connected pad numbering and geometry inventoried. Reference geometry only.",
+      "remaining": "Owner mechanical envelope, approved isolation dimensions, board layouts, routing, final DRC and design-to-PCB netlist verification."
+    }
+  },
+  "checkpoints": {
+    "SCHEMATIC_FREEZE": "HOLD",
+    "PCB_ROUTING": "HOLD",
+    "FAB_READY": "HOLD"
+  },
+  "physical_holds": {
+    "FAB": "HOLD",
+    "EVT": "HOLD",
+    "HV_POWER_ON": "HOLD",
+    "PROCUREMENT": "HOLD",
+    "MANUFACTURING": "HOLD"
+  }
+}

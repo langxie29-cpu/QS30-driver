@@ -59,6 +59,7 @@ class Case:
     fault_at: float = 0.125
     early_enable: bool = False
     seconds: float = 0.160
+    short_resistance_ohm: float = 47
 
 
 def flow(i, v, u, time, d, output_load, switch_on):
@@ -182,7 +183,7 @@ def model(d, c, *, startup_deadline=None):
                          (c.name == "cold_full" and v >= 150 and not latch)) else 0.0
         out_load = v*BLEED + tubes
         if fault == "short_47r":
-            out_load += v/47
+            out_load += v/c.short_resistance_ohm
         if fault == "one_bleeder_open":
             out_load -= v/440e3
         switching = active and fb < 1.10

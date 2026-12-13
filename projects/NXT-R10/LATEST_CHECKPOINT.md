@@ -26,3 +26,7 @@ GLM-5.3-Flash 与 GLM-5.4 已通过复用 Messages 接口的原生工具往返�
 新增独立的 PANEL 5 V 行为试验。ngspice 得到 72 路合计 190.512 mA，两种禁止窗口均为 0 A。模型假设为理想负载和逻辑。原网表、WP03/07 总体验收、制造与实体门禁继续按状态文件管理。 [续研证据](c3/evidence/XL_OPTIMIZATION_RESUME.json)
 
 已在发布后的运行时复测 CTRL、DRV、PANEL、PWR 四板原生 ERC，均为 0 错误和 0 警告。测试加载原 KiCad 库和本项目的 R10_Review 封装库。之前缺少库配置的失败已保留。 [四板 ERC 记录](c3/evidence/XL_OPTIMIZATION_RESUME.json)
+
+## CAMPAIGN-007 续研
+
+C4 已记录真实原理图修订、新旧失败证据、生产运行时回归与 EVT 成本情景。C3 以上记录为历史状态。 [当前 C4 检查点](c4/README.md)

@@ -77,6 +77,17 @@ def verify(spice):
         assert samples[-1][2] < 0.1 and samples[-1][3] < 0.1 and samples[-1][8] == 1, samples[-1]
         faults[str(vin)] = metrics
 
+    branch_short, _ = model(Design(), Case("pre_short_branch", fault="short_47r", fault_at=0,
+                                            seconds=.52, short_resistance_ohm=147),
+                            startup_deadline=latest)
+    assert branch_short["trip_reason"] == "startup_deadline", branch_short
+    assert branch_short["independent_trip_ms"] <= 250, branch_short
+
+    combined, _ = model(Design(vin=21, aux_5v_a=.8),
+                        Case("low_input_with_lv_load", STRESS, seconds=.31),
+                        startup_deadline=earliest)
+    assert combined["reg_ms"] is not None and combined["independent_trip_ms"] is None, combined
+
     ready_times = []
     for vin, inductance, freq, cap, slow in product(
             (21, 26), (176e-6, 242e-6), (85e3, 115e3), (3.76e-6, 5.74e-6), (False, True)):
@@ -98,6 +109,8 @@ def verify(spice):
     return {"scope": "RC and cycle-model candidate only. Physical and single-fault qualification open.",
             "timer_assumptions": timing_limits, "timer": timer,
             "pre_start_47_ohm_faults": faults,
+            "pre_start_47_ohm_behind_100_ohm_branch": branch_short,
+            "combined_low_input_800ma_5v_and_29_7ma_hv": combined,
             "healthy_corners": len(ready_times), "latest_healthy_ready_ms": max(ready_times),
             "established_short_ms": established["independent_trip_ms"],
             "independent_ovp_ms": ovp["independent_trip_ms"]}

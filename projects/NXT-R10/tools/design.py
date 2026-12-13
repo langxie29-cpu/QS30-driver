@@ -34,17 +34,19 @@ class Board:
                                self.group, cost, dnp))
         return ref
 
-    def r(self, value, a, b, *, suffix=None, case="0603", cost="generic", dnp=False):
-        codes = {"0": "0000", "33": "33R0", "100": "1000", "330": "3300", "1k": "1001",
-                 "2.2k": "2201", "3.3k": "3301", "4.7k": "4701", "10k": "1002", "11k": "1102",
-                 "13.7k": "1372", "15k": "1502", "20k": "2002", "22k": "2202", "24.9k": "2492",
-                 "33k": "3302", "47k": "4702", "52.3k": "5232", "100k": "1003", "120k": "1203",
-                 "138k": "1383", "220k": "2203", "330k": "3303", "402k": "4023", "443k": "4433",
-                 "499k": "4993", "576k": "5763", "0.091": "R091"}
-        mpn = suffix or f"RC{case}FR-07{codes[value]}L"
+    def r(self, value, a, b, *, suffix=None, case="0603", cost="generic", dnp=False, ref=None):
+        if suffix:
+            mpn = suffix
+        elif value == "0":
+            mpn = f"RC{case}JR-070RL"
+        elif value.endswith("k"):
+            integral, _, fraction = value[:-1].partition(".")
+            mpn = f"RC{case}FR-07{integral}K{fraction}L"
+        else:
+            mpn = f"RC{case}FR-07{int(value)}RL"
         return self.add("R", mpn, "Resistor_SMD:R_" + {"0603": "0603_1608", "1206": "1206_3216",
                         "2010": "2010_5025", "2512": "2512_6332"}[case] + "Metric",
-                        (a, b), cost, value=value, dnp=dnp)
+                        (a, b), cost, value=value, dnp=dnp, ref=ref)
 
     def cap(self, value, a, b="GND"):
         parts = {
@@ -170,12 +172,14 @@ def pwr():
     b.cap("22u", "+5V")
     b.cap("22u", "+5V")
     b.flag("+5V")
-    b.r("52.3k", "+5V", "BUCK_FB")
-    b.r("10k", "BUCK_FB", "GND")
+    b.r("52.3k", "+5V", "BUCK_FB", suffix="RT0603BRD0752K3L", cost="divider")
+    b.r("10k", "BUCK_FB", "GND", suffix="RT0603BRD0710KL", cost="divider")
     b.r("10k", "BUCK_COMP", "BUCK_Z")
     b.cap("4.7u/50V", "VIN_SW")
     b.cap("22n", "BUCK_Z")
     b.cap("100p", "BUCK_COMP")
+    b.add("CP", "EEU-FR1C101", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+          ("+5V", "GND"), "buck_bulk", value="100u/16V", ref="C101")
     b.ldo("PWR_3V3")
     b.xh(PWR_LINK)
 
@@ -183,7 +187,8 @@ def pwr():
     b.add("U_EFUSE", "TPS26600PWPR", "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.66x2.46mm",
           ("VIN_SW", "VIN_SW", "EF_UV", None, "EF_OV", "EF_MODE", "ARMED", "GND",
            "GND", None, "EF_ILIM", "EF_DVDT", None, None, "BOOST_IN", "BOOST_IN", "GND"), "efuse")
-    b.r("138k", "VIN_SW", "EF_UV")
+    b.r("137k", "VIN_SW", "EF_UV_TOP")
+    b.r("1k", "EF_UV_TOP", "EF_UV", ref="R101")
     b.r("10k", "EF_UV", "GND")
     b.r("220k", "VIN_SW", "EF_OV")
     b.r("10k", "EF_OV", "GND")
