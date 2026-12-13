@@ -11,3 +11,14 @@
 - DRC 应由实测包络和安全签核确定净距、爬电、槽宽、层间隔离、板边、铜厚和禁布区域。采用独立连接点回查，从 PCB 焊盘的原生网络逐脚检查到四张原理图。当前原理图验收的数据已可用于 PCB 阶段复算。 [制造工艺能力](https://www.jlc-smt.com/vtechnology)
 
 报价筛查先考虑 100 × 100 mm 以内的板厂档位和其外的真实面积档。这个边界仅用于比较制造成本。管中心距、最终板框和定位孔都等待所有者确认。没有约束到实装的板框或完成布线的 PCB 出现在本检查点。
+
+## 本轮实测到的封装差异
+
+| PWR 或跨板器件 | 校核结果 | 待核 |
+|---|---|---|
+| TPS54260DGQR | 本轮改用 TI DGQ0010D 自定义焊盘，外引脚 0.50 mm 节距、1.45 × 0.30 mm 焊盘和 4.40 mm 行距。EP 铜 2.20 × 3.10 mm，阻焊与 0.125 mm 钢网开口 1.83 × 1.89 mm。 | 热过孔与锡膏工艺依叠层独立批准。 [TI 原厂 DGQ0010D 图纸](https://www.ti.com/lit/ds/symlink/tps54260.pdf#page=54) |
+| Littelfuse 0451001.MRL | 自定义库改为 1.96 × 3.15 mm、间隙 2.95 mm 的原厂推荐焊盘。 | 适配器限流、故障电压和保险丝分断能力按整机核验。 [Littelfuse 原厂](https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1#page=4) |
+| LM51551DSST | DSS0012B 原厂铜盘尺寸与当前库面相符，1.90 mm 行距，0.50 mm 节距，中心铜盘 1.00 × 2.65 mm。 | 过孔、PGND 与 CS 回路、焊后检查。 [TI 原厂封装图](https://www.ti.com/lit/ds/symlink/lm51551.pdf) |
+| EEU-FR1C101 | KiCad 引脚间距 2.00 mm，机身原厂直径 5 mm、高 11 mm，阳极为焊盘 1。 | 手焊极性、邻件余高与负载纹波热。 [Panasonic 原厂](https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1C101) |
+| JST B4P-VH | 原厂 3.96 mm 节距和 250 V AC/DC 额定值已查。库中相邻焊盘边到边为 1.26 mm，位置 2、3 为浮置导体。 | 针距额定值和未接线位置不足以证明装配后绝缘，需签核空位管脚、板端爬电以及线束污染边界。 [JST 原厂](https://www.jst-mfg.com/product/index.php?lang=2&series=262) |
+| STP7NM60N | 原厂 600 V TO-220 的中脚及金属背板为漏极，库上相邻通孔焊盘的铜边距约 0.635 mm。 | 漏极至门极、源极、散热器及隔舱的间隙和回路寄生需单独审查。 [ST 原厂](https://www.st.com/resource/en/datasheet/stp7nm60n.pdf) |

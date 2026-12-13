@@ -160,7 +160,7 @@ def pwr():
     b.flag("VIN_SW")
 
     b.section("5 V buck and control rail")
-    b.add("U_BUCK", "TPS54260DGQR", "Package_SO:MSOP-10-1EP_3x3mm_P0.5mm_EP1.73x1.98mm",
+    b.add("U_BUCK", "TPS54260DGQR", "R10_Review:TI_DGQ0010D",
           ("BUCK_BOOT", "VIN_SW", None, "BUCK_SS", "BUCK_RT", None, "BUCK_FB",
            "BUCK_COMP", "GND", "BUCK_SW", "GND"), "buck")
     b.cap("100n", "BUCK_BOOT", "BUCK_SW")

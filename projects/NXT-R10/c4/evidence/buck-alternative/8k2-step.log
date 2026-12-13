@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/jiadama/Documents/Codex/2026-12-13/laboratory-nxt-campaign-007-design-to/work/comp-8k2/verify_buck.py", line 66, in <module>
+    main()
+    ~~~~^^
+  File "/home/jiadama/Documents/Codex/2026-12-13/laboratory-nxt-campaign-007-design-to/work/comp-8k2/verify_buck.py", line 51, in main
+    corners.extend(run(args.ngspice, source, directory, vin, 20, inductance,
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       bound=bound, bulk=bulk, esr=esr)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   for vin, inductance, bound, bulk, esr in
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   product((21, 26), (37.6, 56.4), (-1, 1), (80, 120), (85, 600)))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiadama/Documents/Codex/2026-12-13/laboratory-nxt-campaign-007-design-to/work/comp-8k2/verify_buck.py", line 51, in <genexpr>
+    corners.extend(run(args.ngspice, source, directory, vin, 20, inductance,
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       bound=bound, bulk=bulk, esr=esr)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jiadama/Documents/Codex/2026-12-13/laboratory-nxt-campaign-007-design-to/work/comp-8k2/verify_buck.py", line 34, in run
+    assert 4.75 <= output["v_min"] <= output["v_final"] <= output["v_max"] <= 5.25, (stem, output)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('buck_21V_20uF_37.6uH_ref-1_80uF_85mOhm', {'v_min': 4.743265, 'v_max': 4.976028, 'v_final': 4.859652, 'i_max': 0.8620453, 'load_peak': 0.8147772})

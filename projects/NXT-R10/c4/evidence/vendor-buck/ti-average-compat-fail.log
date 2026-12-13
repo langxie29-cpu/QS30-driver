@@ -1,0 +1,113 @@
+Note: v.xbuck.x_u1.xc1.vc: has no value, DC 0 assumed
+
+Note: Compatibility modes selected: ps a
+
+
+Circuit: nxt c4 tps54260 / ti average model load step with external c3 compensation
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vin                                         24
+comp                                 0.0874125
+xbuck.n14514060                            0.8
+fb                                    0.799997
+xbuck.x_u1.sa                          79171.4
+xbuck.x_u1.esa_int1                    79171.4
+xbuck.x_u1.dcx                        0.209538
+xbuck.x_u1.edc_int1                   0.209538
+xbuck.x_u1.d2                         0.796185
+xbuck.x_u1.cx                          5.00029
+xbuck.x_u1.fsv                          308000
+xbuck.x_u1.efsv_int1                    308000
+xbuck.x_u1.xdc.dcx                    0.209538
+xbuck.x_u1.xdc.gd_int1             2.09538e-05
+xbuck.x_u1.xdc.clpn                    0.04004
+xbuck.x_u1.xdc.e_v1_int1               0.04004
+xbuck.x_u1.xdc.clpp                       0.98
+xbuck.n14513678                       0.209538
+xbuck.x_u1.xdc.edc_int1               0.209538
+xbuck.x_u1.d2x                         1.16917
+xbuck.x_u1.ed2_int1                    1.16917
+xbuck.x_u1.xd2.d2cx                   0.796185
+xbuck.x_u1.xd2.clpn                      0.007
+xbuck.x_u1.xd2.clpp                   0.790462
+xbuck.x_u1.xd2.e2_int1                0.790462
+xbuck.x_u1.xd2.edc_int1               0.796185
+xbuck.x_u1.giap_int1                 0.0394991
+xbuck.x_u1.gipc_int1                  0.850151
+xbuck.x_u1.gimju_int1                 0.660566
+ph                                     5.00029
+xbuck.x_u1.xc1.3                       5.00029
+xbuck.x_u1.xc1.4                       5.00029
+xbuck.x_u1.xc1.ebc_int1                5.00029
+xbuck.x_u1.mode                    2.27479e-08
+xbuck.x_u1.xc1.int                 1.13746e-07
+xbuck.x_u1.xc1.gint_int1                     0
+xbuck.x_u1.emode_int1              2.27479e-08
+dcr                                    5.00029
+out                                    4.98398
+co                                     4.98398
+cz                                   0.0874125
+ls                                           0
+b.xbuck.x_u1.bemode#branch                   0
+v.xbuck.x_u1.vm#branch                0.189585
+b.xbuck.x_u1.xc1.bgint#branch                0
+v.xbuck.x_u1.xc1.vc#branch                   0
+b.xbuck.x_u1.xc1.bebc#branch                 0
+b.xbuck.x_u1.bgimju#branch                   0
+b.xbuck.x_u1.bgipc#branch                    0
+b.xbuck.x_u1.bgiap#branch                    0
+b.xbuck.x_u1.xd2.bedc#branch                 0
+b.xbuck.x_u1.xd2.be2#branch                  0
+b.xbuck.x_u1.bed2#branch                     0
+b.xbuck.x_u1.xdc.bedc#branch                 0
+b.xbuck.x_u1.xdc.be_v1#branch                0
+b.xbuck.x_u1.xdc.bgd#branch                  0
+b.xbuck.x_u1.befsv#branch                    0
+b.xbuck.x_u1.bedc#branch                     0
+b.xbuck.x_u1.besa#branch                     0
+l1#branch                             0.189585
+e.xbuck.x_u1.emode#branch                    0
+e.xbuck.x_u1.xc1.ebc#branch                  0
+e.xbuck.x_u1.xd2.edc#branch                  0
+e.xbuck.x_u1.xd2.e2#branch          3.7299e-05
+e.xbuck.x_u1.ed2#branch                      0
+e.xbuck.x_u1.xdc.edc#branch                  0
+e.xbuck.x_u1.xdc.e_v1#branch       1.79523e-13
+e.xbuck.x_u1.efsv#branch                     0
+e.xbuck.x_u1.edc#branch                      0
+e.xbuck.x_u1.esa#branch                      0
+vsense#branch                         0.189505
+v.xbuck.x_u1.xd2.v1#branch         7.99194e-13
+v.xbuck.x_u1.xdc.v2#branch        -7.80462e-13
+v.xbuck.v_v2#branch                          0
+vinput#branch                       -0.0394991
+
+doAnalyses: TRAN:  Timestep too small; time = 0.00129779, timestep = 3.125e-19: trouble with node "xbuck.x_u1.dcx"
+
+
+run simulation(s) aborted
+
+No. of Data Rows : 5278
+
+Total analysis time (seconds) = 0.205289
+
+Total elapsed time (seconds) = 0.208 
+
+Total DRAM available = 15840.605 MB.
+DRAM currently available = 1237.656 MB.
+Maximum ngspice program size =   22.531 MB.
+Current ngspice program size =   12.953 MB.
+
+Shared ngspice pages =   10.625 MB.
+Text (code) pages =    6.543 MB.
+Stack = 0 bytes.
+Library pages =    2.852 MB.
+
