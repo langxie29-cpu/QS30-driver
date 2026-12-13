@@ -1,0 +1,4219 @@
+{
+  "units": "CNY",
+  "basis": "Planning sensitivities; confirmed supplier quotations absent",
+  "historical_scenario_delta_low": "99.9300",
+  "historical_socket_replacement": {
+    "installed_low_removed": "54.0000",
+    "installed_high_removed": "153.0000",
+    "explanation": "Socket rows excluded from new board-part packs; one separate socket lot replaces them."
+  },
+  "pwr_max_smt_status": "parameterized provisional scenario; retained BOM unless explicit override supplied",
+  "targets": {
+    "project_first_cash": 1000,
+    "installed_core_with_shell": 350
+  },
+  "scenarios": {
+    "historical_3_3": {
+      "low": {
+        "installed_core_with_shell": "423.2623",
+        "first_cash_with_shell": "724.6623",
+        "drv_active": 3,
+        "drv_paid": 3
+      },
+      "high": {
+        "installed_core_with_shell": "1192.5923",
+        "first_cash_with_shell": "1976.3923",
+        "drv_active": 3,
+        "drv_paid": 3
+      }
+    },
+    "drv_3_5_smt": {
+      "low": {
+        "drv_active": 3,
+        "drv_paid": 5,
+        "drv_spares": 2,
+        "tubes_active": 9,
+        "harness_conductors": 99,
+        "drv_cathode_smt_placements_paid": 150,
+        "drv_placements_per_board": 126,
+        "drv_paste_pads_per_board": 365,
+        "drv_stencil_openings_per_board": 365,
+        "drv_smts_unique_mpns": 18,
+        "pwr_active": 1,
+        "pwr_paid": 1,
+        "pwr_placements_per_board": 126,
+        "pwr_paste_pads_per_board": 347,
+        "pwr_stencil_openings_per_board": 352,
+        "pwr_smts_unique_mpns": 55,
+        "pwr_outsourced": false,
+        "sockets_first_cash": "35.0000",
+        "sockets_installed_parts": "27.0000",
+        "sockets_spare_part": "3.0000",
+        "sockets_freight": "5.0000",
+        "sockets_installed_freight_allocation": "4.5000",
+        "sockets_spare_freight_allocation": "0.5000",
+        "harness_installed_cash_equivalent": "6.0000",
+        "harness_first_cash": "15.0000",
+        "installed_core_with_shell": "391.4623",
+        "first_cash_with_shell": "749.8223",
+        "installed_core_no_shell": "357.4623",
+        "first_cash_no_shell": "724.8223",
+        "project_budget_gap": "-250.1777",
+        "core_target_gap": "41.4623",
+        "first_cash_itemization": {
+          "board_components": "286.7223",
+          "bare_pcb": "80.0000",
+          "sockets_and_socket_freight": "35.0000",
+          "other_core_system_parts": "135.8500",
+          "drv_smt": "68.2500",
+          "pwr_smt": 0,
+          "self_stencil": "36.0000",
+          "adapter_and_cord": "73.0000",
+          "inbound_freight_excluding_socket_parcel": "12.0000",
+          "consumables": "9.0000",
+          "rework_reserve": "14.0000"
+        },
+        "drv_assembly_itemization": {
+          "setup": "50.0000",
+          "feeder": "0.0000",
+          "paste_pad_service": "18.2500",
+          "vendor_stencil": "0.0000",
+          "inspection": "0.0000"
+        },
+        "pwr_assembly_itemization": {},
+        "spare_parts_cash": "41.1700",
+        "pack_remainder_cash": "19.3800",
+        "installed_board_components": "226.1723",
+        "bare_pcb_paid_count": 20,
+        "manual_hours_non_cash": "3.5000",
+        "manual_labor_non_cash": "140.0000",
+        "parts_order": [
+          {
+            "mpn": "0451001.MRL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.5000"
+          },
+          {
+            "mpn": "1715721",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.9000"
+          },
+          {
+            "mpn": "250BXC4R7M8X11.5",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.9000"
+          },
+          {
+            "mpn": "2N7002-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.1500"
+          },
+          {
+            "mpn": "61300211121",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "74HC595PW",
+            "installed": 12,
+            "populated": 20,
+            "paid": 20,
+            "unit_estimate_cny": "0.3000"
+          },
+          {
+            "mpn": "AP7361C-33E-13",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "B13B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B2B-XH-A(LF)(SN)",
+            "installed": 3,
+            "populated": 3,
+            "paid": 3,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B32520C0105J000",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "9.8423"
+          },
+          {
+            "mpn": "B3F-4055",
+            "installed": 9,
+            "populated": 9,
+            "paid": 9,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B4P-VH(LF)(SN)",
+            "installed": 6,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "B5B-XH-A(LF)(SN)",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B6B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B8B-XH-A(LF)(SN)",
+            "installed": 6,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "BZX84C3V9-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.1500"
+          },
+          {
+            "mpn": "C3216X7T2J104K160AA",
+            "installed": 1,
+            "populated": 1,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "CC0603JRNPO9BN101",
+            "installed": 3,
+            "populated": 3,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB102",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB103",
+            "installed": 13,
+            "populated": 13,
+            "paid": 20,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB104",
+            "installed": 63,
+            "populated": 79,
+            "paid": 80,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB223",
+            "installed": 2,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB473",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CL21A106KPFNNNE",
+            "installed": 5,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "CRCW251211K0FKEGHP",
+            "installed": 18,
+            "populated": 30,
+            "paid": 30,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "EEU-FR1C101",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "2.3200"
+          },
+          {
+            "mpn": "ESP32-S3-WROOM-1-N8",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "19.3300"
+          },
+          {
+            "mpn": "GRM188R71H105KAALD",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "GRM188R71H474KA12D",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "GRM21BR71H225KA73L",
+            "installed": 11,
+            "populated": 15,
+            "paid": 15,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "GRM31CR71C226KE11L",
+            "installed": 5,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "GRM31CR71H475KA12L",
+            "installed": 4,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "KP-1608SYCK",
+            "installed": 72,
+            "populated": 72,
+            "paid": 80,
+            "unit_estimate_cny": "0.1900"
+          },
+          {
+            "mpn": "L78L12ACZ",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "LM51551DSST",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "6.5000"
+          },
+          {
+            "mpn": "MMBT3904-7-F",
+            "installed": 4,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.0800"
+          },
+          {
+            "mpn": "MMBTA42 (provisional)",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.1800"
+          },
+          {
+            "mpn": "NFR25H0001000JR500",
+            "installed": 3,
+            "populated": 3,
+            "paid": 5,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "RC0603FR-07100KL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07100RL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0710KL",
+            "installed": 31,
+            "populated": 35,
+            "paid": 40,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07120KL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07137KL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0713K7L",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-071KL",
+            "installed": 2,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0720KL",
+            "installed": 5,
+            "populated": 5,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07220KL",
+            "installed": 2,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0722KL",
+            "installed": 93,
+            "populated": 153,
+            "paid": 160,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0724K9L",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-072K2L",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07330KL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07330RL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0733KL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0733RL",
+            "installed": 21,
+            "populated": 21,
+            "paid": 30,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-073K3L",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07402KL",
+            "installed": 2,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0747KL",
+            "installed": 36,
+            "populated": 46,
+            "paid": 50,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-074K7L",
+            "installed": 3,
+            "populated": 3,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC1206FR-07220KL",
+            "installed": 4,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "RC1206FR-07442KL",
+            "installed": 3,
+            "populated": 3,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "RT0603BRD0710KL",
+            "installed": 3,
+            "populated": 3,
+            "paid": 5,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "RT0603BRD0752K3L",
+            "installed": 1,
+            "populated": 1,
+            "paid": 5,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "RT1206BRD07499KL",
+            "installed": 3,
+            "populated": 3,
+            "paid": 5,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "RT1206BRD07576KL",
+            "installed": 3,
+            "populated": 3,
+            "paid": 5,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "SMBJ26A-13-F",
+            "installed": 1,
+            "populated": 1,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "SN74HCS165PWR",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "SN74LVC125APWR",
+            "installed": 5,
+            "populated": 7,
+            "paid": 7,
+            "unit_estimate_cny": "1.4000"
+          },
+          {
+            "mpn": "SN74LVC1G07DBVR",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G08DBVR",
+            "installed": 9,
+            "populated": 11,
+            "paid": 11,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G14DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G17DBVR",
+            "installed": 5,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G74DCTR",
+            "installed": 6,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "1.2500"
+          },
+          {
+            "mpn": "SRR1260-221K",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "4.0000"
+          },
+          {
+            "mpn": "SRR1260-470M",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "SS14-13-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "SS16-13-F",
+            "installed": 2,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "SS36-E3/57T",
+            "installed": 2,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "STP7NM60N",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "2.8000"
+          },
+          {
+            "mpn": "STTH3R04S",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "TLC59283PW",
+            "installed": 5,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "TLV3011BIDBVR",
+            "installed": 4,
+            "populated": 4,
+            "paid": 4,
+            "unit_estimate_cny": "1.8000"
+          },
+          {
+            "mpn": "TLV3012BIDBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.8000"
+          },
+          {
+            "mpn": "TLV75533PDBVR",
+            "installed": 5,
+            "populated": 7,
+            "paid": 7,
+            "unit_estimate_cny": "1.1000"
+          },
+          {
+            "mpn": "TLV803EA29VDBZR",
+            "installed": 5,
+            "populated": 7,
+            "paid": 7,
+            "unit_estimate_cny": "0.7500"
+          },
+          {
+            "mpn": "TPS22918DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.4500"
+          },
+          {
+            "mpn": "TPS26600PWPR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "6.5000"
+          },
+          {
+            "mpn": "TPS3828-33DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "3.3000"
+          },
+          {
+            "mpn": "TPS54260DGQR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "5.0000"
+          },
+          {
+            "mpn": "WSL2010R0910FEA",
+            "installed": 1,
+            "populated": 1,
+            "paid": 5,
+            "unit_estimate_cny": "0.7000"
+          }
+        ],
+        "quote_gaps": [
+          "Cathode price, stock, landed pack and electrical qualification",
+          "Socket quote, fit and insulation qualification",
+          "PCB area, slots, stackup and separate shape lots",
+          "Feeder rates, SMT MOQ, losses, rework and freight",
+          "Fixture/qualification and specialist test quote excluded"
+        ]
+      },
+      "high": {
+        "drv_active": 3,
+        "drv_paid": 5,
+        "drv_spares": 2,
+        "tubes_active": 9,
+        "harness_conductors": 99,
+        "drv_cathode_smt_placements_paid": 150,
+        "drv_placements_per_board": 126,
+        "drv_paste_pads_per_board": 365,
+        "drv_stencil_openings_per_board": 365,
+        "drv_smts_unique_mpns": 18,
+        "pwr_active": 1,
+        "pwr_paid": 1,
+        "pwr_placements_per_board": 126,
+        "pwr_paste_pads_per_board": 347,
+        "pwr_stencil_openings_per_board": 352,
+        "pwr_smts_unique_mpns": 55,
+        "pwr_outsourced": false,
+        "sockets_first_cash": "35.0000",
+        "sockets_installed_parts": "27.0000",
+        "sockets_spare_part": "3.0000",
+        "sockets_freight": "5.0000",
+        "sockets_installed_freight_allocation": "4.5000",
+        "sockets_spare_freight_allocation": "0.5000",
+        "harness_installed_cash_equivalent": "16.0000",
+        "harness_first_cash": "44.0000",
+        "installed_core_with_shell": "1059.0923",
+        "first_cash_with_shell": "2115.5423",
+        "installed_core_no_shell": "932.0923",
+        "first_cash_no_shell": "2010.5423",
+        "project_budget_gap": "1115.5423",
+        "core_target_gap": "709.0923",
+        "first_cash_itemization": {
+          "board_components": "830.1423",
+          "bare_pcb": "180.0000",
+          "sockets_and_socket_freight": "35.0000",
+          "other_core_system_parts": "437.9000",
+          "drv_smt": "332.5000",
+          "pwr_smt": 0,
+          "self_stencil": "90.0000",
+          "adapter_and_cord": "99.0000",
+          "inbound_freight_excluding_socket_parcel": "38.0000",
+          "consumables": "22.0000",
+          "rework_reserve": "51.0000"
+        },
+        "drv_assembly_itemization": {
+          "setup": "50.0000",
+          "feeder": "100.0000",
+          "paste_pad_service": "182.5000",
+          "vendor_stencil": "0.0000",
+          "inspection": "0.0000"
+        },
+        "pwr_assembly_itemization": {},
+        "spare_parts_cash": "138.3000",
+        "pack_remainder_cash": "69.1500",
+        "installed_board_components": "622.6923",
+        "bare_pcb_paid_count": 20,
+        "manual_hours_non_cash": "6.0000",
+        "manual_labor_non_cash": "240.0000",
+        "parts_order": [
+          {
+            "mpn": "0451001.MRL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "4.2000"
+          },
+          {
+            "mpn": "1715721",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "5.2000"
+          },
+          {
+            "mpn": "250BXC4R7M8X11.5",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "2.4000"
+          },
+          {
+            "mpn": "2N7002-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.4500"
+          },
+          {
+            "mpn": "61300211121",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.5000"
+          },
+          {
+            "mpn": "74HC595PW",
+            "installed": 12,
+            "populated": 20,
+            "paid": 20,
+            "unit_estimate_cny": "0.9000"
+          },
+          {
+            "mpn": "AP7361C-33E-13",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "2.5000"
+          },
+          {
+            "mpn": "B13B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B2B-XH-A(LF)(SN)",
+            "installed": 3,
+            "populated": 3,
+            "paid": 3,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B32520C0105J000",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "9.8423"
+          },
+          {
+            "mpn": "B3F-4055",
+            "installed": 9,
+            "populated": 9,
+            "paid": 9,
+            "unit_estimate_cny": "3.5000"
+          },
+          {
+            "mpn": "B4P-VH(LF)(SN)",
+            "installed": 6,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "2.3000"
+          },
+          {
+            "mpn": "B5B-XH-A(LF)(SN)",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B6B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B8B-XH-A(LF)(SN)",
+            "installed": 6,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "BZX84C3V9-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.4500"
+          },
+          {
+            "mpn": "C3216X7T2J104K160AA",
+            "installed": 1,
+            "populated": 1,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "CC0603JRNPO9BN101",
+            "installed": 3,
+            "populated": 3,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB102",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB103",
+            "installed": 13,
+            "populated": 13,
+            "paid": 20,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB104",
+            "installed": 63,
+            "populated": 79,
+            "paid": 80,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB223",
+            "installed": 2,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB473",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CL21A106KPFNNNE",
+            "installed": 5,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "CRCW251211K0FKEGHP",
+            "installed": 18,
+            "populated": 30,
+            "paid": 30,
+            "unit_estimate_cny": "1.5500"
+          },
+          {
+            "mpn": "EEU-FR1C101",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "4.1000"
+          },
+          {
+            "mpn": "ESP32-S3-WROOM-1-N8",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "25.5000"
+          },
+          {
+            "mpn": "GRM188R71H105KAALD",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "GRM188R71H474KA12D",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "GRM21BR71H225KA73L",
+            "installed": 11,
+            "populated": 15,
+            "paid": 15,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "GRM31CR71C226KE11L",
+            "installed": 5,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "GRM31CR71H475KA12L",
+            "installed": 4,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "KP-1608SYCK",
+            "installed": 72,
+            "populated": 72,
+            "paid": 80,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "L78L12ACZ",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "2.5000"
+          },
+          {
+            "mpn": "LM51551DSST",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "14.0000"
+          },
+          {
+            "mpn": "MMBT3904-7-F",
+            "installed": 4,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.3000"
+          },
+          {
+            "mpn": "MMBTA42 (provisional)",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.9000"
+          },
+          {
+            "mpn": "NFR25H0001000JR500",
+            "installed": 3,
+            "populated": 3,
+            "paid": 5,
+            "unit_estimate_cny": "1.6000"
+          },
+          {
+            "mpn": "RC0603FR-07100KL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07100RL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0710KL",
+            "installed": 31,
+            "populated": 35,
+            "paid": 40,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07120KL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07137KL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0713K7L",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-071KL",
+            "installed": 2,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0720KL",
+            "installed": 5,
+            "populated": 5,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07220KL",
+            "installed": 2,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0722KL",
+            "installed": 93,
+            "populated": 153,
+            "paid": 160,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0724K9L",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-072K2L",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07330KL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07330RL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0733KL",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0733RL",
+            "installed": 21,
+            "populated": 21,
+            "paid": 30,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-073K3L",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07402KL",
+            "installed": 2,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0747KL",
+            "installed": 36,
+            "populated": 46,
+            "paid": 50,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-074K7L",
+            "installed": 3,
+            "populated": 3,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC1206FR-07220KL",
+            "installed": 4,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "RC1206FR-07442KL",
+            "installed": 3,
+            "populated": 3,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "RT0603BRD0710KL",
+            "installed": 3,
+            "populated": 3,
+            "paid": 5,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "RT0603BRD0752K3L",
+            "installed": 1,
+            "populated": 1,
+            "paid": 5,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "RT1206BRD07499KL",
+            "installed": 3,
+            "populated": 3,
+            "paid": 5,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "RT1206BRD07576KL",
+            "installed": 3,
+            "populated": 3,
+            "paid": 5,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "SMBJ26A-13-F",
+            "installed": 1,
+            "populated": 1,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "SN74HCS165PWR",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "SN74LVC125APWR",
+            "installed": 5,
+            "populated": 7,
+            "paid": 7,
+            "unit_estimate_cny": "3.5000"
+          },
+          {
+            "mpn": "SN74LVC1G07DBVR",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G08DBVR",
+            "installed": 9,
+            "populated": 11,
+            "paid": 11,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G14DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G17DBVR",
+            "installed": 5,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G74DCTR",
+            "installed": 6,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "SRR1260-221K",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "9.0000"
+          },
+          {
+            "mpn": "SRR1260-470M",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "6.0000"
+          },
+          {
+            "mpn": "SS14-13-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "SS16-13-F",
+            "installed": 2,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "SS36-E3/57T",
+            "installed": 2,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "STP7NM60N",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "6.5000"
+          },
+          {
+            "mpn": "STTH3R04S",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "TLC59283PW",
+            "installed": 5,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "8.5000"
+          },
+          {
+            "mpn": "TLV3011BIDBVR",
+            "installed": 4,
+            "populated": 4,
+            "paid": 4,
+            "unit_estimate_cny": "4.7000"
+          },
+          {
+            "mpn": "TLV3012BIDBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "4.7000"
+          },
+          {
+            "mpn": "TLV75533PDBVR",
+            "installed": 5,
+            "populated": 7,
+            "paid": 7,
+            "unit_estimate_cny": "2.2000"
+          },
+          {
+            "mpn": "TLV803EA29VDBZR",
+            "installed": 5,
+            "populated": 7,
+            "paid": 7,
+            "unit_estimate_cny": "2.1000"
+          },
+          {
+            "mpn": "TPS22918DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "4.2000"
+          },
+          {
+            "mpn": "TPS26600PWPR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "18.0000"
+          },
+          {
+            "mpn": "TPS3828-33DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "7.5000"
+          },
+          {
+            "mpn": "TPS54260DGQR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "12.0000"
+          },
+          {
+            "mpn": "WSL2010R0910FEA",
+            "installed": 1,
+            "populated": 1,
+            "paid": 5,
+            "unit_estimate_cny": "1.8000"
+          }
+        ],
+        "quote_gaps": [
+          "Cathode price, stock, landed pack and electrical qualification",
+          "Socket quote, fit and insulation qualification",
+          "PCB area, slots, stackup and separate shape lots",
+          "Feeder rates, SMT MOQ, losses, rework and freight",
+          "Fixture/qualification and specialist test quote excluded"
+        ]
+      }
+    },
+    "pwr_top_smt": {
+      "low": {
+        "drv_active": 3,
+        "drv_paid": 5,
+        "drv_spares": 2,
+        "tubes_active": 9,
+        "harness_conductors": 99,
+        "drv_cathode_smt_placements_paid": 150,
+        "drv_placements_per_board": 126,
+        "drv_paste_pads_per_board": 365,
+        "drv_stencil_openings_per_board": 365,
+        "drv_smts_unique_mpns": 18,
+        "pwr_active": 1,
+        "pwr_paid": 2,
+        "pwr_placements_per_board": 126,
+        "pwr_paste_pads_per_board": 347,
+        "pwr_stencil_openings_per_board": 352,
+        "pwr_smts_unique_mpns": 55,
+        "pwr_outsourced": true,
+        "sockets_first_cash": "35.0000",
+        "sockets_installed_parts": "27.0000",
+        "sockets_spare_part": "3.0000",
+        "sockets_freight": "5.0000",
+        "sockets_installed_freight_allocation": "4.5000",
+        "sockets_spare_freight_allocation": "0.5000",
+        "harness_installed_cash_equivalent": "6.0000",
+        "harness_first_cash": "15.0000",
+        "installed_core_with_shell": "391.4623",
+        "first_cash_with_shell": "887.8646",
+        "installed_core_no_shell": "357.4623",
+        "first_cash_no_shell": "862.8646",
+        "project_budget_gap": "-112.1354",
+        "core_target_gap": "41.4623",
+        "first_cash_itemization": {
+          "board_components": "367.8246",
+          "bare_pcb": "80.0000",
+          "sockets_and_socket_freight": "35.0000",
+          "other_core_system_parts": "135.8500",
+          "drv_smt": "68.2500",
+          "pwr_smt": "66.9400",
+          "self_stencil": "24.0000",
+          "adapter_and_cord": "73.0000",
+          "inbound_freight_excluding_socket_parcel": "12.0000",
+          "consumables": "9.0000",
+          "rework_reserve": "16.0000"
+        },
+        "drv_assembly_itemization": {
+          "setup": "50.0000",
+          "feeder": "0.0000",
+          "paste_pad_service": "18.2500",
+          "vendor_stencil": "0.0000",
+          "inspection": "0.0000"
+        },
+        "pwr_assembly_itemization": {
+          "setup": "50.0000",
+          "feeder": "0.0000",
+          "paste_pad_service": "6.9400",
+          "vendor_stencil": "0.0000",
+          "inspection": "10.0000"
+        },
+        "spare_parts_cash": "121.2023",
+        "pack_remainder_cash": "20.4500",
+        "installed_board_components": "226.1723",
+        "bare_pcb_paid_count": 20,
+        "manual_hours_non_cash": "2.7500",
+        "manual_labor_non_cash": "110.0000",
+        "parts_order": [
+          {
+            "mpn": "0451001.MRL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.5000"
+          },
+          {
+            "mpn": "1715721",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.9000"
+          },
+          {
+            "mpn": "250BXC4R7M8X11.5",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.9000"
+          },
+          {
+            "mpn": "2N7002-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.1500"
+          },
+          {
+            "mpn": "61300211121",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "74HC595PW",
+            "installed": 12,
+            "populated": 20,
+            "paid": 20,
+            "unit_estimate_cny": "0.3000"
+          },
+          {
+            "mpn": "AP7361C-33E-13",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "B13B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B2B-XH-A(LF)(SN)",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B32520C0105J000",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "9.8423"
+          },
+          {
+            "mpn": "B3F-4055",
+            "installed": 9,
+            "populated": 9,
+            "paid": 9,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B4P-VH(LF)(SN)",
+            "installed": 6,
+            "populated": 11,
+            "paid": 11,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "B5B-XH-A(LF)(SN)",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B6B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 3,
+            "paid": 3,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B8B-XH-A(LF)(SN)",
+            "installed": 6,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "BZX84C3V9-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.1500"
+          },
+          {
+            "mpn": "C3216X7T2J104K160AA",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "CC0603JRNPO9BN101",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB102",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB103",
+            "installed": 13,
+            "populated": 17,
+            "paid": 20,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB104",
+            "installed": 63,
+            "populated": 99,
+            "paid": 100,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB223",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB473",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CL21A106KPFNNNE",
+            "installed": 5,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "CRCW251211K0FKEGHP",
+            "installed": 18,
+            "populated": 30,
+            "paid": 30,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "EEU-FR1C101",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "2.3200"
+          },
+          {
+            "mpn": "ESP32-S3-WROOM-1-N8",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "19.3300"
+          },
+          {
+            "mpn": "GRM188R71H105KAALD",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "GRM188R71H474KA12D",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "GRM21BR71H225KA73L",
+            "installed": 11,
+            "populated": 18,
+            "paid": 20,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "GRM31CR71C226KE11L",
+            "installed": 5,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "GRM31CR71H475KA12L",
+            "installed": 4,
+            "populated": 8,
+            "paid": 10,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "KP-1608SYCK",
+            "installed": 72,
+            "populated": 72,
+            "paid": 80,
+            "unit_estimate_cny": "0.1900"
+          },
+          {
+            "mpn": "L78L12ACZ",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "LM51551DSST",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "6.5000"
+          },
+          {
+            "mpn": "MMBT3904-7-F",
+            "installed": 4,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.0800"
+          },
+          {
+            "mpn": "MMBTA42 (provisional)",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.1800"
+          },
+          {
+            "mpn": "NFR25H0001000JR500",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "RC0603FR-07100KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07100RL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0710KL",
+            "installed": 31,
+            "populated": 45,
+            "paid": 50,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07120KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07137KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0713K7L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-071KL",
+            "installed": 2,
+            "populated": 3,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0720KL",
+            "installed": 5,
+            "populated": 5,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07220KL",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0722KL",
+            "installed": 93,
+            "populated": 156,
+            "paid": 160,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0724K9L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-072K2L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07330KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07330RL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0733KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0733RL",
+            "installed": 21,
+            "populated": 22,
+            "paid": 30,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-073K3L",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07402KL",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0747KL",
+            "installed": 36,
+            "populated": 49,
+            "paid": 50,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-074K7L",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC1206FR-07220KL",
+            "installed": 4,
+            "populated": 8,
+            "paid": 10,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "RC1206FR-07442KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "RT0603BRD0710KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "RT0603BRD0752K3L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "RT1206BRD07499KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "RT1206BRD07576KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "SMBJ26A-13-F",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "SN74HCS165PWR",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "SN74LVC125APWR",
+            "installed": 5,
+            "populated": 7,
+            "paid": 7,
+            "unit_estimate_cny": "1.4000"
+          },
+          {
+            "mpn": "SN74LVC1G07DBVR",
+            "installed": 2,
+            "populated": 4,
+            "paid": 4,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G08DBVR",
+            "installed": 9,
+            "populated": 13,
+            "paid": 13,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G14DBVR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G17DBVR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G74DCTR",
+            "installed": 6,
+            "populated": 10,
+            "paid": 10,
+            "unit_estimate_cny": "1.2500"
+          },
+          {
+            "mpn": "SRR1260-221K",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "4.0000"
+          },
+          {
+            "mpn": "SRR1260-470M",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "SS14-13-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "SS16-13-F",
+            "installed": 2,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "SS36-E3/57T",
+            "installed": 2,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "STP7NM60N",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "2.8000"
+          },
+          {
+            "mpn": "STTH3R04S",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "TLC59283PW",
+            "installed": 5,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "TLV3011BIDBVR",
+            "installed": 4,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "1.8000"
+          },
+          {
+            "mpn": "TLV3012BIDBVR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.8000"
+          },
+          {
+            "mpn": "TLV75533PDBVR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "1.1000"
+          },
+          {
+            "mpn": "TLV803EA29VDBZR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "0.7500"
+          },
+          {
+            "mpn": "TPS22918DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.4500"
+          },
+          {
+            "mpn": "TPS26600PWPR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "6.5000"
+          },
+          {
+            "mpn": "TPS3828-33DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "3.3000"
+          },
+          {
+            "mpn": "TPS54260DGQR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "5.0000"
+          },
+          {
+            "mpn": "WSL2010R0910FEA",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.7000"
+          }
+        ],
+        "quote_gaps": [
+          "Cathode price, stock, landed pack and electrical qualification",
+          "Socket quote, fit and insulation qualification",
+          "PCB area, slots, stackup and separate shape lots",
+          "Feeder rates, SMT MOQ, losses, rework and freight",
+          "Fixture/qualification and specialist test quote excluded",
+          "Paid PWR MOQ and exposed-pad process/inspection quotation"
+        ]
+      },
+      "high": {
+        "drv_active": 3,
+        "drv_paid": 5,
+        "drv_spares": 2,
+        "tubes_active": 9,
+        "harness_conductors": 99,
+        "drv_cathode_smt_placements_paid": 150,
+        "drv_placements_per_board": 126,
+        "drv_paste_pads_per_board": 365,
+        "drv_stencil_openings_per_board": 365,
+        "drv_smts_unique_mpns": 18,
+        "pwr_active": 1,
+        "pwr_paid": 2,
+        "pwr_placements_per_board": 126,
+        "pwr_paste_pads_per_board": 347,
+        "pwr_stencil_openings_per_board": 352,
+        "pwr_smts_unique_mpns": 55,
+        "pwr_outsourced": true,
+        "sockets_first_cash": "35.0000",
+        "sockets_installed_parts": "27.0000",
+        "sockets_spare_part": "3.0000",
+        "sockets_freight": "5.0000",
+        "sockets_installed_freight_allocation": "4.5000",
+        "sockets_spare_freight_allocation": "0.5000",
+        "harness_installed_cash_equivalent": "16.0000",
+        "harness_first_cash": "44.0000",
+        "installed_core_with_shell": "1059.0923",
+        "first_cash_with_shell": "2553.4846",
+        "installed_core_no_shell": "932.0923",
+        "first_cash_no_shell": "2448.4846",
+        "project_budget_gap": "1553.4846",
+        "core_target_gap": "709.0923",
+        "first_cash_itemization": {
+          "board_components": "1030.6846",
+          "bare_pcb": "180.0000",
+          "sockets_and_socket_freight": "35.0000",
+          "other_core_system_parts": "437.9000",
+          "drv_smt": "332.5000",
+          "pwr_smt": "259.4000",
+          "self_stencil": "60.0000",
+          "adapter_and_cord": "99.0000",
+          "inbound_freight_excluding_socket_parcel": "38.0000",
+          "consumables": "22.0000",
+          "rework_reserve": "59.0000"
+        },
+        "drv_assembly_itemization": {
+          "setup": "50.0000",
+          "feeder": "100.0000",
+          "paste_pad_service": "182.5000",
+          "vendor_stencil": "0.0000",
+          "inspection": "0.0000"
+        },
+        "pwr_assembly_itemization": {
+          "setup": "50.0000",
+          "feeder": "100.0000",
+          "paste_pad_service": "69.4000",
+          "vendor_stencil": "0.0000",
+          "inspection": "40.0000"
+        },
+        "spare_parts_cash": "335.0223",
+        "pack_remainder_cash": "72.9700",
+        "installed_board_components": "622.6923",
+        "bare_pcb_paid_count": 20,
+        "manual_hours_non_cash": "4.5000",
+        "manual_labor_non_cash": "180.0000",
+        "parts_order": [
+          {
+            "mpn": "0451001.MRL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "4.2000"
+          },
+          {
+            "mpn": "1715721",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "5.2000"
+          },
+          {
+            "mpn": "250BXC4R7M8X11.5",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "2.4000"
+          },
+          {
+            "mpn": "2N7002-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.4500"
+          },
+          {
+            "mpn": "61300211121",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.5000"
+          },
+          {
+            "mpn": "74HC595PW",
+            "installed": 12,
+            "populated": 20,
+            "paid": 20,
+            "unit_estimate_cny": "0.9000"
+          },
+          {
+            "mpn": "AP7361C-33E-13",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "2.5000"
+          },
+          {
+            "mpn": "B13B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B2B-XH-A(LF)(SN)",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B32520C0105J000",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "9.8423"
+          },
+          {
+            "mpn": "B3F-4055",
+            "installed": 9,
+            "populated": 9,
+            "paid": 9,
+            "unit_estimate_cny": "3.5000"
+          },
+          {
+            "mpn": "B4P-VH(LF)(SN)",
+            "installed": 6,
+            "populated": 11,
+            "paid": 11,
+            "unit_estimate_cny": "2.3000"
+          },
+          {
+            "mpn": "B5B-XH-A(LF)(SN)",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B6B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 3,
+            "paid": 3,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B8B-XH-A(LF)(SN)",
+            "installed": 6,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "BZX84C3V9-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.4500"
+          },
+          {
+            "mpn": "C3216X7T2J104K160AA",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "CC0603JRNPO9BN101",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB102",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB103",
+            "installed": 13,
+            "populated": 17,
+            "paid": 20,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB104",
+            "installed": 63,
+            "populated": 99,
+            "paid": 100,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB223",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB473",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CL21A106KPFNNNE",
+            "installed": 5,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "CRCW251211K0FKEGHP",
+            "installed": 18,
+            "populated": 30,
+            "paid": 30,
+            "unit_estimate_cny": "1.5500"
+          },
+          {
+            "mpn": "EEU-FR1C101",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "4.1000"
+          },
+          {
+            "mpn": "ESP32-S3-WROOM-1-N8",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "25.5000"
+          },
+          {
+            "mpn": "GRM188R71H105KAALD",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "GRM188R71H474KA12D",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "GRM21BR71H225KA73L",
+            "installed": 11,
+            "populated": 18,
+            "paid": 20,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "GRM31CR71C226KE11L",
+            "installed": 5,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "GRM31CR71H475KA12L",
+            "installed": 4,
+            "populated": 8,
+            "paid": 10,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "KP-1608SYCK",
+            "installed": 72,
+            "populated": 72,
+            "paid": 80,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "L78L12ACZ",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "2.5000"
+          },
+          {
+            "mpn": "LM51551DSST",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "14.0000"
+          },
+          {
+            "mpn": "MMBT3904-7-F",
+            "installed": 4,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.3000"
+          },
+          {
+            "mpn": "MMBTA42 (provisional)",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.9000"
+          },
+          {
+            "mpn": "NFR25H0001000JR500",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "1.6000"
+          },
+          {
+            "mpn": "RC0603FR-07100KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07100RL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0710KL",
+            "installed": 31,
+            "populated": 45,
+            "paid": 50,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07120KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07137KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0713K7L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-071KL",
+            "installed": 2,
+            "populated": 3,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0720KL",
+            "installed": 5,
+            "populated": 5,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07220KL",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0722KL",
+            "installed": 93,
+            "populated": 156,
+            "paid": 160,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0724K9L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-072K2L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07330KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07330RL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0733KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0733RL",
+            "installed": 21,
+            "populated": 22,
+            "paid": 30,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-073K3L",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07402KL",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0747KL",
+            "installed": 36,
+            "populated": 49,
+            "paid": 50,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-074K7L",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC1206FR-07220KL",
+            "installed": 4,
+            "populated": 8,
+            "paid": 10,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "RC1206FR-07442KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "RT0603BRD0710KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "RT0603BRD0752K3L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "RT1206BRD07499KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "RT1206BRD07576KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "SMBJ26A-13-F",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "SN74HCS165PWR",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "SN74LVC125APWR",
+            "installed": 5,
+            "populated": 7,
+            "paid": 7,
+            "unit_estimate_cny": "3.5000"
+          },
+          {
+            "mpn": "SN74LVC1G07DBVR",
+            "installed": 2,
+            "populated": 4,
+            "paid": 4,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G08DBVR",
+            "installed": 9,
+            "populated": 13,
+            "paid": 13,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G14DBVR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G17DBVR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G74DCTR",
+            "installed": 6,
+            "populated": 10,
+            "paid": 10,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "SRR1260-221K",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "9.0000"
+          },
+          {
+            "mpn": "SRR1260-470M",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "6.0000"
+          },
+          {
+            "mpn": "SS14-13-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "SS16-13-F",
+            "installed": 2,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "SS36-E3/57T",
+            "installed": 2,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "STP7NM60N",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "6.5000"
+          },
+          {
+            "mpn": "STTH3R04S",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "TLC59283PW",
+            "installed": 5,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "8.5000"
+          },
+          {
+            "mpn": "TLV3011BIDBVR",
+            "installed": 4,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "4.7000"
+          },
+          {
+            "mpn": "TLV3012BIDBVR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "4.7000"
+          },
+          {
+            "mpn": "TLV75533PDBVR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "2.2000"
+          },
+          {
+            "mpn": "TLV803EA29VDBZR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "2.1000"
+          },
+          {
+            "mpn": "TPS22918DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "4.2000"
+          },
+          {
+            "mpn": "TPS26600PWPR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "18.0000"
+          },
+          {
+            "mpn": "TPS3828-33DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "7.5000"
+          },
+          {
+            "mpn": "TPS54260DGQR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "12.0000"
+          },
+          {
+            "mpn": "WSL2010R0910FEA",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "1.8000"
+          }
+        ],
+        "quote_gaps": [
+          "Cathode price, stock, landed pack and electrical qualification",
+          "Socket quote, fit and insulation qualification",
+          "PCB area, slots, stackup and separate shape lots",
+          "Feeder rates, SMT MOQ, losses, rework and freight",
+          "Fixture/qualification and specialist test quote excluded",
+          "Paid PWR MOQ and exposed-pad process/inspection quotation"
+        ]
+      }
+    },
+    "pwr_max_smt": {
+      "low": {
+        "drv_active": 3,
+        "drv_paid": 5,
+        "drv_spares": 2,
+        "tubes_active": 9,
+        "harness_conductors": 99,
+        "drv_cathode_smt_placements_paid": 150,
+        "drv_placements_per_board": 126,
+        "drv_paste_pads_per_board": 365,
+        "drv_stencil_openings_per_board": 365,
+        "drv_smts_unique_mpns": 18,
+        "pwr_active": 1,
+        "pwr_paid": 2,
+        "pwr_placements_per_board": 126,
+        "pwr_paste_pads_per_board": 347,
+        "pwr_stencil_openings_per_board": 352,
+        "pwr_smts_unique_mpns": 55,
+        "pwr_outsourced": true,
+        "sockets_first_cash": "35.0000",
+        "sockets_installed_parts": "27.0000",
+        "sockets_spare_part": "3.0000",
+        "sockets_freight": "5.0000",
+        "sockets_installed_freight_allocation": "4.5000",
+        "sockets_spare_freight_allocation": "0.5000",
+        "harness_installed_cash_equivalent": "6.0000",
+        "harness_first_cash": "15.0000",
+        "installed_core_with_shell": "391.4623",
+        "first_cash_with_shell": "887.8646",
+        "installed_core_no_shell": "357.4623",
+        "first_cash_no_shell": "862.8646",
+        "project_budget_gap": "-112.1354",
+        "core_target_gap": "41.4623",
+        "first_cash_itemization": {
+          "board_components": "367.8246",
+          "bare_pcb": "80.0000",
+          "sockets_and_socket_freight": "35.0000",
+          "other_core_system_parts": "135.8500",
+          "drv_smt": "68.2500",
+          "pwr_smt": "66.9400",
+          "self_stencil": "24.0000",
+          "adapter_and_cord": "73.0000",
+          "inbound_freight_excluding_socket_parcel": "12.0000",
+          "consumables": "9.0000",
+          "rework_reserve": "16.0000"
+        },
+        "drv_assembly_itemization": {
+          "setup": "50.0000",
+          "feeder": "0.0000",
+          "paste_pad_service": "18.2500",
+          "vendor_stencil": "0.0000",
+          "inspection": "0.0000"
+        },
+        "pwr_assembly_itemization": {
+          "setup": "50.0000",
+          "feeder": "0.0000",
+          "paste_pad_service": "6.9400",
+          "vendor_stencil": "0.0000",
+          "inspection": "10.0000"
+        },
+        "spare_parts_cash": "121.2023",
+        "pack_remainder_cash": "20.4500",
+        "installed_board_components": "226.1723",
+        "bare_pcb_paid_count": 20,
+        "manual_hours_non_cash": "2.7500",
+        "manual_labor_non_cash": "110.0000",
+        "parts_order": [
+          {
+            "mpn": "0451001.MRL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.5000"
+          },
+          {
+            "mpn": "1715721",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.9000"
+          },
+          {
+            "mpn": "250BXC4R7M8X11.5",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.9000"
+          },
+          {
+            "mpn": "2N7002-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.1500"
+          },
+          {
+            "mpn": "61300211121",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "74HC595PW",
+            "installed": 12,
+            "populated": 20,
+            "paid": 20,
+            "unit_estimate_cny": "0.3000"
+          },
+          {
+            "mpn": "AP7361C-33E-13",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "B13B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B2B-XH-A(LF)(SN)",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B32520C0105J000",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "9.8423"
+          },
+          {
+            "mpn": "B3F-4055",
+            "installed": 9,
+            "populated": 9,
+            "paid": 9,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B4P-VH(LF)(SN)",
+            "installed": 6,
+            "populated": 11,
+            "paid": 11,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "B5B-XH-A(LF)(SN)",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B6B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 3,
+            "paid": 3,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "B8B-XH-A(LF)(SN)",
+            "installed": 6,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "0.4800"
+          },
+          {
+            "mpn": "BZX84C3V9-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.1500"
+          },
+          {
+            "mpn": "C3216X7T2J104K160AA",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "CC0603JRNPO9BN101",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB102",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB103",
+            "installed": 13,
+            "populated": 17,
+            "paid": 20,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB104",
+            "installed": 63,
+            "populated": 99,
+            "paid": 100,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB223",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB473",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "CL21A106KPFNNNE",
+            "installed": 5,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "CRCW251211K0FKEGHP",
+            "installed": 18,
+            "populated": 30,
+            "paid": 30,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "EEU-FR1C101",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "2.3200"
+          },
+          {
+            "mpn": "ESP32-S3-WROOM-1-N8",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "19.3300"
+          },
+          {
+            "mpn": "GRM188R71H105KAALD",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "GRM188R71H474KA12D",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "GRM21BR71H225KA73L",
+            "installed": 11,
+            "populated": 18,
+            "paid": 20,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "GRM31CR71C226KE11L",
+            "installed": 5,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "GRM31CR71H475KA12L",
+            "installed": 4,
+            "populated": 8,
+            "paid": 10,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "KP-1608SYCK",
+            "installed": 72,
+            "populated": 72,
+            "paid": 80,
+            "unit_estimate_cny": "0.1900"
+          },
+          {
+            "mpn": "L78L12ACZ",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "LM51551DSST",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "6.5000"
+          },
+          {
+            "mpn": "MMBT3904-7-F",
+            "installed": 4,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.0800"
+          },
+          {
+            "mpn": "MMBTA42 (provisional)",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.1800"
+          },
+          {
+            "mpn": "NFR25H0001000JR500",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "RC0603FR-07100KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07100RL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0710KL",
+            "installed": 31,
+            "populated": 45,
+            "paid": 50,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07120KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07137KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0713K7L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-071KL",
+            "installed": 2,
+            "populated": 3,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0720KL",
+            "installed": 5,
+            "populated": 5,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07220KL",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0722KL",
+            "installed": 93,
+            "populated": 156,
+            "paid": 160,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0724K9L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-072K2L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07330KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07330RL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0733KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0733RL",
+            "installed": 21,
+            "populated": 22,
+            "paid": 30,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-073K3L",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-07402KL",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-0747KL",
+            "installed": 36,
+            "populated": 49,
+            "paid": 50,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC0603FR-074K7L",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.0350"
+          },
+          {
+            "mpn": "RC1206FR-07220KL",
+            "installed": 4,
+            "populated": 8,
+            "paid": 10,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "RC1206FR-07442KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "RT0603BRD0710KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "RT0603BRD0752K3L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "RT1206BRD07499KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "RT1206BRD07576KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.2200"
+          },
+          {
+            "mpn": "SMBJ26A-13-F",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "SN74HCS165PWR",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "SN74LVC125APWR",
+            "installed": 5,
+            "populated": 7,
+            "paid": 7,
+            "unit_estimate_cny": "1.4000"
+          },
+          {
+            "mpn": "SN74LVC1G07DBVR",
+            "installed": 2,
+            "populated": 4,
+            "paid": 4,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G08DBVR",
+            "installed": 9,
+            "populated": 13,
+            "paid": 13,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G14DBVR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G17DBVR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "0.5500"
+          },
+          {
+            "mpn": "SN74LVC1G74DCTR",
+            "installed": 6,
+            "populated": 10,
+            "paid": 10,
+            "unit_estimate_cny": "1.2500"
+          },
+          {
+            "mpn": "SRR1260-221K",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "4.0000"
+          },
+          {
+            "mpn": "SRR1260-470M",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "SS14-13-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "SS16-13-F",
+            "installed": 2,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.1700"
+          },
+          {
+            "mpn": "SS36-E3/57T",
+            "installed": 2,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.2100"
+          },
+          {
+            "mpn": "STP7NM60N",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "2.8000"
+          },
+          {
+            "mpn": "STTH3R04S",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "TLC59283PW",
+            "installed": 5,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "TLV3011BIDBVR",
+            "installed": 4,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "1.8000"
+          },
+          {
+            "mpn": "TLV3012BIDBVR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.8000"
+          },
+          {
+            "mpn": "TLV75533PDBVR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "1.1000"
+          },
+          {
+            "mpn": "TLV803EA29VDBZR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "0.7500"
+          },
+          {
+            "mpn": "TPS22918DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.4500"
+          },
+          {
+            "mpn": "TPS26600PWPR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "6.5000"
+          },
+          {
+            "mpn": "TPS3828-33DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "3.3000"
+          },
+          {
+            "mpn": "TPS54260DGQR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "5.0000"
+          },
+          {
+            "mpn": "WSL2010R0910FEA",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.7000"
+          }
+        ],
+        "quote_gaps": [
+          "Cathode price, stock, landed pack and electrical qualification",
+          "Socket quote, fit and insulation qualification",
+          "PCB area, slots, stackup and separate shape lots",
+          "Feeder rates, SMT MOQ, losses, rework and freight",
+          "Fixture/qualification and specialist test quote excluded",
+          "Paid PWR MOQ and exposed-pad process/inspection quotation",
+          "Maximum-compatible case retains existing electrical parts until independently supported replacements are configured"
+        ]
+      },
+      "high": {
+        "drv_active": 3,
+        "drv_paid": 5,
+        "drv_spares": 2,
+        "tubes_active": 9,
+        "harness_conductors": 99,
+        "drv_cathode_smt_placements_paid": 150,
+        "drv_placements_per_board": 126,
+        "drv_paste_pads_per_board": 365,
+        "drv_stencil_openings_per_board": 365,
+        "drv_smts_unique_mpns": 18,
+        "pwr_active": 1,
+        "pwr_paid": 2,
+        "pwr_placements_per_board": 126,
+        "pwr_paste_pads_per_board": 347,
+        "pwr_stencil_openings_per_board": 352,
+        "pwr_smts_unique_mpns": 55,
+        "pwr_outsourced": true,
+        "sockets_first_cash": "35.0000",
+        "sockets_installed_parts": "27.0000",
+        "sockets_spare_part": "3.0000",
+        "sockets_freight": "5.0000",
+        "sockets_installed_freight_allocation": "4.5000",
+        "sockets_spare_freight_allocation": "0.5000",
+        "harness_installed_cash_equivalent": "16.0000",
+        "harness_first_cash": "44.0000",
+        "installed_core_with_shell": "1059.0923",
+        "first_cash_with_shell": "2553.4846",
+        "installed_core_no_shell": "932.0923",
+        "first_cash_no_shell": "2448.4846",
+        "project_budget_gap": "1553.4846",
+        "core_target_gap": "709.0923",
+        "first_cash_itemization": {
+          "board_components": "1030.6846",
+          "bare_pcb": "180.0000",
+          "sockets_and_socket_freight": "35.0000",
+          "other_core_system_parts": "437.9000",
+          "drv_smt": "332.5000",
+          "pwr_smt": "259.4000",
+          "self_stencil": "60.0000",
+          "adapter_and_cord": "99.0000",
+          "inbound_freight_excluding_socket_parcel": "38.0000",
+          "consumables": "22.0000",
+          "rework_reserve": "59.0000"
+        },
+        "drv_assembly_itemization": {
+          "setup": "50.0000",
+          "feeder": "100.0000",
+          "paste_pad_service": "182.5000",
+          "vendor_stencil": "0.0000",
+          "inspection": "0.0000"
+        },
+        "pwr_assembly_itemization": {
+          "setup": "50.0000",
+          "feeder": "100.0000",
+          "paste_pad_service": "69.4000",
+          "vendor_stencil": "0.0000",
+          "inspection": "40.0000"
+        },
+        "spare_parts_cash": "335.0223",
+        "pack_remainder_cash": "72.9700",
+        "installed_board_components": "622.6923",
+        "bare_pcb_paid_count": 20,
+        "manual_hours_non_cash": "4.5000",
+        "manual_labor_non_cash": "180.0000",
+        "parts_order": [
+          {
+            "mpn": "0451001.MRL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "4.2000"
+          },
+          {
+            "mpn": "1715721",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "5.2000"
+          },
+          {
+            "mpn": "250BXC4R7M8X11.5",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "2.4000"
+          },
+          {
+            "mpn": "2N7002-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.4500"
+          },
+          {
+            "mpn": "61300211121",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.5000"
+          },
+          {
+            "mpn": "74HC595PW",
+            "installed": 12,
+            "populated": 20,
+            "paid": 20,
+            "unit_estimate_cny": "0.9000"
+          },
+          {
+            "mpn": "AP7361C-33E-13",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "2.5000"
+          },
+          {
+            "mpn": "B13B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B2B-XH-A(LF)(SN)",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B32520C0105J000",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "9.8423"
+          },
+          {
+            "mpn": "B3F-4055",
+            "installed": 9,
+            "populated": 9,
+            "paid": 9,
+            "unit_estimate_cny": "3.5000"
+          },
+          {
+            "mpn": "B4P-VH(LF)(SN)",
+            "installed": 6,
+            "populated": 11,
+            "paid": 11,
+            "unit_estimate_cny": "2.3000"
+          },
+          {
+            "mpn": "B5B-XH-A(LF)(SN)",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B6B-XH-A(LF)(SN)",
+            "installed": 2,
+            "populated": 3,
+            "paid": 3,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "B8B-XH-A(LF)(SN)",
+            "installed": 6,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "1.2000"
+          },
+          {
+            "mpn": "BZX84C3V9-7-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.4500"
+          },
+          {
+            "mpn": "C3216X7T2J104K160AA",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "CC0603JRNPO9BN101",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB102",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB103",
+            "installed": 13,
+            "populated": 17,
+            "paid": 20,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB104",
+            "installed": 63,
+            "populated": 99,
+            "paid": 100,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB223",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CC0603KRX7R9BB473",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "CL21A106KPFNNNE",
+            "installed": 5,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "CRCW251211K0FKEGHP",
+            "installed": 18,
+            "populated": 30,
+            "paid": 30,
+            "unit_estimate_cny": "1.5500"
+          },
+          {
+            "mpn": "EEU-FR1C101",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "4.1000"
+          },
+          {
+            "mpn": "ESP32-S3-WROOM-1-N8",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "25.5000"
+          },
+          {
+            "mpn": "GRM188R71H105KAALD",
+            "installed": 1,
+            "populated": 1,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "GRM188R71H474KA12D",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "GRM21BR71H225KA73L",
+            "installed": 11,
+            "populated": 18,
+            "paid": 20,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "GRM31CR71C226KE11L",
+            "installed": 5,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "GRM31CR71H475KA12L",
+            "installed": 4,
+            "populated": 8,
+            "paid": 10,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "KP-1608SYCK",
+            "installed": 72,
+            "populated": 72,
+            "paid": 80,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "L78L12ACZ",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "2.5000"
+          },
+          {
+            "mpn": "LM51551DSST",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "14.0000"
+          },
+          {
+            "mpn": "MMBT3904-7-F",
+            "installed": 4,
+            "populated": 7,
+            "paid": 10,
+            "unit_estimate_cny": "0.3000"
+          },
+          {
+            "mpn": "MMBTA42 (provisional)",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.9000"
+          },
+          {
+            "mpn": "NFR25H0001000JR500",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "1.6000"
+          },
+          {
+            "mpn": "RC0603FR-07100KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07100RL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0710KL",
+            "installed": 31,
+            "populated": 45,
+            "paid": 50,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07120KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07137KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0713K7L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-071KL",
+            "installed": 2,
+            "populated": 3,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0720KL",
+            "installed": 5,
+            "populated": 5,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07220KL",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0722KL",
+            "installed": 93,
+            "populated": 156,
+            "paid": 160,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0724K9L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-072K2L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07330KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07330RL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0733KL",
+            "installed": 1,
+            "populated": 2,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0733RL",
+            "installed": 21,
+            "populated": 22,
+            "paid": 30,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-073K3L",
+            "installed": 90,
+            "populated": 150,
+            "paid": 150,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-07402KL",
+            "installed": 2,
+            "populated": 4,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-0747KL",
+            "installed": 36,
+            "populated": 49,
+            "paid": 50,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC0603FR-074K7L",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.1300"
+          },
+          {
+            "mpn": "RC1206FR-07220KL",
+            "installed": 4,
+            "populated": 8,
+            "paid": 10,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "RC1206FR-07442KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "RT0603BRD0710KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "RT0603BRD0752K3L",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "RT1206BRD07499KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "RT1206BRD07576KL",
+            "installed": 3,
+            "populated": 6,
+            "paid": 10,
+            "unit_estimate_cny": "0.9500"
+          },
+          {
+            "mpn": "SMBJ26A-13-F",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "SN74HCS165PWR",
+            "installed": 2,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "SN74LVC125APWR",
+            "installed": 5,
+            "populated": 7,
+            "paid": 7,
+            "unit_estimate_cny": "3.5000"
+          },
+          {
+            "mpn": "SN74LVC1G07DBVR",
+            "installed": 2,
+            "populated": 4,
+            "paid": 4,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G08DBVR",
+            "installed": 9,
+            "populated": 13,
+            "paid": 13,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G14DBVR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G17DBVR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "1.7000"
+          },
+          {
+            "mpn": "SN74LVC1G74DCTR",
+            "installed": 6,
+            "populated": 10,
+            "paid": 10,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "SRR1260-221K",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "9.0000"
+          },
+          {
+            "mpn": "SRR1260-470M",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "6.0000"
+          },
+          {
+            "mpn": "SS14-13-F",
+            "installed": 3,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "SS16-13-F",
+            "installed": 2,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.6500"
+          },
+          {
+            "mpn": "SS36-E3/57T",
+            "installed": 2,
+            "populated": 4,
+            "paid": 5,
+            "unit_estimate_cny": "0.8500"
+          },
+          {
+            "mpn": "STP7NM60N",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "6.5000"
+          },
+          {
+            "mpn": "STTH3R04S",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "3.0000"
+          },
+          {
+            "mpn": "TLC59283PW",
+            "installed": 5,
+            "populated": 5,
+            "paid": 5,
+            "unit_estimate_cny": "8.5000"
+          },
+          {
+            "mpn": "TLV3011BIDBVR",
+            "installed": 4,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "4.7000"
+          },
+          {
+            "mpn": "TLV3012BIDBVR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "4.7000"
+          },
+          {
+            "mpn": "TLV75533PDBVR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "2.2000"
+          },
+          {
+            "mpn": "TLV803EA29VDBZR",
+            "installed": 5,
+            "populated": 8,
+            "paid": 8,
+            "unit_estimate_cny": "2.1000"
+          },
+          {
+            "mpn": "TPS22918DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "4.2000"
+          },
+          {
+            "mpn": "TPS26600PWPR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "18.0000"
+          },
+          {
+            "mpn": "TPS3828-33DBVR",
+            "installed": 1,
+            "populated": 1,
+            "paid": 1,
+            "unit_estimate_cny": "7.5000"
+          },
+          {
+            "mpn": "TPS54260DGQR",
+            "installed": 1,
+            "populated": 2,
+            "paid": 2,
+            "unit_estimate_cny": "12.0000"
+          },
+          {
+            "mpn": "WSL2010R0910FEA",
+            "installed": 1,
+            "populated": 2,
+            "paid": 5,
+            "unit_estimate_cny": "1.8000"
+          }
+        ],
+        "quote_gaps": [
+          "Cathode price, stock, landed pack and electrical qualification",
+          "Socket quote, fit and insulation qualification",
+          "PCB area, slots, stackup and separate shape lots",
+          "Feeder rates, SMT MOQ, losses, rework and freight",
+          "Fixture/qualification and specialist test quote excluded",
+          "Paid PWR MOQ and exposed-pad process/inspection quotation",
+          "Maximum-compatible case retains existing electrical parts until independently supported replacements are configured"
+        ]
+      }
+    }
+  }
+}
