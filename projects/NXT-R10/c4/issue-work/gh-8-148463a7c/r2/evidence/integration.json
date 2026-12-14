@@ -1,0 +1,8 @@
+{
+  "command": "bash projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/evidence/integration.sh",
+  "exit": 0,
+  "seconds": 6.785,
+  "status": "EXIT",
+  "stderr": "'\ntest_historical_control (test_compare_evt_issue7.FirstPurchase.test_historical_control) ... ok\ntest_population_packs_and_fees (test_compare_evt_issue7.FirstPurchase.test_population_packs_and_fees) ... ok\ntest_price_and_extra_board_sensitivities (test_compare_evt_issue7.FirstPurchase.test_price_and_extra_board_sensitivities) ... ok\ntest_repeatability (test_compare_evt_issue7.FirstPurchase.test_repeatability) ... ok\ntest_socket_replacement_and_harness (test_compare_evt_issue7.FirstPurchase.test_socket_replacement_and_harness) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.109s\n\nOK",
+  "stdout": "mkdir -p \"/tmp/tmp.IoUvxjg2Wp/build\"\ng++ -O2 -Wall -Wextra -Wconversion -Werror -pedantic -std=c++17 test.cpp display.cpp -o \"/tmp/tmp.IoUvxjg2Wp/build/nxt-test\"\n/tmp/tmp.IoUvxjg2Wp/build/nxt-test\n5994 auto-range inputs passed\nnumeric / channel validity / wire mapping / keys / blanking passed\nPWR audit byte match\nFound 0 violations\nSaved ERC Report to /tmp/tmp.IoUvxjg2Wp/CTRL.json\nFound 0 violations\nSaved ERC Report to /tmp/tmp.IoUvxjg2Wp/PWR.json\nFound 0 violations\nSaved ERC Report to /tmp/tmp.IoUvxjg2Wp/PANEL.json\nCTRL 203 native nodes 187 matched connected pins\nPWR 392 native nodes 371 matched connected pins\nPANEL 500 native nodes 487 matched connected pins\nDRV 416 native nodes 402 matched connected pins\n131 402 30 replacements; Q1 unchanged; all mapped nets match\nCTRL 56 4 187 153.35 131.05\nDRV 131 5 402 150.8 112.24\nPANEL 153 8 487 154.27 175.78\nPWR 141 9 371 149.14 181.31\n"
+}

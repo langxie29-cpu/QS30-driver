@@ -1,0 +1,1516 @@
+{
+  "base": "e2db8655901615e2cff0e37a81f4cd7c30bca78f",
+  "batches": [
+    {
+      "at": "2026-12-14T15:26:37.876325+00:00",
+      "issue": 8,
+      "label": "gate",
+      "plan": "fa1c1d4f15c0fd5685dcb87a989be8e45e0c09f6c081eb272b194216b9b090cd",
+      "round": 2,
+      "tasks": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:27:53.638443+00:00",
+      "issue": 8,
+      "label": "roots",
+      "plan": "6e1857784066c34cebe1d9662f141bf9ae0774dfad55a076c496d05ec1b24a3e",
+      "round": 2,
+      "tasks": [
+        "NXT-C010-GH8-R2-buck",
+        "NXT-C010-GH8-R2-drv",
+        "NXT-C010-GH8-R2-inventory"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:29:17.044471+00:00",
+      "issue": 8,
+      "label": "repair-and-analysis",
+      "plan": "60f5fd67ee9850a9a4f256d8260a7f6fb015d5b0bfc4c4bf5305aa09ef9751a6",
+      "round": 2,
+      "tasks": [
+        "NXT-C010-GH8-R2-drv-sync",
+        "NXT-C010-GH8-R2-cost",
+        "NXT-C010-GH8-R2-pwr"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:30:21.312720+00:00",
+      "issue": 8,
+      "label": "synchronization",
+      "plan": "8dd2d46805dceb21c4439cf303751fb62abde2ac366957131f9393119e8a1b06",
+      "round": 2,
+      "tasks": [
+        "NXT-C010-GH8-R2-drv-fixed",
+        "NXT-C010-GH8-R2-zones",
+        "NXT-C010-GH8-R2-review"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:31:12.254796+00:00",
+      "issue": 8,
+      "label": "drv-library-correction",
+      "plan": "8d98256e6df7f173c326ce0e406364386b32e413b2691845d14a164f07945940",
+      "round": 2,
+      "tasks": [
+        "NXT-C010-GH8-R2-drv-cad"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:31:41.689181+00:00",
+      "issue": 8,
+      "label": "placement",
+      "plan": "ea3cc8f9a00a40588fa33c1e4e442e6decf2cc885c280903457764bbcf4369d9",
+      "round": 2,
+      "tasks": [
+        "NXT-C010-GH8-R2-placement"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:32:41.454435+00:00",
+      "issue": 8,
+      "label": "layout-correction",
+      "plan": "2dc067806a73006fe6c305996f810d57d72b88bc2994fb6f0a20acb74a247732",
+      "round": 2,
+      "tasks": [
+        "NXT-C010-GH8-R2-layout"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:33:08.435932+00:00",
+      "issue": 8,
+      "label": "layout-verifier-api",
+      "plan": "5e3d46cfa35ae42b2ef8d9fe0dc1d5912b8d64fdabb534e2e0ccde8c5812827a",
+      "round": 2,
+      "tasks": [
+        "NXT-C010-GH8-R2-layout-checked"
+      ]
+    },
+    {
+      "at": "2026-12-14T15:33:20.563290+00:00",
+      "issue": 8,
+      "label": "pwr-review",
+      "plan": "bd01e2a1fbb55140337a4cd67d07851afd75a55c837a4b37ec46da60dfc255db",
+      "round": 2,
+      "tasks": [
+        "NXT-C010-GH8-R2-pwr-reviewed"
+      ]
+    }
+  ],
+  "campaign": "CAMPAIGN-010",
+  "independent_checks": [
+    "gate Git replay before roots",
+    "buck -> native reference and Css trial + inherited protection",
+    "layout-checked -> board and net replay"
+  ],
+  "issue": 8,
+  "nodes": [
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 3418,
+          "elapsed": 0.674,
+          "id": 966,
+          "model": "deepseek-flash",
+          "raw_sha256": "79f9a80593715d76e4c15f722d14b596559ef9fa9d9ee71d48c3d9f21323dc8f",
+          "reserved": 185256,
+          "sha256": "6d5987cb169c7057a870b8076626d30c49cfdfd50be12b4e2aaad77c5162c977",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 4408,
+          "elapsed": 0.803,
+          "id": 967,
+          "model": "deepseek-flash",
+          "raw_sha256": "19102979d7959b613b30bb8f9163678464096c62e3d9615c9e2cc909e2d586ff",
+          "reserved": 193936,
+          "sha256": "f0db55033f0432f767975af11b31913b6756a354045b2847e00c3fec09d1fd27",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 4002,
+          "elapsed": 0.788,
+          "id": 968,
+          "model": "deepseek-flash",
+          "raw_sha256": "799bfb98654c51614d39472d1d0419739d8f8f6aa95e3339dc8179ae3b00f262",
+          "reserved": 202520,
+          "sha256": "1840a82885de28ae03340ec79481483111fe27f89745ad2a089eea4d501b94ef",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "checkpoint": {
+        "changed": [
+          "projects/NXT-R10/c4/README.md",
+          "projects/NXT-R10/c4/probe.py",
+          "projects/NXT-R10/c4/test_probe.py"
+        ],
+        "commit": "cf217054c4d7cdbfffbdcbd02e1a67ac9ddd9227",
+        "input": "0ceebcd914a7868c32eec8bf86b02dc978b52dfb",
+        "sha256": "f4fa29341fe9f1852afbc66ef9c7c93b377a628a289b8c518e85c901e1c5ab3c",
+        "tree": "955bf5709a906389b8e8f17663f3bcae75ccb4ae"
+      },
+      "commands": [
+        {
+          "command": "set -e; cd projects/NXT-R10/c4\nprintf 'R2_PROBE\\n' >> README.md\ncat > probe.py <<'EOF'\ndef add(a, b):\n    return a + b\n\n\nif __name__ == \"__main__\":\n    print(add(17, 25))\nEOF\ncat > test_probe.py <<'EOF'\nimport unittest\n\nfrom probe import add\n\n\nclass TestProbe(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(17, 25), 42)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\nEOF\npython3 -B probe.py && python3 -B -m unittest -v test_probe",
+          "exit": 0,
+          "seconds": 0.53,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu\ncd projects/NXT-R10/c4\ntest \"$(python3 -B probe.py)\" = 42\npython3 -B -m unittest -v test_probe 2> /tmp/testlog || { cat /tmp/testlog; exit 1; }\ncat /tmp/testlog\ngrep -q 'Ran 1 test' /tmp/testlog\npython3 -B - <<'END'\nimport hashlib,pathlib,probe\np=pathlib.Path('README.md').read_bytes()\nassert p.endswith(b'R2_PROBE\\n') and hashlib.sha256(p[:-9]).hexdigest()=='55eb2fbfa0c45fd9e23e3971014d605a18b1becba0c9360d26ea6af3c4c5deec'\nassert probe.add(13,-1)==12\nEND",
+          "exit": 0,
+          "seconds": 0.614,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:26:37.874748+00:00",
+      "deps": [],
+      "ended": "2026-12-14T15:26:44.485670+00:00",
+      "id": "NXT-C010-GH8-R2-probe-ds",
+      "inputs": [],
+      "issue_plan_sha256": "fa1c1d4f15c0fd5685dcb87a989be8e45e0c09f6c081eb272b194216b9b090cd",
+      "kind": "engineer",
+      "model": "deepseek-flash",
+      "owned": [
+        "projects/NXT-R10/c4/README.md",
+        "projects/NXT-R10/c4/probe.py",
+        "projects/NXT-R10/c4/test_probe.py"
+      ],
+      "paths": [
+        "projects/NXT-R10/c4/README.md"
+      ],
+      "policy_sha256": {},
+      "reason": "Owner-provided verifier passed",
+      "required": [
+        "projects/NXT-R10/c4/README.md",
+        "projects/NXT-R10/c4/probe.py",
+        "projects/NXT-R10/c4/test_probe.py"
+      ],
+      "state": "PASS",
+      "timeout": 90,
+      "turns": 3,
+      "verifier": {
+        "exit": 0,
+        "seconds": 0.613,
+        "status": "EXIT",
+        "stdout": "test_add (test_probe.TestProbe.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4\ntest \"$(python3 -B probe.py)\" = 42\npython3 -B -m unittest -v test_probe 2> /tmp/testlog || { cat /tmp/testlog; exit 1; }\ncat /tmp/testlog\ngrep -q 'Ran 1 test' /tmp/testlog\npython3 -B - <<'END'\nimport hashlib,pathlib,probe\np=pathlib.Path('README.md').read_bytes()\nassert p.endswith(b'R2_PROBE\\n') and hashlib.sha256(p[:-9]).hexdigest()=='55eb2fbfa0c45fd9e23e3971014d605a18b1becba0c9360d26ea6af3c4c5deec'\nassert probe.add(13,-1)==12\nEND"
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 5342,
+          "elapsed": 24.907,
+          "id": 965,
+          "model": "glm-5.3-flash",
+          "raw_sha256": "800eab9678e0d74a4b725178dd29c74622f73afe5fec05ef3b004094674afa5f",
+          "reserved": 72474,
+          "sha256": "d60aaaffaf002de78fdf7cbe6e189cce3691d3b65b0b3712f824928b65ea70e5",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "glm"
+        },
+        {
+          "charge": 2827,
+          "elapsed": 3.678,
+          "id": 969,
+          "model": "glm-5.3-flash",
+          "raw_sha256": "dd2f35513238c388693b1e3b77b32b16285f98ccc57c1e7568cceac868f2efb2",
+          "reserved": 96128,
+          "sha256": "64c30df533017218837d74f9b47a682e2ace473f7b13d0f169f390ab40d0ba4f",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "glm"
+        },
+        {
+          "charge": 3396,
+          "elapsed": 6.215,
+          "id": 970,
+          "model": "glm-5.3-flash",
+          "raw_sha256": "77b239ad82cac9af007c72bfa70023a5097279db5d109d344eb2215f42700af4",
+          "reserved": 101047,
+          "sha256": "ea812e1fa2063f02785101ef1a45372916bcb3d228ddde514bd2e7bb00f874ad",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "glm"
+        }
+      ],
+      "checkpoint": {
+        "changed": [
+          "projects/NXT-R10/c4/README.md",
+          "projects/NXT-R10/c4/probe.py",
+          "projects/NXT-R10/c4/test_probe.py"
+        ],
+        "commit": "b5cd1a0707880357fbe6728d75b08186adcfd7ae",
+        "input": "0ceebcd914a7868c32eec8bf86b02dc978b52dfb",
+        "sha256": "a5d02adbd4a58f1d14d7edd966ce9a23f70181f0f0972e531f5c74d7d899c836",
+        "tree": "f3b59004bd366b361d59662ac05beeedff1075e4"
+      },
+      "commands": [
+        {
+          "command": "set -e; cd projects/NXT-R10/c4\nprintf 'R2_PROBE\\n' >> README.md\ncat > probe.py <<'PYEOF'\n\"\"\"Probe module for NXT-C010-GH8-R2.\"\"\"\n\n\ndef add(a, b):\n    \"\"\"Return the sum of a and b.\"\"\"\n    return a + b\n\n\nif __name__ == \"__main__\":\n    print(add(17, 25))\nPYEOF\ncat > test_probe.py <<'PYEOF'\nimport unittest\n\nfrom probe import add\n\n\nclass TestProbe(unittest.TestCase):\n    def test_add_returns_sum(self):\n        self.assertEqual(add(17, 25), 42)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\nPYEOF\npython3 -B probe.py && python3 -B -m unittest -v test_probe",
+          "exit": 0,
+          "seconds": 0.542,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu\ncd projects/NXT-R10/c4\ntest \"$(python3 -B probe.py)\" = 42\npython3 -B -m unittest -v test_probe 2> /tmp/testlog || { cat /tmp/testlog; exit 1; }\ncat /tmp/testlog\ngrep -q 'Ran 1 test' /tmp/testlog\npython3 -B - <<'END'\nimport hashlib,pathlib,probe\np=pathlib.Path('README.md').read_bytes()\nassert p.endswith(b'R2_PROBE\\n') and hashlib.sha256(p[:-9]).hexdigest()=='55eb2fbfa0c45fd9e23e3971014d605a18b1becba0c9360d26ea6af3c4c5deec'\nassert probe.add(13,-1)==12\nEND\necho VERIFIER_OK",
+          "exit": 0,
+          "seconds": 0.624,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:26:37.875013+00:00",
+      "deps": [],
+      "ended": "2026-12-14T15:27:16.151225+00:00",
+      "id": "NXT-C010-GH8-R2-probe-glm",
+      "inputs": [],
+      "issue_plan_sha256": "fa1c1d4f15c0fd5685dcb87a989be8e45e0c09f6c081eb272b194216b9b090cd",
+      "kind": "engineer",
+      "model": "glm-5.3-flash",
+      "owned": [
+        "projects/NXT-R10/c4/README.md",
+        "projects/NXT-R10/c4/probe.py",
+        "projects/NXT-R10/c4/test_probe.py"
+      ],
+      "paths": [
+        "projects/NXT-R10/c4/README.md"
+      ],
+      "policy_sha256": {},
+      "reason": "Owner-provided verifier passed",
+      "required": [
+        "projects/NXT-R10/c4/README.md",
+        "projects/NXT-R10/c4/probe.py",
+        "projects/NXT-R10/c4/test_probe.py"
+      ],
+      "state": "PASS",
+      "timeout": 90,
+      "turns": 3,
+      "verifier": {
+        "exit": 0,
+        "seconds": 0.532,
+        "status": "EXIT",
+        "stdout": "test_add_returns_sum (test_probe.TestProbe.test_add_returns_sum) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4\ntest \"$(python3 -B probe.py)\" = 42\npython3 -B -m unittest -v test_probe 2> /tmp/testlog || { cat /tmp/testlog; exit 1; }\ncat /tmp/testlog\ngrep -q 'Ran 1 test' /tmp/testlog\npython3 -B - <<'END'\nimport hashlib,pathlib,probe\np=pathlib.Path('README.md').read_bytes()\nassert p.endswith(b'R2_PROBE\\n') and hashlib.sha256(p[:-9]).hexdigest()=='55eb2fbfa0c45fd9e23e3971014d605a18b1becba0c9360d26ea6af3c4c5deec'\nassert probe.add(13,-1)==12\nEND"
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 4250,
+          "elapsed": 1.208,
+          "id": 972,
+          "model": "deepseek-flash",
+          "raw_sha256": "7eb29c4aadfcbfb72dfede8daa1b8c3e3adf480c95f97cdf1ff769f05fc0fff3",
+          "reserved": 185616,
+          "sha256": "0e26fc134f771060b0b42d2e09ddf46ca0c985d6bcd64a534e693e85341978cb",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 4258,
+          "elapsed": 0.916,
+          "id": 974,
+          "model": "deepseek-flash",
+          "raw_sha256": "53f26ac3fc90181edb277448898a8d32218ccf6a2210f4e620e6c87ebd8d4506",
+          "reserved": 197248,
+          "sha256": "dc989b6dd0f8bfe76230c582f34196ead449a4e3894e442df1fa935ba278efa0",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "checkpoint": {
+        "changed": [
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/buck/css75.cir"
+        ],
+        "commit": "9aeb9271ebf86c052e804cd06e4a94dd44244986",
+        "input": "a53509b62edd3c810ce75b28429c855df3295633",
+        "sha256": "7eb7726bca1dd03b097b29b4f71c60f053defd6c8c379759c1268a31a6d5bb0f",
+        "tree": "6267d18cd67b2e780d30c7de53303bd16274ad4f"
+      },
+      "commands": [
+        {
+          "command": "set -eu\nmkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/buck\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/buck\nsed 's/^Css ss 0 10n$/Css ss 0 7.5n/' ../../../../evidence/vendor-buck/c4-exact-cold.cir > css75.cir\ndiff -u ../../../../evidence/vendor-buck/c4-exact-cold.cir css75.cir || true\necho '--- grep ---'\ngrep -Fx 'Css ss 0 7.5n' css75.cir\necho '--- verifier ---'\nsed 's/^Css ss 0 10n$/Css ss 0 7.5n/' ../../../../evidence/vendor-buck/c4-exact-cold.cir | cmp - css75.cir && echo CMP_OK\nls -l css75.cir",
+          "exit": 0,
+          "seconds": 0.471,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:27:53.636661+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm"
+      ],
+      "ended": "2026-12-14T15:27:59.971293+00:00",
+      "id": "NXT-C010-GH8-R2-buck",
+      "inputs": [],
+      "issue_plan_sha256": "6e1857784066c34cebe1d9662f141bf9ae0774dfad55a076c496d05ec1b24a3e",
+      "kind": "engineer",
+      "model": "deepseek-flash",
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/buck/css75.cir"
+      ],
+      "paths": [
+        "projects/NXT-R10/c4"
+      ],
+      "policy_sha256": {},
+      "reason": "Owner-provided verifier passed",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/buck/css75.cir"
+      ],
+      "state": "PASS",
+      "timeout": 90,
+      "turns": 2,
+      "verifier": {
+        "exit": 0,
+        "seconds": 0.463,
+        "status": "EXIT",
+        "stdout": "Css ss 0 7.5n\n"
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/buck\nsed 's/^Css ss 0 10n$/Css ss 0 7.5n/' ../../../../evidence/vendor-buck/c4-exact-cold.cir | cmp - css75.cir\ngrep -Fx 'Css ss 0 7.5n' css75.cir"
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 7524,
+          "elapsed": 1.951,
+          "id": 973,
+          "model": "deepseek-flash",
+          "raw_sha256": "1316cdf93dee1f57d96b413ba3570a4fef474a762bfe264de537e4930a1dc948",
+          "reserved": 188288,
+          "sha256": "161f67b9b96d90a2eb8d65ae513ba7b377ba1a97514782d69d0355597b6852cd",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 4848,
+          "elapsed": 0.857,
+          "id": 975,
+          "model": "deepseek-flash",
+          "raw_sha256": "c0e1693e75f62165a39297a0c8b2d1889da57abda325730340a10b2d564f94a2",
+          "reserved": 208296,
+          "sha256": "e8a04bff4b3b897c402fa8c18c56e59f951f6b229b43e5d10e37f956e6408bf9",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 5994,
+          "elapsed": 0.765,
+          "id": 976,
+          "model": "deepseek-flash",
+          "raw_sha256": "761fc15e989417c00c2715be777b05c186d79cbb0e3a073e84d08fd303b66c3c",
+          "reserved": 216112,
+          "sha256": "ff4011c72364fce78b3853e024a56799b3bfb4040273c65f9911ea009abe557e",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 8266,
+          "elapsed": 1.205,
+          "id": 977,
+          "model": "deepseek-flash",
+          "raw_sha256": "b22e1eba927a9f840ec895fb10ae0b4828f8d941bf1c2df2509c7aa261e61f73",
+          "reserved": 223792,
+          "sha256": "d8ff6801430d29bfa92f798caf17617743ee917e08c17ce838636cc7389171c9",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "commands": [
+        {
+          "command": "set -eu; mkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv; cat > sync.py <<'EOF'\nimport os, sys\nimport xml.etree.ElementTree as ET\nimport pcbnew\n\nPCB_IN = '../../../../eda/prelayout_issue7/DRV.kicad_pcb'\nPRETTY = '../../../../eda/drv_smt_issue7/Issue7.pretty'\nXML_IN = '../../../../eda/drv_smt_issue7/DRV.xml'\nOUT = 'DRV.kicad_pcb'\nFPNAME = 'Jingdao_MMBTA42_nominal'\n\nboard = pcbnew.LoadBoard(PCB_IN)\n\n# Parse netlist mapping\nnetmap = {}\nrefs = {}\ntree = ET.parse(XML_IN)\nroot = tree.getroot()\nnets = root.find('nets')\nfor net in nets.findall('net'):\n    name = net.get('name')\n    for node in net.findall('node'):\n        ref = node.get('ref')\n        pin = node.get('pin')\n        netmap[(ref, pin)] = name\n        refs.setdefault(ref, set()).add(pin)\n\nfor ref in ['Q%d' % n for n in range(2, 32)]:\n    old = board.FindFootprintByReference(ref)\n    if old is None:\n        raise SystemExit('missing ' + ref)\n    pos = old.GetPosition()\n    ang = old.GetOrientation()\n    layer = old.GetLayer()\n    fp = pcbnew.FootprintLoad(os.path.join(PRETTY, FPNAME + '.pretty') if False else PRETTY, FPNAME)\n    if fp is None:\n        raise SystemExit('FootprintLoad failed')\n    fp.SetReference(ref)\n    fp.SetValue('MMBTA42')\n    fp.SetFPID(pcbnew.LIB_ID('Issue7', FPNAME))\n    fp.SetPosition(pos)\n    fp.SetOrientation(ang)\n    board.Remove(old)\n    board.Add(fp)\n    for pad in fp.Pads():\n        pin = pad.GetNumber()\n        name = netmap.get((ref, pin))\n        if name is None:\n            raise SystemExit('no net for %s.%s' % (ref, pin))\n        net = board.FindNet(name)\n        if net is None:\n            raise SystemExit('no net ' + name)\n        pad.SetNet(net)\n\n# Seed uuids and fix\npcbnew.KIID.SeedGenerator(8102)\nboard.FixUuids()\nboard.Save(OUT)\nprint('saved', OUT)\nEOF\npython3 -B sync.py; head -100 DRV.kicad_pcb",
+          "exit": 139,
+          "seconds": 0.729,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv; python3 -B -c \"import pcbnew; print(pcbnew.GetBuildVersion()); print(pcbnew.KIID)\" ; ls ../../../../eda/drv_smt_issue7/ ../../../../eda/prelayout_issue7/",
+          "exit": 0,
+          "seconds": 0.779,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv; python3 -B - <<'EOF'\nimport pcbnew, traceback\nprint('start', flush=True)\nb = pcbnew.LoadBoard('../../../../eda/prelayout_issue7/DRV.kicad_pcb')\nprint('loaded', flush=True)\nfp = pcbnew.FootprintLoad('../../../../eda/drv_smt_issue7/Issue7.pretty', 'Jingdao_MMBTA42_nominal')\nprint('fp loaded', fp, flush=True)\nEOF\necho \"exit=$?\"",
+          "exit": 0,
+          "seconds": 0.78,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv; python3 -B - <<'EOF'\nimport pcbnew\nb = pcbnew.LoadBoard('../../../../eda/prelayout_issue7/DRV.kicad_pcb')\nfp = pcbnew.FootprintLoad('../../../../eda/drv_smt_issue7/Issue7.pretty', 'Jingdao_MMBTA42_nominal')\nprint('pads', [p.GetNumber() for p in fp.Pads()], flush=True)\nold = b.FindFootprintByReference('Q2')\nprint('old', old, old.GetPosition(), old.GetOrientation(), old.GetLayer(), flush=True)\nfp.SetReference('Q2'); print('ref ok', flush=True)\nfp.SetValue('MMBTA42'); print('val ok', flush=True)\nfp.SetFPID(pcbnew.LIB_ID('Issue7','Jingdao_MMBTA42_nominal')); print('fpid ok', flush=True)\nfp.SetPosition(old.GetPosition()); print('pos ok', flush=True)\nfp.SetOrientation(old.GetOrientation()); print('ori ok', flush=True)\nb.Remove(old); print('removed', flush=True)\nb.Add(fp); print('added', flush=True)\nfor p in fp.Pads():\n    print(p.GetNumber(), flush=True)\n    n = b.FindNet('GND')\n    print('net', n, flush=True)\n    p.SetNet(n)\n    print('set', flush=True)\nprint('done', flush=True)\nEOF\necho \"exit=$?\"",
+          "exit": 0,
+          "seconds": 0.75,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:27:53.636922+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm"
+      ],
+      "ended": "2026-12-14T15:28:05.581868+00:00",
+      "id": "NXT-C010-GH8-R2-drv",
+      "inputs": [],
+      "issue_plan_sha256": "6e1857784066c34cebe1d9662f141bf9ae0774dfad55a076c496d05ec1b24a3e",
+      "kind": "engineer",
+      "model": "deepseek-flash",
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv/sync.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv/DRV.kicad_pcb"
+      ],
+      "paths": [
+        "projects/NXT-R10/c4"
+      ],
+      "policy_sha256": {
+        "check.py": "411cff0bd57ce4b9cefcdd3e60883ee43b4c50b0e51cc6455cfbac6b352203d9"
+      },
+      "reason": "Dispatch routes exhausted or workspace unavailable: ValueError: Required changes missing: ['projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv/DRV.kicad_pcb']",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv/sync.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv/DRV.kicad_pcb"
+      ],
+      "state": "HOLD",
+      "timeout": 90,
+      "turns": 4,
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv\npython3 -B /policy/check.py"
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 74148,
+          "elapsed": 65.249,
+          "id": 971,
+          "model": "glm-5.3-flash",
+          "reserved": 74148,
+          "sha256": "c67ce0c1fe11bda403cd2bcdfad8415bdce4728afc4aafb13658be2ff61b086e",
+          "state": "UNCERTAIN",
+          "status": null,
+          "vendor": "glm"
+        }
+      ],
+      "commands": [],
+      "created": "2026-12-14T15:27:53.636992+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm"
+      ],
+      "ended": "2026-12-14T15:29:00.755764+00:00",
+      "id": "NXT-C010-GH8-R2-inventory",
+      "inputs": [],
+      "issue_plan_sha256": "6e1857784066c34cebe1d9662f141bf9ae0774dfad55a076c496d05ec1b24a3e",
+      "kind": "engineer",
+      "model": "glm-5.3-flash",
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/inventory/inventory.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/inventory/boards.csv"
+      ],
+      "paths": [
+        "projects/NXT-R10/c4"
+      ],
+      "policy_sha256": {},
+      "reason": "Dispatch routes exhausted or workspace unavailable: glm receipt unavailable after submission; reservation retained",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/inventory/inventory.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/inventory/boards.csv"
+      ],
+      "state": "HOLD",
+      "timeout": 90,
+      "turns": 3,
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/inventory\npython3 -B - <<'END'\nimport json,csv\ng=json.load(open('../../../../evidence/geometry_issue7.json'))['boards']\nr=list(csv.DictReader(open('boards.csv')))\nassert len(r)==4 and {x['board'] for x in r}==set(g)\nfor x in r:\n b=g[x['board']]\n assert list(map(int,[x[k] for k in ('refs','connected_pins','tracks','outlines')]))==[b['refs'],b['native_connected_ref_pins'],0,0]\nprint(r)\nEND"
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 3390,
+          "elapsed": 0.677,
+          "id": 978,
+          "model": "deepseek-flash",
+          "raw_sha256": "c1aee46fc411efa0b941b62c90d7498185e48cfefaa5d15ad6bb746ad3a763d5",
+          "reserved": 188728,
+          "sha256": "b96460abc9c4f69ce75851ea7fcb35ac0568dcec2d90876a2c9a4b848ededfd6",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 4482,
+          "elapsed": 0.672,
+          "id": 981,
+          "model": "deepseek-flash",
+          "raw_sha256": "7fc258a644632f4647ec0812df0a71d0ab010680e494cfa6a16ebb50f6b9d95c",
+          "reserved": 201896,
+          "sha256": "ebdd9d1e7784f98f5a89924243c31ec60c6ba64a857d94e1261f5715ccb8a015",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 5718,
+          "elapsed": 0.669,
+          "id": 983,
+          "model": "deepseek-flash",
+          "raw_sha256": "cb927112dcddaad69eb7c6e492e1bebfbf222aae161a4f383c8d5705eaee51a6",
+          "reserved": 215328,
+          "sha256": "523b37a25c866d39bc2d1aa8c7df2b5f84e5b9e3a34d2ad7b2d45619b5f1ae77",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 6580,
+          "elapsed": 0.607,
+          "id": 986,
+          "model": "deepseek-flash",
+          "raw_sha256": "c73a63f96347ccc0f792de13299a0b324757ad824852c2ae2b34107be4532d94",
+          "reserved": 229448,
+          "sha256": "1145577a0ce66caf928e05828b99ad7eba6df66e6c1954032fba8887e83dcdb0",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "commands": [
+        {
+          "command": "set -eu; mkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-sync; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-sync; pwd; ls -la; ls -la ../../../..; ls /policy 2>/dev/null || true",
+          "exit": 0,
+          "seconds": 0.162,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu; cd /work; cat /policy/prior.py; echo ====; cat /policy/check.py; echo ====; bash -c 'ls -R /work/projects/NXT-R10/c4/issue-work/gh-8-148463a7c 2>/dev/null | head -100'",
+          "exit": 0,
+          "seconds": 0.172,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu; cd /work; echo '--- prior.py'; cat /policy/prior.py; echo; echo '--- check.py'; cat /policy/check.py; echo; echo '--- tree'; find projects/NXT-R10/c4/issue-work -maxdepth 6 | head -80; echo '--- eda'; find projects/NXT-R10/c4/eda -maxdepth 3 | head -80",
+          "exit": 0,
+          "seconds": 0.16,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu; cd /work; python3 -B -c \"\nd=open('/policy/prior.py').read()\nprint(len(d))\nprint(d[:2000])\n\"",
+          "exit": 0,
+          "seconds": 0.167,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:29:17.042737+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm"
+      ],
+      "ended": "2026-12-14T15:29:26.308732+00:00",
+      "id": "NXT-C010-GH8-R2-drv-sync",
+      "inputs": [],
+      "issue_plan_sha256": "60f5fd67ee9850a9a4f256d8260a7f6fb015d5b0bfc4c4bf5305aa09ef9751a6",
+      "kind": "engineer",
+      "model": "deepseek-flash",
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-sync/sync.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-sync/DRV.kicad_pcb"
+      ],
+      "paths": [
+        "projects/NXT-R10/c4"
+      ],
+      "policy_sha256": {
+        "check.py": "411cff0bd57ce4b9cefcdd3e60883ee43b4c50b0e51cc6455cfbac6b352203d9",
+        "prior.py": "69974e01f2ae2cb78047f1535d29eed422b50c732c18f58e586d75abfe0b3c32"
+      },
+      "reason": "Dispatch routes exhausted or workspace unavailable: ValueError: Required changes missing: ['projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-sync/DRV.kicad_pcb', 'projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-sync/sync.py']",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-sync/sync.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-sync/DRV.kicad_pcb"
+      ],
+      "state": "HOLD",
+      "timeout": 90,
+      "turns": 4,
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-sync\npython3 -B /policy/check.py"
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 8718,
+          "elapsed": 1.962,
+          "id": 980,
+          "model": "deepseek-flash",
+          "raw_sha256": "2ceaa3769b4b605f20446f49229b8b9b9aae6f2aeb06e2a25dbabb580fe5108e",
+          "reserved": 196320,
+          "sha256": "887a15176e59290de5dc6f8726c4a210a3a96a4c5d6d895f0e439034b0beeb6f",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 8386,
+          "elapsed": 1.22,
+          "id": 982,
+          "model": "deepseek-flash",
+          "raw_sha256": "4ac5b982066beabc3a46296b6bce49e3297759a3b930d15203744f0bfb87c9c3",
+          "reserved": 220984,
+          "sha256": "fed3872f370580a72897576beb7b24ade00c4c48caf1c28c1ede059c96d71b22",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 9252,
+          "elapsed": 1.4,
+          "id": 984,
+          "model": "deepseek-flash",
+          "raw_sha256": "6a48173ba2d376a3e231dae93b8864eb15ec81b0afa28df43da99962dd9a4bfc",
+          "reserved": 231560,
+          "sha256": "1d1cf8707d26758c87752fb1d81e7c2ac76ed567aa90ae676776b992f5233753",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "checkpoint": {
+        "changed": [
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost/scenarios.csv",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost/sensitivity.py"
+        ],
+        "commit": "f1133c53a79d4fc786298cf57175c11ad10692f5",
+        "input": "5b2852a905784383911e2c5625cfe5c9f8755100",
+        "sha256": "756cd25e0c3adec3bdbb92785c79740b4eb1034e541fa68d97ce10eb371de777",
+        "tree": "511cc9ba6278e1c25f8e6021758e58080de22a93"
+      },
+      "commands": [
+        {
+          "command": "set -eu; mkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost; cat > sensitivity.py <<'PY'\n\"\"\"NXT-C010-GH8-R2-cost: explicit planning sensitivities for the EVT cost model.\n\nThese are planning sensitivities, not quotes. Nothing here alters the model in\n../../../../cost/compare_evt_issue7.py; it is imported and read only.\n\"\"\"\nimport csv\nimport sys\nfrom decimal import Decimal\n\nsys.path.insert(0, '../../../../cost')\nfrom compare_evt_issue7 import calculate, Inputs\n\nHEADER = [\n    'mode', 'band', 'pwr_paid', 'installed', 'cash',\n    'core_gap', 'cash_gap', 'spares', 'pack_remainder',\n]\n\nCORE_TARGET = Decimal('350')\nCASH_TARGET = Decimal('1000')\n\n\ndef plan_rows():\n    rows = []\n    # drv_only: base model, driver board only, no power supply MOQ paid.\n    for band in ('low', 'high'):\n        cases = calculate()['scenarios']['drv_3_5_smt'][band]\n        rows.append(_row('drv_only', 1, band, cases))\n    # pwr2 / pwr5: power supply MOQ sensitivities (planning cases, not quotes).\n    for mode, n in (('pwr2', 2), ('pwr5', 5)):\n        for band in ('low', 'high'):\n            cases = calculate(Inputs(pwr_moq=n))['scenarios']['pwr_top_smt'][band]\n            rows.append(_row(mode, n, band, cases))\n    return rows\n\n\ndef _row(mode, pwr_paid, band, cases):\n    installed = cases['installed_core_with_shell']\n    cash = cases['first_cash_with_shell']\n    return {\n        'mode': mode,\n        'band': band,\n        'pwr_paid': str(pwr_paid),\n        'installed': str(installed),\n        'cash': str(cash),\n        'core_gap': str(Decimal(installed) - CORE_TARGET),\n        'cash_gap': str(Decimal(cash) - CASH_TARGET),\n        'spares': str(cases['spare_parts_cash']),\n        'pack_remainder': str(cases['pack_remainder_cash']),\n    }\n\n\ndef main():\n    rows = plan_rows()\n    with open('scenarios.csv', 'w', newline='') as fh:\n        writer = csv.DictWriter(fh, fieldnames=HEADER)\n        writer.writeheader()\n        writer.writerows(rows)\n    for r in rows:\n        print(','.join(r[h] for h in HEADER))\n\n\nif __name__ == '__main__':\n    main()\nPY\npython3 -B sensitivity.py",
+          "exit": 0,
+          "seconds": 0.266,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost\npython3 -B - <<'END'\nimport csv,sys\nfrom decimal import Decimal as D\nsys.path.insert(0,'../../../../cost')\nfrom compare_evt_issue7 import Inputs,calculate\nrows=list(csv.DictReader(open('scenarios.csv')))\nassert len(rows)==6 and len({(r['mode'],r['band']) for r in rows})==6\nfor r in rows:\n n={'drv_only':1,'pwr2':2,'pwr5':5}[r['mode']]\n c=calculate(Inputs(pwr_moq=n))['scenarios']['drv_3_5_smt' if n==1 else 'pwr_top_smt'][r['band']]\n assert (c['sockets_first_cash'],c['harness_conductors'],c['drv_cathode_smt_placements_paid'])==(35,99,150)\n assert int(r['pwr_paid'])==n\n x,y=c['installed_core_with_shell'],c['first_cash_with_shell']\n assert [D(r[k]) for k in ('installed','cash','core_gap','cash_gap','spares','pack_remainder')]==[x,y,x-350,y-1000,c['spare_parts_cash'],c['pack_remainder_cash']]\nprint(open('scenarios.csv').read())\nEND\ncd ../../../../cost\npython3 -B -m unittest -v test_compare_evt_issue7",
+          "exit": 0,
+          "seconds": 0.403,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:29:17.043029+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm"
+      ],
+      "ended": "2026-12-14T15:29:25.983152+00:00",
+      "id": "NXT-C010-GH8-R2-cost",
+      "inputs": [],
+      "issue_plan_sha256": "60f5fd67ee9850a9a4f256d8260a7f6fb015d5b0bfc4c4bf5305aa09ef9751a6",
+      "kind": "engineer",
+      "model": "deepseek-flash",
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost/sensitivity.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost/scenarios.csv"
+      ],
+      "paths": [
+        "projects/NXT-R10"
+      ],
+      "policy_sha256": {},
+      "reason": "Owner-provided verifier passed",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost/sensitivity.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost/scenarios.csv"
+      ],
+      "state": "PASS",
+      "timeout": 90,
+      "turns": 3,
+      "verifier": {
+        "exit": 0,
+        "seconds": 0.409,
+        "status": "EXIT",
+        "stdout": "mode,band,pwr_paid,installed,cash,core_gap,cash_gap,spares,pack_remainder\ndrv_only,low,1,391.4623,749.8223,41.4623,-250.1777,41.1700,19.3800\ndrv_only,high,1,1059.0923,2115.5423,709.0923,1115.5423,138.3000,69.1500\npwr2,low,2,391.4623,887.8646,41.4623,-112.1354,121.2023,20.4500\npwr2,high,2,1059.0923,2553.4846,709.0923,1553.4846,335.0223,72.9700\npwr5,low,5,391.4623,1146.1815,41.4623,146.1815,361.2992,7.2600\npwr5,high,5,1059.0923,3285.4615,709.0923,2285.4615,925.1892,26.6800\n\n"
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost\npython3 -B - <<'END'\nimport csv,sys\nfrom decimal import Decimal as D\nsys.path.insert(0,'../../../../cost')\nfrom compare_evt_issue7 import Inputs,calculate\nrows=list(csv.DictReader(open('scenarios.csv')))\nassert len(rows)==6 and len({(r['mode'],r['band']) for r in rows})==6\nfor r in rows:\n n={'drv_only':1,'pwr2':2,'pwr5':5}[r['mode']]\n c=calculate(Inputs(pwr_moq=n))['scenarios']['drv_3_5_smt' if n==1 else 'pwr_top_smt'][r['band']]\n assert (c['sockets_first_cash'],c['harness_conductors'],c['drv_cathode_smt_placements_paid'])==(35,99,150)\n assert int(r['pwr_paid'])==n\n x,y=c['installed_core_with_shell'],c['first_cash_with_shell']\n assert [D(r[k]) for k in ('installed','cash','core_gap','cash_gap','spares','pack_remainder')]==[x,y,x-350,y-1000,c['spare_parts_cash'],c['pack_remainder_cash']]\nprint(open('scenarios.csv').read())\nEND\ncd ../../../../cost\npython3 -B -m unittest -v test_compare_evt_issue7"
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 17958,
+          "elapsed": 5.437,
+          "id": 979,
+          "model": "deepseek-flash",
+          "raw_sha256": "319196da819c0fa302bd3abbcbab2de7a1e9827859b51cf40374317fba5c4b07",
+          "reserved": 194968,
+          "sha256": "e5fbc1d613b7193275c2c82f9a6d830213c6170d9173d8e8d29297b359f2ceaf",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 21148,
+          "elapsed": 4.117,
+          "id": 985,
+          "model": "deepseek-flash",
+          "raw_sha256": "86125c63da0abb5c3230ef72a161f5c67f89ca4c176e9448b2d236dba1995cfc",
+          "reserved": 255680,
+          "sha256": "af745135740830aca3fbf7480a7be3e85e1fdf43af751c712a437a73a8ec9e0e",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 13520,
+          "elapsed": 1.279,
+          "id": 987,
+          "model": "deepseek-flash",
+          "raw_sha256": "9a6a7ec2cbc3b3e32ccd443e52a0debb985c6d7a01589c4d95014bc21af9957b",
+          "reserved": 316656,
+          "sha256": "ff0280689f59d5df4d5aaae36e9627737a835a21e9d87822fb41f1eb6b8d63d5",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "checkpoint": {
+        "changed": [
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/decisions.csv",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/manual.py"
+        ],
+        "commit": "15d898de5deae223114deb979cae8e93fa54a992",
+        "input": "d32f0c1a0d0feea57c469bd1d66cf223f354a80c",
+        "sha256": "8db0b0ee7451ae7a78debf1ffc3fdcaaf41d0a0648ca112569547ea1dabb8596",
+        "tree": "385f36d638ec692bd8252111203b19f2aed0bfa5"
+      },
+      "commands": [
+        {
+          "command": "set -eu; mkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr; cat > manual.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"Derive bench-level assembly decisions from the PWR assembly evidence CSV.\n\nReads ../../../../evidence/pwr_assembly_issue7.csv and writes decisions.csv.\nEvery MANUAL row is RETAINed (no speculative substitution); the three top-side\nexposed-pad ICs U1, U3, U12 are promoted to REFLOW with a PowerPAD inspection\nand X-ray void quote gap retained.\n\"\"\"\nimport csv\nimport os\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nSRC = os.path.join(HERE, \"..\", \"..\", \"..\", \"..\", \"evidence\", \"pwr_assembly_issue7.csv\")\nOUT = os.path.join(HERE, \"decisions.csv\")\n\n# Concrete qualification / quote gap per category. The 'alternative' column names\n# the specific SMT package class that would be characterized if a build needed an\n# alternative; it is a qualification target, NOT a substitution.\nCATEGORY = {\n    \"Q2 MOSFET\": (\n        \"SMT power MOSFET class (e.g. D2PAK/TO-252 or SO-8 class) is a \"\n        \"candidate class requiring a full qualification\",\n        \"Q2 is a through-hole MOSFET: needs thermal + Rds(on) derating \"\n        \"qualification and a quote for the SMT power MOSFET class before any \"\n        \"board change; no substitution permitted on this assembly\",\n    ),\n    \"U11 regulator\": (\n        \"SMT regulator class (e.g. TO-263/D2PAK or SOT-223 class) is a \"\n        \"candidate class requiring thermal + load-step qualification\",\n        \"U11 is a through-hole regulator: needs thermal/load-step qualification \"\n        \"and a quote for the SMT regulator class; drop-in SMT alternative not \"\n        \"qualified on this assembly\",\n    ),\n    \"C101 C32 electrolytics\": (\n        \"SMT aluminum electrolytic class (e.g. 6.3x7.7 or 8x10 mm SMD can) is a \"\n        \"candidate class requiring ESR/ripple + life qualification\",\n        \"C101/C32 are radial through-hole electrolytics: need ESR/ripple and \"\n        \"endurance qualification plus a quote for the SMT electrolytic class; \"\n        \"no substitution permitted\",\n    ),\n    \"C41 film\": (\n        \"SMT film capacitor class (e.g. 1206/1812 or radial SMD film) is a \"\n        \"candidate class requiring dV/dt + pulse-current qualification\",\n        \"C41 is a through-hole film capacitor: needs dV/dt and pulse-current \"\n        \"qualification and a quote for the SMT film class; no substitution \"\n        \"permitted on this assembly\",\n    ),\n    \"R49..51 axial\": (\n        \"SMT chip resistor class (e.g. 2512/2010 wide-terminal) is a candidate \"\n        \"class requiring pulse-power + surge qualification\",\n        \"R49-R51 are axial through-hole resistors: need pulse-power/surge \"\n        \"qualification (safety-critical if fusible) and a quote for the SMT \"\n        \"chip resistor class; no substitution permitted\",\n    ),\n    \"J* mating\": (\n        \"SMT connector/header class (e.g. 2.54 mm SMD pin header) is a \"\n        \"candidate class requiring mating-cycle + current-rating qualification\",\n        \"J* are through-hole mating connectors: need mating-cycle, current-\"\n        \"rating and keep-out qualification plus a quote for the SMT connector \"\n        \"class; no substitution permitted\",\n    ),\n}\n\nELECTROLYTIC_REFS = {\"C101\", \"C32\"}\nAXIAL_RES_REFS = {\"R49\", \"R50\", \"R51\"}\n\n\ndef category_of(row):\n    \"\"\"Map a source row to one of the six manual categories.\"\"\"\n    ref = row[\"ref\"].strip()\n    cls = row[\"class\"].strip()\n    if cls != \"MANUAL\":\n        return None\n    if ref == \"Q2\":\n        return \"Q2 MOSFET\"\n    if ref == \"U11\":\n        return \"U11 regulator\"\n    if ref in ELECTROLYTIC_REFS:\n        return \"C101 C32 electrolytics\"\n    if ref == \"C41\":\n        return \"C41 film\"\n    if ref in AXIAL_RES_REFS:\n        return \"R49..51 axial\"\n    if ref.startswith(\"J\"):\n        return \"J* mating\"\n    return None\n\n\ndef main():\n    with open(SRC, newline=\"\") as fh:\n        rows = list(csv.DictReader(fh))\n\n    src_total = len(rows)\n    front_paste = sum(int(r[\"front_numbered_paste_pads\"]) for r in rows)\n    back_paste = sum(int(r[\"back_numbered_paste_pads\"]) for r in rows)\n    apertures = sum(int(r[\"front_stencil_apertures\"]) for r in rows)\n\n    decisions = []\n    for row in rows:\n        ref = row[\"ref\"].strip()\n        mpn = row[\"mpn\"].strip()\n        cls = row[\"class\"].strip()\n        proc = row[\"process\"]\n        if cls == \"MANUAL\":\n            cat = category_of(row)\n            assert cat is not None, \"unclassified MANUAL row %s\" % ref\n            alt, blk = CATEGORY[cat]\n            decisions.append({\n                \"ref\": ref,\n                \"mpn\": mpn,\n                \"decision\": \"RETAIN\",\n                \"alternative\": alt,\n                \"blocker\": blk,\n                \"process\": proc,\n            })\n        elif ref in (\"U1\", \"U3\", \"U12\"):\n            decisions.append({\n                \"ref\": ref,\n                \"mpn\": mpn,\n                \"decision\": \"REFLOW\",\n                \"alternative\": (\n                    \"keep the PowerPAD QFN/HTSSOP class as-is; no package change \"\n                    \"is proposed, only the reflow + inspection path\"\n                ),\n                \"blocker\": (\n                    \"PowerPAD requires professional inspection plus an X-ray \"\n                    \"void-percentage quote gap; reflow profile, paste volume and \"\n                    \"void acceptance criteria must be quoted and signed off before \"\n                    \"build\"\n                ),\n                \"process\": proc,\n            })\n\n    with open(OUT, \"w\", newline=\"\") as fh:\n        w = csv.DictWriter(fh, fieldnames=[\n            \"ref\", \"mpn\", \"decision\", \"alternative\", \"blocker\", \"process\"\n        ])\n        w.writeheader()\n        w.writerows(decisions)\n\n    manual_rows = [r for r in rows if r[\"class\"] == \"MANUAL\"]\n    top_smt = [r for r in rows if r[\"class\"] == \"TOP_SMT\"]\n\n    print(\"source rows: %d\" % src_total)\n    print(\"MANUAL rows: %d\" % len(manual_rows))\n    print(\"TOP_SMT rows: %d (distinct MPN: %d)\" % (len(top_smt), len({r[\"mpn\"] for r in top_smt})))\n    print(\"decisions written: %d (%d RETAIN, %d REFLOW)\" % (\n        len(decisions),\n        sum(1 for d in decisions if d[\"decision\"] == \"RETAIN\"),\n        sum(1 for d in decisions if d[\"decision\"] == \"REFLOW\"),\n    ))\n    print(\"front_numbered_paste_pads total: %d\" % front_paste)\n    print(\"back_numbered_paste_pads total: %d\" % back_paste)\n    print(\"front_stencil_apertures total: %d\" % apertures)\n\n\nif __name__ == \"__main__\":\n    main()\nPY\npython3 -B manual.py",
+          "exit": 0,
+          "seconds": 0.177,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr\npython3 -B - <<'END'\nimport csv\ns=list(csv.DictReader(open('../../../../evidence/pwr_assembly_issue7.csv')))\na=list(csv.DictReader(open('decisions.csv')))\nexpected={r['ref']:r for r in s if r['class']=='MANUAL' or r['ref'] in ('U1','U3','U12')}\nassert len(a)==len(expected)==18 and set(expected)=={r['ref'] for r in a}\nfor r in a:\n x=expected[r['ref']]\n assert x['mpn']==r['mpn'] and x['process']==r['process'] and len(r['blocker'])>15 and r['alternative']\n assert r['decision']==('RETAIN' if x['class']=='MANUAL' else 'REFLOW')\nprint(len(s),len(a),len({r['mpn'] for r in s if r['class']=='TOP_SMT'}))\nassert [sum(int(r[k]) for r in s) for k in ('front_numbered_paste_pads','back_numbered_paste_pads','front_stencil_apertures')]==[347,0,352]\nEND\necho VERIFIER_OK\nhead -4 decisions.csv",
+          "exit": 0,
+          "seconds": 0.179,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:29:17.043090+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm"
+      ],
+      "ended": "2026-12-14T15:29:30.712605+00:00",
+      "id": "NXT-C010-GH8-R2-pwr",
+      "inputs": [],
+      "issue_plan_sha256": "60f5fd67ee9850a9a4f256d8260a7f6fb015d5b0bfc4c4bf5305aa09ef9751a6",
+      "kind": "engineer",
+      "model": "deepseek-flash",
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/manual.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/decisions.csv"
+      ],
+      "paths": [
+        "projects/NXT-R10/c4"
+      ],
+      "policy_sha256": {},
+      "reason": "Owner-provided verifier passed",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/manual.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/decisions.csv"
+      ],
+      "state": "PASS",
+      "timeout": 90,
+      "turns": 3,
+      "verifier": {
+        "exit": 0,
+        "seconds": 0.181,
+        "status": "EXIT",
+        "stdout": "141 18 55\n"
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr\npython3 -B - <<'END'\nimport csv\ns=list(csv.DictReader(open('../../../../evidence/pwr_assembly_issue7.csv')))\na=list(csv.DictReader(open('decisions.csv')))\nexpected={r['ref']:r for r in s if r['class']=='MANUAL' or r['ref'] in ('U1','U3','U12')}\nassert len(a)==len(expected)==18 and set(expected)=={r['ref'] for r in a}\nfor r in a:\n x=expected[r['ref']]\n assert x['mpn']==r['mpn'] and x['process']==r['process'] and len(r['blocker'])>15 and r['alternative']\n assert r['decision']==('RETAIN' if x['class']=='MANUAL' else 'REFLOW')\nprint(len(s),len(a),len({r['mpn'] for r in s if r['class']=='TOP_SMT'}))\nassert [sum(int(r[k]) for r in s) for k in ('front_numbered_paste_pads','back_numbered_paste_pads','front_stencil_apertures')]==[347,0,352]\nEND"
+    },
+    {
+      "attempts": 1,
+      "calls": [],
+      "commands": [
+        {
+          "command": "set -eu\nmkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed\ncp /policy/sync.py .\npython3 -B sync.py\nsrc=../../../../eda/drv_smt_issue7/NXT-DRV.kicad_sch\nkicad-cli sch erc --format json --exit-code-violations -o erc.json \"$src\"\nkicad-cli sch export netlist --format kicadxml -o native.xml \"$src\"\n",
+          "exit": 5,
+          "seconds": 1.831,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:30:21.310978+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm"
+      ],
+      "ended": "2026-12-14T15:30:23.644643+00:00",
+      "id": "NXT-C010-GH8-R2-drv-fixed",
+      "inputs": [],
+      "issue_plan_sha256": "8dd2d46805dceb21c4439cf303751fb62abde2ac366957131f9393119e8a1b06",
+      "kind": "tool",
+      "model": null,
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed/sync.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed/DRV.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed/erc.json",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed/native.xml"
+      ],
+      "paths": [
+        "projects/NXT-R10"
+      ],
+      "policy_sha256": {
+        "check.py": "411cff0bd57ce4b9cefcdd3e60883ee43b4c50b0e51cc6455cfbac6b352203d9",
+        "sync.py": "9d062062b30f007aefde21a6632faf68f8e70e7feadfa5695e7b5c1a084c0e6f"
+      },
+      "reason": "ValueError: Tool failed (EXIT/5): ..\nChecking bus conflicts...\nChecking conflicts...\nChecking units...\nChecking footprints...\nChecking pins...\nChecking similar labels...\nChecking local and global labels...\nChecking for unresolved variables...\nChecking no connect pins for connections...\nChecking for library symbol issues...\nChecking for footprint link issues...\nChecking for off grid pins and wires...\nChecking for labels on more than one wire...\nChecking for undefined netclasses...\nFound 98 violations\nSaved ERC Report to erc.json\n",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed/sync.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed/DRV.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed/erc.json",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed/native.xml"
+      ],
+      "state": "FAIL",
+      "timeout": 90,
+      "turns": 3,
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-fixed\npython3 -B /policy/check.py\npython3 -B - <<'END'\nimport json,xml.etree.ElementTree as ET\nassert not any(x['violations'] for x in json.load(open('erc.json'))['sheets'])\ndef nodes(f):\n return {(n.get('ref'),n.get('pin'),n.get('pinfunction'),net.get('name')) for net in ET.parse(f).findall('./nets/net') for n in net.findall('node')}\na=nodes('native.xml')\nassert a==nodes('../../../../eda/drv_smt_issue7/DRV.xml')\nfor i in range(2,32):assert {(p,f) for r,p,f,n in a if r==f'Q{i}'}=={('1','B'),('2','E'),('3','C')}\nprint(len(a),'XML nodes')\nEND"
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 5874,
+          "elapsed": 1.657,
+          "id": 989,
+          "model": "deepseek-flash",
+          "raw_sha256": "c56ce1cb65f5789cbc76207980601f0bf773bead3e0b596a08a670544e37ca54",
+          "reserved": 190848,
+          "sha256": "cd3e156dd11ca74c17e6f75c52d77581238ba574313982e30f2c8b15a2c4dc65",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 6268,
+          "elapsed": 1.014,
+          "id": 990,
+          "model": "deepseek-flash",
+          "raw_sha256": "6d5e20735b1f410b7e5e958463a77a6365696297edae692d4e107e8b01da4ef2",
+          "reserved": 216336,
+          "sha256": "0be022a2af8082c44f15da42c6df61dada99630528a6dba7749036bca498f086",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 6308,
+          "elapsed": 1.004,
+          "id": 991,
+          "model": "deepseek-flash",
+          "raw_sha256": "1e301b37b9b32313c17b198c377ab2814de0163c2c36a1cdb80000fc2a15a2f1",
+          "reserved": 224400,
+          "sha256": "c44b75145e132f60c4950fc3763190e5693f937a34b5f1ec034941a7ff12fd10",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "checkpoint": {
+        "changed": [
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.json",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.py"
+        ],
+        "commit": "23587823bcc08e021c8ac7db8fd6c589778197ce",
+        "input": "c43ef67705f9646539d2487302dc920e986098fe",
+        "sha256": "8a9a0a47dc75cb86f133a99cafbc51336ca0a4cc1f2851f4ddc9b9ac48c060b3",
+        "tree": "3ac2680f91efb4c2e458b45a2d171b5884d95e1b"
+      },
+      "commands": [
+        {
+          "command": "set -eu; mkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones; cat > zones.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"Build zones.json: board -> group -> sorted ref list, plus owner missing dims and gates.\"\"\"\nimport csv, json, os\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nBOM = os.path.join(HERE, \"../../../../../PCB_BOM.csv\")\nGEOM = os.path.join(HERE, \"../../../../evidence/geometry_issue7.json\")\nOUT = os.path.join(HERE, \"zones.json\")\n\nboards = {}\nwith open(BOM, newline=\"\") as f:\n    for row in csv.DictReader(f):\n        boards.setdefault(row[\"board\"], {}).setdefault(row[\"group\"], []).append(row[\"ref\"])\n\nboards = {\n    b: {g: sorted(refs) for g, refs in sorted(groups.items())}\n    for b, groups in sorted(boards.items())\n}\n\nwith open(GEOM) as f:\n    missing = json.load(f)[\"missing_owner_dimensions\"]\n\nzones = {\n    \"boards\": boards,\n    \"missing\": missing,\n    \"gates\": {\"dimensions\": \"ASSUMED\", \"routing\": False, \"fab\": False},\n}\n\nwith open(OUT, \"w\") as f:\n    json.dump(zones, f, indent=2, sort_keys=True)\n    f.write(\"\\n\")\nprint(\"wrote\", OUT)\nPY\npython3 -B zones.py; cat zones.json",
+          "exit": 0,
+          "seconds": 0.207,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones\npython3 -B - <<'END'\nimport json,csv\nz=json.load(open('zones.json'))\nassert z['missing']==json.load(open('../../../../evidence/geometry_issue7.json'))['missing_owner_dimensions']\nassert z['gates']==dict(dimensions='ASSUMED',routing=False,fab=False)\na=sorted((b,r,g) for b,groups in z['boards'].items() for g,refs in groups.items() for r in refs)\nassert a==sorted((x['board'],x['ref'],x['group']) for x in csv.DictReader(open('../../../../../PCB_BOM.csv')))\nprint(len(a))\nEND",
+          "exit": 0,
+          "seconds": 0.172,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:30:21.311260+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm"
+      ],
+      "ended": "2026-12-14T15:30:27.110216+00:00",
+      "id": "NXT-C010-GH8-R2-zones",
+      "inputs": [],
+      "issue_plan_sha256": "8dd2d46805dceb21c4439cf303751fb62abde2ac366957131f9393119e8a1b06",
+      "kind": "engineer",
+      "model": "deepseek-flash",
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.json"
+      ],
+      "paths": [
+        "projects/NXT-R10"
+      ],
+      "policy_sha256": {},
+      "reason": "Owner-provided verifier passed",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.json"
+      ],
+      "state": "PASS",
+      "timeout": 90,
+      "turns": 3,
+      "verifier": {
+        "exit": 0,
+        "seconds": 0.183,
+        "status": "EXIT",
+        "stdout": "481\n"
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones\npython3 -B - <<'END'\nimport json,csv\nz=json.load(open('zones.json'))\nassert z['missing']==json.load(open('../../../../evidence/geometry_issue7.json'))['missing_owner_dimensions']\nassert z['gates']==dict(dimensions='ASSUMED',routing=False,fab=False)\na=sorted((b,r,g) for b,groups in z['boards'].items() for g,refs in groups.items() for r in refs)\nassert a==sorted((x['board'],x['ref'],x['group']) for x in csv.DictReader(open('../../../../../PCB_BOM.csv')))\nprint(len(a))\nEND"
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 11508,
+          "elapsed": 61.096,
+          "id": 988,
+          "model": "glm-5.3-flash",
+          "raw_sha256": "1fb8edbbca66ca30764efb12eadc426dc76f84e291112cb3b22834a3285dc5df",
+          "reserved": 73962,
+          "sha256": "564d2ce721c8ea05c85e696fcd9fa13f5456560c12e45fb938e16a4f90734c49",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "glm"
+        },
+        {
+          "charge": 5982,
+          "elapsed": 7.996,
+          "id": 992,
+          "model": "glm-5.3-flash",
+          "raw_sha256": "4da8e5daefc53f60d692149b4871413b821b0d14fd30cf4fb2941c3dab2562eb",
+          "reserved": 122413,
+          "sha256": "f5e28b889d04f5c91936186c0de400bd77b5350279ee38463b94758fb450284a",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "glm"
+        }
+      ],
+      "checkpoint": {
+        "changed": [
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/review/delta.json",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/review/delta.py"
+        ],
+        "commit": "03bb6d59bc0b006d5f029ef6a575bb9f8fc0ec9a",
+        "input": "26e17f90310abc47e41e21229e20e5dd9b8625a1",
+        "sha256": "fc2b5edb81853ba4f225aa3029a962429184af611c9dc5a8e740f4d5e7eb6144",
+        "tree": "f394f09a0990783b871b92577d4900cce1c2e72d"
+      },
+      "commands": [
+        {
+          "command": "set -eu\nmkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/review\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/review\ncat > delta.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"NXT-C010-GH8-R2-review: incremental cash moving mode pwr2 -> pwr5, per band (low, high).\n\nReads ../cost/scenarios.csv with csv.DictReader. Uses Decimal on the first\ncash field, named 'cash'. Supplier quote fields are NOT used.\nOutput delta.json: {\"low\": \"<exact decimal string>\", \"high\": \"<exact decimal string>\"}\n\"\"\"\nimport csv\nimport json\nfrom decimal import Decimal\n\nPATH = \"../cost/scenarios.csv\"\nBANDS = (\"low\", \"high\")\nFROM_MODE, TO_MODE = \"pwr2\", \"pwr5\"\n\nwith open(PATH, newline=\"\") as f:\n    fields = list(csv.DictReader(f).fieldnames or [])\nwith open(PATH, newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n\ndef pick(pred, what):\n    for name in fields:\n        if pred(name.lower()):\n            return name\n    raise SystemExit(\"cannot locate %s column in %s\" % (what, fields))\n\nband_col = pick(lambda n: \"band\" in n, \"band\")\nmode_col = pick(lambda n: n == \"mode\", \"mode\")\ncash_col = \"cash\" if \"cash\" in fields else pick(lambda n: \"cash\" in n, \"cash\")\n\ndef cash_for(band, mode):\n    vals = []\n    for r in rows:\n        if r[band_col] == band and r[mode_col] == mode:\n            vals.append(Decimal(r[cash_col]))\n    if not vals:\n        raise SystemExit(\"no rows for band=%r mode=%r\" % (band, mode))\n    if len(vals) > 1:\n        print(\"note: %d rows for band=%s mode=%s; summing cash\" % (len(vals), band, mode))\n    return sum(vals, Decimal(0))\n\nout = {}\nfor band in BANDS:\n    c_from = cash_for(band, FROM_MODE)\n    c_to = cash_for(band, TO_MODE)\n    delta = c_to - c_from  # incremental cash moving pwr2 -> pwr5\n    out[band] = str(delta)\n    print(\"%s: cash(%s)=%s cash(%s)=%s delta=%s\" % (band, FROM_MODE, c_from, TO_MODE, c_to, delta))\n\nwith open(\"delta.json\", \"w\") as f:\n    json.dump(out, f, indent=2, sort_keys=True)\n    f.write(\"\\n\")\nprint(\"columns:\", fields)\nprint(\"wrote delta.json:\", out)\nPY\npython3 -B delta.py\ncat delta.json\npython3 -B - <<'END'\nimport json, decimal\nd = json.load(open('delta.json'))\nassert [decimal.Decimal(d[k]) for k in ('low', 'high')] == [decimal.Decimal('258.3169'), decimal.Decimal('731.9769')]\nprint('VERIFY OK', d)\nEND",
+          "exit": 0,
+          "seconds": 0.198,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:30:21.311316+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm",
+        "NXT-C010-GH8-R2-cost"
+      ],
+      "ended": "2026-12-14T15:31:31.888758+00:00",
+      "id": "NXT-C010-GH8-R2-review",
+      "inputs": [
+        "NXT-C010-GH8-R2-cost"
+      ],
+      "issue_plan_sha256": "8dd2d46805dceb21c4439cf303751fb62abde2ac366957131f9393119e8a1b06",
+      "kind": "engineer",
+      "model": "glm-5.3-flash",
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/review/delta.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/review/delta.json"
+      ],
+      "paths": [
+        "projects/NXT-R10"
+      ],
+      "policy_sha256": {},
+      "reason": "Owner-provided verifier passed",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/review/delta.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/review/delta.json"
+      ],
+      "state": "PASS",
+      "timeout": 90,
+      "turns": 2,
+      "verifier": {
+        "exit": 0,
+        "seconds": 0.184,
+        "status": "EXIT",
+        "stdout": "{'high': '731.9769', 'low': '258.3169'}\n"
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/review\npython3 -B - <<'END'\nimport json,decimal\nd=json.load(open('delta.json'))\nassert [decimal.Decimal(d[k]) for k in ('low','high')]==[decimal.Decimal('258.3169'),decimal.Decimal('731.9769')]\nprint(d)\nEND"
+    },
+    {
+      "attempts": 1,
+      "calls": [],
+      "checkpoint": {
+        "changed": [
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/DRV.kicad_pcb",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/erc.json",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/native.xml",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/sync.py"
+        ],
+        "commit": "65ca1e4ab3cd0cfc1294099055a2f23547fac879",
+        "input": "0d55e077202b7bdaec10eec7c9236a83badc2b27",
+        "sha256": "cdd1324e949c38783dfc0bfe9807194ef68af044dfffa1b47833fbe61302de50",
+        "tree": "2f847bf5264fef41c60202f0154892d29c5fa138"
+      },
+      "commands": [
+        {
+          "command": "set -eu\nmkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad\nbash /policy/setup.sh\ncp /policy/sync.py .\npython3 -B sync.py\nsrc=../../../../eda/drv_smt_issue7/NXT-DRV.kicad_sch\nkicad-cli sch erc --format json --exit-code-violations -o erc.json \"$src\"\nkicad-cli sch export netlist --format kicadxml -o native.xml \"$src\"\n",
+          "exit": 0,
+          "seconds": 2.107,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:31:12.253244+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm"
+      ],
+      "ended": "2026-12-14T15:31:15.406829+00:00",
+      "id": "NXT-C010-GH8-R2-drv-cad",
+      "inputs": [],
+      "issue_plan_sha256": "8d98256e6df7f173c326ce0e406364386b32e413b2691845d14a164f07945940",
+      "kind": "tool",
+      "model": null,
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/sync.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/DRV.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/erc.json",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/native.xml"
+      ],
+      "paths": [
+        "projects/NXT-R10"
+      ],
+      "policy_sha256": {
+        "check.py": "411cff0bd57ce4b9cefcdd3e60883ee43b4c50b0e51cc6455cfbac6b352203d9",
+        "setup.sh": "c435c4ffdc6ad404f9d902ebb4c5c8b8511aa03770032780e075793af5e26a03",
+        "sync.py": "e307223bffb52ebd05238e0042aaa22527cddf94d6f035123c44643db1f9d092"
+      },
+      "reason": "Owner-provided verifier passed",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/sync.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/DRV.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/erc.json",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad/native.xml"
+      ],
+      "state": "PASS",
+      "timeout": 90,
+      "turns": 3,
+      "verifier": {
+        "exit": 0,
+        "seconds": 0.434,
+        "status": "EXIT",
+        "stdout": "131 402 30 replacements; Q1 unchanged; all mapped nets match\n416 XML nodes\n"
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/drv-cad\npython3 -B /policy/check.py\npython3 -B - <<'END'\nimport json,xml.etree.ElementTree as ET\nassert not any(x['violations'] for x in json.load(open('erc.json'))['sheets'])\ndef nodes(f):\n return {(n.get('ref'),n.get('pin'),n.get('pinfunction'),net.get('name')) for net in ET.parse(f).findall('./nets/net') for n in net.findall('node')}\na=nodes('native.xml')\nassert a==nodes('../../../../eda/drv_smt_issue7/DRV.xml')\nfor i in range(2,32):assert {(p,f) for r,p,f,n in a if r==f'Q{i}'}=={('1','B'),('2','E'),('3','C')}\nprint(len(a),'XML nodes')\nEND"
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 16258,
+          "elapsed": 4.986,
+          "id": 993,
+          "model": "deepseek-flash",
+          "raw_sha256": "1ada0bad4559459c3f09ef5be521d60de24085dbc5df5653196a716e55e38449",
+          "reserved": 194352,
+          "sha256": "3b5f3308fed5df4ee1239cbb632daebb8f6f6108498bdf6cfc3b35a9e0fcdf4e",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 7716,
+          "elapsed": 0.7,
+          "id": 994,
+          "model": "deepseek-flash",
+          "raw_sha256": "3a936eb5bf1ecc6ede31063ef9b2cc7b5595280f14dfa710931559743581e745",
+          "reserved": 243832,
+          "sha256": "28ebb346a5cde847e10ca76c40bae4086d8b1380946f8ffc1662752e1333a013",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 8348,
+          "elapsed": 0.687,
+          "id": 995,
+          "model": "deepseek-flash",
+          "raw_sha256": "320f50d87f3f68a664786d0d6beb9581b7b301bad7347e4f015bca2540d586e3",
+          "reserved": 258032,
+          "sha256": "4e20dcb1cfc2e027e54210a044cda04ae25b62df213930b338fcd11c00ce24e1",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 8958,
+          "elapsed": 1.001,
+          "id": 996,
+          "model": "deepseek-flash",
+          "raw_sha256": "18edd12dfc36ec7e9b46f8d821512fffcddf93f1f8fdaed7bc8e0c392b830263",
+          "reserved": 265208,
+          "sha256": "42668e009029761d16742266a9b3f209a71c7626014f596fedb86a6a6085adf3",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "commands": [
+        {
+          "command": "set -eu; mkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/placement; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/placement; cat > place.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"Parameterized KiCad 9 pcbnew zone packing generator (placement only).\n\nUsage: python3 -B place.py <output_dir>\n\nReads  ../zones/zones.json            -> {\"boards\": {board: {group: [refs]}}}\nLoads  ../drv-cad/DRV.kicad_pcb       for board \"DRV\"\n       ../../../../eda/prelayout_issue7/<board>.kicad_pcb  otherwise\n\nOnly new in-memory board positions are computed; no drawings, outlines,\ntracks or holes are added to the boards.  Dimensions are arbitrary\nassumptions for packing - nothing here is a release artefact.\n\"\"\"\nimport json\nimport os\nimport sys\n\nimport pcbnew\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nR2 = os.path.dirname(HERE)                       # .../r2\nWORK = os.path.dirname(R2)                        # .../gh-8-148463a7c\nC4 = os.path.abspath(os.path.join(WORK, \"..\", \"..\", \"..\", \"..\"))  # .../c4\n\nZONES_JSON = os.path.join(R2, \"zones\", \"zones.json\")\nDRV_BOARD = os.path.join(R2, \"drv-cad\", \"DRV.kicad_pcb\")\nEDA_DIR = os.path.join(C4, \"eda\", \"prelayout_issue7\")\n\n# Assumed packing constants (mm).  No release implication.\nGAP = 4.0\nWIDTH = 155.0\nGROUP_GAP = 10.0\nCTRL_TOP_BAND = 20.0  # reserved band below U4 on CTRL\n\n# Reference prefixes treated as connectors -> placed first in each group.\nCONNECTOR_PREFIXES = (\"J\", \"P\", \"CN\", \"CON\", \"USB\", \"HDMI\", \"RJ\", \"SW\", \"FPC\")\n\n# Boards whose single reference is hoisted to the top before any group.\nHOIST = {\"CTRL\": \"U4\"}\n\n\ndef is_connector(ref):\n    up = ref.upper()\n    for pre in CONNECTOR_PREFIXES:\n        if up.startswith(pre) and (len(up) == len(pre) or not up[len(pre)].isdigit()):\n            return True\n    return False\n\n\ndef mm(v):\n    return pcbnew.FromMM(float(v))\n\n\ndef board_path(board):\n    if board == \"DRV\":\n        return DRV_BOARD\n    return os.path.join(EDA_DIR, \"{}.kicad_pcb\".format(board))\n\n\ndef footprint_map(board):\n    out = {}\n    for fp in board.GetFootprints():\n        out[fp.GetReference()] = fp\n    return out\n\n\ndef bbox_mm(fp):\n    bb = fp.GetBoundingBox(False, False)\n    return (pcbnew.ToMM(bb.GetX()), pcbnew.ToMM(bb.GetY()),\n            pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight()))\n\n\ndef hoist_ref(fp):\n    \"\"\"Move footprint so its bounding-box origin is at the origin of a row.\"\"\"\n    x, y, _w, _h = bbox_mm(fp)\n    fp.Move(pcbnew.VECTOR2I(mm(-x), mm(-y)))\n\n\ndef place_board(board_name, names):\n    src = board_path(board_name)\n    board = pcbnew.LoadBoard(src)\n    fps = footprint_map(board)\n\n    cursor_x = 0.0\n    cursor_y = 0.0\n    row_h = 0.0\n    placed = []\n    missing = []\n\n    hoisted = HOIST.get(board_name)\n    hoisted_ref = None\n    if hoisted is not None and hoisted in fps:\n        fp = fps[hoisted]\n        hoist_ref(fp)\n        hx, hy, hw, hh = bbox_mm(fp)\n        hoisted_ref = hoisted\n        placed.append(hoisted)\n        # U4 alone at top; reserve an extra band below before groups.\n        cursor_y = hh + CTRL_TOP_BAND\n        cursor_x = 0.0\n        row_h = 0.0\n\n    for group, refs in names.items():\n        # Connectors first inside each group, original order otherwise.\n        ordered = [r for r in refs if is_connector(r)] + \\\n                  [r for r in refs if not is_connector(r)]\n        # Start each functional group in a new row.\n        if placed:\n            cursor_y += row_h + GROUP_GAP if row_h > 0 else 0.0\n        else:\n            pass\n        row_h = 0.0\n        cursor_x = 0.0\n        for ref in ordered:\n            if ref == hoisted_ref:\n                continue\n            fp = fps.get(ref)\n            if fp is None:\n                missing.append(ref)\n                continue\n            _x, _y, w, h = bbox_mm(fp)\n            # Wrap before width.\n            if cursor_x > 0.0 and cursor_x + w > WIDTH:\n                cursor_y += row_h + GAP\n                cursor_x = 0.0\n                row_h = 0.0\n            cur = bbox_mm(fp)\n            dx = cursor_x - cur[0]\n            dy = cursor_y - cur[1]\n            fp.Move(pcbnew.VECTOR2I(mm(dx), mm(dy)))\n            cursor_x += w + GAP\n            if h > row_h:\n                row_h = h\n            placed.append(ref)\n\n    extents = board_bbox_mm(board)\n    out_dir = sys.argv[1] if len(sys.argv) > 1 else \".\"\n    os.makedirs(out_dir, exist_ok=True)\n    out_path = os.path.join(out_dir, \"{}.kicad_pcb\".format(board_name))\n    pcbnew.SaveBoard(out_path, board)\n\n    print(\"{}: placed {} footprints{} | assumed extents X={:.2f} Y={:.2f} \"\n          \"W={:.2f} H={:.2f} mm\".format(\n              board_name, len(placed),\n              \" (hoisted {})\".format(hoisted_ref) if hoisted_ref else \"\",\n              extents[0], extents[1], extents[2], extents[3]))\n    if missing:\n        print(\"  WARNING missing footprints: {}\".format(\", \".join(missing)))\n    return out_path\n\n\ndef board_bbox_mm(board):\n    bb = board.GetBoundingBox(False, False)\n    return (pcbnew.ToMM(bb.GetX()), pcbnew.ToMM(bb.GetY()),\n            pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight()))\n\n\ndef main():\n    with open(ZONES_JSON) as fh:\n        zones = json.load(fh)\n    boards = zones[\"boards\"]\n    for board_name in sorted(boards):\n        place_board(board_name, boards[board_name])\n\n\nif __name__ == \"__main__\":\n    main()\nPY\npython3 -B -c \"import ast,sys; ast.parse(open('place.py').read())\" && echo SYNTAX_OK; ls -l",
+          "exit": 0,
+          "seconds": 0.174,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2; ls ..; ls ../zones ../drv-cad 2>&1 | head -40; python3 -B -c \"import json;d=json.load(open('zones/zones.json'));print(list(d.keys()));print({k:list(v.keys()) for k,v in d['boards'].items()})\" 2>&1 | head -20; ls /policy 2>&1 | head; ls ../../../../.. 2>&1 | head -20",
+          "exit": 0,
+          "seconds": 0.178,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2; find . -maxdepth 3 | head -50; echo ---; python3 -c \"import pcbnew\" 2>&1 | tail -2; ls -d ../../../../eda 2>&1; ls /policy 2>&1|head",
+          "exit": 2,
+          "seconds": 0.335,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu; cd projects/NXT-R10/c4; ls; ls eda 2>&1|head; ls eda/prelayout_issue7 2>&1|head; python3 -c \"import pcbnew;print(pcbnew.Version())\" 2>&1|tail -3; ls /results 2>&1|head; ls /policy 2>&1|head",
+          "exit": 0,
+          "seconds": 0.344,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:31:41.687551+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm",
+        "NXT-C010-GH8-R2-drv-cad",
+        "NXT-C010-GH8-R2-zones"
+      ],
+      "ended": "2026-12-14T15:31:52.516142+00:00",
+      "id": "NXT-C010-GH8-R2-placement",
+      "inputs": [
+        "NXT-C010-GH8-R2-drv-cad",
+        "NXT-C010-GH8-R2-zones"
+      ],
+      "issue_plan_sha256": "ea3cc8f9a00a40588fa33c1e4e442e6decf2cc885c280903457764bbcf4369d9",
+      "kind": "engineer",
+      "model": "deepseek-flash",
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/placement/place.py"
+      ],
+      "paths": [
+        "projects/NXT-R10"
+      ],
+      "policy_sha256": {
+        "geometry.py": "57b5f07ba8e9fd5e9e05a6635de29ad5b8b4facc81e1b52b267987b3907a9292"
+      },
+      "reason": "Dispatch routes exhausted or workspace unavailable: ValueError: Verifier failed (EXIT/1): placement/place.py\", line 167, in <module>\n    main()\n    ~~~~^^\n  File \"/work/projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/placement/place.py\", line 163, in main\n    place_board(board_name, boards[board_name])\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/placement/place.py\", line 82, in place_board\n    fps = footprint_map(board)\n  File \"/work/projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/placement/place.py\", line 62, in footprint_map\n    for fp in board.GetFootprints():\n              ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'GetFootprints'\n",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/placement/place.py"
+      ],
+      "state": "HOLD",
+      "timeout": 90,
+      "turns": 4,
+      "verifier": {
+        "exit": 1,
+        "seconds": 0.352,
+        "status": "EXIT",
+        "stdout": ""
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/placement\npython3 -B place.py /results && python3 -B /policy/geometry.py /results"
+    },
+    {
+      "attempts": 1,
+      "calls": [],
+      "commands": [
+        {
+          "command": "set -eu\nmkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout\ncp /policy/place.py .\npython3 -B place.py /results\ncp /results/*.kicad_pcb .\n",
+          "exit": 0,
+          "seconds": 0.564,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:32:41.452650+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm",
+        "NXT-C010-GH8-R2-drv-cad",
+        "NXT-C010-GH8-R2-zones"
+      ],
+      "ended": "2026-12-14T15:32:43.070895+00:00",
+      "id": "NXT-C010-GH8-R2-layout",
+      "inputs": [
+        "NXT-C010-GH8-R2-drv-cad",
+        "NXT-C010-GH8-R2-zones"
+      ],
+      "issue_plan_sha256": "2dc067806a73006fe6c305996f810d57d72b88bc2994fb6f0a20acb74a247732",
+      "kind": "tool",
+      "model": null,
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/place.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/PWR.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/DRV.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/PANEL.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/CTRL.kicad_pcb"
+      ],
+      "paths": [
+        "projects/NXT-R10"
+      ],
+      "policy_sha256": {
+        "geometry.py": "57b5f07ba8e9fd5e9e05a6635de29ad5b8b4facc81e1b52b267987b3907a9292",
+        "place.py": "6bfd305a8f05fc7ac7467059943f33331c65c4974970cda4d1eea3a5c4977081"
+      },
+      "reason": "ValueError: Verifier failed (EXIT/1): (),str(f.GetFPID().Format()),f.GetValue(),f.GetLayer(),f.GetOrientationDegrees(),sorted((q.GetNumber(),q.GetNetname(),q.GetPosition().x-f.GetPosition().x,q.GetPosition().y-f.GetPosition().y) for q in f.Pads())) for f in b.GetFootprints())\n                                        ~~~~~~~~~~~~~~~~~~^^\n  File \"/labtools/lib/python3/dist-packages/pcbnew.py\", line 7741, in Format\n    return _pcbnew.LIB_ID_Format(*args)\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^\nTypeError: Wrong number or type of arguments for overloaded function 'LIB_ID_Format'.\n  Possible C/C++ prototypes are:\n    LIB_ID::Format() const\n    LIB_ID::Format(UTF8 const &,UTF8 const &)\n\n",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/place.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/PWR.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/DRV.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/PANEL.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/CTRL.kicad_pcb"
+      ],
+      "state": "FAIL",
+      "timeout": 90,
+      "turns": 3,
+      "verifier": {
+        "exit": 1,
+        "seconds": 0.389,
+        "status": "EXIT",
+        "stdout": ""
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout\npython3 -B /policy/geometry.py ."
+    },
+    {
+      "attempts": 1,
+      "calls": [],
+      "checkpoint": {
+        "changed": [
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/CTRL.kicad_pcb",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/DRV.kicad_pcb",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/PANEL.kicad_pcb",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/PWR.kicad_pcb",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/place.py"
+        ],
+        "commit": "6e3d4c3728915b9fab4cb4987b8e974e06e4e3e0",
+        "input": "948bac2fc793b4e72d0948536ec1725233c7f217",
+        "sha256": "4a3673fe3932db5b716ebc93cf7a1b8c2fe9606b1d69ef6f8d10d89ffc3ed8fd",
+        "tree": "c69275f38c839655b408cabf49f975b962ac883b"
+      },
+      "commands": [
+        {
+          "command": "set -eu\nmkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout\ncp /policy/place.py .\npython3 -B place.py /results\ncp /results/*.kicad_pcb .\n",
+          "exit": 0,
+          "seconds": 0.568,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:33:08.434241+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm",
+        "NXT-C010-GH8-R2-drv-cad",
+        "NXT-C010-GH8-R2-zones"
+      ],
+      "ended": "2026-12-14T15:33:10.244578+00:00",
+      "id": "NXT-C010-GH8-R2-layout-checked",
+      "inputs": [
+        "NXT-C010-GH8-R2-drv-cad",
+        "NXT-C010-GH8-R2-zones"
+      ],
+      "issue_plan_sha256": "5e3d46cfa35ae42b2ef8d9fe0dc1d5912b8d64fdabb534e2e0ccde8c5812827a",
+      "kind": "tool",
+      "model": null,
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/place.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/PWR.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/DRV.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/PANEL.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/CTRL.kicad_pcb"
+      ],
+      "paths": [
+        "projects/NXT-R10"
+      ],
+      "policy_sha256": {
+        "geometry.py": "b660c816e28a36cc5f4c654526e0e42e90616d7d71b5eb80cc983ae2fec19120",
+        "place.py": "6bfd305a8f05fc7ac7467059943f33331c65c4974970cda4d1eea3a5c4977081"
+      },
+      "reason": "Owner-provided verifier passed",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/place.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/PWR.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/DRV.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/PANEL.kicad_pcb",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout/CTRL.kicad_pcb"
+      ],
+      "state": "PASS",
+      "timeout": 90,
+      "turns": 3,
+      "verifier": {
+        "exit": 0,
+        "seconds": 0.518,
+        "status": "EXIT",
+        "stdout": "CTRL 56 4 187 153.35 131.05\nDRV 131 5 402 150.8 112.24\nPANEL 153 8 487 154.27 175.78\nPWR 141 9 371 149.14 181.31\n"
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/layout\npython3 -B /policy/geometry.py ."
+    },
+    {
+      "attempts": 1,
+      "calls": [
+        {
+          "charge": 5070,
+          "elapsed": 1.069,
+          "id": 997,
+          "model": "deepseek-flash",
+          "raw_sha256": "9862dca8c50f7f40e4928217798c4dfbab664794cbd3bef9e8554fa356bad274",
+          "reserved": 195872,
+          "sha256": "6bc9838104d3640559af0beec6c7119024d598000a278349c0e04cb5dd538ae2",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "charge": 7234,
+          "elapsed": 1.386,
+          "id": 998,
+          "model": "deepseek-flash",
+          "raw_sha256": "997d1d27b18eb9d50bda8511f00008c82b6c818b17ce6cbda144cca70284991b",
+          "reserved": 207800,
+          "sha256": "b6b0493054b9526567cb56ad1171b1cd47183289c526b0ad2459a7813ef2c377",
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "checkpoint": {
+        "changed": [
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/decisions.csv",
+          "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/manual.py"
+        ],
+        "commit": "eb8f82c9da1bec4e08794ab209b7385d24dd452f",
+        "input": "14cd9828f0291f436296d0d28080b41a690a1402",
+        "sha256": "491789643a4d8b3ef99fdd290b9fa1e897b591250990283abb79cd93bbff2bb3",
+        "tree": "2054593dc1a5ed2568edcc7cf3a5b1f35c434e0d"
+      },
+      "commands": [
+        {
+          "command": "set -eu; mkdir -p projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr\npython3 -B - <<'END'\np='manual.py'\ns=open(p).read()\nreps=[('D2PAK/TO-252 or SO-8 class','high-voltage surface-mount power package with validated creepage'),\n('PowerPAD QFN/HTSSOP class','audited exposed-pad footprint'),\n('2.54 mm SMD pin header','matching-pitch SMT header'),\n('6.3x7.7 or 8x10 mm SMD can','voltage-rated SMD can')]\nfor a,b in reps:\n    assert s.count(a)>=1, a\n    s=s.replace(a,b)\nopen(p,'w').write(s)\nEND\npython3 -B manual.py\nls -la",
+          "exit": 0,
+          "seconds": 0.186,
+          "status": "EXIT"
+        },
+        {
+          "command": "set -eu\ncd /work/projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr\npython3 -B - <<'END'\nimport csv\ns=list(csv.DictReader(open('../../../../evidence/pwr_assembly_issue7.csv')))\na=list(csv.DictReader(open('decisions.csv')))\nexpected={r['ref']:r for r in s if r['class']=='MANUAL' or r['ref'] in ('U1','U3','U12')}\nassert len(a)==len(expected)==18 and set(expected)=={r['ref'] for r in a}\nfor r in a:\n x=expected[r['ref']]\n assert x['mpn']==r['mpn'] and x['process']==r['process'] and len(r['blocker'])>15 and r['alternative']\n assert r['decision']==('RETAIN' if x['class']=='MANUAL' else 'REFLOW')\nprint(len(s),len(a),len({r['mpn'] for r in s if r['class']=='TOP_SMT'}))\nassert [sum(int(r[k]) for r in s) for k in ('front_numbered_paste_pads','back_numbered_paste_pads','front_stencil_apertures')]==[347,0,352]\nprint(\"V1 ok\")\nEND\n! grep -E 'D2PAK/TO-252|QFN/HTSSOP|2.54 mm SMD|6.3x7.7' decisions.csv\ngrep -q 'validated creepage' decisions.csv\necho VERIFY_OK\ncat decisions.csv",
+          "exit": 0,
+          "seconds": 0.181,
+          "status": "EXIT"
+        }
+      ],
+      "created": "2026-12-14T15:33:20.561738+00:00",
+      "deps": [
+        "NXT-C010-GH8-R2-probe-ds",
+        "NXT-C010-GH8-R2-probe-glm",
+        "NXT-C010-GH8-R2-pwr"
+      ],
+      "ended": "2026-12-14T15:33:24.522949+00:00",
+      "id": "NXT-C010-GH8-R2-pwr-reviewed",
+      "inputs": [
+        "NXT-C010-GH8-R2-pwr"
+      ],
+      "issue_plan_sha256": "bd01e2a1fbb55140337a4cd67d07851afd75a55c837a4b37ec46da60dfc255db",
+      "kind": "engineer",
+      "model": "deepseek-flash",
+      "owned": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/manual.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/decisions.csv"
+      ],
+      "paths": [
+        "projects/NXT-R10/c4"
+      ],
+      "policy_sha256": {},
+      "reason": "Owner-provided verifier passed",
+      "required": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/manual.py",
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/decisions.csv"
+      ],
+      "state": "PASS",
+      "timeout": 90,
+      "turns": 2,
+      "verifier": {
+        "exit": 0,
+        "seconds": 0.189,
+        "status": "EXIT",
+        "stdout": "141 18 55\n"
+      },
+      "verify": "set -eu\ncd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr\npython3 -B - <<'END'\nimport csv\ns=list(csv.DictReader(open('../../../../evidence/pwr_assembly_issue7.csv')))\na=list(csv.DictReader(open('decisions.csv')))\nexpected={r['ref']:r for r in s if r['class']=='MANUAL' or r['ref'] in ('U1','U3','U12')}\nassert len(a)==len(expected)==18 and set(expected)=={r['ref'] for r in a}\nfor r in a:\n x=expected[r['ref']]\n assert x['mpn']==r['mpn'] and x['process']==r['process'] and len(r['blocker'])>15 and r['alternative']\n assert r['decision']==('RETAIN' if x['class']=='MANUAL' else 'REFLOW')\nprint(len(s),len(a),len({r['mpn'] for r in s if r['class']=='TOP_SMT'}))\nassert [sum(int(r[k]) for r in s) for k in ('front_numbered_paste_pads','back_numbered_paste_pads','front_stencil_apertures')]==[347,0,352]\nEND\n! grep -E 'D2PAK/TO-252|QFN/HTSSOP|2.54 mm SMD|6.3x7.7' decisions.csv\ngrep -q 'validated creepage' decisions.csv\n"
+    }
+  ],
+  "pools_micro_CNY": [
+    {
+      "ceiling": 20000000,
+      "remaining": 19205590,
+      "reserved": 0,
+      "settled": 794410,
+      "vendor": "deepseek"
+    },
+    {
+      "ceiling": 20000000,
+      "remaining": 19659151,
+      "reserved": 74148,
+      "settled": 266701,
+      "vendor": "glm"
+    }
+  ],
+  "previous_plan": "b4cb10dbac037fb1767aee8563c268a0c85f537832acf6f9eab41bf46a49afb0",
+  "recovery": {
+    "drv-cad": "drv-fixed",
+    "drv-fixed": "drv-sync",
+    "drv-sync": "drv",
+    "layout": "placement",
+    "layout-checked": "layout",
+    "pwr-reviewed": "pwr",
+    "zones": "inventory"
+  },
+  "round": 2,
+  "round_limit": 3,
+  "runtime": "b8f034bfeecd159c31c3df4eb3ac599be18512ce",
+  "snapshot": "148463a7c5bac7e0f0f1f9543902f075eadbb1a35c4ed2049ae722b42514b853"
+}

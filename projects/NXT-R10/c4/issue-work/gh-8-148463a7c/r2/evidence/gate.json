@@ -1,0 +1,89 @@
+{
+  "probe-ds": {
+    "checkpoint": {
+      "changed": [
+        "projects/NXT-R10/c4/README.md",
+        "projects/NXT-R10/c4/probe.py",
+        "projects/NXT-R10/c4/test_probe.py"
+      ],
+      "commit": "cf217054c4d7cdbfffbdcbd02e1a67ac9ddd9227",
+      "input": "0ceebcd914a7868c32eec8bf86b02dc978b52dfb",
+      "sha256": "f4fa29341fe9f1852afbc66ef9c7c93b377a628a289b8c518e85c901e1c5ab3c",
+      "tree": "955bf5709a906389b8e8f17663f3bcae75ccb4ae"
+    },
+    "diff": "diff --git a/projects/NXT-R10/c4/README.md b/projects/NXT-R10/c4/README.md\nindex 5c70400..94c3b77 100644\n--- a/projects/NXT-R10/c4/README.md\n+++ b/projects/NXT-R10/c4/README.md\n@@ -19,3 +19,4 @@ python3 c4/cost/compare_evt.py\n ~~~\n \n KiCad 常用符号与封装通过原生库表加载。项目自定义审查封装在 `R10_Review.pretty`。运行几何清单时，向 `c4/eda/check_footprints.py` 提供 KiCad 官方 footprint 目录及输出 JSON 路径，使用 KiCad 自带的 pcbnew Python 模块。\n+R2_PROBE\ndiff --git a/projects/NXT-R10/c4/probe.py b/projects/NXT-R10/c4/probe.py\nnew file mode 100644\nindex 0000000..b174215\n--- /dev/null\n+++ b/projects/NXT-R10/c4/probe.py\n@@ -0,0 +1,6 @@\n+def add(a, b):\n+    return a + b\n+\n+\n+if __name__ == \"__main__\":\n+    print(add(17, 25))\ndiff --git a/projects/NXT-R10/c4/test_probe.py b/projects/NXT-R10/c4/test_probe.py\nnew file mode 100644\nindex 0000000..c43d75c\n--- /dev/null\n+++ b/projects/NXT-R10/c4/test_probe.py\n@@ -0,0 +1,12 @@\n+import unittest\n+\n+from probe import add\n+\n+\n+class TestProbe(unittest.TestCase):\n+    def test_add(self):\n+        self.assertEqual(add(17, 25), 42)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+    "files": [
+      "M\tprojects/NXT-R10/c4/README.md",
+      "A\tprojects/NXT-R10/c4/probe.py",
+      "A\tprojects/NXT-R10/c4/test_probe.py"
+    ],
+    "model": "deepseek-flash",
+    "replayed": true,
+    "verify": {
+      "exit": 0,
+      "seconds": 0.613,
+      "status": "EXIT",
+      "stderr": "",
+      "stdout": "test_add (test_probe.TestProbe.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "unit": "xl-harness-tool-afe73bc0ded14f02b7"
+    },
+    "worker": {
+      "args": {
+        "command": "set -e; cd projects/NXT-R10/c4\nprintf 'R2_PROBE\\n' >> README.md\ncat > probe.py <<'EOF'\ndef add(a, b):\n    return a + b\n\n\nif __name__ == \"__main__\":\n    print(add(17, 25))\nEOF\ncat > test_probe.py <<'EOF'\nimport unittest\n\nfrom probe import add\n\n\nclass TestProbe(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(17, 25), 42)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\nEOF\npython3 -B probe.py && python3 -B -m unittest -v test_probe"
+      },
+      "result": {
+        "exit": 0,
+        "seconds": 0.53,
+        "status": "EXIT",
+        "stderr": "test_add (test_probe.TestProbe.test_add) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "stdout": "42\n",
+        "unit": "xl-harness-tool-03516b184db04b82a2"
+      },
+      "tool": "shell"
+    }
+  },
+  "probe-glm": {
+    "checkpoint": {
+      "changed": [
+        "projects/NXT-R10/c4/README.md",
+        "projects/NXT-R10/c4/probe.py",
+        "projects/NXT-R10/c4/test_probe.py"
+      ],
+      "commit": "b5cd1a0707880357fbe6728d75b08186adcfd7ae",
+      "input": "0ceebcd914a7868c32eec8bf86b02dc978b52dfb",
+      "sha256": "a5d02adbd4a58f1d14d7edd966ce9a23f70181f0f0972e531f5c74d7d899c836",
+      "tree": "f3b59004bd366b361d59662ac05beeedff1075e4"
+    },
+    "diff": "diff --git a/projects/NXT-R10/c4/README.md b/projects/NXT-R10/c4/README.md\nindex 5c70400..94c3b77 100644\n--- a/projects/NXT-R10/c4/README.md\n+++ b/projects/NXT-R10/c4/README.md\n@@ -19,3 +19,4 @@ python3 c4/cost/compare_evt.py\n ~~~\n \n KiCad 常用符号与封装通过原生库表加载。项目自定义审查封装在 `R10_Review.pretty`。运行几何清单时，向 `c4/eda/check_footprints.py` 提供 KiCad 官方 footprint 目录及输出 JSON 路径，使用 KiCad 自带的 pcbnew Python 模块。\n+R2_PROBE\ndiff --git a/projects/NXT-R10/c4/probe.py b/projects/NXT-R10/c4/probe.py\nnew file mode 100644\nindex 0000000..625f32d\n--- /dev/null\n+++ b/projects/NXT-R10/c4/probe.py\n@@ -0,0 +1,10 @@\n+\"\"\"Probe module for NXT-C010-GH8-R2.\"\"\"\n+\n+\n+def add(a, b):\n+    \"\"\"Return the sum of a and b.\"\"\"\n+    return a + b\n+\n+\n+if __name__ == \"__main__\":\n+    print(add(17, 25))\ndiff --git a/projects/NXT-R10/c4/test_probe.py b/projects/NXT-R10/c4/test_probe.py\nnew file mode 100644\nindex 0000000..181df61\n--- /dev/null\n+++ b/projects/NXT-R10/c4/test_probe.py\n@@ -0,0 +1,12 @@\n+import unittest\n+\n+from probe import add\n+\n+\n+class TestProbe(unittest.TestCase):\n+    def test_add_returns_sum(self):\n+        self.assertEqual(add(17, 25), 42)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+    "files": [
+      "M\tprojects/NXT-R10/c4/README.md",
+      "A\tprojects/NXT-R10/c4/probe.py",
+      "A\tprojects/NXT-R10/c4/test_probe.py"
+    ],
+    "model": "glm-5.3-flash",
+    "replayed": true,
+    "verify": {
+      "exit": 0,
+      "seconds": 0.532,
+      "status": "EXIT",
+      "stderr": "",
+      "stdout": "test_add_returns_sum (test_probe.TestProbe.test_add_returns_sum) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "unit": "xl-harness-tool-ae49c46d98654ab887"
+    },
+    "worker": {
+      "args": {
+        "command": "set -e; cd projects/NXT-R10/c4\nprintf 'R2_PROBE\\n' >> README.md\ncat > probe.py <<'PYEOF'\n\"\"\"Probe module for NXT-C010-GH8-R2.\"\"\"\n\n\ndef add(a, b):\n    \"\"\"Return the sum of a and b.\"\"\"\n    return a + b\n\n\nif __name__ == \"__main__\":\n    print(add(17, 25))\nPYEOF\ncat > test_probe.py <<'PYEOF'\nimport unittest\n\nfrom probe import add\n\n\nclass TestProbe(unittest.TestCase):\n    def test_add_returns_sum(self):\n        self.assertEqual(add(17, 25), 42)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\nPYEOF\npython3 -B probe.py && python3 -B -m unittest -v test_probe",
+        "timeout": 60
+      },
+      "result": {
+        "exit": 0,
+        "seconds": 0.542,
+        "status": "EXIT",
+        "stderr": "test_add_returns_sum (test_probe.TestProbe.test_add_returns_sum) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "stdout": "42\n",
+        "unit": "xl-harness-tool-f92eff3dac4a40a58d"
+      },
+      "tool": "shell"
+    }
+  }
+}

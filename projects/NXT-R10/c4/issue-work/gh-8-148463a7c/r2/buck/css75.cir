@@ -1,0 +1,39 @@
+NXT TPS54260 exact PWR switching stage / model compatibility trial
+.param VIN=24
+.param COUT=30u
+.include tps54260_trans.lib
+Vinput vi 0 PWL(0 0 200u {VIN})
+Rsrc vi vin 100m
+Cin vin 0 7u
+Xbuck en ph rt pgood comp vin fb boot ss 0 TPS54260_TRANS
+Ropen en 0 1T
+Rpg pgood 0 1T
+Rrt rt 0 402k
+Css ss 0 7.5n
+Cb boot ph 100n
+Dcatch 0 ph D_SS36_APPROX
+.model D_SS36_APPROX D(IS=10u N=1.30 RS=40m CJO=300p BV=60 IBV=1m)
+L1 ph dcr 47u
+Rdcr dcr out 86m
+Resr out co 8m
+Co co 0 {COUT}
+Rbulk out cb 300m
+Cbulk cb 0 100u
+Rhi out fb 52.3k
+Rlo fb 0 10k
+Rc comp cz 10k
+Cc cz 0 22n
+Cp comp 0 100p
+Rbase out ls 50
+Istep out ls PWL(0 0 4m 0 4.02m 0.70 5.52m 0.70 5.54m 0)
+Vsense ls 0 0
+.options klu reltol=0.005 method=gear
+.save v(out) i(l1) i(vsense) v(ss)
+.tran 0.5u 8m 0 0.25u
+.meas tran startup_peak MAX v(out) from=0 to=3.8m
+.meas tran v_min MIN v(out) from=3.8m to=8m
+.meas tran v_max MAX v(out) from=3.8m to=8m
+.meas tran v_final AVG v(out) from=7.8m to=8m
+.meas tran i_max MAX i(L1) from=3.8m to=8m
+.meas tran load_peak MAX i(Vsense) from=4.5m to=5.5m
+.end
