@@ -9,3 +9,9 @@
 [任务依赖与交付路径](graph.json) · [执行策略](policy.json)。Freerouting CLI v2.6.0 使用[上游发行包](https://github.com/freerouting/freerouting/releases/tag/v2.6.0)，Linux x64 tar.gz SHA256 dafccebde17577c6752e755eaba40504a6b37df03842b57be8b1bc9d17132445，程序 SHA256 b2f9227b9fca5f63b0f48b678fc269b86fb8fd36ccc35e538e16ba069f6d3e65，仅在隔离无网络环境中挂载。
 
 调度器按图执行，资格不足保留原始板与阻塞证据。候选及工具原始记录保存在任务工作区，独立校验后保存检查点。工单自动回写节点状态。第一版基线未连接数 CTRL 72、DRV 272、PANEL 161、PWR 285。DRV 与 PWR 特殊筛查仍有 60 对与 17 对。节点通过不构成板级签核。原理图冻结、正式布线发布、FAB_READY、采购、制造、投板、EVT、高压上电全部 HOLD。
+
+## 首次交接结果和有效依赖
+
+首批 exchange、drv-qual、pwr-qual 各执行一次，分别 25 次请求，费用 ¥0.368234、¥0.359946、¥0.356490。三者均 HOLD。交换脚本把工程目录向上多取了一级，未找到 CTRL，未产生合格 SES。两项资格任务在上限内未写入必需的筛查文件。保留失败证据，不得重置或自动重试。此时 DeepSeek 累计结算 ¥2.596812、可用 ¥12.403188，GLM 可用 ¥3。
+
+[更新后的交接](handoff.json) 替代初版图中调用次数为零的 ctrl-route、panel-route。两个未启动的板级工作在各自隔离副本内先做交换验证，再按原验收标准执行。DRV 和 PWR 的布线继续等待资格与交换证据。任务完成后仍须独立审查。以 Issue #10 最新状态为准。
