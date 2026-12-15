@@ -1,0 +1,73 @@
+{
+  "issue10": [
+    {
+      "ceiling": 15000000,
+      "remaining": 13487858,
+      "reserved": 0,
+      "settled": 1512142,
+      "vendor": "deepseek"
+    },
+    {
+      "ceiling": 3000000,
+      "remaining": 3000000,
+      "reserved": 0,
+      "settled": 0,
+      "vendor": "glm"
+    }
+  ],
+  "issue8": [
+    {
+      "ceiling": 5000000,
+      "remaining": 3720294,
+      "reserved": 0,
+      "settled": 1279706,
+      "vendor": "deepseek"
+    },
+    {
+      "ceiling": 17000000,
+      "remaining": 16505608,
+      "reserved": 227691,
+      "settled": 266701,
+      "vendor": "glm"
+    }
+  ],
+  "transfer": {
+    "after": {
+      "deepseek": {
+        "destination_ceiling": 15000000,
+        "destination_remaining": 15000000,
+        "source_ceiling": 5000000,
+        "source_remaining": 3720294
+      },
+      "glm": {
+        "destination_ceiling": 3000000,
+        "destination_remaining": 3000000,
+        "source_ceiling": 17000000,
+        "source_remaining": 16505608
+      }
+    },
+    "amounts": {
+      "deepseek": 15000000,
+      "glm": 3000000
+    },
+    "before": {
+      "deepseek": {
+        "available": 18720294,
+        "ceiling": 20000000,
+        "used_or_reserved": 1279706
+      },
+      "glm": {
+        "available": 19505608,
+        "ceiling": 20000000,
+        "used_or_reserved": 494392
+      }
+    },
+    "destination_issue": 10,
+    "destination_snapshot": "722e2bf744c7dbea88f5557a9c91df97d882a4c0f3f53d63874edbfd3327277d",
+    "source_issue": 8,
+    "source_snapshot": "148463a7c5bac7e0f0f1f9543902f075eadbb1a35c4ed2049ae722b42514b853",
+    "transfer_id": "C010-TO-C011-20261215-01",
+    "unit": "micro-CNY"
+  },
+  "unit": "micro-CNY"
+}

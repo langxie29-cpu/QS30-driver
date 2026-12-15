@@ -1,0 +1,76 @@
+{
+  "additional_planning": 0,
+  "boards": {
+    "CTRL": {
+      "geometry_sha256": "4106ff373203aabc0a1a20194c791e73f36e1256f7a04e2b2d68b1abf0ebf76f",
+      "hv_pairs": 0,
+      "min_track_hv_lower_bound_mm_net_pad": null,
+      "segments": 220,
+      "unconnected": 72,
+      "vias": 15
+    },
+    "DRV": {
+      "geometry_sha256": "1e01316576bbcefb6a93e5cf42286fde3dc3c90e61ddddc214fb900786e16fd3",
+      "hv_pairs": 60,
+      "min_track_hv_lower_bound_mm_net_pad": [
+        7.550000000000004,
+        "/SER_B",
+        "Q12.3"
+      ],
+      "segments": 80,
+      "unconnected": 272,
+      "vias": 0
+    },
+    "PANEL": {
+      "geometry_sha256": "10c6d93d7b147cd5885f986d74e344c535b25bf28a2f9e55beb7c4ca1563bfe3",
+      "hv_pairs": 0,
+      "min_track_hv_lower_bound_mm_net_pad": null,
+      "segments": 392,
+      "unconnected": 161,
+      "vias": 28
+    },
+    "PWR": {
+      "geometry_sha256": "828ae888df99cd4e3347980027f366cdc044c6c68676398d650d132394e58a0b",
+      "hv_pairs": 17,
+      "min_track_hv_lower_bound_mm_net_pad": [
+        9.2092298093651,
+        "/LOST_BUS",
+        "R49.1"
+      ],
+      "segments": 65,
+      "unconnected": 285,
+      "vias": 0
+    }
+  },
+  "deepseek_contributing": 9,
+  "initial_pass": 6,
+  "model_assignments": 11,
+  "paid_retries": 0,
+  "plan": {
+    "base": "fac5a8cd1775744d632bb31b4a5ea84ffcda29b1",
+    "created": 1797312696.1291847,
+    "detail": "11/11 independent execution verifiers passed; engineering release requires review",
+    "issue_id": 7018967393,
+    "number": 10,
+    "plan": "fe0b944c173aec4f9e4840abdd0ebe762f57fa8e1a7a921e6beb0ed7bf99a350",
+    "snapshot": "722e2bf744c7dbea88f5557a9c91df97d882a4c0f3f53d63874edbfd3327277d",
+    "state": "REVIEW",
+    "tasks": [
+      "NXT-C011-GH10-722e2bf74-r3-preflight",
+      "NXT-C011-GH10-722e2bf74-panel-map",
+      "NXT-C011-GH10-722e2bf74-ctrl-layout",
+      "NXT-C011-GH10-722e2bf74-panel-layout",
+      "NXT-C011-GH10-722e2bf74-drv-layout",
+      "NXT-C011-GH10-722e2bf74-pwr-layout",
+      "NXT-C011-GH10-722e2bf74-dual-layer",
+      "NXT-C011-GH10-722e2bf74-ctrl-dfm",
+      "NXT-C011-GH10-722e2bf74-panel-dfm",
+      "NXT-C011-GH10-722e2bf74-drv-dfm",
+      "NXT-C011-GH10-722e2bf74-pwr-dfm"
+    ]
+  },
+  "provider_calls": 116,
+  "runtime_after": "fbdb57a1546b2e9ea8a95a1023349fdf04b39422",
+  "runtime_at_failure": "5fdfcfe241ffadc9b886e6be01787d4480082222",
+  "scope": "NON-RELEASE"
+}

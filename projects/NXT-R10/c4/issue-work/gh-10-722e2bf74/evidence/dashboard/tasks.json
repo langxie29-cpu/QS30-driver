@@ -1,0 +1,266 @@
+[
+  {
+    "attempts": 1,
+    "calls": 10,
+    "cap": 620000,
+    "charge": 114726,
+    "execution": "Python/KiCad takeover",
+    "failures": [
+      {
+        "fingerprint": "ValueError: Required changes missing: ['projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/r3-preflight/drc-baseline.json', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/r3-preflight/preflight.json', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/r3-preflight/preflight.py', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/r3-preflight/test_preflight.py']",
+        "model": "deepseek-flash",
+        "reason": "ValueError: Required changes missing: ['projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/r3-preflight/drc-baseline.json', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/r3-preflight/preflight.json', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/r3-preflight/preflight.py', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/r3-preflight/test_preflight.py']"
+      }
+    ],
+    "id": "NXT-C011-GH10-722e2bf74-r3-preflight",
+    "policy_sha256": {
+      "contract.json": "174fa79e533da101e17ad073d128be051358da775955a0be46db51aa2737050d",
+      "github-issue.json": "722e2bf744c7dbea88f5557a9c91df97d882a4c0f3f53d63874edbfd3327277d",
+      "plan.json": "fe0b944c173aec4f9e4840abdd0ebe762f57fa8e1a7a921e6beb0ed7bf99a350",
+      "verify.py": "a2bc5820040f079ce320ab2712307891f7a36c0dd1d7a0957b93e4549f9dc111"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Found 13 violations\nFound 122 unconnected items\nFound 0 schematic parity issues\nSaved DRC Report to /tmp/tmpii8x691s/check.json\nFound 0 violations\nFound 286 unconnected items\nFound 0 schematic parity issues\nSaved DRC Report to /tmp/tmp_ktx32af/check.json\nFound 0 violations\nFound 291 unconnected items\nFound 0 schematic parity issues\nSaved DRC Report to /tmp/tmpi1me0jg5/check.json\nFound 0 violations\nFound 295 unconnected items\nFound 0 schematic parity issues\nSaved DRC Report to /tmp/tmp8aktsdf8/check.json\nCTRL 122 native, replay and rebuilt DRC agree\nDRV 286 native, replay and rebuilt DRC agree\nPANEL 291 native, replay and rebuilt DRC agree\nPWR 295 native, replay and rebuilt DRC agree\nVerified 143 R3 files. Digital baseline only.\nFixed artifact and semantic checks passed\n"
+    },
+    "state": "PASS",
+    "turn_limit": 10,
+    "verifier": "set -eu\npython3 -B /policy/verify.py /policy/contract.json"
+  },
+  {
+    "attempts": 1,
+    "calls": 10,
+    "cap": 620000,
+    "charge": 99372,
+    "execution": "Python/XML takeover",
+    "failures": [
+      {
+        "fingerprint": "ValueError: Required changes missing: ['projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel-audit.json', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel-endpoints.csv', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel-idc.csv', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel-keys.csv', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel-leds.csv', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel_map.py', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/test_panel_map.py']",
+        "model": "deepseek-flash",
+        "reason": "ValueError: Required changes missing: ['projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel-audit.json', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel-endpoints.csv', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel-idc.csv', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel-keys.csv', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel-leds.csv', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/panel_map.py', 'projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-map/test_panel_map.py']"
+      }
+    ],
+    "id": "NXT-C011-GH10-722e2bf74-panel-map",
+    "policy_sha256": {
+      "contract.json": "054607d8ca628db8e387336e91abe867572915a3097ea03280f19560791b6f9f",
+      "github-issue.json": "722e2bf744c7dbea88f5557a9c91df97d882a4c0f3f53d63874edbfd3327277d",
+      "plan.json": "fe0b944c173aec4f9e4840abdd0ebe762f57fa8e1a7a921e6beb0ed7bf99a350",
+      "verify.py": "a2bc5820040f079ce320ab2712307891f7a36c0dd1d7a0957b93e4549f9dc111"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "90 positions / 162 logical endpoints / 72 LED and 9 key identities verified\nFixed artifact and semantic checks passed\n"
+    },
+    "state": "PASS",
+    "turn_limit": 10,
+    "verifier": "set -eu\npython3 -B /policy/verify.py /policy/contract.json"
+  },
+  {
+    "attempts": 1,
+    "calls": 20,
+    "cap": 620000,
+    "charge": 274324,
+    "execution": "DeepSeek solver, integrator corrected minimum update and loop termination",
+    "failures": [
+      {
+        "fingerprint": "Task budget cannot cover request bound (351888 µCNY)",
+        "model": "deepseek-flash",
+        "reason": "Task budget cannot cover request bound (351888 µCNY)"
+      }
+    ],
+    "id": "NXT-C011-GH10-722e2bf74-ctrl-layout",
+    "policy_sha256": {
+      "check.py": "ccd16148362d47695181eace4dc14acee9ad4cb8e28c81506a6ca352c9ed11de",
+      "input.json": "d9f31a0d5f1caa61c8356e784f8e59af7b877ca88afd7d8a9b9777538866043e"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "CTRL 29 trees. Affected nets mm: 291.9226027167559 241.34613708495266\n"
+    },
+    "state": "PASS",
+    "turn_limit": 50,
+    "verifier": "python3 -B /policy/check.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/ctrl-layout /policy/input.json"
+  },
+  {
+    "attempts": 1,
+    "calls": 4,
+    "cap": 620000,
+    "charge": 41304,
+    "execution": "DeepSeek verified directly",
+    "failures": [],
+    "id": "NXT-C011-GH10-722e2bf74-panel-layout",
+    "policy_sha256": {
+      "check.py": "ccd16148362d47695181eace4dc14acee9ad4cb8e28c81506a6ca352c9ed11de",
+      "input.json": "407b9f2fad20e5010f047134981b1b7a55424d122a45c03b3fd898d9fb1b2566"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "PANEL 109 trees. Affected nets mm: 355.484105416887 338.6790203942007\n"
+    },
+    "state": "PASS",
+    "turn_limit": 50,
+    "verifier": "python3 -B /policy/check.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-layout /policy/input.json"
+  },
+  {
+    "attempts": 1,
+    "calls": 16,
+    "cap": 620000,
+    "charge": 216010,
+    "execution": "DeepSeek verified directly",
+    "failures": [],
+    "id": "NXT-C011-GH10-722e2bf74-drv-layout",
+    "policy_sha256": {
+      "check.py": "ccd16148362d47695181eace4dc14acee9ad4cb8e28c81506a6ca352c9ed11de",
+      "input.json": "37f716938e97c1c49c47c5b61a6e641da38641a8b1baab9ceac3d8318c5968dc"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "DRV 15 trees. Affected nets mm: 120.41712327575353 118.10989238663456\n"
+    },
+    "state": "PASS",
+    "turn_limit": 50,
+    "verifier": "python3 -B /policy/check.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/drv-layout /policy/input.json"
+  },
+  {
+    "attempts": 1,
+    "calls": 19,
+    "cap": 620000,
+    "charge": 284718,
+    "execution": "DeepSeek files accepted after deterministic replay",
+    "failures": [
+      {
+        "fingerprint": "Task budget cannot cover request bound (347080 µCNY)",
+        "model": "deepseek-flash",
+        "reason": "Task budget cannot cover request bound (347080 µCNY)"
+      }
+    ],
+    "id": "NXT-C011-GH10-722e2bf74-pwr-layout",
+    "policy_sha256": {
+      "check.py": "ccd16148362d47695181eace4dc14acee9ad4cb8e28c81506a6ca352c9ed11de",
+      "input.json": "f2523196305a2a11de570a877a3253be78ad82d14703659154aeb785c6b8142e"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "PWR 10 trees. Affected nets mm: 129.99059699238006 129.99059699238006\n"
+    },
+    "state": "PASS",
+    "turn_limit": 50,
+    "verifier": "python3 -B /policy/check.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/pwr-layout /policy/input.json"
+  },
+  {
+    "attempts": 1,
+    "calls": 6,
+    "cap": 620000,
+    "charge": 107040,
+    "execution": "DeepSeek verified directly",
+    "failures": [],
+    "id": "NXT-C011-GH10-722e2bf74-dual-layer",
+    "policy_sha256": {
+      "check.py": "653b17edef79f9bc40864e8ea745b3583673ff634b7080787961444f6e9276a9"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Two layer detours, diagonal clearance, via exclusion, bounded failure and determinism verified\n"
+    },
+    "state": "PASS",
+    "turn_limit": 50,
+    "verifier": "python3 -B /policy/check.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/dual-layer"
+  },
+  {
+    "attempts": 1,
+    "calls": 2,
+    "cap": 620000,
+    "charge": 15906,
+    "execution": "DeepSeek verified directly",
+    "failures": [],
+    "id": "NXT-C011-GH10-722e2bf74-ctrl-dfm",
+    "policy_sha256": {
+      "check.py": "11a7d3fdf74fb34879d3d442055cab453dfd0139ce80b9649bbc491ec606780d",
+      "input.json": "60879e9ba3a6cd129c7d4f38c0a43e85a1a0fb704f9df4cc22008af03839f5d8"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "CTRL 28 nets 116.64993716448535 mm lacking opposite GND sample\n"
+    },
+    "state": "PASS",
+    "turn_limit": 50,
+    "verifier": "python3 -B /policy/check.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/ctrl-dfm /policy/input.json"
+  },
+  {
+    "attempts": 1,
+    "calls": 4,
+    "cap": 620000,
+    "charge": 41540,
+    "execution": "DeepSeek verified directly",
+    "failures": [],
+    "id": "NXT-C011-GH10-722e2bf74-panel-dfm",
+    "policy_sha256": {
+      "check.py": "11a7d3fdf74fb34879d3d442055cab453dfd0139ce80b9649bbc491ec606780d",
+      "input.json": "2240497aa3a012762c18e4f163075d87168b4ec73b641e7a227b41f7266fbca8"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "PANEL 59 nets 294.1377610563591 mm lacking opposite GND sample\n"
+    },
+    "state": "PASS",
+    "turn_limit": 50,
+    "verifier": "python3 -B /policy/check.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/panel-dfm /policy/input.json"
+  },
+  {
+    "attempts": 1,
+    "calls": 16,
+    "cap": 620000,
+    "charge": 207140,
+    "execution": "DeepSeek outputs replayed after excluding two unowned diagnostic files",
+    "failures": [
+      {
+        "fingerprint": "Changes violate file ownership: ['_check_dump.txt', 'check_dump.txt']",
+        "model": "deepseek-flash",
+        "reason": "Changes violate file ownership: ['_check_dump.txt', 'check_dump.txt']"
+      }
+    ],
+    "id": "NXT-C011-GH10-722e2bf74-drv-dfm",
+    "policy_sha256": {
+      "check.py": "11a7d3fdf74fb34879d3d442055cab453dfd0139ce80b9649bbc491ec606780d",
+      "input.json": "8f65b721d038b733e997d0c9340aadd59b703530f381b95b2393692d4469f45e"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "DRV 60 1.11018\n"
+    },
+    "state": "PASS",
+    "turn_limit": 50,
+    "verifier": "python3 -B /policy/check.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/drv-dfm /policy/input.json"
+  },
+  {
+    "attempts": 1,
+    "calls": 9,
+    "cap": 620000,
+    "charge": 110062,
+    "execution": "DeepSeek verified directly",
+    "failures": [],
+    "id": "NXT-C011-GH10-722e2bf74-pwr-dfm",
+    "policy_sha256": {
+      "check.py": "11a7d3fdf74fb34879d3d442055cab453dfd0139ce80b9649bbc491ec606780d",
+      "input.json": "62558e019dab176a83963c90393c6821bae0ec5347f6d571cfdfc4cbfdca6dfc"
+    },
+    "result": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "PWR 17 0.635\n"
+    },
+    "state": "PASS",
+    "turn_limit": 50,
+    "verifier": "python3 -B /policy/check.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/pwr-dfm /policy/input.json"
+  }
+]

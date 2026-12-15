@@ -1,0 +1,273 @@
+{
+  "records": [
+    {
+      "file": "a1-response-0-0.json",
+      "tool": "shell",
+      "args": {
+        "command": "cd /work && ls -la && git log --oneline -5 2>/dev/null | head -20"
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": {
+        "a1-response-0-0.json": "f8d6cbf6af5d79e4fc28a4dd20e9089973ba746c0b5d361903ad671d64dca482",
+        "a1-tool-0-0.stdout": "8918ec0b4360825482c18e0f0ab642a323174d7580098b74cd913e15e201dd30",
+        "a1-tool-0-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "a1-tool-0-0.json": "3c6a9fcafe58792c6e82f4d3a63b3aa58a4b3764f3ff9cda364cd0d94157fc7f"
+      }
+    },
+    {
+      "file": "a1-response-0-1.json",
+      "tool": "shell",
+      "args": {
+        "command": "ls -la /policy/ 2>/dev/null && echo \"---\" && ls /work/projects 2>/dev/null"
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": {
+        "a1-response-0-1.json": "a09d55ae08108c91157cfad14bb289c1c47f9d7c4e6570cab5efa8ccccfceb3f",
+        "a1-tool-0-1.json": "107e701468a3584f482a271b9944224bd48d971bc1b560fd2d8e9f271ead3362",
+        "a1-tool-0-1.stdout": "a310f728540d7494de7a79a252c42411f316f21021218b5ae8cf53c0164c166a",
+        "a1-tool-0-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "file": "a1-response-1-0.json",
+      "tool": "read_file",
+      "args": {
+        "path": "/policy/contract.json"
+      },
+      "exit": null,
+      "stderr": null,
+      "sha256": {
+        "a1-response-1-0.json": "cb44a0a198b9fd4191205a7e7dc71b577661c4ec57d21fcacd186fd48c437d23"
+      }
+    },
+    {
+      "file": "a1-response-1-1.json",
+      "tool": "read_file",
+      "args": {
+        "path": "/policy/verify.py"
+      },
+      "exit": null,
+      "stderr": null,
+      "sha256": {
+        "a1-response-1-1.json": "6fed7591cf6e874a1c5e15a7d2806e5640ac1bfd2e6d1cdea8692a3a31a9a60c"
+      }
+    },
+    {
+      "file": "a1-response-2-0.json",
+      "tool": "read_file",
+      "args": {
+        "offset": 1287,
+        "path": "/policy/contract.json",
+        "sha256": "174fa79e533da101e17ad073d128be051358da775955a0be46db51aa2737050d",
+        "version": 1
+      },
+      "exit": null,
+      "stderr": null,
+      "sha256": {
+        "a1-response-2-0.json": "8f2742aaa3a54c59fca3cebec5ebe1c6ba6297e89c1ae0a0cd57fe4842e16bfa"
+      }
+    },
+    {
+      "file": "a1-response-2-1.json",
+      "tool": "read_file",
+      "args": {
+        "offset": 1339,
+        "path": "/policy/verify.py",
+        "sha256": "a2bc5820040f079ce320ab2712307891f7a36c0dd1d7a0957b93e4549f9dc111",
+        "version": 1
+      },
+      "exit": null,
+      "stderr": null,
+      "sha256": {
+        "a1-response-2-1.json": "3829dd02d86a531327e8873e3c89a09b5585777407a47dbd0ebd22a584325a4e"
+      }
+    },
+    {
+      "file": "a1-response-3-0.json",
+      "tool": "read_file",
+      "args": {
+        "offset": 2699,
+        "path": "/policy/verify.py",
+        "sha256": "a2bc5820040f079ce320ab2712307891f7a36c0dd1d7a0957b93e4549f9dc111",
+        "version": 1
+      },
+      "exit": null,
+      "stderr": null,
+      "sha256": {
+        "a1-response-3-0.json": "7bc2359300a8cdc72502d4956dac7cc765bc4e8491aeb1f6a1ee53391c6812bf"
+      }
+    },
+    {
+      "file": "a1-response-3-1.json",
+      "tool": "shell",
+      "args": {
+        "command": "cd /work && find projects -maxdepth 5 -type d | head -60"
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": {
+        "a1-response-3-1.json": "a0f7031eff85e402c8a2219a3ab9842f18478d9197fdf9ab825c3fb15da644fa",
+        "a1-tool-3-1.json": "c72957865a5d41b44f7386267fc951038c72530d099b07f70aa77aebb9f56296",
+        "a1-tool-3-1.stdout": "479178f3a49830f4d079388e93a75e8ee831780fe69cbdc56f9def6b57d3414d",
+        "a1-tool-3-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "file": "a1-response-4-0.json",
+      "tool": "shell",
+      "args": {
+        "command": "cd /work && find projects -type f | head -200"
+      },
+      "exit": 0,
+      "stderr": "find: ‘standard output’: Broken pipe\nfind: write error\n",
+      "sha256": {
+        "a1-response-4-0.json": "0b94f17c47a4d826c6e6c50848f8e4f0c54e4f1b14eba5c88f9331cfa72da1ed",
+        "a1-tool-4-0.stderr": "234de0bafee786a823f99c1c4ce68d42c3c9335075b94d3b4aedf8ef16c0d2e9",
+        "a1-tool-4-0.json": "c55e97c5242eb77f3a07a7f7f6ece02af578fce24f73ea41ec99749f57f42f9d",
+        "a1-tool-4-0.stdout": "f011092f6592988a56d20d1ce0a4e61da33627a040443a3696f0cc152169c023"
+      }
+    },
+    {
+      "file": "a1-response-4-1.json",
+      "tool": "shell",
+      "args": {
+        "command": "cd /work && find docs -type f | head -50 && echo \"--- git ---\" && git -C . status 2>&1 | head -5"
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": {
+        "a1-response-4-1.json": "d7a356cb7561e6190ca98552f823e44093ca143b03c7be5f37f0c2bff5be2c37",
+        "a1-tool-4-1.stdout": "5064e6017616d058893a1746889756b7bb96c8203285400cb026fa019cb97ff2",
+        "a1-tool-4-1.json": "9e94834b85e7df761ae4817f86b0f1d62278986729e68f6c84d58eff5f37db01",
+        "a1-tool-4-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "file": "a1-response-5-0.json",
+      "tool": "shell",
+      "args": {
+        "command": "cd /work && find projects/NXT-R10/c4 -type f -printf '%s %p\\n' | sort -k2 | sed -n '1,400p'"
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": {
+        "a1-response-5-0.json": "3936f455723198ad0bd965fa59b2690b97a7fb2196b89779d0d7f42e8eb68247",
+        "a1-tool-5-0.json": "62d03eb01cbd94ad8ad6b77d8707264fab5eb5c50413556b48fcd1b466c533d9",
+        "a1-tool-5-0.stdout": "097dac2c761a128af4ed9cf0713a3d5a573a9d41838849677bc016aa6679f9e2",
+        "a1-tool-5-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "file": "a1-response-6-0.json",
+      "tool": "shell",
+      "args": {
+        "command": "cd /work && find projects/NXT-R10/c4 -type f -printf '%s %p\\n' | sort -k2 | cat | head -200"
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": {
+        "a1-response-6-0.json": "3a0ba2963ce3668518d349842589e7e78a6efa8347a73cb0870f2ff4e1eb8221",
+        "a1-tool-6-0.stdout": "0c277a7a819a983db7d8761d2a09ce3b03f554f9aa721bbeb9e563b4f2bb05a3",
+        "a1-tool-6-0.json": "9ba38dab0364247b182e1e352569b51233090512e60b2d33df3572ab06880966",
+        "a1-tool-6-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "file": "a1-response-7-0.json",
+      "tool": "shell",
+      "args": {
+        "command": "cd /work && python3 -c \"\nimport os\nfor root,dirs,files in os.walk('projects'):\n    for f in sorted(files):\n        p=os.path.join(root,f)\n        print(os.path.getsize(p), p)\n\" | sort -k2"
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": {
+        "a1-response-7-0.json": "3cb97ed6f5ae5e249a909b2425693a859852ef6b7ef2d8142d875f5a0670113a",
+        "a1-tool-7-0.stdout": "46b31cc6aa24125c7d53e06be6132b7e787f7ab047ebce57fd51fcf92861ab2c",
+        "a1-tool-7-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "a1-tool-7-0.json": "b8bb62053e750dec41238c23d5f85b612f3e1fc47805f2150a633bef03b2e598"
+      }
+    },
+    {
+      "file": "a1-response-8-0.json",
+      "tool": "shell",
+      "args": {
+        "command": "cd /work && python3 -c \"\nimport os\nfor root,dirs,files in os.walk('projects'):\n    for f in sorted(files):\n        p=os.path.join(root,f)\n        print(os.path.getsize(p), p)\n\" | sort -k2 > /tmp/filelist.txt; wc -l /tmp/filelist.txt; python3 - <<'EOF'\nlines=open('/tmp/filelist.txt').read().splitlines()\nfor l in lines[:60]:\n    print(l)\nEOF"
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": {
+        "a1-response-8-0.json": "e788800cc5ebe24b67229d0e54b75cf06e3ef2a7d85498b40e94c44b56860099",
+        "a1-tool-8-0.json": "019940f70cbc700f0cb9e6b0131c0249c5a5b2a11b3d7db0c3c8b06a30758dc0",
+        "a1-tool-8-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "a1-tool-8-0.stdout": "f2185cbf1403114f7e163d4f2de94bece10b440467766476e142cc8f88128ff1"
+      }
+    },
+    {
+      "file": "a1-response-9-0.json",
+      "tool": "shell",
+      "args": {
+        "command": "cd /work && grep -n \"issue-work\\|r3\\|rev\" /tmp/filelist.txt | head -80"
+      },
+      "exit": 0,
+      "stderr": "",
+      "sha256": {
+        "a1-response-9-0.json": "7b2929662a364c8655f9c0cba4e8b46298a6bb22ddeeebaa92a7d3c02e8a8fad",
+        "a1-tool-9-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "a1-tool-9-0.json": "7fcf47c307538f1d6f3e8b09d14dfecbc189b8e1c538f9fe58b7a6d7f75de9ad",
+        "a1-tool-9-0.stdout": "4c88cee8e13cc0baf8f97180572fc7866ad59df6bc5e55e8fd4d3b7ccee9f23e"
+      }
+    }
+  ],
+  "provider_record_sha256": {
+    "call-1067.json": "dcf736e816e962fc5b1a9a5d80aea1afcac2bff00e7495798cb714e1efb56b1f",
+    "call-1068.json": "a5e5ee9240337bb17121af478467ffeb0db158a7d9993b25f853c45d7842f711",
+    "call-1069.json": "ea5d8277a4559f114bcdb05c35df626105884c5057a766a268e5743654570f2b",
+    "call-1070.json": "2870e75186b45710a3d7749c15abc86b17cfbae390658ba83e59914b6d45f598",
+    "call-1071.json": "7c1810180ffdc017f31db90cd3d3e90ea302167571fd5784d3b899bb8aa33849",
+    "call-1072.json": "3e3da5b0429183bbd06ad92849a1fd890d94cc7fd174062cd3bcf75d1a46632e",
+    "call-1073.json": "5baec281c4fcb31ab373ecf0282d266c34266b195ed2519688155dd46351b49b",
+    "call-1074.json": "11cd8a3ba0eddaf13e026c2424af46836bf6c945e01246a9558ca895f03c39f3",
+    "call-1075.json": "e22a47d62730d06ab4f1169dc1353ad85a5046001a95d8353688777b18cb42dd",
+    "call-1076.json": "3db8f8a6d91c7a1014ff6a3d49173d75b0902fbef8db0ce89b89290a823ce380"
+  },
+  "snapshot": {
+    "git_input": "a4219577ad2737fa5fe9165325812bfd56595891",
+    "materialized_bytes": 23910400,
+    "snapshot_cache_hits": 0,
+    "source_commit": "fac5a8cd1775744d632bb31b4a5ea84ffcda29b1",
+    "source_tree": "81e85d1d3930acbf965b7c9f764244e9a5256f71",
+    "upstream": {}
+  },
+  "original_attempt_events": [
+    4282,
+    4284,
+    4287,
+    4288,
+    4289,
+    4290,
+    4291,
+    4292,
+    4293,
+    4294,
+    4295,
+    4296,
+    4297,
+    4298,
+    4299,
+    4300,
+    4301,
+    4302,
+    4303,
+    4304,
+    4305,
+    4306,
+    4308,
+    4309,
+    4310,
+    4311
+  ],
+  "attempt": 1,
+  "workspace_changes": 0
+}
