@@ -1,0 +1,108 @@
+{
+  "as_of": 1797311003.9997015,
+  "data": [
+    {
+      "blocking": false,
+      "task": "NXT-C010-GH8-R3-pack",
+      "upstream": "NXT-C010-GH8-R3-mount-table"
+    },
+    {
+      "blocking": false,
+      "task": "NXT-C010-GH8-R3-wire-cost",
+      "upstream": "NXT-C010-GH8-R3-mount-table"
+    },
+    {
+      "blocking": false,
+      "task": "NXT-C010-GH8-R3-route",
+      "upstream": "NXT-C010-GH8-R3-pack"
+    },
+    {
+      "blocking": false,
+      "task": "NXT-C010-GH8-R3-route",
+      "upstream": "NXT-C010-GH8-R3-pinout"
+    },
+    {
+      "blocking": false,
+      "task": "NXT-C010-GH8-R3-load",
+      "upstream": "NXT-C010-GH8-R3-pinout"
+    },
+    {
+      "blocking": false,
+      "task": "NXT-C010-GH8-R3-area",
+      "upstream": "NXT-C010-GH8-R3-mount-table"
+    },
+    {
+      "blocking": false,
+      "task": "local/native-panel",
+      "upstream": "NXT-C010-GH8-R3-pinout"
+    },
+    {
+      "blocking": false,
+      "task": "local/native-panel",
+      "upstream": "NXT-C010-GH8-R3-load"
+    },
+    {
+      "blocking": false,
+      "task": "local/layout",
+      "upstream": "NXT-C010-GH8-R3-mount-table"
+    },
+    {
+      "blocking": false,
+      "task": "local/layout",
+      "upstream": "NXT-C010-GH8-R3-pack"
+    },
+    {
+      "blocking": false,
+      "task": "local/layout",
+      "upstream": "local/native-panel"
+    },
+    {
+      "blocking": false,
+      "task": "local/routes",
+      "upstream": "local/layout"
+    },
+    {
+      "blocking": false,
+      "task": "local/routes",
+      "upstream": "NXT-C010-GH8-R3-route"
+    },
+    {
+      "blocking": false,
+      "task": "local/dfm",
+      "upstream": "local/layout"
+    },
+    {
+      "blocking": false,
+      "task": "local/cash",
+      "upstream": "local/native-panel"
+    },
+    {
+      "blocking": false,
+      "task": "local/cash",
+      "upstream": "local/layout"
+    },
+    {
+      "blocking": false,
+      "task": "local/review",
+      "upstream": "local/routes"
+    },
+    {
+      "blocking": false,
+      "task": "local/review",
+      "upstream": "local/spice"
+    },
+    {
+      "blocking": false,
+      "task": "local/review",
+      "upstream": "local/dfm"
+    },
+    {
+      "blocking": false,
+      "task": "local/review",
+      "upstream": "local/cash"
+    }
+  ],
+  "event_high_water": 4265,
+  "generation": "07b9f6895bfc4cd49225262111a14e1d",
+  "schema": 1
+}

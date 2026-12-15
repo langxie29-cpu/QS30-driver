@@ -1,0 +1,1449 @@
+{
+  "as_of": 1797311003.9997015,
+  "data": [
+    {
+      "attempt": 1,
+      "commands": [
+        {
+          "exit": 0,
+          "id": "a1-tool-0-0",
+          "seconds": 0.784,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-1-0",
+          "seconds": 0.457,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-2-1",
+          "seconds": 0.408,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-3-0",
+          "seconds": 0.407,
+          "status": "EXIT"
+        }
+      ],
+      "created": 1797309949.5525436,
+      "expected": [
+        "panel/map.py",
+        "panel/harness.csv"
+      ],
+      "id": "NXT-C010-GH8-R3-harness",
+      "inputs": [
+        "projects/NXT-R10/evidence/PANEL.xml",
+        "projects/NXT-R10/evidence/PANEL_LED_MAP.csv"
+      ],
+      "model": "deepseek-flash",
+      "next": "wire-map → pinout → panel/build.py",
+      "plan": "d3d53be011b5419e6af31e3383d65bd996e060ae2ca3ea9d86251f89c3efa1d2",
+      "reason": "Dispatch routes exhausted or workspace unavailable: ValueError: Required changes missing: ['projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/panel/harness.csv', 'projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/panel/map.py']",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "HOLD",
+      "updated": 1797309958.1043353,
+      "usage": [
+        {
+          "bound": 201992,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 256,
+          "charge_or_reserve": 3422,
+          "id": 1019,
+          "input_tokens": 1047,
+          "output_tokens": 102,
+          "request_model": "deepseek-flash",
+          "request_sha256": "8af0f145f5e864b2d291cfc522477f8e3882b24a87753d5640dab7227a5d8232",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.587,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 213520,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1280,
+          "charge_or_reserve": 4070,
+          "id": 1020,
+          "input_tokens": 455,
+          "output_tokens": 75,
+          "request_model": "deepseek-flash",
+          "request_sha256": "634f9f1336d8760e12d306d74b923217270fa417f62a86aa1e9da1edb416f4ee",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.558,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 223776,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1792,
+          "charge_or_reserve": 5998,
+          "id": 1022,
+          "input_tokens": 467,
+          "output_tokens": 185,
+          "request_model": "deepseek-flash",
+          "request_sha256": "f90ff5c50ed71d1103419a7a05096443fd33967e7f5d93d97fc8eb889da02f5f",
+          "returned_model": "deepseek-flash",
+          "seconds": 1.045,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 236832,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2432,
+          "charge_or_reserve": 6550,
+          "id": 1024,
+          "input_tokens": 375,
+          "output_tokens": 117,
+          "request_model": "deepseek-flash",
+          "request_sha256": "1d7b1c5ddff3e6bb235ba10725f5104e6f7c6cb44f5fa5897f245ecaf586a6a9",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.914,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "verifier_exit": null,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/panel; test $(wc -l < harness.csv) = 91; cp harness.csv /tmp/h; cd /work; mkdir /tmp/copy; cp projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/panel/map.py /tmp/copy/; python3 -B /tmp/copy/map.py; cmp /tmp/h /tmp/copy/harness.csv"
+    },
+    {
+      "attempt": 1,
+      "commands": [
+        {
+          "exit": 0,
+          "id": "a1-tool-0-0",
+          "seconds": 0.9,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-0-1",
+          "seconds": 0.416,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-1-1",
+          "seconds": 0.487,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-2-0",
+          "seconds": 0.507,
+          "status": "EXIT"
+        }
+      ],
+      "created": 1797309949.5538137,
+      "expected": [
+        "buck/corners.py",
+        "buck/slow.cir",
+        "buck/fast.cir",
+        "buck/lowline.cir",
+        "buck/highline.cir"
+      ],
+      "id": "NXT-C010-GH8-R3-corners",
+      "inputs": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/buck/css75-run.cir"
+      ],
+      "model": "deepseek-flash",
+      "next": "buck/*.cir + native ngspice",
+      "plan": "d3d53be011b5419e6af31e3383d65bd996e060ae2ca3ea9d86251f89c3efa1d2",
+      "reason": "Dispatch routes exhausted or workspace unavailable: ValueError: Required changes missing: ['projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/buck/corners.py', 'projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/buck/fast.cir', 'projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/buck/highline.cir', 'projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/buck/lowline.cir', 'projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/buck/slow.cir']",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "HOLD",
+      "updated": 1797309958.655331,
+      "usage": [
+        {
+          "bound": 201824,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 256,
+          "charge_or_reserve": 3952,
+          "id": 1018,
+          "input_tokens": 1108,
+          "output_tokens": 153,
+          "request_model": "deepseek-flash",
+          "request_sha256": "7f611613b85c413c28062439b591d9b2de1ee39327787be72285bf9b8d0f20fc",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.721,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 220160,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1408,
+          "charge_or_reserve": 6620,
+          "id": 1021,
+          "input_tokens": 790,
+          "output_tokens": 278,
+          "request_model": "deepseek-flash",
+          "request_sha256": "3b3ce59e22d61a40b490310438114db44b6c0aa1ba9351e389096b7e34e668ba",
+          "returned_model": "deepseek-flash",
+          "seconds": 1.182,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 247424,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2432,
+          "charge_or_reserve": 8620,
+          "id": 1023,
+          "input_tokens": 1206,
+          "output_tokens": 168,
+          "request_model": "deepseek-flash",
+          "request_sha256": "f6aff5bbc52153c2caca338acdba3af02de737cb44a094915ded2b9a807321ac",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.867,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 261384,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3712,
+          "charge_or_reserve": 9702,
+          "id": 1025,
+          "input_tokens": 607,
+          "output_tokens": 133,
+          "request_model": "deepseek-flash",
+          "request_sha256": "7463811e854c9ee814cb0b5d6560420e4b81a712244d56d51d5ed7d93397fad9",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.654,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "verifier_exit": null,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/buck; grep '8.25n' slow.cir; grep '6.75n' fast.cir; grep '21.6' lowline.cir; grep '26.4' highline.cir; for i in *.cir; do grep 'from=3.8m to=8m' \"$i\"; done"
+    },
+    {
+      "attempt": 1,
+      "commands": [],
+      "created": 1797309949.5541387,
+      "expected": [
+        "cad/mount.py",
+        "cad/holes.csv"
+      ],
+      "id": "NXT-C010-GH8-R3-mount",
+      "inputs": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.json"
+      ],
+      "model": "glm-5.3-flash",
+      "next": "mount-table",
+      "plan": "d3d53be011b5419e6af31e3383d65bd996e060ae2ca3ea9d86251f89c3efa1d2",
+      "reason": "Dispatch routes exhausted or workspace unavailable: glm receipt unavailable after submission; reservation retained",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "HOLD",
+      "updated": 1797310015.7871432,
+      "usage": [
+        {
+          "bound": 76938,
+          "cache_creation_input_tokens": null,
+          "cache_read_input_tokens": null,
+          "charge_or_reserve": 76938,
+          "id": 1017,
+          "input_tokens": null,
+          "output_tokens": null,
+          "request_model": "glm-5.3-flash",
+          "request_sha256": "ae851c6ff3a3e3b342c6d151c468eeacd039fb39e35fe02d7e2665d8902ca15e",
+          "returned_model": null,
+          "seconds": 65.132,
+          "state": "UNCERTAIN",
+          "status": null,
+          "vendor": "glm"
+        }
+      ],
+      "verifier_exit": null,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/cad; test $(wc -l <holes.csv) = 17; cp mount.py /tmp; python3 -B /tmp/mount.py; cmp holes.csv /tmp/holes.csv"
+    },
+    {
+      "attempt": 1,
+      "commands": [
+        {
+          "exit": 0,
+          "id": "a1-tool-0-0",
+          "seconds": 0.238,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-1-0",
+          "seconds": 0.202,
+          "status": "EXIT"
+        }
+      ],
+      "created": 1797310046.469183,
+      "expected": [
+        "cad/mount.py",
+        "cad/holes.csv"
+      ],
+      "id": "NXT-C010-GH8-R3-mount-table",
+      "inputs": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.json"
+      ],
+      "model": "deepseek-flash",
+      "next": "Integrated digital candidate. See board-specific RC1 gates.",
+      "plan": "b7d4bb6e209ce8d9b82d5a0d704b344692bfec05ea82d08474d86e9588b17116",
+      "reason": "Owner-provided verifier passed",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "PASS",
+      "updated": 1797310054.7157395,
+      "usage": [
+        {
+          "bound": 197472,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 384,
+          "charge_or_reserve": 11172,
+          "id": 1026,
+          "input_tokens": 722,
+          "output_tokens": 1120,
+          "request_model": "deepseek-flash",
+          "request_sha256": "0d9e4cc063990e812cbb825224120ea1374bb781260ab42ea117beecadfcce95",
+          "returned_model": "deepseek-flash",
+          "seconds": 3.105,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 229384,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2048,
+          "charge_or_reserve": 5844,
+          "id": 1029,
+          "input_tokens": 246,
+          "output_tokens": 157,
+          "request_model": "deepseek-flash",
+          "request_sha256": "32c3346ce0597a4b2eb576a9945af5abcaae6eba82ef26c38d2e655e071a3b29",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.845,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 242800,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2432,
+          "charge_or_reserve": 9274,
+          "id": 1031,
+          "input_tokens": 633,
+          "output_tokens": 393,
+          "request_model": "deepseek-flash",
+          "request_sha256": "47396e599eae6b3c1749d4f75d966e7c636005468504bae32f8ea64723be62e2",
+          "returned_model": "deepseek-flash",
+          "seconds": 1.767,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "verifier_exit": 0,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/cad; test $(wc -l <holes.csv) = 17; cp mount.py /tmp; python3 -B /tmp/mount.py; cmp holes.csv /tmp/holes.csv"
+    },
+    {
+      "attempt": 1,
+      "commands": [
+        {
+          "exit": 0,
+          "id": "a1-tool-0-0",
+          "seconds": 0.225,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-1-0",
+          "seconds": 0.183,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-2-0",
+          "seconds": 0.191,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-3-0",
+          "seconds": 0.198,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-4-0",
+          "seconds": 0.191,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-5-0",
+          "seconds": 0.195,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-6-0",
+          "seconds": 0.194,
+          "status": "EXIT"
+        }
+      ],
+      "created": 1797310046.4694958,
+      "expected": [
+        "panel/map.py",
+        "panel/harness.csv"
+      ],
+      "id": "NXT-C010-GH8-R3-wire-map",
+      "inputs": [
+        "projects/NXT-R10/evidence/PANEL.xml",
+        "projects/NXT-R10/evidence/PANEL_LED_MAP.csv"
+      ],
+      "model": "deepseek-flash",
+      "next": "pinout → panel/build.py",
+      "plan": "b7d4bb6e209ce8d9b82d5a0d704b344692bfec05ea82d08474d86e9588b17116",
+      "reason": "Dispatch routes exhausted or workspace unavailable: ValueError: Required changes missing: ['projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/panel/harness.csv']",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "HOLD",
+      "updated": 1797310058.4326758,
+      "usage": [
+        {
+          "bound": 201664,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 384,
+          "charge_or_reserve": 9504,
+          "id": 1027,
+          "input_tokens": 896,
+          "output_tokens": 868,
+          "request_model": "deepseek-flash",
+          "request_sha256": "9121c4610da3d1a58d70bc9e73ab1c7507199714ae99039237b2e18465e4c46f",
+          "returned_model": "deepseek-flash",
+          "seconds": 2.846,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 229632,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2048,
+          "charge_or_reserve": 5560,
+          "id": 1028,
+          "input_tokens": 256,
+          "output_tokens": 119,
+          "request_model": "deepseek-flash",
+          "request_sha256": "1f02ab7598910f1f553b1e4f6ddd497502c794dc7119f3d06a029fa65adfe97d",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.636,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 240784,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2176,
+          "charge_or_reserve": 7154,
+          "id": 1030,
+          "input_tokens": 685,
+          "output_tokens": 179,
+          "request_model": "deepseek-flash",
+          "request_sha256": "f63736cffd2c7a16d54c2109d23fa3f58a931a6b6b9de823c6f7b4ecb095f02d",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.793,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 253376,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2944,
+          "charge_or_reserve": 8560,
+          "id": 1032,
+          "input_tokens": 504,
+          "output_tokens": 208,
+          "request_model": "deepseek-flash",
+          "request_sha256": "ccbaae75f4a07b0d4812818e05c943a31647a4556136e8e9a8e8d8ce6ef20238",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.761,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 261048,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3584,
+          "charge_or_reserve": 9170,
+          "id": 1033,
+          "input_tokens": 137,
+          "output_tokens": 216,
+          "request_model": "deepseek-flash",
+          "request_sha256": "a7bdf633d0c0588efd0f1504ec2ebbdbda646fb2367410e9c9dfad6ebe36aa60",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.863,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 275176,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3840,
+          "charge_or_reserve": 10138,
+          "id": 1034,
+          "input_tokens": 585,
+          "output_tokens": 161,
+          "request_model": "deepseek-flash",
+          "request_sha256": "e3ae3ba5ec98de80a606cd2105981d418af7da38096e121e34381e3c3533f619",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.933,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 293192,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4480,
+          "charge_or_reserve": 12036,
+          "id": 1035,
+          "input_tokens": 926,
+          "output_tokens": 153,
+          "request_model": "deepseek-flash",
+          "request_sha256": "990df14355a8efcef84220338c9e31ef691750b5ec3b19acab769f09b7e75b80",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.648,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "verifier_exit": null,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/panel; test $(wc -l < harness.csv) = 91; cp harness.csv /tmp/h; cd /work; mkdir /tmp/copy; cp projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/panel/map.py /tmp/copy/; python3 -B /tmp/copy/map.py; cmp /tmp/h /tmp/copy/harness.csv"
+    },
+    {
+      "attempt": 1,
+      "commands": [
+        {
+          "exit": 0,
+          "id": "a1-tool-0-0",
+          "seconds": 0.212,
+          "status": "EXIT"
+        },
+        {
+          "exit": 1,
+          "id": "a1-tool-1-0",
+          "seconds": 0.257,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-2-0",
+          "seconds": 0.185,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-3-0",
+          "seconds": 0.215,
+          "status": "EXIT"
+        }
+      ],
+      "created": 1797310099.2379644,
+      "expected": [
+        "cad/pack.py"
+      ],
+      "id": "NXT-C010-GH8-R3-pack",
+      "inputs": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.json"
+      ],
+      "model": "deepseek-flash",
+      "next": "Integrated digital candidate. See board-specific RC1 gates.",
+      "plan": "a1a716957d2a158656752f42ba8b79c9262cb085501dcb5f9de0368e27569be8",
+      "reason": "Owner-provided verifier passed",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "PASS",
+      "updated": 1797310114.7487228,
+      "usage": [
+        {
+          "bound": 198584,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 384,
+          "charge_or_reserve": 12550,
+          "id": 1037,
+          "input_tokens": 755,
+          "output_tokens": 1284,
+          "request_model": "deepseek-flash",
+          "request_sha256": "86187c3796464fc4250d419e4b61bb479d8408c42892f8b2f9800294f37bc9c0",
+          "returned_model": "deepseek-flash",
+          "seconds": 3.181,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 235104,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2304,
+          "charge_or_reserve": 10116,
+          "id": 1041,
+          "input_tokens": 318,
+          "output_tokens": 609,
+          "request_model": "deepseek-flash",
+          "request_sha256": "10b1680dbbb351347114918ef6fc05aabbc396690406a69f45f7f69b6fcff565",
+          "returned_model": "deepseek-flash",
+          "seconds": 1.971,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 255568,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3200,
+          "charge_or_reserve": 12718,
+          "id": 1043,
+          "input_tokens": 435,
+          "output_tokens": 681,
+          "request_model": "deepseek-flash",
+          "request_sha256": "a8e14366b77d19206cae6165c196d43d2a29f3cbd0bad594a27e7df0e04e3e76",
+          "returned_model": "deepseek-flash",
+          "seconds": 2.321,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 276488,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4224,
+          "charge_or_reserve": 11022,
+          "id": 1046,
+          "input_tokens": 323,
+          "output_tokens": 241,
+          "request_model": "deepseek-flash",
+          "request_sha256": "e781869e5108914619575518296f7efeab8b8d74319c655993ff6d2feab03c40",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.869,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 285912,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4736,
+          "charge_or_reserve": 15486,
+          "id": 1048,
+          "input_tokens": 251,
+          "output_tokens": 689,
+          "request_model": "deepseek-flash",
+          "request_sha256": "a6a365b4539d56590b8c6a2962382e49459427e938ae588422157a2f2c52b1fe",
+          "returned_model": "deepseek-flash",
+          "seconds": 3.15,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "verifier_exit": 0,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/cad; python3 -B - <<'END'\nfrom pack import pack\np=pack(10,10,[('a',5,5),('b',5,5),('c',5,5)],[(0,0,5,5)])\nassert set(map(tuple,p.values()))=={(5,5),(0,5),(5,0)}\ntry:pack(1,1,[('q',1,2)],[])\nexcept ValueError:pass\nelse:assert False\nEND"
+    },
+    {
+      "attempt": 1,
+      "commands": [
+        {
+          "exit": 0,
+          "id": "a1-tool-0-0",
+          "seconds": 0.196,
+          "status": "EXIT"
+        }
+      ],
+      "created": 1797310099.2382736,
+      "expected": [
+        "panel/pinout.py"
+      ],
+      "id": "NXT-C010-GH8-R3-pinout",
+      "inputs": [
+        "projects/NXT-R10/evidence/PANEL_LED_MAP.csv"
+      ],
+      "model": "deepseek-flash",
+      "next": "Integrated digital candidate. See board-specific RC1 gates.",
+      "plan": "a1a716957d2a158656752f42ba8b79c9262cb085501dcb5f9de0368e27569be8",
+      "reason": "Owner-provided verifier passed",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "PASS",
+      "updated": 1797310104.606752,
+      "usage": [
+        {
+          "bound": 196904,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 384,
+          "charge_or_reserve": 8614,
+          "id": 1038,
+          "input_tokens": 719,
+          "output_tokens": 801,
+          "request_model": "deepseek-flash",
+          "request_sha256": "e1361751017124b9fd727844ea96cc847a1a212563d052bc6d93b7237ef857d0",
+          "returned_model": "deepseek-flash",
+          "seconds": 2.23,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 218136,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1792,
+          "charge_or_reserve": 5806,
+          "id": 1040,
+          "input_tokens": 271,
+          "output_tokens": 210,
+          "request_model": "deepseek-flash",
+          "request_sha256": "d497654e9313244f4a1ac7fc8414e071dd5d2a653e6c6d65a8b6f841cb9b8b7f",
+          "returned_model": "deepseek-flash",
+          "seconds": 1.149,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "verifier_exit": 0,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/panel; python3 -B - <<'END'\nfrom pinout import assign\nfor i in range(3):\n a=assign(i)\n assert set(a)==set(range(1,31)) and a[24]==[('D'+str(70+i),1)] and len(a[25])==24 and a[26]==a[25] and len(a[27])==3\nassert assign(2)[30]==[('S9',1)]\nEND"
+    },
+    {
+      "attempt": 1,
+      "commands": [],
+      "created": 1797310099.2383273,
+      "expected": [
+        "dfm/screen.py"
+      ],
+      "id": "NXT-C010-GH8-R3-drv-review",
+      "inputs": [
+        "projects/NXT-R10/c4/evidence/drv_smt_issue7.json"
+      ],
+      "model": "glm-5.3-flash",
+      "next": "dfm/REVIEW.md + dfm/screen.csv",
+      "plan": "a1a716957d2a158656752f42ba8b79c9262cb085501dcb5f9de0368e27569be8",
+      "reason": "Dispatch routes exhausted or workspace unavailable: glm receipt unavailable after submission; reservation retained",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "HOLD",
+      "updated": 1797310164.9511967,
+      "usage": [
+        {
+          "bound": 76605,
+          "cache_creation_input_tokens": null,
+          "cache_read_input_tokens": null,
+          "charge_or_reserve": 76605,
+          "id": 1036,
+          "input_tokens": null,
+          "output_tokens": null,
+          "request_model": "glm-5.3-flash",
+          "request_sha256": "91a56b9ddbb3a38d16819e22910d0a8d0ed15dbd8fe85fcbede4ce1aceaf1f3b",
+          "returned_model": null,
+          "seconds": 65.129,
+          "state": "UNCERTAIN",
+          "status": null,
+          "vendor": "glm"
+        }
+      ],
+      "verifier_exit": null,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/dfm; python3 -B - <<'END'\nfrom screen import evaluate\nassert abs(evaluate(1.11018,1.2,0.05)['deficit_mm']-.98982)<1e-6 and evaluate(2,2,0)['disposition']=='OPEN' and evaluate(1,2,0)['disposition']=='HOLD'\nEND"
+    },
+    {
+      "attempt": 1,
+      "commands": [
+        {
+          "exit": 0,
+          "id": "a1-tool-0-0",
+          "seconds": 0.194,
+          "status": "EXIT"
+        },
+        {
+          "exit": 1,
+          "id": "a1-tool-1-0",
+          "seconds": 0.224,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-2-0",
+          "seconds": 0.19,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-3-0",
+          "seconds": 0.216,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-4-0",
+          "seconds": 0.212,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-5-0",
+          "seconds": 0.175,
+          "status": "EXIT"
+        }
+      ],
+      "created": 1797310099.2383733,
+      "expected": [
+        "cost/wire.py"
+      ],
+      "id": "NXT-C010-GH8-R3-wire-cost",
+      "inputs": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/cost/scenarios.csv"
+      ],
+      "model": "deepseek-flash",
+      "next": "corrected cost/wire.py and rollup.py",
+      "plan": "a1a716957d2a158656752f42ba8b79c9262cb085501dcb5f9de0368e27569be8",
+      "reason": "Dispatch routes exhausted or workspace unavailable: ValueError: Verifier failed (EXIT/1): Traceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\nAssertionError\n",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "HOLD",
+      "updated": 1797310112.3227053,
+      "usage": [
+        {
+          "bound": 199528,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 512,
+          "charge_or_reserve": 12372,
+          "id": 1039,
+          "input_tokens": 650,
+          "output_tokens": 1256,
+          "request_model": "deepseek-flash",
+          "request_sha256": "f7f9ed71c2a7fcc2a27be2c83d11f2c75ace18e0089825c7041d03747bc5fff3",
+          "returned_model": "deepseek-flash",
+          "seconds": 3.956,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 242120,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2304,
+          "charge_or_reserve": 6490,
+          "id": 1042,
+          "input_tokens": 321,
+          "output_tokens": 155,
+          "request_model": "deepseek-flash",
+          "request_sha256": "37cec07729a9d1b2566e9139151d220dfaaf8cc9be8399b35975eb662aeaca81",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.648,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 249912,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2688,
+          "charge_or_reserve": 6920,
+          "id": 1044,
+          "input_tokens": 276,
+          "output_tokens": 124,
+          "request_model": "deepseek-flash",
+          "request_sha256": "8a197024cea25285c29c4f5e281ea9e62be1f91655c9422d0e025b06578c604f",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.535,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 256768,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3072,
+          "charge_or_reserve": 7142,
+          "id": 1045,
+          "input_tokens": 195,
+          "output_tokens": 76,
+          "request_model": "deepseek-flash",
+          "request_sha256": "3d81a995decefd0321bfa6e277e10d469af945c68147781e65a1a6004c5a04d6",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.558,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 262624,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3328,
+          "charge_or_reserve": 7526,
+          "id": 1047,
+          "input_tokens": 171,
+          "output_tokens": 66,
+          "request_model": "deepseek-flash",
+          "request_sha256": "44a8182028da0f3c98eef1f84e80bc17a6f16fb315f84109e3cd214adb222672",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.619,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 269640,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3456,
+          "charge_or_reserve": 8226,
+          "id": 1049,
+          "input_tokens": 333,
+          "output_tokens": 81,
+          "request_model": "deepseek-flash",
+          "request_sha256": "bc7321f9eb1a5a115904a3d3d946eb0058e45b74ab19028605a0758292e17cf2",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.525,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "verifier_exit": 1,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/cost; python3 -B - <<'END'\nfrom wire import cost\nfrom decimal import Decimal as D\nassert cost('0.4',10,1,2,3,1,8,1,1)==(D(281),D(289))\nassert cost('0.5',2,0,0,0,0,0,0,2)==(D(3),D(4))\nEND"
+    },
+    {
+      "attempt": 1,
+      "commands": [
+        {
+          "exit": 0,
+          "id": "a1-tool-0-0",
+          "seconds": 0.197,
+          "status": "EXIT"
+        },
+        {
+          "exit": 1,
+          "id": "a1-tool-1-0",
+          "seconds": 0.238,
+          "status": "EXIT"
+        },
+        {
+          "exit": 1,
+          "id": "a1-tool-2-0",
+          "seconds": 0.388,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-3-0",
+          "seconds": 0.309,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-4-0",
+          "seconds": 0.227,
+          "status": "EXIT"
+        }
+      ],
+      "created": 1797310208.09925,
+      "expected": [
+        "cad/pathfinder.py"
+      ],
+      "id": "NXT-C010-GH8-R3-route",
+      "inputs": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.json"
+      ],
+      "model": "deepseek-flash",
+      "next": "Integrated digital candidate. See board-specific RC1 gates.",
+      "plan": "4beef31f17ad9070c5cc5dcc0ac2fd6790d6920422b57721aa872909a6efe12e",
+      "reason": "Owner-provided verifier passed",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "PASS",
+      "updated": 1797310231.6491263,
+      "usage": [
+        {
+          "bound": 199984,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 384,
+          "charge_or_reserve": 13778,
+          "id": 1051,
+          "input_tokens": 845,
+          "output_tokens": 1415,
+          "request_model": "deepseek-flash",
+          "request_sha256": "3062603530ca1eb1b8396a07b9e57fd1cb71199612da99e69b87e72cdf4eace5",
+          "returned_model": "deepseek-flash",
+          "seconds": 3.861,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 241456,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2560,
+          "charge_or_reserve": 16388,
+          "id": 1053,
+          "input_tokens": 282,
+          "output_tokens": 1338,
+          "request_model": "deepseek-flash",
+          "request_sha256": "c412c67443c521bf837d6440c5e71aca21e78fab85330fd48689433544bb4b9e",
+          "returned_model": "deepseek-flash",
+          "seconds": 3.604,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 276192,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4096,
+          "charge_or_reserve": 19586,
+          "id": 1057,
+          "input_tokens": 325,
+          "output_tokens": 1343,
+          "request_model": "deepseek-flash",
+          "request_sha256": "03325c85ae759d3046e9926fdaffb70c93675e8cf53e5424b5b44529883413e3",
+          "returned_model": "deepseek-flash",
+          "seconds": 3.444,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 313480,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 5760,
+          "charge_or_reserve": 19268,
+          "id": 1059,
+          "input_tokens": 338,
+          "output_tokens": 884,
+          "request_model": "deepseek-flash",
+          "request_sha256": "24748956f1c52315ca17a0c42cfced511ea1789c71d937f845bfb4200a71f6c9",
+          "returned_model": "deepseek-flash",
+          "seconds": 2.636,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 336432,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 6912,
+          "charge_or_reserve": 16462,
+          "id": 1064,
+          "input_tokens": 323,
+          "output_tokens": 249,
+          "request_model": "deepseek-flash",
+          "request_sha256": "acdef88475337bd9049d0a6ee2488d21dc13f3810e202fa5a344cb7cdf116b5e",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.907,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 347184,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 7424,
+          "charge_or_reserve": 21130,
+          "id": 1066,
+          "input_tokens": 293,
+          "output_tokens": 712,
+          "request_model": "deepseek-flash",
+          "request_sha256": "653e1eaa863749a1c94f63c8c6145721b45a3a5072d04b6350195def86b6edec",
+          "returned_model": "deepseek-flash",
+          "seconds": 3.233,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "verifier_exit": 0,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/cad; python3 -B - <<'END'\nfrom pathfinder import find\np=find((0,0),(4,3),{(1,1),(1,0)},6,6)\nassert p[0]==(0,0) and p[-1]==(4,3) and p[1]==(0,1) and (1,1) not in p\nassert not find((0,0),(1,1),{(1,0),(0,1)},2,2)\nEND"
+    },
+    {
+      "attempt": 1,
+      "commands": [
+        {
+          "exit": 1,
+          "id": "a1-tool-0-0",
+          "seconds": 0.203,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-1-0",
+          "seconds": 0.209,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-2-0",
+          "seconds": 0.263,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-3-0",
+          "seconds": 0.191,
+          "status": "EXIT"
+        }
+      ],
+      "created": 1797310208.0995514,
+      "expected": [
+        "panel/load.py"
+      ],
+      "id": "NXT-C010-GH8-R3-load",
+      "inputs": [
+        "projects/NXT-R10/evidence/PANEL_LED_MAP.csv"
+      ],
+      "model": "deepseek-flash",
+      "next": "Integrated digital candidate. See board-specific RC1 gates.",
+      "plan": "4beef31f17ad9070c5cc5dcc0ac2fd6790d6920422b57721aa872909a6efe12e",
+      "reason": "Owner-provided verifier passed",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "PASS",
+      "updated": 1797310227.8323045,
+      "usage": [
+        {
+          "bound": 199360,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 384,
+          "charge_or_reserve": 14084,
+          "id": 1050,
+          "input_tokens": 806,
+          "output_tokens": 1463,
+          "request_model": "deepseek-flash",
+          "request_sha256": "f11a2cfb0c835415a2b1970c5379e1aacce010fa008c2a28e90e3bf7d9cf07ad",
+          "returned_model": "deepseek-flash",
+          "seconds": 4.628,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 242800,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2560,
+          "charge_or_reserve": 6366,
+          "id": 1054,
+          "input_tokens": 279,
+          "output_tokens": 86,
+          "request_model": "deepseek-flash",
+          "request_sha256": "90e2285b17851cb916e6e2fe860a6112c01c07232bb2f9c4000c3d1445773481",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.52,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 249600,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2816,
+          "charge_or_reserve": 18792,
+          "id": 1056,
+          "input_tokens": 320,
+          "output_tokens": 1565,
+          "request_model": "deepseek-flash",
+          "request_sha256": "854f5f79ac8c97525b942f04cff4a399b3fa4f3e2709751de4985985e9102346",
+          "returned_model": "deepseek-flash",
+          "seconds": 4.369,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 297472,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4608,
+          "charge_or_reserve": 11632,
+          "id": 1060,
+          "input_tokens": 464,
+          "output_tokens": 186,
+          "request_model": "deepseek-flash",
+          "request_sha256": "538c12f17b4ae2383a40daf1b76acc50f5adc6fdce48767d121adff8b2de6c15",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.85,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 305480,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 5248,
+          "charge_or_reserve": 15406,
+          "id": 1062,
+          "input_tokens": 171,
+          "output_tokens": 571,
+          "request_model": "deepseek-flash",
+          "request_sha256": "6b210ab76ed715651c87cff8776ec1e586b07db39f32f371f30e29cf37b02c37",
+          "returned_model": "deepseek-flash",
+          "seconds": 2.423,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "verifier_exit": 0,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/panel; python3 -B - <<'END'\nfrom load import estimate\nx=estimate(3,.5,.2,.1)\nassert x['zone_ma']==72 and x['total_ma']==216 and abs(x['drop_mv']-7.8)<1e-6 and abs(x['single_feed_drop_mv']-15)<1e-6 and abs(x['key_tau_us']-100)<1e-5\nEND"
+    },
+    {
+      "attempt": 1,
+      "commands": [
+        {
+          "exit": 0,
+          "id": "a1-tool-0-0",
+          "seconds": 0.206,
+          "status": "EXIT"
+        },
+        {
+          "exit": 1,
+          "id": "a1-tool-1-0",
+          "seconds": 0.243,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-2-0",
+          "seconds": 0.215,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-3-0",
+          "seconds": 0.177,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-4-0",
+          "seconds": 0.19,
+          "status": "EXIT"
+        },
+        {
+          "exit": 0,
+          "id": "a1-tool-5-0",
+          "seconds": 0.181,
+          "status": "EXIT"
+        }
+      ],
+      "created": 1797310208.099616,
+      "expected": [
+        "cost/area.py"
+      ],
+      "id": "NXT-C010-GH8-R3-area",
+      "inputs": [
+        "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/zones/zones.json"
+      ],
+      "model": "deepseek-flash",
+      "next": "corrected cost/area.py and rollup.py",
+      "plan": "4beef31f17ad9070c5cc5dcc0ac2fd6790d6920422b57721aa872909a6efe12e",
+      "reason": "Dispatch routes exhausted or workspace unavailable: ValueError: Verifier failed (EXIT/1): Traceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nAssertionError\n",
+      "retries": 0,
+      "role": "engineer",
+      "round": 3,
+      "state": "HOLD",
+      "updated": 1797310228.823046,
+      "usage": [
+        {
+          "bound": 197336,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 512,
+          "charge_or_reserve": 10828,
+          "id": 1052,
+          "input_tokens": 582,
+          "output_tokens": 1080,
+          "request_model": "deepseek-flash",
+          "request_sha256": "a49d339efaa452fe4684bb142f2bb8bf19f68d51224430d040f117d0dc01e8b2",
+          "returned_model": "deepseek-flash",
+          "seconds": 2.881,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 226592,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2048,
+          "charge_or_reserve": 5690,
+          "id": 1055,
+          "input_tokens": 281,
+          "output_tokens": 129,
+          "request_model": "deepseek-flash",
+          "request_sha256": "7f1f4d2bf0825bae976f311b6f4448d4790a99fee855585c6e2728d17b244c00",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.793,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 237896,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2432,
+          "charge_or_reserve": 6748,
+          "id": 1058,
+          "input_tokens": 358,
+          "output_tokens": 146,
+          "request_model": "deepseek-flash",
+          "request_sha256": "e444cca519a725b94572f63756cf35eec6a0db2f55bf09e5c90dc72865900aa2",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.636,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 250376,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2816,
+          "charge_or_reserve": 7614,
+          "id": 1061,
+          "input_tokens": 551,
+          "output_tokens": 110,
+          "request_model": "deepseek-flash",
+          "request_sha256": "0a6d4e84390fae22755a4e10e6ecbb7a84123df8147d7798b73f909ff34e2a79",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.799,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 261024,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3456,
+          "charge_or_reserve": 9856,
+          "id": 1063,
+          "input_tokens": 324,
+          "output_tokens": 287,
+          "request_model": "deepseek-flash",
+          "request_sha256": "4ba91fb1a6cff72de1ea11d9a14973bee01208ea57abb6638f8e15bcb04e82bd",
+          "returned_model": "deepseek-flash",
+          "seconds": 1.298,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        },
+        {
+          "bound": 271048,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 3968,
+          "charge_or_reserve": 9334,
+          "id": 1065,
+          "input_tokens": 295,
+          "output_tokens": 101,
+          "request_model": "deepseek-flash",
+          "request_sha256": "67effffa407646370c2acbc16280508aa8c57977c374db424453e41d476a6257",
+          "returned_model": "deepseek-flash",
+          "seconds": 0.662,
+          "state": "SETTLED",
+          "status": 200,
+          "vendor": "deepseek"
+        }
+      ],
+      "verifier_exit": 1,
+      "verify": "set -e; cd projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/cost; python3 -B - <<'END'\nfrom area import areas\nassert areas(2)=={'installed':48800,'assembled':77800,'paid':164000}\nassert areas(5)['assembled']==116800\nEND"
+    },
+    {
+      "id": "local/native-panel",
+      "next": "mate and ESD qualification",
+      "reason": "81 remote devices, 90 wires, 16 digital states",
+      "role": "supervised local integration and validation",
+      "round": 3,
+      "state": "OPEN",
+      "usage": []
+    },
+    {
+      "id": "local/layout",
+      "next": "tolerance fit, mated heights",
+      "reason": "4 STEP bodies, 16 candidate holes across four designs",
+      "role": "supervised local integration and validation",
+      "round": 3,
+      "state": "OPEN",
+      "usage": []
+    },
+    {
+      "id": "local/routes",
+      "next": "complete planes and return paths",
+      "reason": "21 two-pad digital nets only",
+      "role": "supervised local integration and validation",
+      "round": 3,
+      "state": "OPEN",
+      "usage": []
+    },
+    {
+      "id": "local/spice",
+      "next": "see matrix and model limitations",
+      "reason": "7 switching simulations and independent faults",
+      "role": "supervised local integration and validation",
+      "round": 3,
+      "state": "OPEN",
+      "usage": []
+    },
+    {
+      "id": "local/dfm",
+      "next": "close insulation, package and assembly review",
+      "reason": "60 DRV and 17 PWR screening pairs",
+      "role": "supervised local integration and validation",
+      "round": 3,
+      "state": "OPEN",
+      "usage": []
+    },
+    {
+      "id": "local/cash",
+      "next": "confirm quote, labor and MOQ",
+      "reason": "3 cases, 2 bands",
+      "role": "supervised local integration and validation",
+      "round": 3,
+      "state": "OPEN",
+      "usage": []
+    },
+    {
+      "id": "local/review",
+      "next": "owner review before C011",
+      "reason": "ERC and parity clean, all DRC open",
+      "role": "supervised local integration and validation",
+      "round": 3,
+      "state": "OPEN",
+      "usage": []
+    }
+  ],
+  "event_high_water": 4265,
+  "generation": "07b9f6895bfc4cd49225262111a14e1d",
+  "schema": 1
+}
