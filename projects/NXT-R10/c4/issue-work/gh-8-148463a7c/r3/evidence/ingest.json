@@ -1,0 +1,81 @@
+{
+  "source": "https://github.com/langxie29-cpu/QS30-driver/issues/8",
+  "updated_at": "2026-12-15T04:40:34Z",
+  "snapshot": "148463a7c5bac7e0f0f1f9543902f075eadbb1a35c4ed2049ae722b42514b853",
+  "revision": "904305fa3afc17af21a16b2fe7fe79a48973edb58ebb014f04ece49d1948047f",
+  "original_end": "8d1d336caea86049e9a90de35e1045c36550dbf3d0b0d5136b6f18286d39a514",
+  "prefix_equal": true,
+  "sections": {
+    "12": "ddda44ae185076ee5d79a82f0854449e2d8d20a61c8915599c53930a37ad320d",
+    "13": "b14f6b11ab3010b19d668c14d95e0ea1ba72115f1582fccab20c1d1e510e5d5f",
+    "14": "e5868b2cee0945a3df0e4082438f83d69ad05d5f9b9a40f37b8df22096ba4971",
+    "15": "dd32103dc943e930f812650223615e9d728361cc7d871e2d78b17ec85df6d050"
+  },
+  "interactive": {
+    "thread_hash": "4d66e20ba6766a251b6b20d86b678bfb83d57e51f4953bc79d5e33dbc013a340",
+    "actual_model": "gpt-6.3-astra",
+    "reasoning": "high",
+    "cli": "0.177.4",
+    "round": 3,
+    "round_limit": 3,
+    "invocation_count": 1,
+    "quota": {
+      "at": 1797309838.7440033,
+      "ordinary_usage_allowed": true,
+      "primary": {
+        "usedPercent": 3,
+        "windowDurationMins": 300,
+        "resetsAt": 1797327778
+      },
+      "secondary": {
+        "usedPercent": 79,
+        "windowDurationMins": 10080,
+        "resetsAt": 1797687483
+      },
+      "reached": false
+    }
+  },
+  "base": "1a7c099222d4675eb781b853e4f0de3a86599ebe",
+  "runtime": "a584f92357d6224ca0622fa00cac4ca164452287",
+  "acceptance": "eb27dcdee02c2894954986767c2e03d9606839d1",
+  "watermark": 9,
+  "entry": "supervised; existing intake is new issue only",
+  "plan": "d3d53be011b5419e6af31e3383d65bd996e060ae2ca3ea9d86251f89c3efa1d2",
+  "local_nodes": [
+    [
+      "harness",
+      "PANEL native + harness, ERC, XML vs 81 original devices, firmware + blanking check",
+      "panel/"
+    ],
+    [
+      "corners",
+      "local ngspice 0..8ms, 3.8..8ms min >=4.75, faults and logs",
+      "buck/"
+    ],
+    [
+      "mount",
+      "mechanical review and native CTRL DRV PWR independently, PANEL after harness. 4 NPTH each, stock dims 80x60 100x80 130x100 100x70. STEP, connector envelopes, DRC",
+      "cad/"
+    ],
+    [
+      "DRV R2",
+      "independent Q1, Q2..31, 2mm isolation review + assembly",
+      "dfm/"
+    ],
+    [
+      "native per board",
+      "digital routing only for eligible nets with stable geometry, pin equivalence, zero new DRC errors",
+      "cad/"
+    ],
+    [
+      "mount+harness",
+      "cost sensitivity + DFM with actual areas, MOQ, spares, 99 + 90",
+      "cost/"
+    ],
+    [
+      "all",
+      "independent evidence review, 7 dashboard JSON, RC1 handoff and stop",
+      "evidence/"
+    ]
+  ]
+}
