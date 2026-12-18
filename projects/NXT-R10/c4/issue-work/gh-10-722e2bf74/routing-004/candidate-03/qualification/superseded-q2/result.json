@@ -1,0 +1,77 @@
+{
+  "task": "NXT-C011-GH10-722e2bf74-r003-q2",
+  "release": false,
+  "digital_non_release": true,
+  "gate": "HOLD",
+  "board": "PWR",
+  "ref": "Q2",
+  "mpns": [
+    "STP7NM60N"
+  ],
+  "source": {
+    "exposure_csv": "C/dfm/exposure.csv (board=PWR, pad1^=Q2.)",
+    "lands": "C/dfm/PWR.json lands [padID,net,x,y,w,h] box top-left",
+    "BOM": "C/cad/BOARD/BOM.csv (未改动)",
+    "pairs_json": "C/dfm/PWR.review.json (仅参照, 未采信为唯一依据)"
+  },
+  "method": "gap = hypot(max(0, x1-(x2+w2), x2-(x1+w1)), max(0, y1-(y2+h2), y2-(y1+h1))); deficit = 2.000 - gap; 全部 Q2 lands 同一 y 行, 故 dy=0, 纯一维间距",
+  "need_gap_mm": 2.0,
+  "pairs": {
+    "Q2.1-Q2.2": {
+      "gap_mm": 0.635,
+      "deficit_mm": 1.365,
+      "mpn": "STP7NM60N",
+      "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+      "net1": "/GATE",
+      "net2": "/BOOST_SW",
+      "installed_count": "1",
+      "pcb_count": "2",
+      "gate": "HOLD",
+      "action": "禁止改焊盘: 仅出工程注记; 需硬件确认 Q2 改型或 TO-220 卧式/成型引脚方案, 覆铜与规则冻结不动",
+      "evidence_needed": "需 STP7NM60N 数据手册 TO-220 引脚成型/弯折尺寸、ME 组装 3D 干涉与 ECR 编号, 以及 HV 安规签认",
+      "fault": "间距 0.635 mm 对 2.0 mm 目标缺口 1.365 mm, 低于制程与 HV 机械间距下限, 属未放行"
+    },
+    "Q2.2-Q2.3": {
+      "gap_mm": 0.635,
+      "deficit_mm": 1.365,
+      "mpn": "STP7NM60N",
+      "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+      "net1": "/BOOST_SW",
+      "net2": "/SHUNT_HI",
+      "installed_count": "1",
+      "pcb_count": "2",
+      "gate": "HOLD",
+      "action": "禁止改焊盘: 仅出工程注记; 需硬件确认 Q2 改型或 TO-220 卧式/成型引脚方案, 覆铜与规则冻结不动",
+      "evidence_needed": "需 STP7NM60N 数据手册 TO-220 引脚成型/弯折尺寸、ME 组装 3D 干涉与 ECR 编号, 以及 HV 安规签认",
+      "fault": "间距 0.635 mm 对 2.0 mm 目标缺口 1.365 mm, 低于制程与 HV 机械间距下限, 属未放行"
+    }
+  },
+  "constraints": {
+    "mechanical": "已成型/交错(formed/staggered) 引脚方案未确认; TO-220-3 Vertical 直插引脚中心距 2.54mm, 焊盘 1.905mm 宽 => 边缘间隙 0.635mm",
+    "terminal": "0.635mm 边缘间隙对波峰焊/手工焊连锡风险高, 且不足 1.5mm 常规组装间隙",
+    "switching": "/GATE - /BOOST_SW - /SHUNT_HI 为开关节点与栅极/分流高端, 高压 dv/dt 邻近 耦合与尖端放电需评估",
+    "pitch": "需把焊盘节距从 2.540mm 提升或将焊盘宽度由 1.905mm 降至 1.505mm 以下才达 2.0mm 间隙; 两者皆属焊盘/规则改动, 本次禁止",
+    "tolerance": "缺 TO-220 引脚位置公差与孔位公差数据; 按 IPC 常规 Ø1.0mm 孔/0.1mm 位置公差, 0.635mm 余量不足一个焊盘公差周期",
+    "insulation": "本结果不推算爬电/电气间隙; IPI/挡墙/涂覆方案需 HV 安规另行签认",
+    "ecr": "需登记 ECR(工程变更请求) 覆盖 Q2 器件改型或引脚成型, 并对 2 块 PWR 板(pcb_count=2, installed_count=1) 同步"
+  },
+  "unresolved": [
+    "formed/staggered 引脚方案未获 ME 确认",
+    "TO-220 引脚成型尺寸与公差数据缺失",
+    "HV 安规间距下限未签认",
+    "ECR 编号与批准未发出"
+  ],
+  "no_pad_edits": true,
+  "baseline_preserved": {
+    "nets": true,
+    "rules": true,
+    "BOM": true,
+    "baseline": "6aa285f6b398858c3dc49c91c3a772c99c8054e1"
+  },
+  "gates": {
+    "physical": "HOLD",
+    "hv": "HOLD",
+    "manufacturing": "HOLD",
+    "release": "HOLD"
+  }
+}
