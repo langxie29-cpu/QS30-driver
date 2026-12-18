@@ -1,0 +1,21 @@
+2026-12-18 09:20:57.539 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-18 09:20:57.540 INFO   Hardware: 6 CPU cores, 12672 MB RAM
+2026-12-18 09:20:57.798 INFO   [E2FA2F\BAB804] Loading board file 'input.dsn'...
+2026-12-18 09:20:57.902 INFO   Layer 'F.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-12-18 09:20:57.902 INFO   Layer 'B.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-12-18 09:20:57.906 INFO   The board's own vias decide: router.autorouter.via_touching_pad = true.
+2026-12-18 09:20:57.908 INFO   1 multi-pin net-tie cluster(s) identified and indexed.
+2026-12-18 09:20:57.908 INFO   [E2FA2F\BAB804] Job 'E2FA2F\BAB804' started at 2026-12-18T09:20:57.908863210Z.
+2026-12-18 09:20:57.961 INFO   [E2FA2F\BAB804] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-12-18 09:20:58.019 INFO   [E2FA2F\BAB804] Auto-routing stage started on board 'dbc4435aebf4526c55bd70259befb67b' with baseline score 877.19 for 14 unrouted items.
+2026-12-18 09:21:00.516 INFO   [E2FA2F\BAB804] Auto-routing pass #1 on board 'dbc4435aebf4526c55bd70259befb67b' was completed in 2.46 seconds with score 894.74 (12 unrouted and 0 violations).
+2026-12-18 09:21:03.375 INFO   [E2FA2F\BAB804] Auto-routing pass #2 on board '145f0c8b7b3ff267ab641ddb068edfd3' was completed in 2.80 seconds with score 894.74 (12 unrouted and 0 violations).
+2026-12-18 09:21:06.656 INFO   [E2FA2F\BAB804] Auto-routing pass #3 on board '118d04561782034ffded058b927bbadc' was completed in 3.23 seconds with score 894.74 (12 unrouted and 0 violations).
+2026-12-18 09:21:10.180 INFO   [E2FA2F\BAB804] Auto-routing pass #4 on board 'bed87c45d4874bda4a02121d4781c19f' was completed in 3.47 seconds with score 903.51 (11 unrouted and 0 violations).
+2026-12-18 09:21:13.128 INFO   [E2FA2F\BAB804] Auto-routing pass #5 on board '1f974f5ce83874dd02169683ea137405' was completed in 2.90 seconds with score 903.51 (11 unrouted and 0 violations).
+2026-12-18 09:21:13.230 INFO   [E2FA2F\BAB804] Routing fallback skipped: the pass loop stopped at its pass limit with 11 unrouted, 0 new violations (0 total), score 903.51.
+2026-12-18 09:21:13.250 INFO   [E2FA2F\BAB804] Auto-routing stage completed: started with 14 unrouted nets, completed in 15.27 seconds, final score: 903.51 (11 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 130.9 MB peak heap usage.
+2026-12-18 09:21:13.259 INFO   [E2FA2F\BAB804] Dangling copper after the last stage: removed 3 via(s) and 3 trace piece(s) behind 1 tail(s) in 1 pass(es); 1 connection(s) of their nets open, as before.
+2026-12-18 09:21:13.259 INFO   [E2FA2F\BAB804] Job 'E2FA2F\BAB804' finished with state: COMPLETED (elapsed: 15.35 seconds, finished at UTC: 2026-12-18T09:21:13.259908686Z).
+2026-12-18 09:21:13.264 INFO   Saving output file '/result/output.ses' (SES)...
+2026-12-18 09:21:13.264 INFO   Successfully saved output file '/result/output.ses' (7354 bytes).

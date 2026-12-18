@@ -1,0 +1,568 @@
+{
+  "board": "CTRL",
+  "release": false,
+  "counts": [
+    72,
+    11
+  ],
+  "nets": [
+    {
+      "net": "/+5V",
+      "before": 6,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/ARM_BUTTON_N",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/ARM_CLK",
+      "before": 2,
+      "after": 1,
+      "status": "residual after routing",
+      "residuals": [
+        [
+          {
+            "description": "走线 [/ARM_CLK] (B.Cu), 长度: 3.5518 mm",
+            "pos": {
+              "x": 63.3013,
+              "y": 34.5934
+            },
+            "uuid": "6b3ea508-988b-4b2c-9cf5-4a4d0c08540f"
+          },
+          {
+            "description": "F.Cu 上 U4 的焊盘 19 [/ARM_CLK]",
+            "pos": {
+              "x": 33.12,
+              "y": 26.375
+            },
+            "uuid": "3a0a52df-b33d-4a42-8562-7325d004a1a4"
+          }
+        ]
+      ]
+    },
+    {
+      "net": "/BOOT_N",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/CLK_COMMON",
+      "before": 2,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/CTRL_3V3",
+      "before": 19,
+      "after": 1,
+      "status": "residual after routing",
+      "residuals": [
+        [
+          {
+            "description": "走线 [/CTRL_3V3] (F.Cu), 长度: 0.9356 mm",
+            "pos": {
+              "x": 52.74,
+              "y": 29.355
+            },
+            "uuid": "729db109-a63e-446f-b952-e700df169f1e"
+          },
+          {
+            "description": "F.Cu 上 R2 的焊盘 1 [/CTRL_3V3]",
+            "pos": {
+              "x": 52.740001,
+              "y": 31.385001
+            },
+            "uuid": "6e74fa80-078b-4fe3-a5c2-99cccc8ad966"
+          }
+        ]
+      ]
+    },
+    {
+      "net": "/DATA1",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/DATA2",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/DATA3",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/ESP_EN",
+      "before": 3,
+      "after": 1,
+      "status": "residual after routing",
+      "residuals": [
+        [
+          {
+            "description": "走线 [/ESP_EN] (B.Cu), 长度: 8.0000 mm",
+            "pos": {
+              "x": 64.0,
+              "y": 29.6
+            },
+            "uuid": "3a874e4b-bc12-4b44-b42d-c067c2fa13ff"
+          },
+          {
+            "description": "F.Cu 上 R1 的焊盘 2 [/ESP_EN]",
+            "pos": {
+              "x": 50.860001,
+              "y": 31.385001
+            },
+            "uuid": "e75046e2-5756-4961-a24a-5ee6697ac1ce"
+          }
+        ]
+      ]
+    },
+    {
+      "net": "/GND",
+      "before": 7,
+      "after": 2,
+      "status": "residual after routing",
+      "residuals": [
+        [
+          {
+            "description": "填充区 [/GND] 在 F.Cu 上",
+            "pos": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "uuid": "6a6ff68e-962b-4352-b618-df93db74acdd"
+          },
+          {
+            "description": "填充区 [/GND] 在 F.Cu 上",
+            "pos": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "uuid": "6a6ff68e-962b-4352-b618-df93db74acdd"
+          }
+        ],
+        [
+          {
+            "description": "填充区 [/GND] 在 B.Cu 上",
+            "pos": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "uuid": "1438b167-6f36-49a7-8ad3-366a6f68ac03"
+          },
+          {
+            "description": "填充区 [/GND] 在 F.Cu 上",
+            "pos": {
+              "x": 0.75,
+              "y": 0.75
+            },
+            "uuid": "6a6ff68e-962b-4352-b618-df93db74acdd"
+          }
+        ]
+      ]
+    },
+    {
+      "net": "/HEARTBEAT",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/HV_READY",
+      "before": 2,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/HV_READY_LOCAL",
+      "before": 2,
+      "after": 1,
+      "status": "residual after routing",
+      "residuals": [
+        [
+          {
+            "description": "走线 [/HV_READY_LOCAL] (F.Cu), 长度: 1.0556 mm",
+            "pos": {
+              "x": 25.0711,
+              "y": 28.7954
+            },
+            "uuid": "ea1aaead-23c8-46c0-ad5f-5eed94d8f70d"
+          },
+          {
+            "description": "F.Cu 上 U4 的焊盘 20 [/HV_READY_LOCAL]",
+            "pos": {
+              "x": 34.39,
+              "y": 26.375
+            },
+            "uuid": "61ed15ea-8c2d-4921-ac02-d811576c5085"
+          }
+        ]
+      ]
+    },
+    {
+      "net": "/KEY_CLK",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/KEY_DATA",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/KEY_DATA_LOCAL",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/KEY_LOAD_N",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/LATCH_COMMON",
+      "before": 2,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/PANEL_LAT",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/PANEL_LIGHT",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/PANEL_REQ",
+      "before": 1,
+      "after": 1,
+      "status": "residual after routing",
+      "residuals": [
+        [
+          {
+            "description": "F.Cu 上 U5 的焊盘 4 [/PANEL_REQ]",
+            "pos": {
+              "x": 32.762501,
+              "y": 31.450001
+            },
+            "uuid": "3cba3a3a-6073-46c3-828e-2c5bdac55977"
+          },
+          {
+            "description": "F.Cu 上 R15 的焊盘 1 [/PANEL_REQ]",
+            "pos": {
+              "x": 52.299999,
+              "y": 33.414999
+            },
+            "uuid": "6c9c601c-7f0e-4335-8656-500e7fd9fbf2"
+          }
+        ]
+      ]
+    },
+    {
+      "net": "/PANEL_SCLK",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/PANEL_SHOW",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/PANEL_SIN",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/RUN_EN",
+      "before": 2,
+      "after": 1,
+      "status": "residual after routing",
+      "residuals": [
+        [
+          {
+            "description": "F.Cu 上 U4 的焊盘 18 [/RUN_EN]",
+            "pos": {
+              "x": 31.85,
+              "y": 26.375
+            },
+            "uuid": "0bf73a29-5bfb-4e58-a2e1-f59c29834af7"
+          },
+          {
+            "description": "走线 [/RUN_EN] (B.Cu), 长度: 2.7743 mm",
+            "pos": {
+              "x": 59.2491,
+              "y": 30.6335
+            },
+            "uuid": "32ceb09e-e468-47d3-90d8-a5630b3f61af"
+          }
+        ]
+      ]
+    },
+    {
+      "net": "/SHOW_COMMON",
+      "before": 3,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/SHOW_REQ",
+      "before": 2,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/TX_CLK1",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_CLK2",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_CLK3",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_DATA1",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/TX_DATA2",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_DATA3",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_KEY_CLK",
+      "before": 1,
+      "after": 1,
+      "status": "residual after routing",
+      "residuals": [
+        [
+          {
+            "description": "J5 的金属化焊盘 10 [/TX_KEY_CLK]",
+            "pos": {
+              "x": 36.475,
+              "y": 54.875
+            },
+            "uuid": "b8f65d8d-00b6-4faf-b2ff-dcdb5e6dbb45"
+          },
+          {
+            "description": "F.Cu 上 R17 的焊盘 2 [/TX_KEY_CLK]",
+            "pos": {
+              "x": 64.54,
+              "y": 33.415
+            },
+            "uuid": "6218049a-083b-4b90-bb6a-45da7c2e958a"
+          }
+        ]
+      ]
+    },
+    {
+      "net": "/TX_KEY_LOAD_N",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_LATCH1",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_LATCH2",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_LATCH3",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_PANEL_LAT",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/TX_PANEL_LIGHT",
+      "before": 1,
+      "after": 1,
+      "status": "residual after routing",
+      "residuals": [
+        [
+          {
+            "description": "J5 的金属化焊盘 9 [/TX_PANEL_LIGHT]",
+            "pos": {
+              "x": 33.975,
+              "y": 54.875
+            },
+            "uuid": "50acc8c7-83be-4100-9b8b-7848d138c336"
+          },
+          {
+            "description": "F.Cu 上 R16 的焊盘 2 [/TX_PANEL_LIGHT]",
+            "pos": {
+              "x": 61.01,
+              "y": 33.415
+            },
+            "uuid": "cb616bb2-7845-4bdd-bed0-2da2e552ff50"
+          }
+        ]
+      ]
+    },
+    {
+      "net": "/TX_PANEL_REQ",
+      "before": 1,
+      "after": 1,
+      "status": "residual after routing",
+      "residuals": [
+        [
+          {
+            "description": "J5 的金属化焊盘 7 [/TX_PANEL_REQ]",
+            "pos": {
+              "x": 28.975,
+              "y": 54.875
+            },
+            "uuid": "7b68c602-ccce-47eb-a2e3-10971f2fa5af"
+          },
+          {
+            "description": "F.Cu 上 R15 的焊盘 2 [/TX_PANEL_REQ]",
+            "pos": {
+              "x": 53.949999,
+              "y": 33.414999
+            },
+            "uuid": "ddb471d7-163e-4631-936d-1e084b939e21"
+          }
+        ]
+      ]
+    },
+    {
+      "net": "/TX_PANEL_SCLK",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/TX_PANEL_SIN",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_SHOW1",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_SHOW2",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/TX_SHOW3",
+      "before": 0,
+      "after": 0,
+      "status": "no initial or final DRC open",
+      "residuals": []
+    },
+    {
+      "net": "/UART_RX",
+      "before": 2,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/UART_TX",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    },
+    {
+      "net": "/WDI",
+      "before": 1,
+      "after": 0,
+      "status": "closed in DRC",
+      "residuals": []
+    }
+  ]
+}

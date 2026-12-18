@@ -1,0 +1,7 @@
+make: Entering directory 'check18/projects/NXT-R10/c2/firmware'
+mkdir -p "check18/build"
+g++ -O2 -Wall -Wextra -Wconversion -Werror -pedantic -std=c++17 test.cpp display.cpp -o "check18/build/nxt-test"
+check18/build/nxt-test
+5994 auto-range inputs passed
+numeric / channel validity / wire mapping / keys / blanking passed
+make: Leaving directory 'check18/projects/NXT-R10/c2/firmware'

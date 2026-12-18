@@ -1,0 +1,20 @@
+2026-12-18 09:20:57.546 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2026-12-18 09:20:57.547 INFO   Hardware: 6 CPU cores, 12672 MB RAM
+2026-12-18 09:20:57.805 INFO   [B5A874\C3BC41] Loading board file 'input.dsn'...
+2026-12-18 09:20:58.570 INFO   Layer 'F.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-12-18 09:20:58.570 INFO   Layer 'B.Cu' contains a power plane / large copper pour covering >=30% of the board; associated net(s) configured for plane routing.
+2026-12-18 09:20:58.570 WARN   DSN file 'input.dsn' was loaded with 1 warning(s).
+2026-12-18 09:20:58.577 INFO   The board's own vias decide: router.autorouter.via_touching_pad = true.
+2026-12-18 09:20:58.581 INFO   [B5A874\C3BC41] Job 'B5A874\C3BC41' started at 2026-12-18T09:20:58.581935849Z.
+2026-12-18 09:20:58.692 INFO   [B5A874\C3BC41] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-12-18 09:20:58.846 INFO   [B5A874\C3BC41] Auto-routing stage started on board '7bd08dde1f8f7088730539b2835dc1dd' with baseline score 914.99 for 19 unrouted items.
+2026-12-18 09:21:05.945 INFO   [B5A874\C3BC41] Auto-routing pass #1 on board '7bd08dde1f8f7088730539b2835dc1dd' was completed in 7.03 seconds with score 914.99 (19 unrouted and 0 violations).
+2026-12-18 09:21:10.585 INFO   [B5A874\C3BC41] Auto-routing pass #2 on board '7bd08dde1f8f7088730539b2835dc1dd' was completed in 4.55 seconds with score 914.99 (19 unrouted and 0 violations).
+2026-12-18 09:21:15.136 INFO   [B5A874\C3BC41] Auto-routing pass #3 on board '7bd08dde1f8f7088730539b2835dc1dd' was completed in 4.46 seconds with score 914.99 (19 unrouted and 0 violations).
+2026-12-18 09:21:21.442 INFO   [B5A874\C3BC41] Auto-routing pass #4 on board '7bd08dde1f8f7088730539b2835dc1dd' was completed in 6.22 seconds with score 914.99 (19 unrouted and 0 violations).
+2026-12-18 09:21:25.949 INFO   [B5A874\C3BC41] Auto-routing pass #5 on board '7bd08dde1f8f7088730539b2835dc1dd' was completed in 4.42 seconds with score 914.99 (19 unrouted and 0 violations).
+2026-12-18 09:21:26.214 INFO   [B5A874\C3BC41] Routing fallback skipped: the pass loop stopped at its pass limit with 19 unrouted, 0 new violations (0 total), score 914.99.
+2026-12-18 09:21:26.257 INFO   [B5A874\C3BC41] Auto-routing stage completed: started with 19 unrouted nets, completed in 27.52 seconds, final score: 914.99 (19 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 103.8 MB peak heap usage.
+2026-12-18 09:21:26.259 INFO   [B5A874\C3BC41] Job 'B5A874\C3BC41' finished with state: COMPLETED (elapsed: 27.68 seconds, finished at UTC: 2026-12-18T09:21:26.259495229Z).
+2026-12-18 09:21:26.296 INFO   Saving output file '/result/output.ses' (SES)...
+2026-12-18 09:21:26.296 INFO   Successfully saved output file '/result/output.ses' (4985 bytes).
