@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-19T13:56:12+0800",
+  "manual_repair": [
+    "removed work/__pycache__/spacing.cpython-313.pyc (violated file ownership)",
+    "reverted spacing.py scan threshold hi<1 back to hi<2 (low-voltage pairs belong to native full-board DRC; old value produced 32920 rows/11.16 MB exceeding the 8 MiB task file bound)",
+    "reran spacing.py: clearance 89 rows, stress 89 rows, scan 1790 rows, scan 543241 bytes"
+  ],
+  "requeued": "QCA002-r2-spacing as kind=tool with command=original verify, attempt 5"
+}

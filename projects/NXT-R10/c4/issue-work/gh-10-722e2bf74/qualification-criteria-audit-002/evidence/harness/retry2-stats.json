@@ -1,30 +1,30 @@
 {
  "round": 2,
- "phase": "core_complete_pending_handoff",
- "generated_at": "2026-12-19T13:56:56+0800",
+ "phase": "complete_pending_astra_manual_review",
+ "generated_at": "2026-12-19T13:58:50+0800",
  "authorization": "用户 2026-12-19 指示：调用额度重置，重试任务",
  "prior_calls": 25,
  "prior_charge_micro_CNY": 211602,
  "retry": {
-  "calls": 91,
-  "charge": 3705881,
-  "input_tokens": 199912,
-  "cache_read": 984832,
-  "output_tokens": 63274
+  "calls": 98,
+  "charge": 3850785,
+  "input_tokens": 206492,
+  "cache_read": 1029376,
+  "output_tokens": 68606
  },
- "total_calls": 116,
- "total_charge_micro_CNY": 3917483,
+ "total_calls": 123,
+ "total_charge_micro_CNY": 4062387,
  "budget_ceiling_micro_CNY": 8000000,
- "remaining_micro_CNY": 4082517,
+ "remaining_micro_CNY": 3937613,
  "quota_trigger": "CREATE TRIGGER auditcap BEFORE INSERT ON calls WHEN (select count(*) from calls)>=160 BEGIN SELECT RAISE(ABORT,'QCA002 retry2 cap 160'); END",
  "max_tokens_per_response": 8192,
  "retry_by_model": {
   "deepseek-flash": {
-   "calls": 74,
-   "charge": 2625458,
-   "input_tokens": 179921,
-   "cache_read": 899968,
-   "output_tokens": 58210
+   "calls": 81,
+   "charge": 2770362,
+   "input_tokens": 186501,
+   "cache_read": 944512,
+   "output_tokens": 63542
   },
   "deepseek-v4-pro": {
    "calls": 17,
@@ -37,31 +37,23 @@
  "retry_by_task": {
   "QCA002-r2-assembly": {
    "calls": 12,
-   "charge": 372998,
-   "input_tokens": 37171,
-   "cache_read": 106240,
-   "output_tokens": 10772
+   "charge": 372998
   },
   "QCA002-r2-spacing": {
    "calls": 47,
-   "charge": 1961835,
-   "input_tokens": 93751,
-   "cache_read": 540544,
-   "output_tokens": 25607
+   "charge": 1961835
   },
   "QCA002-r2-basis": {
    "calls": 18,
-   "charge": 945686,
-   "input_tokens": 54501,
-   "cache_read": 180736,
-   "output_tokens": 16675
+   "charge": 945686
   },
   "QCA002-r2-reports": {
    "calls": 14,
-   "charge": 425362,
-   "input_tokens": 14489,
-   "cache_read": 157312,
-   "output_tokens": 10220
+   "charge": 425362
+  },
+  "QCA002-r2-handoff": {
+   "calls": 7,
+   "charge": 144904
   }
  },
  "attempts": [
@@ -127,35 +119,33 @@
    "id": "QCA002-r2-assembly",
    "state": "PASS",
    "attempt": 1,
-   "model": "deepseek-flash",
-   "created": "2026-12-19 13:49:09",
-   "updated": "2026-12-19 13:50:26"
-  },
-  {
-   "id": "QCA002-r2-basis",
-   "state": "PASS",
-   "attempt": 2,
-   "model": "deepseek-v4-pro",
-   "created": "2026-12-19 13:49:09",
-   "updated": "2026-12-19 13:53:08"
-  },
-  {
-   "id": "QCA002-r2-reports",
-   "state": "PASS",
-   "attempt": 1,
-   "model": "deepseek-flash",
-   "created": "2026-12-19 13:49:09",
-   "updated": "2026-12-19 13:51:00"
+   "model": "deepseek-flash"
   },
   {
    "id": "QCA002-r2-spacing",
    "state": "PASS",
    "attempt": 5,
-   "model": null,
-   "created": "2026-12-19 13:49:09",
-   "updated": "2026-12-19 13:56:17"
+   "model": null
+  },
+  {
+   "id": "QCA002-r2-basis",
+   "state": "PASS",
+   "attempt": 2,
+   "model": "deepseek-v4-pro"
+  },
+  {
+   "id": "QCA002-r2-reports",
+   "state": "PASS",
+   "attempt": 1,
+   "model": "deepseek-flash"
+  },
+  {
+   "id": "QCA002-r2-handoff",
+   "state": "PASS",
+   "attempt": 1,
+   "model": "deepseek-flash"
   }
  ],
  "manual_repair": "spacing attempt3 produced an extra __pycache__ file (ownership failure) and a 32,920-row/11.16MB scan because it loosened net_rank hi<1. Orchestrator removed __pycache__, restored hi<2 (high-voltage/switch/floating pairs only; low-voltage uses native DRC), reran spacing.py (89/89/1790 rows), requeued as tool-only attempt 5 using the original verifier; it PASSED.",
- "result": "assembly PASS, basis PASS, reports PASS, spacing PASS; 14 target files delivered; handoff pending; all statuses remain PARTIAL/HOLD pending Astra review. No CAD changed."
+ "result": "ALL FIVE RETRY JOBS PASS (assembly, spacing, basis, reports, handoff). 18 deliverables in place. PARTIAL pending Astra manual review; gates HOLD. No CAD change."
 }
