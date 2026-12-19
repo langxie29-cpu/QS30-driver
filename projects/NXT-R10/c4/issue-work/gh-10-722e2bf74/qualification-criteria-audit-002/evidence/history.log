@@ -1,0 +1,134 @@
+28de4da83d4c02a80e16f68dae0151824e51d968 f74f626d798407439c17ac635eb7946727dec628 Build NXT R10 native schematic and PCB prelayout with Gate 0 held
+f74f626d798407439c17ac635eb7946727dec628 b264d74dce5b799ecd13286fa3c2880b1b7135d2 Integrate NXT R9 Wi-Fi and semantic display with Gate 0 held
+8299214dc48a22ca21cc551b5db41485cfb35fba  Prepare R14.7 full HV prototype with front-side SMT subset
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391 a48fa364cf939c8bab7ef740e274ac6bcd0b4a9b Record Astra acceptance, replay evidence and unresolved decisions (NON-RELEASE)
+diff --git a/projects/NXT-M3/r10/PCB_LAYOUT.md b/projects/NXT-M3/r10/PCB_LAYOUT.md
+new file mode 100644
+index 0000000..ed1397c
+--- /dev/null
++++ b/projects/NXT-M3/r10/PCB_LAYOUT.md
+@@ -0,0 +1,39 @@
++# R10 机械与 PCB 分区
++
++PCB 文件 [eda/NXT-M3-R10.kicad_pcb](eda/NXT-M3-R10.kicad_pcb) 有双层板框、已加载的元件封装、与原生网表一致的装配网络、四个机械孔候选和射频规划。正面机械图见 [mechanical_layout.svg](mechanical_layout.svg)，参数见 [mechanical.json](mechanical.json)，检查结果见 [mechanical_clearances.csv](evidence/mechanical_clearances.csv)。铜层处于预布局，所有装配尺寸 PROVISIONAL。
++
++## 机械尺寸与装配
++
++| 参数 | 尺寸 mm | 依据 |
++| --- | ---: | --- |
++| 玻璃最大外径、高度 | 29.6、26.4 | 用户实测 |
++| 引脚露出长度、直径 | 7.0、0.9 | 用户实测 |
++| 相对两引脚中心距 | 16.5 | 用户复测，仅记录该对引脚 |
++| 三管中心 | (27,52)、(65,52)、(103,52) | 相对板左上角 |
++| 两邻管实测玻璃包络净距 | 8.4 | 38−29.6；仅二维 |
++| 玻璃包络最小板边净距 | 12.2 | 2D |
++| 拆机座装配与插拔投影占位 | Ø35 | 初始预留，邻位投影间隙 3.0 |
++| OLED 中心及背板平面占位 | (65,15)、42×17 | 模块为 0.91 英寸、128×32。实际载板、固定孔与排针 TBD |
++| OLED 占位到最近玻璃包络 | 13.7 | 2D |
++| 候选共用孔 | (6,6)、(124,6)、(6,74)、(124,74) | M3，孔 Ø3.2，垫柱/头部 Ø8 占位 |
++
++三管的电气逻辑位号为 V1–V3。SJ 1123—76 的电极图和 J13‑1A 条目可用作管脚编号核查参考。管座需要底视和顶视对应、实物定位标记、焊脚中心坐标、脚截面、最大外径、安装高度、插合深度、保持方式和接触材料。拿到实物后以管座插孔到焊脚做无电连续性映射。当前没有管座焊孔；板上的圆分别是玻璃与维修占位。
++
++桌面底座和仪表墙采用同一载架与四个板固定点。前框基准和外壳载荷由载架承担，管座承力方式待确认后与基板分离或补强。管体轴向维修行程至少需考虑插合深度和握持空间；面板开口须实测拔出路径和可触及性。OLED 居中，以独立支架控制目标视角和开口边缘遮挡，不引用未知模组的机械图。C47 朝背面安装，背部应给实际电容高度、端子、线束弯折、拆装工具和隔离罩留空间。防触碰设计需评估正面拔管后的裸露触点、背板开启和仪表墙共用金属件，保留独立绝缘罩与受控维修访问。当前二维结果无法替代外壳干涉和可触及性验证。
++
++## 布局与走线准备
++
++| 区域 | R10 摆位 / 下一步约束 |
++| --- | --- |
++| 5 V、3.3 V、服务 | 左上，U1 输入旁路及 U2‑L1 优先做短回流。R6 低速电阻，远置仅用于预布局。J2 有 3.3 V UART ROM 维护；USB 不布线。 |
++| ESP32 与 RF | 左侧，板载天线部分伸出左边。原厂模块焊盘与板边需分别复核。板天线附近铜、线束及金属壁距按实际外壳参照 15 mm，安装到仪表墙后需做 RF 吞吐测试。库封装的 Ø0.2 mm 热焊盘工艺与默认 Ø0.3 mm 制造限制冲突。 |
++| 74HC595 与阴极 | 595 位于中部逻辑分布，阴极开关放背面三个分组。基极回路和发射极回流局部闭合，/OE、时钟及锁存信号远离 SW_HV，并保持连续参考。每个集电极与引脚邻铜须做局部间距核对。 |
++| OLED | 中上，连接器在后侧，前框保持载板占位。I²C 拉线需按模组电容验证上升时间、VIL 和可拆线束长度。 |
++| HV 升压与储能 | 右上；把 U17/U18/Q32/R73/L3/D3 的功率回路在一次布局中微调，减小 SW_HV 面积。R73 走 Kelvin sense。FB 分压底端与功率路径分开取样，比较器与反馈分别走高阻采样，用干净的 GND 星点。C47、两条泄放和阳极支路需以物理距离保障。 |
++| 结构与防护 | M3 孔外侧保留柱体/垫片投影。将金属安装件与板边、HV 铜同时纳入三维间隙。板位太紧时扩大外形、移出机械锚点或采用独立的受保护高压板。 |
++
++[eda/NXT-M3-R10.kicad_dru](eda/NXT-M3-R10.kicad_dru) 施加候选 HV 网络的 2.0 mm 铜间距、SW_HV/SNUB 的 3.2 mm 初筛、HV 铜到板边 2.0 mm、常规铜到板边 0.30 mm、安装孔筛选和 5 V 干线建议。0.50 mm 最小／0.80 mm 目标干线为试布线假设，铜重、总回路压降、环境与 IPC‑2152 热要求须由选厂及真实走线重新估算。
++
++间距来源是污染等级 2、材料组 III、海拔 ≤2,000 m、195 V 上限筛选值、无涂覆取信，候选 2.5 kV 冲击、非均匀场。用旧版 IEC 60664‑1 的表 F.2 作筛查，2.5 kV 对应 1.5 mm 空气间距；F.4 的 200 V 行为 2.0 mm 爬电，设计筛查取最大值 2.0 mm。SW_HV/SNUB 用 320 V 行的 3.2 mm 预留做重复峰值筛查。实际脉冲幅值/频率、外部浪涌、CTI、污染、海拔、实际产品规则和保护等级待定。KiCad 的规则检查铜几何，真实爬电沿材料表面且还涵盖器件本体、开槽、后盖和固定件。100 kHz 开关应另核 IEC 60664‑4，不以工频基线直接签核。SOT‑23 的集电极与低压基/射极已有局部冲突，单纯加板层无法拉开同器件焊盘。需要闭合器件跨压、绝缘结构及标准依据，候选路径为合法的局部绝缘设计、器件变体或分板并重新审查。双层当前只用于密度评估；若地平面连续、RF 和电源回流无法同时达标，应评估四层控制板与物理隔开的高压区域。
++
++参考 [IEC 60664‑1 现行版](https://webstore.iec.ch/en/publication/59671)、[表 F.2/F.4 筛选所用历史版](https://www.iec-equipment.com/Uploads/download/en_60664_1_2007.pdf)、[IEC 60664‑4](https://webstore.iec.ch/en/publication/2804)、[Espressif 布局指南](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html)、[IPC‑2152](https://www.ipc.org/TOC/IPC-2152.pdf)。
+diff --git a/projects/NXT-M3/r10/eda/NXT-M3-R10.kicad_dru b/projects/NXT-M3/r10/eda/NXT-M3-R10.kicad_dru
+new file mode 100644
+index 0000000..41678b8
+--- /dev/null
++++ b/projects/NXT-M3/r10/eda/NXT-M3-R10.kicad_dru
+@@ -0,0 +1,26 @@
++(version 1)
++
++# A provisional copper screen. See PCB_LAYOUT.md for the assumptions and open qualification.
++(rule "Protected 5V and buck trunk width"
++    (condition "A.Type == 'Track' && (A.NetName == '5V_RAW' || A.NetName == '5V_FUSED' || A.NetName == '5V_PROT' || A.NetName == '5V_HV' || A.NetName == 'HV_ISOLATE_IN' || A.NetName == 'LV_SW')")
++    (constraint track_width (min 0.50mm) (opt 0.80mm)))
++
++(rule "Ordinary electrical copper away from routed edge"
++    (constraint edge_clearance (min 0.30mm)))
++
++(rule "Candidate mounting fastener isolation to HV copper"
++    (condition "A.NetName == 'HV_BUS' || A.NetName == 'K*' || A.NetName == 'ANODE_*' || A.NetName == 'ALIM_*' || A.NetName == 'BLEED_*' || A.NetName == 'HV_FB_*' || A.NetName == 'HV_OVP_S_*' || A.NetName == 'HV_RES_S_*' || A.NetName == 'SW_HV' || A.NetName == 'SNUB'")
++    (constraint edge_clearance (min 2.00mm)))
++
++(rule "HV bus and display conservative creepage screen"
++    (condition "A.NetName == 'HV_BUS' || B.NetName == 'HV_BUS' || A.NetName == 'K*' || B.NetName == 'K*' || A.NetName == 'ANODE_*' || B.NetName == 'ANODE_*' || A.NetName == 'ALIM_*' || B.NetName == 'ALIM_*' || A.NetName == 'BLEED_*' || B.NetName == 'BLEED_*' || A.NetName == 'HV_FB_*' || B.NetName == 'HV_FB_*' || A.NetName == 'HV_OVP_S_*' || B.NetName == 'HV_OVP_S_*' || A.NetName == 'HV_RES_S_*' || B.NetName == 'HV_RES_S_*'")
++    (constraint clearance (min 2.00mm)))
++
++(rule "Switch node provisional repetitive-peak screen"
++    (condition "A.NetName == 'SW_HV' || B.NetName == 'SW_HV' || A.NetName == 'SNUB' || B.NetName == 'SNUB'")
++    (constraint clearance (min 3.20mm)))
++
++
++(rule "HV copper to candidate M3 hardware footprint"
++    (condition "(B.memberOfFootprint('MH*') && (A.NetName == 'HV_BUS' || A.NetName == 'K*' || A.NetName == 'ANODE_*' || A.NetName == 'ALIM_*' || A.NetName == 'BLEED_*' || A.NetName == 'HV_FB_*' || A.NetName == 'HV_OVP_S_*' || A.NetName == 'HV_RES_S_*' || A.NetName == 'SW_HV' || A.NetName == 'SNUB')) || (A.memberOfFootprint('MH*') && (B.NetName == 'HV_BUS' || B.NetName == 'K*' || B.NetName == 'ANODE_*' || B.NetName == 'ALIM_*' || B.NetName == 'BLEED_*' || B.NetName == 'HV_FB_*' || B.NetName == 'HV_OVP_S_*' || B.NetName == 'HV_RES_S_*' || B.NetName == 'SW_HV' || B.NetName == 'SNUB'))")
++    (constraint hole_clearance (min 4.40mm)))
+28de4da^:projects/NXT-M3/r9/FINAL_ENGINEERING_REPORT.md:12:| D. ¥60 的实质障碍 | 10 块时黄/橙版超 ¥60 **¥98.29/¥126.11**，超 ¥100 **¥58.29/¥86.11**。橙版 MCU 与屏预算已合计 ¥61.10。升压与保护合计 ¥77.06，另有 4×HC、30×MMBTA42、60 个基极电阻、管座与绝缘/天线约束。三项降本乐观端仍把橙色推至约 ¥125.78，每项都需报价或电气证据。 |
+28de4da^:projects/NXT-M3/r9/NEXT_ENGINEERING_DECISIONS.md:18:4. 冻结接触/维修标准及产品使用环境，定义在独立电源或两板仍工作时的故障验收、可触及点与释放门槛。补齐板端线压、电流、绝缘与精确管座。完整 PCB/Gerber、采购与高压试验仍受 HOLD。可先画无投板属性的低压测试图，以及隔离审查用的高压子电路。
+28de4da^:projects/NXT-M3/r9/OLED_SELECTION.md:13:| 机械 | 评估 OLED 接头、支架及三管中心对齐。移开 HV 绝缘区和天线。 | 预留 74 × 30 mm 以上安装包络，加侧插线、螺钉和管顶间隙。不得拿 62 × 24 mm 玻璃外形作为载板尺寸。 |
+28de4da^:projects/NXT-M3/r9/POWER_COMPONENT_REVIEW.md:14:| LM5155 或 UCC2803 + 耦合电感反激/升压倍压 | ¥31–45 | 可降低高变比占空压力。增加磁件匝比、绝缘、漏感箝位与器件资格；本地高压接触保护照样需要。 |
+28de4da^:projects/NXT-M3/r9/PRODUCT_REQUIREMENTS.md:26:- 温度/污染等级、绝缘与接触限值、维护联锁阈值、支路异常检测及电容最终容量仍属于资格审查。
+28de4da^:projects/NXT-M3/r9/SAFETY_GATE_STATUS.md:24:电容能量只给出单次本地储能预算。最终还要量化切断前 `∫V·I dt`、电感 `½LI²`、下游输入和局部电容、其他板与辅助供电的注入、每个支路与重复脉冲间隔。为 OVP 与切断分别做故障注入，若 eFuse 或同一控制线失效，另一路能量限制与持续故障路径必须交代。TI TPS259474L 是带反向阻断和锁存后缀的前端候选，具体引脚、电压、故障可用性与布线待审。防触碰需覆盖外壳打开、管座和连接器、工具/探针触及、绝缘距离及维护程序，并保持接地、低压连接和 HV 域的实际布局清晰。 [TPS25947 原厂](https://www.ti.com/lit/ds/symlink/tps25947.pdf)
+28de4da^:projects/NXT-M3/r9/SAFETY_GATE_STATUS.md:30:- 制造还需冻结实际 OLED、管座实物脚序和接触/绝缘、板端供电、PCB 空间天线互扰、电气规则、装配 B/O 和安全验证计划。R9 无制造级原理图/PCB、KiCad 原生 ERC/DRC 或高压试验记录。
+52eaa95:design_decisions.md:222:- 高压区（升压/OVP/驱动）与 USB/天线/按键分区，中间设 2 mm 隔离槽/禁布带（H07 定稿）。
+52eaa95:docs/lceda_implementation_guide.md:85:| DRV | DRV_VDD、DRV_DIN/CLK/LAT/BL/… | 间距 0.25 mm，线宽 0.2 mm |
+52eaa95:docs/lceda_implementation_guide.md:88:| SIGNAL | 其余 | 0.2 mm |
+52eaa95:docs/lceda_implementation_guide.md:94:3. HV 区与 USB/天线/按键/可触及金属分区，中间 2 mm 隔离带（H07 定稿）。
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r11/PCB_ROUTING_REPORT.md:26:R10 的 2.0 mm、3.2 mm、孔位铜净距 4.40 mm 及普通铜板边 0.30 mm 作为草案筛选保留。KiCad 新增电源、数字、保护、高压母线、阴极、分压和开关节点网络类。空隙、爬电、工作电压、重复开关峰值、污染等级、CTI、绝缘级别、海拔、壳体与冲击电压仍须按场景定案。约 100 kHz 开关应纳入高频绝缘评估。按 35 µm 铜厚筛选，0.50 mm 线约 0.99 mΩ/mm，若 72 mm 全为同一 1.24 A 支路，约降 88 mV。实际长度含分支，这个计算只给电压降上界。R11 可验证双层布线进展，完整回流与绝缘仍开放。四层或分板需要实走对照、叠层与供应商报价，层数决策待定。 [IEC 60664-1](https://webstore.iec.ch/en/publication/107319) · [IEC 60664-4](https://webstore.iec.ch/en/publication/2804)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:5:晶导推荐焊盘的 C–B/C–E 名义铜距为 **1.1102 mm**。就 170 V 标称与 195 V 持续异常包络而言，该数值可以进入特定绝缘方案的评估。在 PD2 通用材料组 II/III 的爬电路径上，名义距离已经不足。PCB 专用 PD2 列以及合格涂覆方案可给出较低的数值，所需材料、污染、成品路径与实际瞬态证据仍缺失。按现行项目规则，原厂投影也低于 2.00 mm，直接替换同时切断四条现有焊盘引出线。 [封装核查](MMBTA42_MANUFACTURER_FOOTPRINT_AUDIT.md) · [走线接触](evidence/q1_track_contacts.json)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:9:Q1 是共地低侧 NPN，B 经 R100（3.0 kΩ）接 U20 输出并经 R200（10 kΩ）回地，E 接 GND，C 接 K1_0。假设完好驱动、无外来注入时，即使忽略基极结钳位，3.3 V 标称驱动经电阻容差给出 B–E 的静态上筛值 `3.3×10.1/(10.1+2.97)=2.550 V`。截止时 B 近地，C 可逼近母线，故 C–B 与 C–E 均按完整母线筛查。导通时两对压差来自实际 B/E/C 节点。上电、关断、阴极浮置及回灌故障会破坏静态假设。 [Q1 原理图](../r14/eda/Cathodes_1.kicad_sch) · [电压矩阵](INSULATION_VOLTAGE_MATRIX.csv)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:13:R11 反馈失效空载代理只给出母线 188.876 V 峰值和约 21.893 ms 切断，R14 名义 OVP 约 189 V。电路开点、阈值容差、传播时间、开关卡通、反向供能与阴极寄生耦合均阻止把这些值当作 R14.2 的实物上限。195 V 按可持续供能筛查，并分别保留启动、关断与最坏实际瞬态为 UNKNOWN。需要实际 C–B/C–E/B–E 的差分峰值、极性、频率、持续时间和容差包络。重复纹波与点火、停机单次脉冲各自归类。若 Q1 路径承受高于 30 kHz 的周期电压，应确认产品标准如何处理该应力，并审查 IEC 60664-4 的范围及适用性。 [R11 证据](../r11/GATE0_SAFETY_ASSESSMENT.md) · [R14 STOP 证据](../r14/HV_STOP_VALIDATION.md) · [IEC 60664-4](https://webstore.iec.ch/en/publication/2804)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:15:Q1 三端属于同一内部共地电路，按**功能绝缘**评价其导体间路径。产品级审查还须覆盖功能绝缘失效后的危险转移，包括 C–B 故障经逻辑、线束或触及界面回灌。HV 对 J5/J6、管座、外壳及金属紧固件的防触电保护须由适用终端产品标准及最终可触及边界决定。尚未冻结产品标准、供电/浪涌类别、安装海拔和局部污染等级。板材牌号、模塑料与 CTI 也未冻结。未把 170/195 V 母线自动映射为市电类别。 [R14 绝缘边界](../r14/INSULATION_COORDINATION.md) · [IEC 60664-1 合订版](https://webstore.iec.ch/en/publication/107319)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:17:## IEC 60664-1 距离筛查
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:19:以 IEC 60664-1:2020 与 AMD1:2025（合订版 3.1）为原则依据。§5.2.4、表 F.2/F.8 对应功能绝缘的冲击与持续/暂时/重复峰值间隙，§5.3.2、§5.3.3.8、§5.3.4、表 F.5 对应爬电及 PCB 专用条件，§6.3/§6.8 对应成品路径核查。核对 2020 正文表值和 AMD1 预览所示改动，包含 F.5 脚注 a 的功能绝缘工作电压依据、§6.2 的验证要求及 DC 电化学迁移附录 I。最终适用条款和试验判据需由选定产品标准及受控标准文本确认。 [IEC 合订版](https://webstore.iec.ch/en/publication/107319) · [2020 正文表](https://previewnorm.com/iec/IEC%2060664-1-2020%20PDF.pdf) · [AMD1:2025 修订预览](https://www.iteh.fr/catalog/standards/iec/deeb083f-09c1-4f8b-8776-c5eb9df2e785/iec-60664-1-2020-amd1-2025)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:21:**空气间隙。** 选用非均匀电场 Case A 作为筛查，假设安装 ≤2,000 m。F.8 在 0.15/0.20 kV 给出 0.005/0.006 mm，170/195 V 线性约为 0.0054/0.0059 mm。这只表示纯电场的相应表项。普通 PD2 仍用 F.2 污染下限（常规至少 0.20 mm），PD3 下限 0.80 mm，并比较实际冲击要求和海拔修正。F.2 的 Case A、PD2 示例如下。工况中的 170/195 V DC 与表中的冲击耐受值分别输入。 [IEC 60664-1:2020，§5.2 及表 F.2/F.8](https://previewnorm.com/iec/IEC%2060664-1-2020%20PDF.pdf)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:23:| 假设要求的冲击耐受 | 1.2 kV | 1.5 kV | 2.0 kV | 2.5 kV |
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:27:| 当前 0.6552 mm 的名义余量（mm） | +0.4052 | +0.1552 | −0.3448 | −0.8448 |
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:29:表中冲击值是敏感性参数。例：若最终要求 2.0 kV，3000 m 用表 A.2 的约 1.14 倍使 1.00 mm 变为 1.14 mm，名义原厂铜距也不足。若爬电表值低于所需空气间隙，仍须满足其关联空气间隙，任何采用较低限值的例外按 §5.3.2.5 和 §6.2 验证。 [IEC 60664-1:2020，§5.2.3.4、§5.3.2.5 及表 A.2](https://previewnorm.com/iec/IEC%2060664-1-2020%20PDF.pdf)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:31:**爬电。** 170 V 使用长期截止的 DC 工作应力；195 V 作为可能持续供能的同类工程筛查。F.5 采用 160 V、200 V 两行线性插值，200 V 行同时给出向上取档的审慎筛查。以下数值为 mm，须按各条路径所经材料和微环境分别应用。印制线路材料专用列对 PD2 排除 IIIb，并可能要求额外防污，不能覆盖器件壳体或未知的组合路径。通用路径若材料混合，按 §5.3.3.5 评价。材料组 I / II / IIIa / IIIb 的 CTI 区间分别为 ≥600、400–<600、175–<400、100–<175。 [IEC 60664-1:2020，表 F.5 与 §5.3](https://previewnorm.com/iec/IEC%2060664-1-2020%20PDF.pdf)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:35:| PCB 专用 PD1 | 0.29 | 0.38 | 0.40 |
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:38:| 通用材料 PD2，组 I / II / III | 0.85 / 1.18 / 1.70 | 0.98 / 1.36 / 1.95 | 1.00 / 1.40 / 2.00 |
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:41:以 200 V 行比较，名义晶导铜距对 PCB 专用 PD2 为 +0.4802 mm，对通用组 I 为 +0.1102 mm，对 II/III 分别为 −0.2898 / −0.8898 mm。当前几何对 PCB 专用 PD2 只剩 +0.0252 mm 名义余量。B–E 在完好驱动下处于伏级。以通用 PD2 表 F.5 的 10 V 行 0.40 mm 作静态筛查，原厂 1.1000 mm 与当前 1.3000 mm 名义铜距均有余量。实际 B–E 故障电压及焊后路径仍须随整组闭合。DC 长时间偏置还需考虑湿热及离子污染导致的电化学迁移。 [IEC 60664-1 表 F.5](https://previewnorm.com/iec/IEC%2060664-1-2020%20PDF.pdf) · [AMD1 附录 I 修订](https://www.iteh.fr/catalog/standards/iec/deeb083f-09c1-4f8b-8776-c5eb9df2e785/iec-60664-1-2020-amd1-2025)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:47:| 标准要求 | 产品标准适用后，用 IEC 60664-1 的空气、爬电及必要的固体绝缘要求分别评价。采用涂覆减距时按 IEC 60664-3 对实际防护结构作资格验证。 |
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:49:| 项目 DRC | 2.00 mm HV 显示/母线规则与 3.20 mm 开关节点规则是项目筛查。`.kicad_dru` 的 Q1 命中项实际使用 `constraint clearance`。规则名中的 creepage 不改变二维铜间隙检查的含义。 |
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:59:| B · 晶导焊盘，合格涂覆 | IEC 60664-3 Type 1 管理微环境并在有效保护区域使用 PD1。Type 2 针对固体绝缘等效，两导体及其全部间距均须覆盖且无空气间隙。195 V 假设落入表 1 的 ≤0.33 kV 档，涂前间距最低 0.01 mm；还须满足 §4.1 所涉均匀场下限、固体绝缘和耐受试验。表 1 的瞬态脚注只用于间距选档。未覆盖区域各自按 Part 1 核查。 | 增加涂覆材料、清洗、固化、覆盖厚度与检验、返修控制。需生产代表性样品和实际 Q1 下方/锡脚覆盖证据，按 §5 和附录 A 进行外观、环境应力、绝缘电气检查，Type 2 包含规定的刮划检查。材料认证和仅在开口周围涂覆均不能证明器件下方达到资格。 |
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:60:| C · 改焊盘或重排引出 | 恢复晶导铜距可改善二维 C–B/C–E，重布能避开外部铜。保持 0.90 mm 长度与 0.15 mm 横向铜间隙时，要到 2.00 mm 铜边距，两排中心距须约 2.8944 mm，超出原厂的 2.00 mm 推荐值，焊脚搭接和器件表面路径须重新评估。 | 材料可沿用，但 PCB、库、钢网及装配需重审。铣槽须验证槽宽、板强度及实际爬电路径。新候选必须以现行规则运行原生 DRC，并证明 Q1 6/6 和网络原样。 |
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:63:[IEC 60664-3:2016](https://webstore.iec.ch/en/publication/26148) · [IEC 60664-3 §4–5 和表 1 预览](https://cdn.standards.iteh.ai/samples/23111/cd50bc15b1bc449796d899156a6cf95b/IEC-60664-3-2016.pdf)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md:69:3. 所选方案具有生产代表性最坏公差的装配或涂覆验证，证明所有三对导体路径均满足门槛；恢复/替换时复跑 10.0.8 和 Q1 6/6。只有到达这些条件后，才有依据为经验证的 Q1 网络对写局部规则，2.00/3.20 mm 的其他安全与 HV 区域保护继续适用。
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c2/power/README.md:31:- 195 V、5.74 µF 对应约 0.109 J。双泄放链通过 60 V 的筛查约 1.50 s，单链约 3.01 s。60 V 作为模型记录点。固定内罩隔离高压器件与线束，铝面板与普通打印件不参与绝缘资格。 [放电模型](../../evidence/PWR_passive.cir) · [规范范围](https://webstore.iec.ch/en/publication/59769)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c2/power/README.md:32:- C1 SOT-23 MMBTA42 焊盘到相邻控制网约 1.11 mm。C2 DRV 改为 MPSA42G 的 1-E、2-B、3-C。候选焊盘 B–C 中心距 4.06 mm，扣除两个 0.75 mm 半径和总误差 0.40 mm 之后约 2.16 mm，超过继承的 2.00 mm 局部布线研究值。TO-92 出口仍为窄距，需夹具成形、套管覆盖集电极从本体出口到近焊端、固定内罩与装配检查。PCB 焊盘计算只覆盖该局部路径，露铜、弯脚热应力、套管边界和装配后的实际外部绝缘仍开放。 [候选封装](../../R10_Review.pretty/MPSA42_Formed_Review.kicad_mod) · [onsemi MPSA42](https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c3/driver/RESEARCH_CHECKPOINT.md:3:保留 C2 的 MPSA42G 成形套管捕获为当前权威 DRV 电路。每板 30 路，三板共 90 路。原电路每路保留 3.3 kΩ 基极串联及 22 kΩ 下拉，四片 74HC595PW 以板载 3.3 V 供电。C2 对形成焊盘 B–C 的 2.16 mm 结果已扣 0.40 mm，但成形、套管、电器体出脚与整板路径仍待实物确认。C1 MMBTA42 SOT-23 焊盘约 1.11 mm 低于既有局部 2.00 mm 研究门槛。PZTA42 的 SOT-223 具备便宜国产供货线索 C148121，但 2.3 mm 脚距排列中的中间引脚仍为 C，左右脚分别为 B/E，另有 C 散热片。按常规相邻焊盘难达带误差的 2.00 mm，不能因换用更大外壳直接放行。 [C2 原判据](../../c2/power/README.md) · [Nexperia PZTA42 原厂规格](https://assets.nexperia.com/documents/data-sheet/PZTA42.pdf) · [立创商城 C148121](https://item.szlcsc.com/159454.html)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c4/ENGINEERING_REVIEW.md:19:- DRV 当前只在 F.Paste 上装 96 个有编号焊膏位、275 个有编号焊盘，三板同一设计。MJD340-13 的 DPAK 原厂推荐铜间隔为 10.700 − 5.700 − 2.600 = 2.400 mm。扣原 C2 0.40 mm 工艺误差，铜间隔刚到 2.00 mm。外露集电极短脚的标称横向间隔，按 2.286 mm 中心距、0.88 mm 中脚最大宽度和 1.14 mm 外脚最大肩宽计算，约 1.276 mm。故默认 DPAK 图纸无法证明满足当前 2.00 mm 筛查。按相同方法，SOT-23 C1 约 1.11 mm，SOT-223 亦有中央集电极约束。维持本地成形 MPSA42G 作为数字候选，仍须检查成形应力、套管覆盖、焊后位置、鬼影及热漏电。 [Diodes 原厂 DPAK](https://www.diodes.com/datasheet/download/MJD340.pdf#page=6) · [MPSA42G 原厂](https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf) · [DRV 历史审查](../c3/driver/RESEARCH_CHECKPOINT.md)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c4/ENGINEERING_REVIEW.md:23:正式布线前，需按电位、绝缘功能、材料组、污染等级、海拔与外壳隔离确定整板约束。2.00 mm 是既有局部器件筛查值。板框和连接器服务空间需复核真实机械包络。当前无原理图冻结或制造授权。
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c4/ENGINEERING_REVIEW.md:28:- 独立线性环路筛查中，额外延迟假设为半个开关周期时，最小相位裕度约 52.13°；假设为一个开关周期时为 34.34°，有 6 组低于 45°。8.2 kΩ 补偿候选在同一延迟筛查下最小约 51.21°，但在原有 4.75 V 门槛下最低仅 4.7433 V。保留 10 kΩ 作为待核候选。开关模型、实际环路、COUT 及延迟抽取仍影响放行。 [线性环路筛查](evidence/buck_loop_screen.json)
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/dfm/REVIEW.md:1:# C011 · 设计与加工筛查
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/dfm/REVIEW.md:3:2026-12-15 核对 [JLCPCB 硬板加工能力](https://jlcpcb.com/capabilities/pcb-capabilities) 的钻孔、铜环、线距及孔填充章节。网页未标固定版本。以双层 1 oz 作初筛，铜厚、叠层、阻焊、钢网和订单参数尚待供应商确认。现有信号线宽 0.20 mm，项目默认间距 0.20 mm，未修改项目规则。厂商该档线宽与线距公开下限均为 0.10 mm。普通信号过孔孔径 0.30 mm、外径 0.65 mm。工艺筛查与电气绝缘、载流和可制造性签核分别保留。
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/dfm/REVIEW.md:17:[DRV 60 对](../drv-dfm/review.json) 与 [PWR 17 对](../pwr-dfm/review.json) 逐对复核与 R3 一致。每条记录按焊盘 1、焊盘 2、外框距离、距 2 mm 的缺口排列。DRV 的 Q2–Q31 每只两对，均为 1.11018 mm。Q1 未改。PWR 最小为 Q2 的 0.635 mm。均为封装内部问题，移动整件无法改善。未减小 2 mm 筛查限值或添加豁免。新增局部逻辑走线按铜宽和采样误差扣减后，到筛查选中焊盘外框的最小下界分别为 7.55 和 9.20 mm。只适用于列入筛查的网络与几何，不覆盖端子、焊锡、污染、外壳、电位差、故障及完整爬电路径。
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/drv-dfm/audit.py:50:SCREEN_MM = 2.0
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/pwr-dfm/audit.py:47:  at exactly 2.00000 mm and above.
+42e5dffe5c3a2ccd9dfdc703a253dd61d430b391:projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/pwr-dfm/audit.py:65:THRESHOLD_MM = 2.0
+a48fa364cf939c8bab7ef740e274ac6bcd0b4a9b Audit 77 pairs and four floating-contact chains, test isolated Yageo lands and review LV returns
+62497939c17a5f3a0a8cfcb416b1359ee7db1d18 FQ001: close PANEL 3 to 0 by eight-net reroute and three ground stitches, verify 531 remaining
+a93d52b7f71ef5853c1da44e4090e4945c901e79 C011 #10 ROUTING-004: close CTRL routing (11 to 0), PANEL 22 to 3; total 564 to 534 (NON-RELEASE)
+6aa285f6b398858c3dc49c91c3a772c99c8054e1 C011 #10: replay Freerouting SES, reduce KiCad opens 790 to 590, document 77 spacing holds (NON-RELEASE)
+7a318e00f704857c106c06b7e3a82a0fdbf230ab CAMPAIGN-011 #10: apply independent LV placement and trial copper on four native boards, retain DFM and release holds
+3b276ec8b833427f59e3ae4078f42f5be28c5b66 CAMPAIGN-010 #8 R3: integrate remote PANEL, nominal CAD, partial LV routing, switching and DFM evidence
+projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r2/pwr/decisions.csv
+projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/dfm/assembly.csv
+projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/panel/assembly.csv
