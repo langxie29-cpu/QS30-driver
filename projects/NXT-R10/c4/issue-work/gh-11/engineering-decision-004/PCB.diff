@@ -1,0 +1,236 @@
+--- a/cad/DRV/NXT-DRV.kicad_pcb
++++ b/cad/DRV/NXT-DRV.kicad_pcb
+@@ -20511,11 +20511,11 @@
+ 			)
+ 		)
+ 	)
+-	(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
++	(footprint "ED004:VH_244"
+ 		(layer "F.Cu")
+ 		(uuid "c1028590-c446-4470-8c31-291ce539ad96")
+ 		(at 72.92 5.725001)
+-		(descr "JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
++		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
+ 		(tags "connector JST VH vertical")
+ 		(property "Reference" "J2"
+ 			(at 5.94 -4.9 0)
+@@ -20819,35 +20819,35 @@
+ 		)
+ 		(pad "1" thru_hole roundrect
+ 			(at 0 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+-			(roundrect_rratio 0.092593)
++			(roundrect_rratio 0.102459)
+ 			(net 74 "/HV")
+ 			(uuid "420c376d-0b87-44b0-a810-6b68bdc29266")
+ 		)
+-		(pad "2" thru_hole circle
++		(pad "2" thru_hole oval
+ 			(at 3.96 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+ 			(net 123 "unconnected-(J2-Pad2)")
+ 			(uuid "f4716876-2235-43fa-9018-28f17dcdf09e")
+ 		)
+-		(pad "3" thru_hole circle
++		(pad "3" thru_hole oval
+ 			(at 7.92 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+ 			(net 124 "unconnected-(J2-Pad3)")
+ 			(uuid "1918592b-44aa-40a4-865a-df37982672a7")
+ 		)
+-		(pad "4" thru_hole circle
++		(pad "4" thru_hole oval
+ 			(at 11.88 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+--- a/cad/PWR/NXT-PWR.kicad_pcb
++++ b/cad/PWR/NXT-PWR.kicad_pcb
+@@ -16649,11 +16649,11 @@
+ 			)
+ 		)
+ 	)
+-	(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
++	(footprint "ED004:VH_244"
+ 		(layer "F.Cu")
+ 		(uuid "7fa5ab67-0b90-4c7b-a556-afb0e5289983")
+ 		(at 82.92 91.225001)
+-		(descr "JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
++		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
+ 		(tags "connector JST VH vertical")
+ 		(property "Reference" "J6"
+ 			(at 5.94 -4.9 0)
+@@ -16957,35 +16957,35 @@
+ 		)
+ 		(pad "1" thru_hole roundrect
+ 			(at 0 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+-			(roundrect_rratio 0.092593)
++			(roundrect_rratio 0.102459)
+ 			(net 46 "/HV2")
+ 			(uuid "3acbb0ac-11b0-4907-b959-a8f0f422b5a8")
+ 		)
+-		(pad "2" thru_hole circle
++		(pad "2" thru_hole oval
+ 			(at 3.96 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+ 			(net 80 "unconnected-(J6-Pad2)")
+ 			(uuid "f5918284-0b75-4082-99ed-b5ca39faf86c")
+ 		)
+-		(pad "3" thru_hole circle
++		(pad "3" thru_hole oval
+ 			(at 7.92 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+ 			(net 81 "unconnected-(J6-Pad3)")
+ 			(uuid "a253a0fc-934f-4d52-b79e-b0c295e23ada")
+ 		)
+-		(pad "4" thru_hole circle
++		(pad "4" thru_hole oval
+ 			(at 11.88 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+@@ -20406,11 +20406,11 @@
+ 			)
+ 		)
+ 	)
+-	(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
++	(footprint "ED004:VH_244"
+ 		(layer "F.Cu")
+ 		(uuid "9d46cf3b-2d57-4f4f-8eb7-340fcf6afcd2")
+ 		(at 60.92 91.225001)
+-		(descr "JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
++		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
+ 		(tags "connector JST VH vertical")
+ 		(property "Reference" "J5"
+ 			(at 5.94 -4.9 0)
+@@ -20714,35 +20714,35 @@
+ 		)
+ 		(pad "1" thru_hole roundrect
+ 			(at 0 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+-			(roundrect_rratio 0.092593)
++			(roundrect_rratio 0.102459)
+ 			(net 45 "/HV1")
+ 			(uuid "f282ad27-5d60-4e4a-ba07-3ed8491a8596")
+ 		)
+-		(pad "2" thru_hole circle
++		(pad "2" thru_hole oval
+ 			(at 3.96 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+ 			(net 84 "unconnected-(J5-Pad2)")
+ 			(uuid "f9922ba8-be95-4e91-baee-93bcce706468")
+ 		)
+-		(pad "3" thru_hole circle
++		(pad "3" thru_hole oval
+ 			(at 7.92 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+ 			(net 85 "unconnected-(J5-Pad3)")
+ 			(uuid "1ff09100-7c28-4e87-b0e1-cb4adf649435")
+ 		)
+-		(pad "4" thru_hole circle
++		(pad "4" thru_hole oval
+ 			(at 11.88 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+@@ -24517,11 +24517,11 @@
+ 			)
+ 		)
+ 	)
+-	(footprint "Connector_JST:JST_VH_B4P-VH_1x04_P3.96mm_Vertical"
++	(footprint "ED004:VH_244"
+ 		(layer "F.Cu")
+ 		(uuid "b3f16eb9-29a1-4015-8672-25ef7113b63c")
+ 		(at 104.92 91.225001)
+-		(descr "JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
++		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
+ 		(tags "connector JST VH vertical")
+ 		(property "Reference" "J7"
+ 			(at 5.94 -4.9 0)
+@@ -24825,35 +24825,35 @@
+ 		)
+ 		(pad "1" thru_hole roundrect
+ 			(at 0 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+-			(roundrect_rratio 0.092593)
++			(roundrect_rratio 0.102459)
+ 			(net 47 "/HV3")
+ 			(uuid "15273430-a466-4f83-aacf-998d25321ca8")
+ 		)
+-		(pad "2" thru_hole circle
++		(pad "2" thru_hole oval
+ 			(at 3.96 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+ 			(net 89 "unconnected-(J7-Pad2)")
+ 			(uuid "56ee0f17-28d0-43ff-86bf-e41ac7e6606b")
+ 		)
+-		(pad "3" thru_hole circle
++		(pad "3" thru_hole oval
+ 			(at 7.92 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)
+ 			(net 90 "unconnected-(J7-Pad3)")
+ 			(uuid "13e94c6c-e07f-4f51-b8b3-8624992897a5")
+ 		)
+-		(pad "4" thru_hole circle
++		(pad "4" thru_hole oval
+ 			(at 11.88 0)
+-			(size 2.7 2.7)
++			(size 2.44 2.7)
+ 			(drill 1.7)
+ 			(layers "*.Cu" "*.Mask")
+ 			(remove_unused_layers no)

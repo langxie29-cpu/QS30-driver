@@ -1,0 +1,104 @@
+{
+  "issue": 11,
+  "automatic_wake": false,
+  "ceiling_micro_CNY": 2000000,
+  "max_calls": 10,
+  "run_state": "STOPPED_AT_CALL_CAP",
+  "ledger_micro_CNY": 199534,
+  "invoice_CNY": null,
+  "calls": [
+    {
+      "id": 1,
+      "task": "ED004-coating2",
+      "model": "deepseek-flash",
+      "status": 200,
+      "state": "SETTLED",
+      "ledger_micro_CNY": 24430
+    },
+    {
+      "id": 2,
+      "task": "ED004-paths",
+      "model": "deepseek-flash",
+      "status": 200,
+      "state": "SETTLED",
+      "ledger_micro_CNY": 3192
+    },
+    {
+      "id": 3,
+      "task": "ED004-paths2",
+      "model": "deepseek-flash",
+      "status": 200,
+      "state": "SETTLED",
+      "ledger_micro_CNY": 53744
+    },
+    {
+      "id": 4,
+      "task": "ED004-paths2",
+      "model": "deepseek-flash",
+      "status": 200,
+      "state": "SETTLED",
+      "ledger_micro_CNY": 53820
+    },
+    {
+      "id": 5,
+      "task": "ED004-basis",
+      "model": "deepseek-flash",
+      "status": 200,
+      "state": "SETTLED",
+      "ledger_micro_CNY": 13840
+    },
+    {
+      "id": 6,
+      "task": "ED004-evt",
+      "model": "deepseek-flash",
+      "status": 200,
+      "state": "SETTLED",
+      "ledger_micro_CNY": 12442
+    },
+    {
+      "id": 7,
+      "task": "ED004-numeric",
+      "model": "deepseek-flash",
+      "status": 200,
+      "state": "SETTLED",
+      "ledger_micro_CNY": 6324
+    },
+    {
+      "id": 8,
+      "task": "ED004-dfm",
+      "model": "deepseek-flash",
+      "status": 200,
+      "state": "SETTLED",
+      "ledger_micro_CNY": 14970
+    },
+    {
+      "id": 9,
+      "task": "ED004-energy",
+      "model": "deepseek-flash",
+      "status": 200,
+      "state": "SETTLED",
+      "ledger_micro_CNY": 10788
+    },
+    {
+      "id": 10,
+      "task": "ED004-window",
+      "model": "deepseek-flash",
+      "status": 200,
+      "state": "SETTLED",
+      "ledger_micro_CNY": 5984
+    }
+  ],
+  "accepted_after_review": [
+    "coating2",
+    "basis",
+    "evt",
+    "energy",
+    "window"
+  ],
+  "partial": "numeric: replace one-sided term with two-sided formula from dfm, retest. Reject dfm hole advice.",
+  "no_delivery": [
+    "paths",
+    "paths2"
+  ],
+  "release": false
+}
