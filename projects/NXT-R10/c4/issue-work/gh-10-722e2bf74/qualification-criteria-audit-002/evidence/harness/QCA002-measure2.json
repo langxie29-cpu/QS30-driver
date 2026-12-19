@@ -1,0 +1,31 @@
+{
+ "repo": "/home/jiadama/Documents/Codex/2026-12-19-nxt-qualification-criteria-audit-002-0/repo",
+ "base": "5d1a2744a9697aa341296523da1b4d6fc1d55b27",
+ "tasks": [
+  {
+   "id": "QCA002-measure2",
+   "kind": "tool",
+   "goal": "measure2 digital review only",
+   "attempts": 1,
+   "timeout": 150,
+   "budget": 0,
+   "turns": 1,
+   "paths": [
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/qualification-criteria-audit-002/cad",
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/qualification-criteria-audit-002/evidence/inputs",
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/qualification-criteria-audit-002/evidence/cli"
+   ],
+   "command": "cd projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/qualification-criteria-audit-002 && python3 /policy/measure.py /work/geometry.json",
+   "verify": "test -s geometry.json",
+   "owned": [
+    "geometry.json"
+   ],
+   "required": [
+    "geometry.json"
+   ],
+   "policy": {
+    "measure.py": "\"\"\"Extract KiCad primitives in mm. Orthogonal pad core rectangle + disk, track segment + disk.\"\"\"\nimport pcbnew as k, json,sys,collections,math\nfrom pathlib import Path\nout={}\ndef xy(p):return [p.x/1e6,p.y/1e6]\nfor b in ('CTRL','PANEL','DRV','PWR'):\n board=k.LoadBoard('cad/'+b+'/NXT-'+b+'.kicad_pcb')\n assert board.GetCopperLayerCount()==2\n zones=[z for z in board.Zones() if not z.GetIsRuleArea()]\n assert all(z.IsFilled() for z in zones) and (not zones if b in ('DRV','PWR') else len(zones)==2)\n assert not [x for x in list(board.GetDrawings())+[i for f in board.GetFootprints() for i in f.GraphicalItems()] if x.GetLayer() in (k.F_Cu,k.B_Cu)]\n data=out[b]=dict(fp={},copper=[],zones=[(z.GetLayer(),z.GetNetname()) for z in zones],tracks=len(board.GetTracks()),pads=len(board.GetPads()),box=list(map(lambda x:round(x/1e6,5),[board.GetBoardEdgesBoundingBox().GetWidth(),board.GetBoardEdgesBoundingBox().GetHeight()])))\n def layers(p):return ''.join(c for c,l in [('F',k.F_Cu),('B',k.B_Cu)] if p.IsOnLayer(l))\n for f in board.GetFootprints():\n  ref=f.GetReference()\n  ft=dict(id=str(f.GetFPIDAsString()),pos=xy(f.GetPosition()),theta=f.GetOrientationDegrees(),side=f.GetLayerName(),pads=[],paste=0,back=0)\n  data['fp'][ref]=ft\n  for p in f.Pads():\n   q=p.GetNumber();w,h=xy(p.GetSize());x,y=xy(p.GetPosition());s=int(p.GetShape());a=p.GetOrientationDegrees()\n   drill=xy(p.GetDrillSize())[0];paste=int(p.IsOnLayer(k.F_Paste))\n   ft['paste']+=paste;ft['back']+=int(p.IsOnLayer(k.B_Paste))\n   assert s in [0,1,2,4] and abs(a%90)<1e-6\n   rad={0:.5,1:0,2:.5,4:p.GetRoundRectRadiusRatio()}[s]*min(w,h)\n   ft['pads'].append(dict(num=q,net=p.GetNetname(),xy=[x,y],wh=[w,h],drill=drill,shape=['circle','rect','oval','-','roundrect'][s],r=rad,angle=a,paste=paste,margin=xy(p.GetSolderPasteMargin(k.F_Cu)),layers=layers(p)))\n   if not layers(p) or p.GetAttribute()==k.PAD_ATTRIB_NPTH:continue\n   if round(a/90)%2:w,h=h,w\n   data['copper'].append([ref+'.'+q,p.GetNetname(),layers(p),'pad',[x,y,w/2-rad,h/2-rad],rad])\n for t in board.GetTracks():\n  via=t.GetClass()=='PCB_VIA';assert via or t.GetClass()=='PCB_TRACK'\n  if via:g=xy(t.GetPosition())+[0,0];r=t.GetWidth(k.F_Cu)/2e6\n  else:g=xy(t.GetStart())+xy(t.GetEnd());r=t.GetWidth()/2e6\n  data['copper'].append([t.m_Uuid.AsString(),t.GetNetname(),layers(t),'via' if via else 'line',g,r])\n print(b,data['box'],data['pads'],data['tracks'],len(zones))\nPath(sys.argv[1]).write_text(json.dumps(out,sort_keys=True))\n"
+   }
+  }
+ ]
+}

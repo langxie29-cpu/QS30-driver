@@ -1,0 +1,16 @@
+{
+ "task":"NXT-QUALIFICATION-CRITERIA-AUDIT-002",
+ "base":"42e5dffe5c3a2ccd9dfdc703a253dd61d430b391",
+ "branch":"xl/nxt-qualification-criteria-audit-002",
+ "checkpoint":"6b7987a",
+ "provider":"deepseek-flash",
+ "cap":{"calls":25,"micro_CNY":5000000,"spent_calls":7,"spent_micro_CNY":54490},
+ "codex_wakeup":false,"auto_release":false,"network_retrieval":"local cache only","unresolved":"HOLD",
+ "completed":["Git history extraction","KiCad ERC DRC parity all four boards and CPL generation","geometry.json","13 resistor corners","BOM and process inputs","source lookup","drafts"],
+ "jobs":[
+ {"id":"assembly","turns":4,"files":["assembly.py","ASSEMBLY-PROCESS-MATRIX.csv"],"goal":"写并运行 Python 标准库脚本 assembly.py。按77+12矩阵涉及的唯一板型位号逐个输出装配表，共30+1+13+2+4=50，以输入集合为准。核对cad/<板>/BOM.csv、evidence/cli/<板>.xml 中的 components/comp footprint、fields/field name=MPN、<板>-pos.csv (Ref,Val,Package,PosX,PosY,Rot,Side，Y取负)、evidence/geometry.json 和 inputs/r3-assembly.csv，标明新导出非下单CPL。列名含 pcb,ref,manufacturer,mpn,footprint,process,side,method,recommended,actual,tolerance,source,qualification。按几何/工艺聚类，列端头、搭接、锡膏开口、手装件、公差证据及缺口。只对手装考虑手焊。"},
+ {"id":"spacing","turns":5,"files":["spacing.py","CLEARANCE-MATRIX-V2.csv","VOLTAGE-STRESS-MATRIX.csv","scan.csv"],"goal":"写并运行 Python 标准库脚本 spacing.py。读取旧77+12矩阵、B.csv及geometry.json，独立用内缩矩形+圆半径公式复算89个实例，验证网名与间距。两张矩阵各89行，列含 id,pcb,ref,pin_a,pin_b,net_a,net_b。间距表含 copper_mm,air_mm,creepage_mm,terminal,solder,tolerance,normal,fault,source,ELECTRICAL_QUALIFICATION,FOOTPRINT_QUALIFICATION,ASSEMBLY_QUALIFICATION,EVT_VALIDATION。前三项HOLD，末项EVT_PENDING。记录真实空气/表面路径未知、名义板面估计、浮置单段不分压。应力表含各类电压、公式、来源、故障与瞬态及证据缺口。scan.csv补充全板异网高压及四座浮针与邻铜预警，覆盖DRV和PWR全部线、过孔、焊盘，按2mm和BOOST_SW 3.2预警，允许线段外包保守筛选并标明，低压板沿用原生全板DRC。"},
+ {"id":"basis","turns":3,"files":["LEGACY-CRITERIA-AUDIT.md","INSULATION-DESIGN-BASIS.md","STANDARD-REFERENCE-REGISTER.csv","PROPOSED-CLEARANCE-RULES.csv"],"goal":"用一次shell here-doc写4个中文文件。历史审计逐答来源性质条件网络市电批准，标准登记列标准版本、厂商、URL、页码、范围、缺口。设计依据和建议规则按实际电压域逐项区分空气、爬电、成品铜和公差，计算示例、工作/重复峰/单故障/PD/海拔/CTI/绝缘类型/接口/可触及性和外壳。历史版只作条件复算，现行全文未获，禁编造。不得用阻焊或器件额定抵扣。"},
+ {"id":"reports","turns":3,"files":["Q2-ROOT-CAUSE-AND-OPTIONS.md","RELEASE-GATE-AUDIT.md","QUALIFICATION-CRITERIA-AUDIT-FINAL.md","ENGINEERING-DECISION-REGISTER.md"],"goal":"一次shell here-doc写四份中文报告。Q2审计完整MPN、绑定、BOM、CPL、历史THT、尺寸和孔差、热驱动电流损耗、保留/成形/替代与供应成本，禁止批准替换。门禁区分投板前设计及受控方案和实物验证，消除循环。最终报告逐答2mm适用性、哪些网络例外、手焊误用证据、Q2、77对真实缺陷与证据不足各多少、投板前可关闭与EVT实测、能否启动布线。决策登记只写待Astra签核、无CAD改动和未决事项。"},
+ {"id":"handoff","turns":3,"files":["SUMMARY.md","DECISION-REQUEST.md","REPRODUCE.md","RESOURCE-EFFICIENCY-REPORT.md"],"goal":"一次shell here-doc写四个中文文件。SUMMARY限1000字含PARTIAL、门禁和未完成项。DECISION-REQUEST仅保留总工必决问题。复现说明含9.0.2、临时复制后执行tools/cli.sh、python3 tools/measure.py evidence/geometry.json、通过的assembly.py及spacing.py在根运行、脚本检查和增量bundle前提。效率报告列检索与去重、缓存、剩余证据缺口、后续自动化和调用费用，准确数值以程序追加的账本为准。"}
+ ]}

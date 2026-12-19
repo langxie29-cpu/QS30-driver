@@ -1,0 +1,78 @@
+{
+ "repo": "/home/jiadama/Documents/Codex/2026-12-19-nxt-qualification-criteria-audit-002-0/repo",
+ "base": "42e5dffe5c3a2ccd9dfdc703a253dd61d430b391",
+ "tasks": [
+  {
+   "id": "QCA002-C0",
+   "kind": "tool",
+   "goal": "C0 digital review only",
+   "attempts": 1,
+   "timeout": 150,
+   "budget": 0,
+   "turns": 1,
+   "paths": [
+    "projects/NXT-M3/r10/PCB_LAYOUT.md",
+    "projects/NXT-M3/r11/PCB_ROUTING_REPORT.md",
+    "projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md",
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/drv-dfm/audit.py",
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/CLEARANCE-RULE-BASIS.md"
+   ],
+   "command": "grep -nEH '60664|2[.]0|SCREEN_MM|筛查' projects/NXT-M3/r10/PCB_LAYOUT.md projects/NXT-M3/r11/PCB_ROUTING_REPORT.md projects/NXT-M3/r14_2/INSULATION_COORDINATION_DECISION.md projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/drv-dfm/audit.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/CLEARANCE-RULE-BASIS.md > trace.txt",
+   "verify": "grep -q SCREEN_MM trace.txt && grep -q 60664 trace.txt",
+   "owned": [
+    "trace.txt"
+   ],
+   "required": [
+    "trace.txt"
+   ],
+   "policy": {}
+  },
+  {
+   "id": "QCA002-C1",
+   "kind": "tool",
+   "goal": "C1 digital review only",
+   "attempts": 1,
+   "timeout": 150,
+   "budget": 0,
+   "turns": 1,
+   "paths": [
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/tools/B.py",
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/evidence/B.csv"
+   ],
+   "command": "python3 projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/tools/B.py",
+   "verify": "cmp B.csv projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/evidence/B.csv",
+   "owned": [
+    "B.csv"
+   ],
+   "required": [
+    "B.csv"
+   ],
+   "policy": {}
+  },
+  {
+   "id": "QCA002-C2",
+   "kind": "tool",
+   "goal": "C2 digital review only",
+   "attempts": 1,
+   "timeout": 150,
+   "budget": 0,
+   "turns": 1,
+   "paths": [
+    "projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/dfm/assembly.csv",
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/cad/PWR",
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/cad/DRV"
+   ],
+   "command": "grep -E '^(PWR|DRV),' projects/NXT-R10/c4/issue-work/gh-8-148463a7c/r3/dfm/assembly.csv > processes.csv && kicad-cli pcb export pos --format csv --units mm --smd-only --exclude-fp-th --exclude-dnp -o top.csv projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/cad/PWR/NXT-PWR.kicad_pcb",
+   "verify": "grep 'PWR,Q2,STP7NM60N,manual' processes.csv && grep -q R29 top.csv && ! grep -w Q2 top.csv",
+   "owned": [
+    "processes.csv",
+    "top.csv"
+   ],
+   "required": [
+    "processes.csv",
+    "top.csv"
+   ],
+   "policy": {}
+  }
+ ]
+}

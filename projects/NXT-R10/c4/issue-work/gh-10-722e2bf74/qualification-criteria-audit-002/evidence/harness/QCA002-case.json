@@ -1,0 +1,52 @@
+{
+ "repo": "/home/jiadama/Documents/Codex/2026-12-19-nxt-qualification-criteria-audit-002-0/repo",
+ "base": "42e5dffe5c3a2ccd9dfdc703a253dd61d430b391",
+ "tasks": [
+  {
+   "id": "QCA002-case",
+   "kind": "engineer",
+   "goal": "以STP7NM60N的TO-220 PWR Q2为主，按DS12751 p10表8引脚矩形最坏外接圆、实际孔1.10、节距2.54铜宽1.905及JLC通孔公开公差，比较直列、受控成形、替代及工艺风险。旧3.537仅是2mm筛查反算。另评JST B4P-VH实际1.70孔及3.96节距。厂商资料与分销状态区分。 材料仅用以下压缩摘录。直接一次shell用here-doc生成 /work/case.md，只写这个文件。中文450字内，限结论、证据定位、参数、置信度、缺口、待决项。禁止网络与再次读取资料、不要修改工程，无资格审批权。写完即结束。\nST-MECH b  | 0.61  |  | 0.88, c  | 0.48  |  | 0.70, E  | 10.00  |  | t\nST-RATE Rthj-case  | t ... Thermal resistance junction-case  | 2.78  | °C/W, VDS  | Drain-source voltage  | 600  | V, IDM (1)  | Drain current (pulsed)  \nST-EOL STP7NM60N is Obsolete and no longer manufactured. ... Ma, STP7NM60N is Obsolete and no longer manufactured.\nJST B4P-VH, φ1.65+0.1, 3.96±0.05\nJLC-DOM 焊接面  | 单面焊接(贴片+插件)  | 单/双面焊接(贴片+插件), SPI锡膏测试  | 没有  | 单独检测, 回流焊温度  | 255℃ ± 5℃（不可调）  | 低温：170~190℃、中温：210~240℃、高温：240~260℃\nJLC-PCB Through-holes: +0.13 / -0.08 mm, Hole Position Tolerance  | ±0.075 mm  |, SMD pad to pad clearance (different nets)  | 0.15mm  | Mor\nJLC-Q Shandong Jingdao Microelectronics, C4749118, SOT-23\nC33 630V, 100 nF, C3216X7T2J104K160AA\nC32 250BXC4R7M8X11.5, 250BXC4R7M8X11-5, 3.50mm\nRT499 RT1206BRD07499KL\nRC220 RC1206FR-07220KL, 200 V\nRT576 RT1206BRD07576KL\nRC442 RC1206FR-07442KL, rc1206fr-07442kl\nIEC4 basic, supplementary and reinforced insulation subjecte, above 30 kHz and up to 10 MHz. T\nIEC5 IEC 60664-5 Withdrawn\nIEC1-2007 5.2.2.8 Creepage distances split by floating conductive part, 2,5 2) 1,5 1,5 1,5 0,60 0,60, 200 0,400 0,630 0,42 1,00 1,40 2,00 2,50 2,80 3,20\nIEC1-2020 column 3 in Table F.5) for creepage distances may require an additional p, 5.3.3.8 Creepage across component mounted on printed wiring mate, colu\nIPC 1 SCOPE .........................................................................1, 6.3 Electrical Clearance ....................................\nIEC62368 IEC 62368-1:2023\nTI-U12 RT = 220 kΩ 480 540 uA, RT = 220 kΩ 85 100 115 kHz, RT = 220 kΩ 90% 93% 96%\nTI-U10 1.223 1.242 1.260 V\nGIT 28de4da83d4c02a80e16f68dae0151824e51d968, provisional copper screen, 0.40 mm\nASM DRV,Q2,MMBTA42,front paste,3.825,40.475001,0.0,3, PWR,Q2,STP7NM60N,manual / wire field,99.980001,39.425,0.0,0, PWR,R29,RT1206BRD07576KL,front pas",
+   "paths": [
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/DECISION-REQUEST.md"
+   ],
+   "owned": [
+    "case.md"
+   ],
+   "required": [
+    "case.md"
+   ],
+   "route": [
+    "deepseek-flash"
+   ],
+   "attempts": 1,
+   "turns": 4,
+   "output_tokens": 2100,
+   "budget": 1000000,
+   "timeout": 85,
+   "verify": "grep -q STP7NM60N case.md && grep -q HOLD case.md"
+  },
+  {
+   "id": "QCA002-report",
+   "kind": "engineer",
+   "goal": "起草审计报告和工艺判断。R10在28de4da将历史版2.5kV、PD2 III 200V取大2mm筛查，当时SW另3.2。当前DRV晶导候选30个顶面SMT共60对1.11018。PWR 13颗回流电阻1.8、C32 THT 1.9、C33 SMT 1.8、Q2 THT两对0.635。四座JST浮置12段另计。无手焊误差直接扣在这77对的证据。531开路，按预审和EVT实物分门禁，拒绝未经验证降距。 材料仅用以下压缩摘录。直接一次shell用here-doc生成 /work/report.md，只写这个文件。中文450字内，限结论、证据定位、参数、置信度、缺口、待决项。禁止网络与再次读取资料、不要修改工程，无资格审批权。写完即结束。\nST-MECH b  | 0.61  |  | 0.88, c  | 0.48  |  | 0.70, E  | 10.00  |  | t\nST-RATE Rthj-case  | t ... Thermal resistance junction-case  | 2.78  | °C/W, VDS  | Drain-source voltage  | 600  | V, IDM (1)  | Drain current (pulsed)  \nST-EOL STP7NM60N is Obsolete and no longer manufactured. ... Ma, STP7NM60N is Obsolete and no longer manufactured.\nJST B4P-VH, φ1.65+0.1, 3.96±0.05\nJLC-DOM 焊接面  | 单面焊接(贴片+插件)  | 单/双面焊接(贴片+插件), SPI锡膏测试  | 没有  | 单独检测, 回流焊温度  | 255℃ ± 5℃（不可调）  | 低温：170~190℃、中温：210~240℃、高温：240~260℃\nJLC-PCB Through-holes: +0.13 / -0.08 mm, Hole Position Tolerance  | ±0.075 mm  |, SMD pad to pad clearance (different nets)  | 0.15mm  | Mor\nJLC-Q Shandong Jingdao Microelectronics, C4749118, SOT-23\nC33 630V, 100 nF, C3216X7T2J104K160AA\nC32 250BXC4R7M8X11.5, 250BXC4R7M8X11-5, 3.50mm\nRT499 RT1206BRD07499KL\nRC220 RC1206FR-07220KL, 200 V\nRT576 RT1206BRD07576KL\nRC442 RC1206FR-07442KL, rc1206fr-07442kl\nIEC4 basic, supplementary and reinforced insulation subjecte, above 30 kHz and up to 10 MHz. T\nIEC5 IEC 60664-5 Withdrawn\nIEC1-2007 5.2.2.8 Creepage distances split by floating conductive part, 2,5 2) 1,5 1,5 1,5 0,60 0,60, 200 0,400 0,630 0,42 1,00 1,40 2,00 2,50 2,80 3,20\nIEC1-2020 column 3 in Table F.5) for creepage distances may require an additional p, 5.3.3.8 Creepage across component mounted on printed wiring mate, colu\nIPC 1 SCOPE .........................................................................1, 6.3 Electrical Clearance ....................................\nIEC62368 IEC 62368-1:2023\nTI-U12 RT = 220 kΩ 480 540 uA, RT = 220 kΩ 85 100 115 kHz, RT = 220 kΩ 90% 93% 96%\nTI-U10 1.223 1.242 1.260 V\nGIT 28de4da83d4c02a80e16f68dae0151824e51d968, provisional copper screen, 0.40 mm\nASM DRV,Q2,MMBTA42,front paste,3.825,40.475001,0.0,3, PWR,Q2,STP7NM60N,manual / wire field,99.980001,39.425,0.0,0, PWR,R29,RT1206BRD07576KL,front pas",
+   "paths": [
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/footprint-qualification-001/DECISION-REQUEST.md"
+   ],
+   "owned": [
+    "report.md"
+   ],
+   "required": [
+    "report.md"
+   ],
+   "route": [
+    "deepseek-flash"
+   ],
+   "attempts": 1,
+   "turns": 4,
+   "output_tokens": 2100,
+   "budget": 1000000,
+   "timeout": 85,
+   "verify": "grep -q EVT report.md && grep -q HOLD report.md"
+  }
+ ]
+}
