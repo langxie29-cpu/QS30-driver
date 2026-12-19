@@ -1,0 +1,29 @@
+rows:13
+VERIFY_OK
+C.csv
+C.py
+projects
+ref,screen,intrusion,pitch_min,stagger,width_max
+Q2,2,0,2,0,2.54
+Q2,2,0.1,2.1,0,2.34
+   direction) required so that two circular pads of width W (radius W/2 each),
+   whose primary-axis centres stand at the screened distance S, just clear each
+   other (external tangency: separation = W):
+       stagger = sqrt( W^2 - S^2 )  if W > S  else 0
+   For the given data W < S for both packages (1.905 < 2.0/3.2 and 1.60 < 2.0/3.2),
+   so two disks never overlap on the primary axis and stagger = 0: no stagger
+   is required along the other axis at either screen.
+3) width_max -- largest pad width usable at the UNCHANGED pitch p0 with the
+   intrusion e still taken on both facing sides:
+       width_max = p0 - 2*e
+
+All formulas act on the given planar dimensions only; stack-up, fillet radius,
+board thickness, tolerances and 3D interference are deliberately ignored, so the
+numbers are a PLANAR EQUIVALENT APPROXIMATION.
+
+Output columns: ref,screen,intrusion,pitch_min,stagger,width_max
+12 data rows = 2 refs x 2 screens x 3 intrusions.
+"""
+import csv
+import math
+

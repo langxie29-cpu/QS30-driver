@@ -1,0 +1,60 @@
+{
+ "base": "cb16ae87955926b78fbef205a4376c3f4378d495",
+ "repo": "/home/jiadama/.codex/worktrees/nxt-fq001/Laboratory",
+ "tasks": [
+  {
+   "id": "FQ001-B-equations",
+   "goal": "Only use one shell here-doc to write and run code at /work root now. NO ls, NO reading files. All inputs inline. B.py生成B.csv，共13项电阻上臂。使用itertools.product枚举阻值±公差，固定总压195V。输入直接复制 groups=[([29,30,31,32],[576,576,576,10],0.001),([33,34,35,36],[499,499,499,10],0.001),([37,38,39,40],[442,442,442,10],0.01),([45,46],[220,220],0.01),([47,48],[220,220],0.01)]，单位k欧，前3组不输出最后一颗，泄放均输出。表头ref,normal_V,short_V,short_mW，ref如R29。完好与同串任一其他电阻短路成0分别取研究电阻最大电压195*R/sum及短路最大功耗V²/R。保留6位。 只输出脚本与CSV，立即提交。",
+   "paths": [
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/routing-004/candidate-03/reports/COMMIT.txt"
+   ],
+   "owned": [
+    "B.py",
+    "B.csv"
+   ],
+   "required": [
+    "B.py",
+    "B.csv"
+   ],
+   "verify": "cd /tmp && python3 /work/B.py && cmp B.csv /work/B.csv && python3 - <<'END'\nimport csv\nrows=list(csv.DictReader(open('B.csv')))\nd={a['ref']:a for a in rows}\nassert len(d)==13 and abs(float(d['R45']['short_mW'])-174.58678)<0.001 and 96<float(d['R29']['short_V'])<98\nEND",
+   "kind": "engineer",
+   "bounded_dispatch": true,
+   "compact_context": true,
+   "route": [
+    "deepseek-flash"
+   ],
+   "attempts": 1,
+   "turns": 6,
+   "output_tokens": 3000,
+   "budget": 900000,
+   "timeout": 45
+  },
+  {
+   "id": "FQ001-C-equations",
+   "goal": "Only use one shell here-doc to write and run code at /work root now. NO ls, NO reading files. All inputs inline. C.py生成C.csv 12行，表头ref,screen,intrusion,pitch_min,stagger,width_max。纠正前次把筛查误作中心距的问题。严格按给定公式：对ref,p,w取(\"Q2\",2.54,1.905),(\"C32\",3.50,1.60)；对screen s取2.0和3.2，对intrusion e取0,0.1,0.2。pitch_min=s+w+e, stagger=sqrt(pitch_min**2-p**2), width_max=p-s-e。保留6位，不写其它内容。 只输出脚本与CSV，立即提交。",
+   "paths": [
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/routing-004/candidate-03/reports/COMMIT.txt"
+   ],
+   "owned": [
+    "C.py",
+    "C.csv"
+   ],
+   "required": [
+    "C.py",
+    "C.csv"
+   ],
+   "verify": "cd /tmp && python3 /work/C.py && cmp C.csv /work/C.csv && python3 - <<'END'\nimport csv\nrows=list(csv.DictReader(open('C.csv')))\nd={a['ref']:a for a in rows}\nassert len(rows)==12 and all(abs(float(a['pitch_min'])-float(a['screen'])-float(a['intrusion'])-{'Q2':1.905,'C32':1.6}[a['ref']])<1e-5 for a in rows)\nEND",
+   "kind": "engineer",
+   "bounded_dispatch": true,
+   "compact_context": true,
+   "route": [
+    "deepseek-flash"
+   ],
+   "attempts": 1,
+   "turns": 6,
+   "output_tokens": 3000,
+   "budget": 900000,
+   "timeout": 45
+  }
+ ]
+}

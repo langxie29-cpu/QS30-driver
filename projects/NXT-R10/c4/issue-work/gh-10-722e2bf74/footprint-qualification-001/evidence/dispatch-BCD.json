@@ -1,0 +1,83 @@
+{
+ "base": "cb16ae87955926b78fbef205a4376c3f4378d495",
+ "repo": "/home/jiadama/.codex/worktrees/nxt-fq001/Laboratory",
+ "tasks": [
+  {
+   "id": "FQ001-B",
+   "goal": "编写并运行独立Python脚本 B.py 枚举195 V分压/泄放链全部阻值公差角点和每个单短，输出B.csv。R29-31各576k下臂R32=10k全±0.1%，R33-35各499k下臂R36=10k全±0.1%，R37-39各442k±1%下臂R40=10k±1%，R45/46与R47/48两串全220k±1%。每颗上臂及四颗泄放一行共13行。表头ref,normal_V,short_V,short_mW，分别取完好最大值、同支路其它单短后最大电压及功耗。 在/work根目录直接写文件，禁止额外文件，勿检索，不审批资格，一次shell立即完成后结束。",
+   "verify": "cd /tmp && python3 /work/B.py && cmp B.csv /work/B.csv && test $(wc -l < B.csv) -eq 14",
+   "paths": [
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/routing-004/candidate-03/cad/PWR/BOM.csv"
+   ],
+   "owned": [
+    "B.py",
+    "B.csv"
+   ],
+   "required": [
+    "B.py",
+    "B.csv"
+   ],
+   "kind": "engineer",
+   "bounded_dispatch": true,
+   "compact_context": true,
+   "route": [
+    "deepseek-flash"
+   ],
+   "attempts": 1,
+   "turns": 5,
+   "output_tokens": 3300,
+   "budget": 900000,
+   "timeout": 60
+  },
+  {
+   "id": "FQ001-C",
+   "goal": "编写并执行C.py做独立封装约束计算，生成C.csv。Q2 TO220节距2.54盘宽1.905孔径1.10，C32节距3.50圆盘直径1.60孔径0.8。对2.0和3.2mm初筛，各取总侵入量0/0.1/0.2mm，计算保持圆形等效盘宽所需中心距、沿另一轴的最小错列量和不变节距最大允许盘宽。表头ref,screen,intrusion,pitch_min,stagger,width_max，12行。说明是平面等效近似。 在/work根目录直接写文件，禁止额外文件，勿检索，不审批资格，一次shell立即完成后结束。",
+   "verify": "cd /tmp && python3 /work/C.py && cmp C.csv /work/C.csv && test $(wc -l < C.csv) -eq 13",
+   "paths": [
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/routing-004/candidate-03/cad/PWR/BOM.csv"
+   ],
+   "owned": [
+    "C.py",
+    "C.csv"
+   ],
+   "required": [
+    "C.py",
+    "C.csv"
+   ],
+   "kind": "engineer",
+   "bounded_dispatch": true,
+   "compact_context": true,
+   "route": [
+    "deepseek-flash"
+   ],
+   "attempts": 1,
+   "turns": 5,
+   "output_tokens": 3300,
+   "budget": 900000,
+   "timeout": 60
+  },
+  {
+   "id": "FQ001-D-extract",
+   "goal": "PANEL locked geometry for deterministic multi-net routing",
+   "paths": [
+    "projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/routing-004/candidate-03/cad/PANEL"
+   ],
+   "owned": [
+    "panel.json"
+   ],
+   "required": [
+    "panel.json"
+   ],
+   "kind": "tool",
+   "policy": {
+    "dump.py": "#!/usr/bin/env python3\n\"\"\"Dump physical geometry of one KiCad board to JSON for analysis.\"\"\"\nimport sys, json, math, re\nfrom pathlib import Path\nimport pcbnew as k\n\nsrc = Path(sys.argv[1])\nout = Path(sys.argv[2])\nb = k.LoadBoard(str(src))\n\ndef mm(v):\n    return round(k.ToMM(v), 6)\n\ndef xy(v):\n    return [mm(v.x), mm(v.y)]\n\ndef bb(rect):\n    return [mm(rect.GetLeft()), mm(rect.GetTop()), mm(rect.GetRight()), mm(rect.GetBottom())]\n\ndef layer_name(lid):\n    return b.GetLayerName(lid)\n\ndef layers_of(item):\n    ls = item.GetLayerSet()\n    out = []\n    for lid in range(k.PCB_LAYER_ID_COUNT):\n        try:\n            if ls.Contains(lid):\n                out.append(layer_name(lid))\n        except Exception:\n            pass\n    return out\n\ndata = {\n    \"file\": str(src),\n    \"board_bbox\": bb(b.GetBoardEdgesBoundingBox()),\n    \"copper_layers\": [layer_name(i) for i in (k.F_Cu, k.B_Cu)],\n    \"footprints\": [],\n    \"pads\": [],\n    \"tracks\": [],\n    \"vias\": [],\n    \"zones\": [],\n    \"drawings\": [],\n    \"netclasses\": {},\n}\nfor fp in b.GetFootprints():\n    data[\"footprints\"].append({\n        \"ref\": fp.GetReference(), \"value\": fp.GetValue(),\n        \"fpid\": fp.GetFPIDAsString(), \"pos\": xy(fp.GetPosition()),\n        \"rot\": fp.GetOrientationDegrees(), \"layer\": layer_name(fp.GetLayer()),\n        \"attr\": fp.GetAttributes(), \"bbox\": bb(fp.GetBoundingBox()),\n    })\n    for p in fp.Pads():\n        data[\"pads\"].append({\n            \"uuid\": p.m_Uuid.AsString(),\n            \"ref\": fp.GetReference(), \"pad\": p.GetNumber(), \"net\": p.GetNetname(),\n            \"pos\": xy(p.GetPosition()), \"size\": xy(p.GetSize()),\n            \"drill\": xy(p.GetDrillSize()), \"shape\": int(p.GetShape()),\n            \"attr\": int(p.GetAttribute()), \"orient\": p.GetOrientationDegrees(),\n            \"layers\": layers_of(p), \"bbox\": bb(p.GetBoundingBox()),\n            \"roundrect\": getattr(p, 'GetRoundRectRadiusRatio', lambda: None)(),\n        })\nfor t in b.GetTracks():\n    if t.GetClass() == \"PCB_VIA\":\n        data[\"vias\"].append({\n            \"uuid\": t.m_Uuid.AsString(),\n            \"net\": t.GetNetname(), \"pos\": xy(t.GetPosition()),\n            \"width\": mm(t.GetWidth(k.F_Cu)), \"drill\": mm(t.GetDrillValue()),\n            \"locked\": bool(t.IsLocked()),\n            \"top\": layer_name(t.TopLayer()), \"bottom\": layer_name(t.BottomLayer()),\n        })\n    else:\n        z = t.GetClass()\n        data[\"tracks\"].append({\n            \"uuid\": t.m_Uuid.AsString(),\n            \"net\": t.GetNetname(), \"layer\": layer_name(t.GetLayer()),\n            \"a\": xy(t.GetStart()), \"b\": xy(t.GetEnd()),\n            \"width\": mm(t.GetWidth()), \"locked\": bool(t.IsLocked()),\n        })\nfor i, z in enumerate(b.Zones()):\n    outline = []\n    o = z.Outline()\n    for oi in range(o.OutlineCount()):\n        outline.append([[mm(o.COutline(oi).CPoint(j).x), mm(o.COutline(oi).CPoint(j).y)] for j in range(o.COutline(oi).PointCount())])\n    holes = []\n    for oi in range(o.OutlineCount()):\n        for hi in range(o.HoleCount(oi)):\n            holes.append([[mm(o.CHole(oi, hi).CPoint(j).x), mm(o.CHole(oi, hi).CPoint(j).y)] for j in range(o.CHole(oi, hi).PointCount())])\n    fill = {}\n    zlayers = layers_of(z)\n    for layer in (k.F_Cu, k.B_Cu):\n        if layer_name(layer) not in zlayers:\n            continue\n        try:\n            ps = z.GetFilledPolysList(layer)\n            cnt = ps.OutlineCount()\n            polys = []\n            for pi in range(cnt):\n                poly = ps.COutline(pi)\n                polys.append([[mm(poly.CPoint(j).x), mm(poly.CPoint(j).y)] for j in range(poly.PointCount())])\n            fill[layer_name(layer)] = {\"count\": cnt, \"polys\": polys}\n        except Exception as e:\n            fill[layer_name(layer)] = {\"error\": str(e)}\n    data[\"zones\"].append({\n        \"index\": i, \"net\": z.GetNetname(), \"rule_area\": bool(z.GetIsRuleArea()),\n        \"layers\": [layer_name(l) for l in z.GetLayerSet().Seq()],\n        \"filled\": bool(z.IsFilled()), \"outline\": outline, \"holes\": holes,\n        \"bbox\": bb(z.GetBoundingBox()), \"fill\": fill,\n        \"min_thickness\": mm(z.GetMinThickness()),\n        \"clearance\": mm(z.GetLocalClearance()),\n        \"priority\": z.GetAssignedPriority(),\n        \"do_not_allow_tracks\": bool(z.GetDoNotAllowTracks()),\n        \"do_not_allow_vias\": bool(z.GetDoNotAllowVias()),\n        \"do_not_allow_pour\": bool(z.GetDoNotAllowCopperPour()),\n        \"do_not_allow_pads\": bool(z.GetDoNotAllowPads()),\n    })\nfor d in b.GetDrawings():\n    data[\"drawings\"].append({\n        \"class\": d.GetClass(), \"layer\": layer_name(d.GetLayer()),\n        \"bbox\": bb(d.GetBoundingBox()),\n    })\n# Footprint-local zones are not returned by BOARD.Zones(); include them for\n# keepout/clearance analysis (e.g. the ESP32 antenna area under U4).\nfor fp in b.GetFootprints():\n    for z in fp.Zones():\n        o = z.Outline()\n        outline = []\n        for oi in range(o.OutlineCount()):\n            outline.append([[mm(o.COutline(oi).CPoint(j).x), mm(o.COutline(oi).CPoint(j).y)] for j in range(o.COutline(oi).PointCount())])\n        data[\"zones\"].append({\n            \"index\": len(data[\"zones\"]), \"net\": z.GetNetname(), \"rule_area\": bool(z.GetIsRuleArea()),\n            \"layers\": [layer_name(l) for l in z.GetLayerSet().Seq()],\n            \"filled\": False, \"outline\": outline, \"holes\": [],\n            \"bbox\": bb(z.GetBoundingBox()), \"fill\": {},\n            \"min_thickness\": mm(z.GetMinThickness()), \"clearance\": mm(z.GetLocalClearance()),\n            \"priority\": z.GetAssignedPriority(),\n            \"do_not_allow_tracks\": bool(z.GetDoNotAllowTracks()),\n            \"do_not_allow_vias\": bool(z.GetDoNotAllowVias()),\n            \"do_not_allow_pour\": bool(z.GetDoNotAllowCopperPour()),\n            \"do_not_allow_pads\": bool(z.GetDoNotAllowPads()),\n            \"owner_footprint\": fp.GetReference(),\n        })\n\nout.write_text(json.dumps(data, ensure_ascii=False, indent=1))\nprint(json.dumps({\n    \"file\": str(src), \"board_bbox\": data[\"board_bbox\"],\n    \"footprints\": len(data[\"footprints\"]), \"pads\": len(data[\"pads\"]),\n    \"tracks\": len(data[\"tracks\"]), \"vias\": len(data[\"vias\"]), \"zones\": len(data[\"zones\"]),\n}, ensure_ascii=False))\n"
+   },
+   "command": "python3 /policy/dump.py projects/NXT-R10/c4/issue-work/gh-10-722e2bf74/routing-004/candidate-03/cad/PANEL/NXT-PANEL.kicad_pcb panel.json",
+   "verify": "python3 -c 'import json;d=json.load(open(\"panel.json\"));assert [len(d[x]) for x in (\"tracks\",\"vias\",\"pads\")]==[1771,355,432]'",
+   "attempts": 1,
+   "turns": 1,
+   "timeout": 90,
+   "budget": 0
+  }
+ ]
+}
