@@ -1,0 +1,161 @@
+{
+ "round": 2,
+ "phase": "core_complete_pending_handoff",
+ "generated_at": "2026-12-19T13:56:56+0800",
+ "authorization": "用户 2026-12-19 指示：调用额度重置，重试任务",
+ "prior_calls": 25,
+ "prior_charge_micro_CNY": 211602,
+ "retry": {
+  "calls": 91,
+  "charge": 3705881,
+  "input_tokens": 199912,
+  "cache_read": 984832,
+  "output_tokens": 63274
+ },
+ "total_calls": 116,
+ "total_charge_micro_CNY": 3917483,
+ "budget_ceiling_micro_CNY": 8000000,
+ "remaining_micro_CNY": 4082517,
+ "quota_trigger": "CREATE TRIGGER auditcap BEFORE INSERT ON calls WHEN (select count(*) from calls)>=160 BEGIN SELECT RAISE(ABORT,'QCA002 retry2 cap 160'); END",
+ "max_tokens_per_response": 8192,
+ "retry_by_model": {
+  "deepseek-flash": {
+   "calls": 74,
+   "charge": 2625458,
+   "input_tokens": 179921,
+   "cache_read": 899968,
+   "output_tokens": 58210
+  },
+  "deepseek-v4-pro": {
+   "calls": 17,
+   "charge": 1080423,
+   "input_tokens": 19991,
+   "cache_read": 84864,
+   "output_tokens": 5064
+  }
+ },
+ "retry_by_task": {
+  "QCA002-r2-assembly": {
+   "calls": 12,
+   "charge": 372998,
+   "input_tokens": 37171,
+   "cache_read": 106240,
+   "output_tokens": 10772
+  },
+  "QCA002-r2-spacing": {
+   "calls": 47,
+   "charge": 1961835,
+   "input_tokens": 93751,
+   "cache_read": 540544,
+   "output_tokens": 25607
+  },
+  "QCA002-r2-basis": {
+   "calls": 18,
+   "charge": 945686,
+   "input_tokens": 54501,
+   "cache_read": 180736,
+   "output_tokens": 16675
+  },
+  "QCA002-r2-reports": {
+   "calls": 14,
+   "charge": 425362,
+   "input_tokens": 14489,
+   "cache_read": 157312,
+   "output_tokens": 10220
+  }
+ },
+ "attempts": [
+  {
+   "task": "QCA002-r2-assembly",
+   "attempt": 1,
+   "model": "deepseek-flash",
+   "n": 12,
+   "charge": 372998
+  },
+  {
+   "task": "QCA002-r2-basis",
+   "attempt": 1,
+   "model": "deepseek-flash",
+   "n": 12,
+   "charge": 496766
+  },
+  {
+   "task": "QCA002-r2-basis",
+   "attempt": 2,
+   "model": "deepseek-v4-pro",
+   "n": 6,
+   "charge": 448920
+  },
+  {
+   "task": "QCA002-r2-reports",
+   "attempt": 1,
+   "model": "deepseek-flash",
+   "n": 14,
+   "charge": 425362
+  },
+  {
+   "task": "QCA002-r2-spacing",
+   "attempt": 1,
+   "model": "deepseek-flash",
+   "n": 18,
+   "charge": 781656
+  },
+  {
+   "task": "QCA002-r2-spacing",
+   "attempt": 2,
+   "model": "deepseek-v4-pro",
+   "n": 8,
+   "charge": 443322
+  },
+  {
+   "task": "QCA002-r2-spacing",
+   "attempt": 3,
+   "model": "deepseek-flash",
+   "n": 18,
+   "charge": 548676
+  },
+  {
+   "task": "QCA002-r2-spacing",
+   "attempt": 4,
+   "model": "deepseek-v4-pro",
+   "n": 3,
+   "charge": 188181
+  }
+ ],
+ "tasks": [
+  {
+   "id": "QCA002-r2-assembly",
+   "state": "PASS",
+   "attempt": 1,
+   "model": "deepseek-flash",
+   "created": "2026-12-19 13:49:09",
+   "updated": "2026-12-19 13:50:26"
+  },
+  {
+   "id": "QCA002-r2-basis",
+   "state": "PASS",
+   "attempt": 2,
+   "model": "deepseek-v4-pro",
+   "created": "2026-12-19 13:49:09",
+   "updated": "2026-12-19 13:53:08"
+  },
+  {
+   "id": "QCA002-r2-reports",
+   "state": "PASS",
+   "attempt": 1,
+   "model": "deepseek-flash",
+   "created": "2026-12-19 13:49:09",
+   "updated": "2026-12-19 13:51:00"
+  },
+  {
+   "id": "QCA002-r2-spacing",
+   "state": "PASS",
+   "attempt": 5,
+   "model": null,
+   "created": "2026-12-19 13:49:09",
+   "updated": "2026-12-19 13:56:17"
+  }
+ ],
+ "manual_repair": "spacing attempt3 produced an extra __pycache__ file (ownership failure) and a 32,920-row/11.16MB scan because it loosened net_rank hi<1. Orchestrator removed __pycache__, restored hi<2 (high-voltage/switch/floating pairs only; low-voltage uses native DRC), reran spacing.py (89/89/1790 rows), requeued as tool-only attempt 5 using the original verifier; it PASSED.",
+ "result": "assembly PASS, basis PASS, reports PASS, spacing PASS; 14 target files delivered; handoff pending; all statuses remain PARTIAL/HOLD pending Astra review. No CAD changed."
+}
