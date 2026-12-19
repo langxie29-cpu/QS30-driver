@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "order": "NXT-QUALIFICATION-CLOSURE-003",
+  "limits": {
+    "round": "Σ-20261219-EI-01",
+    "allowed_models": [
+      "deepseek-flash"
+    ],
+    "fallback": false,
+    "adaptive_route": false,
+    "auto_wake": false,
+    "request_cap_shared": 25,
+    "task_cap_micro_CNY": 5000000,
+    "authorized_new_micro_CNY": null,
+    "effective_micro_CNY": 0,
+    "transfers": false,
+    "reset": false,
+    "attempts": 1,
+    "context": "仅白名单结构化摘要，完整日志仅本地保存。无独立授权时仅可运行本地工具。付费任务须在同一轮累计已发和在途请求，原子预留最大费用，取工单可用余额和任务剩余额度的较小值。计费不明锁定预留。",
+    "release": "HOLD"
+  },
+  "base": {
+    "QCA002": "e46734f8ed7cf36ed0e9d3786b93c030a8d0f1e8",
+    "FQ001": "42e5dffe5c3a2ccd9dfdc703a253dd61d430b391",
+    "unconnected": {
+      "CTRL": 0,
+      "PANEL": 0,
+      "DRV": 252,
+      "PWR": 279
+    }
+  },
+  "gates": {
+    "BLOCKER_A": "OPEN",
+    "manufacturing": "HOLD",
+    "procurement": "HOLD",
+    "EVT": "HOLD",
+    "fabrication": "NOT_AUTHORIZED",
+    "HV_power": "NOT_AUTHORIZED"
+  },
+  "verdict": [
+    "PASS",
+    "FAIL",
+    "REWORK_REQUIRED",
+    "HOLD"
+  ],
+  "nodes": [
+    {
+      "id": "A10",
+      "title": "对齐 FQ001 与 QCA003 的处置记录",
+      "deps": [],
+      "inputs": "锁定的两份逐对表、QCA002 交付及证据索引",
+      "outputs": "reconciliation.json",
+      "accept": "按板、器件、引脚及 ID 匹配 77/77，另列 12 个浮脚段。仅 PWR Q2 两对处置冲突，沿用返工。拒绝丢行、重号或新增 PASS。",
+      "gate": null,
+      "dispatch": "XL_LOCAL_TOOL"
+    },
+    {
+      "id": "A11",
+      "title": "器件及待证事项分派",
+      "deps": [
+        "A10"
+      ],
+      "inputs": "对齐记录、装配矩阵、Q2 记录、D1–D9",
+      "outputs": "components.json",
+      "accept": "按板和订购代码分 10 组，覆盖 89 条。每组包含出处、原因、动作与判定。每条 HOLD 只指向一个当前缺口，关闭后重评其他条件，禁止自动放行。",
+      "gate": null,
+      "dispatch": "XL_LOCAL_TOOL"
+    },
+    {
+      "id": "A12",
+      "title": "冻结产品定义与绝缘依据",
+      "deps": [
+        "A10"
+      ],
+      "inputs": "BASIS、BOUNDARY、NET-TRACE、产品定义签核、受控条文",
+      "outputs": "basis.json、interface.csv",
+      "accept": "用途、市场、可触及性、供电隔离、联锁、机壳、海拔、污染、CTI、频率、绝缘类别逐项有出处。8 个边界逐项映射。按界面列标准版本、条表与限值，缺项不得冻结。",
+      "gate": "所有者确认用途和环境，提供适用标准的受控依据",
+      "dispatch": "HOLD"
+    },
+    {
+      "id": "A13",
+      "title": "确定工作和故障应力界限",
+      "deps": [
+        "A12"
+      ],
+      "inputs": "电压应力矩阵、保护公差及现有波形、故障记录",
+      "outputs": "stress.csv、计算脚本、原始证据索引",
+      "accept": "77 对和 12 段逐项覆盖正常、启动、关断、过冲、失供、单故障。列上下界、重复频率、保护容差、条件及出处。195 V 情景不得代替实测上界。独立复算吻合才可采信。",
+      "gate": "取得缺失工况证据，禁止为此上电",
+      "dispatch": "HOLD"
+    },
+    {
+      "id": "A14",
+      "title": "Q2 路线与逐料复核",
+      "deps": [
+        "A11"
+      ],
+      "inputs": "受控封装图、供应商和装配能力证明、试验资料",
+      "outputs": "Q2-options.csv、mpn-process.csv",
+      "accept": "PWR 直列、受控错列与替代封装比较联合公差、成品孔、成形、焊料、散热与邻件。DRV Q2 单独处理。MMBTA42、四种 1206、C32、C33、VH 各按厂源、精确料号、工艺和最坏包络复核，不合并试验焊盘。",
+      "gate": "受控厂图及工艺证据，改料或改封装须设计签核",
+      "dispatch": "HOLD"
+    },
+    {
+      "id": "A15",
+      "title": "区域资格复审",
+      "deps": [
+        "A13",
+        "A14"
+      ],
+      "inputs": "适用条表、应力包络、装配包络、区域边界",
+      "outputs": "qualification.csv、rules.json、review.json",
+      "accept": "按区域确认全部关联对象，空气和爬电路径下界分别满足签核要求，额定值和工艺全部通过方可 PASS。逐项附证据、理由、动作，HOLD 恰有一个当前缺口。规则哈希与复审签名匹配，无跨区未决依赖才可解锁该区。",
+      "gate": "证据齐全后按区域签核，门禁保持",
+      "dispatch": "HOLD"
+    },
+    {
+      "id": "A20",
+      "title": "锁定低压板独立比较基准",
+      "deps": [],
+      "inputs": "FQ001 路径、去耦、逐网覆盖和原生采样数据",
+      "outputs": "lv-baseline.json",
+      "accept": "逐板保留路径和去耦样本数、最差情景压降、去耦中心距、无对层地比例与换层回流距离。只取已验收的 PANEL 版本。",
+      "gate": null,
+      "dispatch": "XL_LOCAL_TOOL"
+    },
+    {
+      "id": "A21",
+      "title": "CTRL 低压隔离改版",
+      "deps": [
+        "A20"
+      ],
+      "inputs": "FQ001 CTRL、供电工况、签核边界",
+      "outputs": "隔离 KiCad 工程、逐网差异、原始 ERC/DRC 与独立比较报告",
+      "accept": "板框、接口、孔位、网表和电气功能哈希相同。未连接、ERC、通用 DRC、parity 和新增排除均 0。独立脚本同负载同采样重算压降、去耦回路、参考地缺失率、换层回流距离，目标指标严格改善，其余不得恶化，例外须复审。",
+      "gate": "取得 CTRL 修改范围与目标授权，隔离副本限定写入",
+      "dispatch": "HOLD"
+    },
+    {
+      "id": "A22",
+      "title": "PANEL 低压隔离改版",
+      "deps": [
+        "A20"
+      ],
+      "inputs": "FQ001 PANEL、供电工况、签核边界",
+      "outputs": "隔离 KiCad 工程、逐网差异、原始 ERC/DRC 与独立比较报告",
+      "accept": "板框、接口、孔位、网表和电气功能哈希相同。未连接、ERC、通用 DRC、parity 和新增排除均 0。独立脚本同负载同采样重算压降、去耦回路、参考地缺失率、换层回流距离，目标指标严格改善，其余不得恶化，例外须复审。",
+      "gate": "取得 PANEL 修改范围与目标授权，隔离副本限定写入",
+      "dispatch": "HOLD"
+    },
+    {
+      "id": "A30",
+      "title": "PWR 电源与保护",
+      "deps": [
+        "A15"
+      ],
+      "inputs": "对应区域资格和规则哈希、复审、FQ001 或上一候选、锁网清单",
+      "outputs": "可编辑 KiCad、路由器参数与种子、逐网差异、原始检查、制造阻塞表",
+      "accept": "仅解锁已复审区域。用成熟布线器和本地布局工具，目标网未连接归零，冻结网、拓扑和规则不变。无新增 DRC/ERC/parity、排除或间距退化，关键回路面积和回流符合签核约束。四板分别复算，禁止据此发布。",
+      "gate": "只接受对应区域 A15 通过及规则冻结复审，前阶段不得扩大授权",
+      "dispatch": "HOLD"
+    },
+    {
+      "id": "A31",
+      "title": "关键回路和供电回流",
+      "deps": [
+        "A15",
+        "A30"
+      ],
+      "inputs": "对应区域资格和规则哈希、复审、FQ001 或上一候选、锁网清单",
+      "outputs": "可编辑 KiCad、路由器参数与种子、逐网差异、原始检查、制造阻塞表",
+      "accept": "仅解锁已复审区域。用成熟布线器和本地布局工具，目标网未连接归零，冻结网、拓扑和规则不变。无新增 DRC/ERC/parity、排除或间距退化，关键回路面积和回流符合签核约束。四板分别复算，禁止据此发布。",
+      "gate": "只接受对应区域 A15 通过及规则冻结复审，前阶段不得扩大授权",
+      "dispatch": "HOLD"
+    },
+    {
+      "id": "A32",
+      "title": "DRV 阴极阵列",
+      "deps": [
+        "A15",
+        "A31"
+      ],
+      "inputs": "对应区域资格和规则哈希、复审、FQ001 或上一候选、锁网清单",
+      "outputs": "可编辑 KiCad、路由器参数与种子、逐网差异、原始检查、制造阻塞表",
+      "accept": "仅解锁已复审区域。用成熟布线器和本地布局工具，目标网未连接归零，冻结网、拓扑和规则不变。无新增 DRC/ERC/parity、排除或间距退化，关键回路面积和回流符合签核约束。四板分别复算，禁止据此发布。",
+      "gate": "只接受对应区域 A15 通过及规则冻结复审，前阶段不得扩大授权",
+      "dispatch": "HOLD"
+    },
+    {
+      "id": "A33",
+      "title": "剩余控制网",
+      "deps": [
+        "A15",
+        "A32"
+      ],
+      "inputs": "对应区域资格和规则哈希、复审、FQ001 或上一候选、锁网清单",
+      "outputs": "可编辑 KiCad、路由器参数与种子、逐网差异、原始检查、制造阻塞表",
+      "accept": "仅解锁已复审区域。用成熟布线器和本地布局工具，目标网未连接归零，冻结网、拓扑和规则不变。无新增 DRC/ERC/parity、排除或间距退化，关键回路面积和回流符合签核约束。四板分别复算，禁止据此发布。",
+      "gate": "只接受对应区域 A15 通过及规则冻结复审，前阶段不得扩大授权",
+      "dispatch": "HOLD"
+    }
+  ]
+}
