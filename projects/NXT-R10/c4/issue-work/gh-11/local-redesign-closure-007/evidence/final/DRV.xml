@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/work/cad/DRV/NXT-DRV.kicad_sch</source>
-    <date>2026-12-20T20:55:46+0800</date>
+    <date>2026-12-20T20:58:44+0800</date>
     <tool>Eeschema 9.0.2+dfsg-1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -249,16 +249,16 @@
       <tstamps>80e510a7-4e80-5241-b85f-74effb9c798e</tstamps>
     </comp>
     <comp ref="J2">
-      <value>B4P-VH(LF)(SN)</value>
-      <footprint>ED004:VH_244</footprint>
+      <value>B2P4-VH(LF)(SN)</value>
+      <footprint>ED004:VH_B2P4</footprint>
       <fields>
-        <field name="MPN">B4P-VH(LF)(SN)</field>
-        <field name="Footprint">ED004:VH_244</field>
+        <field name="MPN">B2P4-VH(LF)(SN)</field>
+        <field name="Footprint">ED004:VH_B2P4</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="R10" part="J4" description=""/>
-      <property name="MPN" value="B4P-VH(LF)(SN)"/>
+      <libsource lib="R10" part="J_VH14" description=""/>
+      <property name="MPN" value="B2P4-VH(LF)(SN)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="NXT-DRV.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -2162,21 +2162,6 @@
         <pin num="3" name="K" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="R10" part="J4">
-      <fields>
-        <field name="Reference">J</field>
-        <field name="Value">J4</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="1" type="passive"/>
-        <pin num="2" name="2" type="passive"/>
-        <pin num="3" name="3" type="passive"/>
-        <pin num="4" name="4" type="passive"/>
-      </pins>
-    </libpart>
     <libpart lib="R10" part="J8">
       <fields>
         <field name="Reference">J</field>
@@ -2194,6 +2179,19 @@
         <pin num="6" name="6" type="passive"/>
         <pin num="7" name="7" type="passive"/>
         <pin num="8" name="8" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="R10" part="J_VH14">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">J_VH14</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="R10" part="J_WIRE11">
@@ -3020,25 +3018,19 @@
     <net code="117" name="unconnected-(D2-NC-Pad2)" class="Default">
       <node ref="D2" pin="2" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="118" name="unconnected-(J2-Pad2)" class="Default">
-      <node ref="J2" pin="2" pinfunction="2" pintype="passive+no_connect"/>
-    </net>
-    <net code="119" name="unconnected-(J2-Pad3)" class="Default">
-      <node ref="J2" pin="3" pinfunction="3" pintype="passive+no_connect"/>
-    </net>
-    <net code="120" name="unconnected-(U1-NC-Pad4)" class="Default">
+    <net code="118" name="unconnected-(U1-NC-Pad4)" class="Default">
       <node ref="U1" pin="4" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="121" name="unconnected-(U4-Q_N-Pad3)" class="Default">
+    <net code="119" name="unconnected-(U4-Q_N-Pad3)" class="Default">
       <node ref="U4" pin="3" pinfunction="Q_N" pintype="output+no_connect"/>
     </net>
-    <net code="122" name="unconnected-(U9-QG-Pad6)" class="Default">
+    <net code="120" name="unconnected-(U9-QG-Pad6)" class="Default">
       <node ref="U9" pin="6" pinfunction="QG" pintype="output+no_connect"/>
     </net>
-    <net code="123" name="unconnected-(U9-QH-Pad7)" class="Default">
+    <net code="121" name="unconnected-(U9-QH-Pad7)" class="Default">
       <node ref="U9" pin="7" pinfunction="QH" pintype="output+no_connect"/>
     </net>
-    <net code="124" name="unconnected-(U9-QH_SER-Pad9)" class="Default">
+    <net code="122" name="unconnected-(U9-QH_SER-Pad9)" class="Default">
       <node ref="U9" pin="9" pinfunction="QH_SER" pintype="output+no_connect"/>
     </net>
   </nets>

@@ -157,17 +157,11 @@
 	(net 77 "unconnected-(U16-NC-Pad1)")
 	(net 78 "unconnected-(U5-NC-Pad1)")
 	(net 79 "unconnected-(U17-NC-Pad1)")
-	(net 80 "unconnected-(J6-Pad2)")
-	(net 81 "unconnected-(J6-Pad3)")
 	(net 82 "unconnected-(U2-NC-Pad4)")
 	(net 83 "unconnected-(U20-NC-Pad1)")
-	(net 84 "unconnected-(J5-Pad2)")
-	(net 85 "unconnected-(J5-Pad3)")
 	(net 86 "unconnected-(U12-PGOOD-Pad11)")
 	(net 87 "unconnected-(U15-Q_N-Pad3)")
 	(net 88 "unconnected-(U19-NC-Pad1)")
-	(net 89 "unconnected-(J7-Pad2)")
-	(net 90 "unconnected-(J7-Pad3)")
 	(net 91 "unconnected-(U3-NC-Pad4)")
 	(net 92 "unconnected-(U3-IMON-Pad10)")
 	(net 93 "unconnected-(U3-NC-Pad13)")
@@ -18179,11 +18173,11 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "ED004:VH_244"
+	(footprint "ED004:VH_B2P4"
 		(layer "F.Cu")
 		(uuid "7fa5ab67-0b90-4c7b-a556-afb0e5289983")
 		(at 82.92 91.225001)
-		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
+		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B2P4-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
 		(tags "connector JST VH vertical")
 		(property "Reference" "J6"
 			(at 5.94 -4.9 0)
@@ -18196,7 +18190,7 @@
 				)
 			)
 		)
-		(property "Value" "B4P-VH(LF)(SN)"
+		(property "Value" "B2P4-VH(LF)(SN)"
 			(at 5.94 6 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18495,24 +18489,6 @@
 			(net 46 "/HV2")
 			(uuid "3acbb0ac-11b0-4907-b959-a8f0f422b5a8")
 		)
-		(pad "2" thru_hole oval
-			(at 3.96 0)
-			(size 2.44 2.7)
-			(drill 1.7)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 80 "unconnected-(J6-Pad2)")
-			(uuid "f5918284-0b75-4082-99ed-b5ca39faf86c")
-		)
-		(pad "3" thru_hole oval
-			(at 7.92 0)
-			(size 2.44 2.7)
-			(drill 1.7)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 81 "unconnected-(J6-Pad3)")
-			(uuid "a253a0fc-934f-4d52-b79e-b0c295e23ada")
-		)
 		(pad "4" thru_hole oval
 			(at 11.88 0)
 			(size 2.44 2.7)
@@ -18523,17 +18499,6 @@
 			(uuid "7106f18a-9882-4cf5-8057-131d62e42521")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_VH_B4P-VH_1x04_P3.96mm_Vertical.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -23439,11 +23404,11 @@
 			)
 		)
 	)
-	(footprint "ED004:VH_244"
+	(footprint "ED004:VH_B2P4"
 		(layer "F.Cu")
 		(uuid "9d46cf3b-2d57-4f4f-8eb7-340fcf6afcd2")
 		(at 60.92 91.225001)
-		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
+		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B2P4-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
 		(tags "connector JST VH vertical")
 		(property "Reference" "J5"
 			(at 5.94 -4.9 0)
@@ -23456,7 +23421,7 @@
 				)
 			)
 		)
-		(property "Value" "B4P-VH(LF)(SN)"
+		(property "Value" "B2P4-VH(LF)(SN)"
 			(at 5.94 6 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23755,24 +23720,6 @@
 			(net 45 "/HV1")
 			(uuid "f282ad27-5d60-4e4a-ba07-3ed8491a8596")
 		)
-		(pad "2" thru_hole oval
-			(at 3.96 0)
-			(size 2.44 2.7)
-			(drill 1.7)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 84 "unconnected-(J5-Pad2)")
-			(uuid "f9922ba8-be95-4e91-baee-93bcce706468")
-		)
-		(pad "3" thru_hole oval
-			(at 7.92 0)
-			(size 2.44 2.7)
-			(drill 1.7)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 85 "unconnected-(J5-Pad3)")
-			(uuid "1ff09100-7c28-4e87-b0e1-cb4adf649435")
-		)
 		(pad "4" thru_hole oval
 			(at 11.88 0)
 			(size 2.44 2.7)
@@ -23783,17 +23730,6 @@
 			(uuid "859f031a-5ac7-4d04-8df7-556408adfcf7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_VH_B4P-VH_1x04_P3.96mm_Vertical.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -27225,11 +27161,11 @@
 			)
 		)
 	)
-	(footprint "ED004:VH_244"
+	(footprint "ED004:VH_B2P4"
 		(layer "F.Cu")
 		(uuid "b3f16eb9-29a1-4015-8672-25ef7113b63c")
 		(at 104.92 91.225001)
-		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
+		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B2P4-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
 		(tags "connector JST VH vertical")
 		(property "Reference" "J7"
 			(at 5.94 -4.9 0)
@@ -27242,7 +27178,7 @@
 				)
 			)
 		)
-		(property "Value" "B4P-VH(LF)(SN)"
+		(property "Value" "B2P4-VH(LF)(SN)"
 			(at 5.94 6 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -27541,24 +27477,6 @@
 			(net 47 "/HV3")
 			(uuid "15273430-a466-4f83-aacf-998d25321ca8")
 		)
-		(pad "2" thru_hole oval
-			(at 3.96 0)
-			(size 2.44 2.7)
-			(drill 1.7)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 89 "unconnected-(J7-Pad2)")
-			(uuid "56ee0f17-28d0-43ff-86bf-e41ac7e6606b")
-		)
-		(pad "3" thru_hole oval
-			(at 7.92 0)
-			(size 2.44 2.7)
-			(drill 1.7)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 90 "unconnected-(J7-Pad3)")
-			(uuid "13e94c6c-e07f-4f51-b8b3-8624992897a5")
-		)
 		(pad "4" thru_hole oval
 			(at 11.88 0)
 			(size 2.44 2.7)
@@ -27569,17 +27487,6 @@
 			(uuid "fe4d3bb1-34c1-45b8-90c6-5915d361333d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_VH_B4P-VH_1x04_P3.96mm_Vertical.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")

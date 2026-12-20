@@ -200,8 +200,6 @@
 	(net 120 "unconnected-(U4-Q_N-Pad3)")
 	(net 121 "unconnected-(U1-NC-Pad4)")
 	(net 122 "unconnected-(D2-NC-Pad2)")
-	(net 123 "unconnected-(J2-Pad2)")
-	(net 124 "unconnected-(J2-Pad3)")
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "0093e496-afe9-4376-a3f8-7e6c9b84d613")
@@ -20781,11 +20779,11 @@
 			)
 		)
 	)
-	(footprint "ED004:VH_244"
+	(footprint "ED004:VH_B2P4"
 		(layer "F.Cu")
 		(uuid "c1028590-c446-4470-8c31-291ce539ad96")
 		(at 72.92 5.725001)
-		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B4P-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
+		(descr "ED004 candidate 2.44 x 2.70, JST VH series connector, B2P4-VH (http://www.jst-mfg.com/product/pdf/eng/eVH.pdf), generated with kicad-footprint-generator")
 		(tags "connector JST VH vertical")
 		(property "Reference" "J2"
 			(at 5.94 -4.9 0)
@@ -20798,7 +20796,7 @@
 				)
 			)
 		)
-		(property "Value" "B4P-VH(LF)(SN)"
+		(property "Value" "B2P4-VH(LF)(SN)"
 			(at 5.94 6 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21097,24 +21095,6 @@
 			(net 74 "/HV")
 			(uuid "420c376d-0b87-44b0-a810-6b68bdc29266")
 		)
-		(pad "2" thru_hole oval
-			(at 3.96 0)
-			(size 2.44 2.7)
-			(drill 1.7)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 123 "unconnected-(J2-Pad2)")
-			(uuid "f4716876-2235-43fa-9018-28f17dcdf09e")
-		)
-		(pad "3" thru_hole oval
-			(at 7.92 0)
-			(size 2.44 2.7)
-			(drill 1.7)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net 124 "unconnected-(J2-Pad3)")
-			(uuid "1918592b-44aa-40a4-865a-df37982672a7")
-		)
 		(pad "4" thru_hole oval
 			(at 11.88 0)
 			(size 2.44 2.7)
@@ -21125,17 +21105,6 @@
 			(uuid "6541f74f-5fb7-470a-94d0-eba854d93225")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_VH_B4P-VH_1x04_P3.96mm_Vertical.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Issue7:MJD340-13"
 		(layer "F.Cu")

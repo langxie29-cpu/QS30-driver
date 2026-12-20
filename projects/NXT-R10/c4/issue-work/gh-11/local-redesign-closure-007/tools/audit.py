@@ -21,10 +21,17 @@ for b in ('CTRL','PANEL','DRV','PWR'):
  f=d[b]['fp'];o=base[b]['fp'];path=P('cad',b);e=P('evidence/final')
  assert d[b]['box']==base[b]['box']
  for i in range(1,5):assert f['H'+str(i)]==o['H'+str(i)]
+ vh=['J2'] if b=='DRV' else ['J5','J6','J7'] if b=='PWR' else []
  for r in o:
+  if r in vh:
+   assert f[r]['id']=='ED004:VH_B2P4' and f[r]['pos']==o[r]['pos'] and f[r]['pads']==[p for p in o[r]['pads'] if p['num'] in ('1','4')]
+   continue
   if r.startswith('J') and not(b=='DRV' and r in ['J3','J4','J5']):assert o[r]==f[r],r
  old=pins(o);new=pins(f)
  for (ref,num),orig in old.items():
+  if ref in vh and num in ('2','3'):
+   assert orig==f'unconnected-({ref}-Pad{num})' and (ref,num) not in new
+   continue
   remap=b=='DRV' and ref.startswith('Q') and ref!='Q1'
   k={'2':'3','3':'2'}.get(num,num) if remap else num
   expected='/CUT_IN' if b=='PWR' and ref=='U3' and num in ('15','16') else orig

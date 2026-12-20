@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/work/cad/PWR/NXT-PWR.kicad_sch</source>
-    <date>2026-12-20T20:57:23+0800</date>
+    <date>2026-12-20T20:58:48+0800</date>
     <tool>Eeschema 9.0.2+dfsg-1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1033,48 +1033,48 @@
       <tstamps>51cc5a6d-9253-5706-a69d-2bb7bd1e9ff3</tstamps>
     </comp>
     <comp ref="J5">
-      <value>B4P-VH(LF)(SN)</value>
-      <footprint>ED004:VH_244</footprint>
+      <value>B2P4-VH(LF)(SN)</value>
+      <footprint>ED004:VH_B2P4</footprint>
       <fields>
-        <field name="MPN">B4P-VH(LF)(SN)</field>
-        <field name="Footprint">ED004:VH_244</field>
+        <field name="MPN">B2P4-VH(LF)(SN)</field>
+        <field name="Footprint">ED004:VH_B2P4</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="R10" part="J4" description=""/>
-      <property name="MPN" value="B4P-VH(LF)(SN)"/>
+      <libsource lib="R10" part="J_VH14" description=""/>
+      <property name="MPN" value="B2P4-VH(LF)(SN)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="NXT-PWR.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>49c52dc8-4c21-58ca-bfc6-201c2e3e3457</tstamps>
     </comp>
     <comp ref="J6">
-      <value>B4P-VH(LF)(SN)</value>
-      <footprint>ED004:VH_244</footprint>
+      <value>B2P4-VH(LF)(SN)</value>
+      <footprint>ED004:VH_B2P4</footprint>
       <fields>
-        <field name="MPN">B4P-VH(LF)(SN)</field>
-        <field name="Footprint">ED004:VH_244</field>
+        <field name="MPN">B2P4-VH(LF)(SN)</field>
+        <field name="Footprint">ED004:VH_B2P4</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="R10" part="J4" description=""/>
-      <property name="MPN" value="B4P-VH(LF)(SN)"/>
+      <libsource lib="R10" part="J_VH14" description=""/>
+      <property name="MPN" value="B2P4-VH(LF)(SN)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="NXT-PWR.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>d0cb94ae-6a83-52be-86fa-9ac85e60c0bf</tstamps>
     </comp>
     <comp ref="J7">
-      <value>B4P-VH(LF)(SN)</value>
-      <footprint>ED004:VH_244</footprint>
+      <value>B2P4-VH(LF)(SN)</value>
+      <footprint>ED004:VH_B2P4</footprint>
       <fields>
-        <field name="MPN">B4P-VH(LF)(SN)</field>
-        <field name="Footprint">ED004:VH_244</field>
+        <field name="MPN">B2P4-VH(LF)(SN)</field>
+        <field name="Footprint">ED004:VH_B2P4</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="R10" part="J4" description=""/>
-      <property name="MPN" value="B4P-VH(LF)(SN)"/>
+      <libsource lib="R10" part="J_VH14" description=""/>
+      <property name="MPN" value="B2P4-VH(LF)(SN)"/>
       <property name="Sheetname" value=""/>
       <property name="Sheetfile" value="NXT-PWR.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -2907,21 +2907,6 @@
         <pin num="2" name="2" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="R10" part="J4">
-      <fields>
-        <field name="Reference">J</field>
-        <field name="Value">J4</field>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <pins>
-        <pin num="1" name="1" type="passive"/>
-        <pin num="2" name="2" type="passive"/>
-        <pin num="3" name="3" type="passive"/>
-        <pin num="4" name="4" type="passive"/>
-      </pins>
-    </libpart>
     <libpart lib="R10" part="J6">
       <fields>
         <field name="Reference">J</field>
@@ -2937,6 +2922,19 @@
         <pin num="4" name="4" type="passive"/>
         <pin num="5" name="5" type="passive"/>
         <pin num="6" name="6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="R10" part="J_VH14">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">J_VH14</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="R10" part="L">
@@ -3910,85 +3908,67 @@
       <node ref="U3" pin="1" pinfunction="IN" pintype="power_in"/>
       <node ref="U3" pin="2" pinfunction="IN" pintype="passive"/>
     </net>
-    <net code="97" name="unconnected-(J5-Pad2)" class="Default">
-      <node ref="J5" pin="2" pinfunction="2" pintype="passive+no_connect"/>
-    </net>
-    <net code="98" name="unconnected-(J5-Pad3)" class="Default">
-      <node ref="J5" pin="3" pinfunction="3" pintype="passive+no_connect"/>
-    </net>
-    <net code="99" name="unconnected-(J6-Pad2)" class="Default">
-      <node ref="J6" pin="2" pinfunction="2" pintype="passive+no_connect"/>
-    </net>
-    <net code="100" name="unconnected-(J6-Pad3)" class="Default">
-      <node ref="J6" pin="3" pinfunction="3" pintype="passive+no_connect"/>
-    </net>
-    <net code="101" name="unconnected-(J7-Pad2)" class="Default">
-      <node ref="J7" pin="2" pinfunction="2" pintype="passive+no_connect"/>
-    </net>
-    <net code="102" name="unconnected-(J7-Pad3)" class="Default">
-      <node ref="J7" pin="3" pinfunction="3" pintype="passive+no_connect"/>
-    </net>
-    <net code="103" name="unconnected-(U1-EN-Pad3)" class="Default">
+    <net code="97" name="unconnected-(U1-EN-Pad3)" class="Default">
       <node ref="U1" pin="3" pinfunction="EN" pintype="input+no_connect"/>
     </net>
-    <net code="104" name="unconnected-(U1-PGOOD-Pad6)" class="Default">
+    <net code="98" name="unconnected-(U1-PGOOD-Pad6)" class="Default">
       <node ref="U1" pin="6" pinfunction="PGOOD" pintype="open_collector+no_connect"/>
     </net>
-    <net code="105" name="unconnected-(U2-NC-Pad4)" class="Default">
+    <net code="99" name="unconnected-(U2-NC-Pad4)" class="Default">
       <node ref="U2" pin="4" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="106" name="unconnected-(U3-FLT-Pad14)" class="Default">
+    <net code="100" name="unconnected-(U3-FLT-Pad14)" class="Default">
       <node ref="U3" pin="14" pinfunction="FLT" pintype="open_collector+no_connect"/>
     </net>
-    <net code="107" name="unconnected-(U3-IMON-Pad10)" class="Default">
+    <net code="101" name="unconnected-(U3-IMON-Pad10)" class="Default">
       <node ref="U3" pin="10" pinfunction="IMON" pintype="output+no_connect"/>
     </net>
-    <net code="108" name="unconnected-(U3-NC-Pad4)" class="Default">
+    <net code="102" name="unconnected-(U3-NC-Pad4)" class="Default">
       <node ref="U3" pin="4" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="109" name="unconnected-(U3-NC-Pad13)" class="Default">
+    <net code="103" name="unconnected-(U3-NC-Pad13)" class="Default">
       <node ref="U3" pin="13" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="110" name="unconnected-(U5-NC-Pad1)" class="Default">
+    <net code="104" name="unconnected-(U5-NC-Pad1)" class="Default">
       <node ref="U5" pin="1" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="111" name="unconnected-(U6-NC-Pad1)" class="Default">
+    <net code="105" name="unconnected-(U6-NC-Pad1)" class="Default">
       <node ref="U6" pin="1" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="112" name="unconnected-(U12-PGOOD-Pad11)" class="Default">
+    <net code="106" name="unconnected-(U12-PGOOD-Pad11)" class="Default">
       <node ref="U12" pin="11" pinfunction="PGOOD" pintype="open_collector+no_connect"/>
     </net>
-    <net code="113" name="unconnected-(U15-Q_N-Pad3)" class="Default">
+    <net code="107" name="unconnected-(U15-Q_N-Pad3)" class="Default">
       <node ref="U15" pin="3" pinfunction="Q_N" pintype="output+no_connect"/>
     </net>
-    <net code="114" name="unconnected-(U16-NC-Pad1)" class="Default">
+    <net code="108" name="unconnected-(U16-NC-Pad1)" class="Default">
       <node ref="U16" pin="1" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="115" name="unconnected-(U17-NC-Pad1)" class="Default">
+    <net code="109" name="unconnected-(U17-NC-Pad1)" class="Default">
       <node ref="U17" pin="1" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="116" name="unconnected-(U19-NC-Pad1)" class="Default">
+    <net code="110" name="unconnected-(U19-NC-Pad1)" class="Default">
       <node ref="U19" pin="1" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="117" name="unconnected-(U20-NC-Pad1)" class="Default">
+    <net code="111" name="unconnected-(U20-NC-Pad1)" class="Default">
       <node ref="U20" pin="1" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="118" name="unconnected-(U24-FLT-Pad14)" class="Default">
+    <net code="112" name="unconnected-(U24-FLT-Pad14)" class="Default">
       <node ref="U24" pin="14" pinfunction="FLT" pintype="open_collector+no_connect"/>
     </net>
-    <net code="119" name="unconnected-(U24-IMON-Pad10)" class="Default">
+    <net code="113" name="unconnected-(U24-IMON-Pad10)" class="Default">
       <node ref="U24" pin="10" pinfunction="IMON" pintype="output+no_connect"/>
     </net>
-    <net code="120" name="unconnected-(U24-NC-Pad4)" class="Default">
+    <net code="114" name="unconnected-(U24-NC-Pad4)" class="Default">
       <node ref="U24" pin="4" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="121" name="unconnected-(U24-NC-Pad13)" class="Default">
+    <net code="115" name="unconnected-(U24-NC-Pad13)" class="Default">
       <node ref="U24" pin="13" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="122" name="unconnected-(U26-NC-Pad1)" class="Default">
+    <net code="116" name="unconnected-(U26-NC-Pad1)" class="Default">
       <node ref="U26" pin="1" pinfunction="NC" pintype="no_connect"/>
     </net>
-    <net code="123" name="unconnected-(U27-NC-Pad1)" class="Default">
+    <net code="117" name="unconnected-(U27-NC-Pad1)" class="Default">
       <node ref="U27" pin="1" pinfunction="NC" pintype="no_connect"/>
     </net>
   </nets>
