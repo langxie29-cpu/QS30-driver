@@ -41,3 +41,5 @@ T0 PASS 5d2a7a3 CTRL 0 PANEL 0 DRV 34 PWR 24 · ERC DRC parity exclusions 0
 
 21-T5 按PWR剩余开路逐项解决，清零则复查关键功率与保护回路、寄生及停能假设。 exit=0 regression=0 保留并待证据复核{'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
+22-T5 最终测量全部相关绝缘路径含四板、各高压网对其他网络及相互、过孔、焊盘、区、接插件 exit=2 regression=0 本步失败，CAD已回退{'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
+

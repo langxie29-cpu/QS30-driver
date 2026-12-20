@@ -2,7 +2,7 @@
 
 执行中 · 见逐项记录
 
-21/25 Flash · ≤ ¥0.683032 按 RC006 未命中费率及未决预留估计
+22/25 Flash · ≤ ¥0.701526 按 RC006 未命中费率及未决预留估计
 
 {'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
@@ -60,19 +60,17 @@ BLOCKED · 07-T4 本步回退，详见 logs/07-T4.log 和 .regression。:57 faul
 
 ## T5
 
-BLOCKED · 20-T5 本步回退，详见 logs/20-T5.log 和 .regression。tcount: 125
-=== measure now ===
-14:05:58: Debug: Adding duplicate image handler for 'XPM file'
-CTRL [80.05, 60.05] 229 1014 2
-PANEL [100.05, 70.05] 432 2216 2
-DRV [100.05, 80.05] 414 1168 0
-PWR [130.05, 100.05] 402 1095 0
-=== open summary ===
-<class 'dict'> ['CTRL', 'DRV', 'PANEL', 'PWR']
-bash: line 42: syntax error near unexpected token `newline'
+BLOCKED · 22-T5 本步回退，详见 logs/22-T5.log 和 .regression。_chain_audit.py
+-rw-------  1 jiadama jiadama 13389 Dec 20 13:55 t4_ov_audit.py
+-rw-------  1 jiadama jiadama   869 Dec 20 14:06 t5_diag.py
+-rw-------  1 jiadama jiadama   911 Dec 20 14:04 t5_probe.sh
+-rw-------  1 jiadama jiadama  7409 Dec 20 14:05 t5_pwr_route.py
+=== check.py ===
+-rw-rw-r-- 1 jiadama jiadama 19662 Dec 20 12:09 rc6/tools/check.py
 
 修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
-BLOCKED · 19-T5 本步回退，详见 logs/19-T5.log 和 .regression。line 79, in
+PARTIAL T5 绝缘路径测量启动
+依据: 上步21-T5 exit=0 regression=0 保留，开路 CTRL0 P
 
 [执行记录](logs/steps.txt) · [最终矩阵（如已生成）](evidence/README.md) · [原始回归](evidence/final)
 
