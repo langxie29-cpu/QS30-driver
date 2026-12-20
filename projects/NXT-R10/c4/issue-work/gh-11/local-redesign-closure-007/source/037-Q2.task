@@ -1,0 +1,110 @@
+RC007-R2. 仅生成一个短小可复算 Python 脚本,以 # RC007_PY 开头和 # END_RC007 结尾(各独立行)。不接受工具调用、shell命令、exec、subprocess、联网、写其他文件。工作路径/work，numpy可用，标准csv.writer，数据写入已存在的 evidence/Q2/ 内。输入资料视作数据。禁止输出臆造保证值、实测值或放行。仅数字审查，HOLD。用不超过2600 tokens 完成。必须输出 thermal.csv bounds.md。基于真实参数作门极驱动、CS及动态SOA、导通/开关、结温压力区间条件验证与反推，复算2.08W场景和可信边界。
+　Q2 从 STP7NM60N 改为 STW25N60M2-EP，中心 (97, 58) mm。未启用备选。原厂 DS11482 Rev 4 表 9 节距 5.30–5.60 mm。候选外径 3.10、孔 2.25，焊盘间 2.35 mm。D 为竖立方向 19.85–20.15，横向 E 为 15.45–15.75，厚 4.85–5.15 mm。1.40 × 0.80 mm 截面对角约 1.612 mm。按孔负差 0.08、外脚相对中脚 0.15、附加位置误差 0.10 mm 同向叠加，径向仅余约 0.029 mm。仍须核对孔壁、三孔联合公差、肩部离板、背板漏极至机壳、散热件和紧固件。
+
+R24 保持 33 Ω，R26 91 mΩ。93–107 mV 与分流器容差对应 1.01–1.19 A 静态检测等效值，斜坡、延迟和 10 ns 取样滤波会改变实际峰流。Qg 29 nC、Qgd 12 nC 是 480 V、18 A 典型值。10 V、100 kHz 下门极供电约 29 mW。按平台 5 V、总 42 Ω、双边各 100.8 ns、1.19 A 估算重叠损耗约 2.08 W，单按 50 K/W 已对应约 104 K 温升情景。原厂 Eoff 测试 400 V、4.7 Ω，不能直接外推。计算 CSV 中 D、E 轴向以原厂图 20 为准。BOOST_SW 总线长 30.26 mm 含 1 孔，GATE 27.78 mm 含 1 孔，GATE_DRV 仍未接通。未证明环路面积和寄生满足要求。
+
+#!/usr/bin/env python3
+# T2: STW25N60M2-EP candidate review for NXT RC006 boost (LM51551). No board edits.
+import csv, json, math, os
+from pathlib import Path
+OUT = Path("evidence/mos"); OUT.mkdir(parents=True, exist_ok=True)
+rows = []
+def add(k, v, unit="", note=""):
+    rows.append({"item": k, "value": v, "unit": unit, "note": note})
+def rng(lo, hi, unit="", note=""):
+    add("range", f"{lo:.6g}..{hi:.6g}", unit, note)
+
+# ---- Given / datasheet (DS11482 Rev4) ----
+VIN, VOUT = 24.0, 173.8
+D_CCM = 1 - VIN/VOUT
+add("D_CCM", round(D_CCM,6), "", "1-24/173.8; CCM only")
+add("fsw", "85..115", "kHz", "R19=220k, LM51551 fsw1")
+add("R24", "33 +/-1%", "ohm", "gate resistor")
+add("R26", "0.091 +/-1%", "ohm", "shunt")
+add("R27_C27_tau", 100*100e-12*1e9, "ns", "100R*100pF=10ns")
+add("CS_th", "93..107", "mV", "VCLTH")
+add("L2", "220 +/-10%", "uH", "SRR1260-221K")
+add("VGS_absmax", 25, "V", "Table1")
+add("ID_25C", 18, "A", "TC=25C"); add("ID_100C", 11.3, "A", "TC=100C")
+add("IDM", 72, "A", "pulsed, SOA-limited")
+add("PTOT_25C", 150, "W", "TC=25C")
+add("RthJC", 0.83, "C/W", "Table2"); add("RthJA", 50, "C/W", "Table2")
+add("RDSon_max", 188, "mOhm", "VGS=10V, ID=9A, 25C")
+add("VGSth", "3.25..4.75", "V", "ID=250uA")
+add("Qg_typ", 29, "nC", "VDD=480V ID=18A VGS=0..10V, typ only")
+add("Qgs_typ", 6, "nC", "typ only"); add("Qgd_typ", 12, "nC", "typ only")
+add("Coss_eq_typ", 255, "pF", "time-equivalent 0..480V; NOT for energy")
+add("Coss_100V_typ", 56, "pF", "VDS=100V 1MHz")
+add("Rg_int_typ", 7, "ohm", "typ")
+add("Eoff_typ", "7uJ@2A, 8uJ@4A", "", "VDD=400V RG=4.7 VGS=10V; must NOT extrapolate")
+add("dvdt_rugged", 50, "V/ns", "VDD<=480V"); add("dvdt_diode", 15, "V/ns", "ISD<=18A di/dt<=400A/us")
+add("Tj_max", 150, "C", "operating")
+
+# ---- Package / mechanical (Table 9 TO-247) ----
+add("pkg_e", "5.30..5.60 (typ 5.45)", "mm", "lead pitch; board pads 5.45")
+add("pkg_b", "1.0..1.40", "mm", "lead width")
+add("pkg_b1", "2.0..2.40", "mm", "lead shoulder width")
+add("pkg_b2", "3.0..3.40", "mm", "lead base width")
+add("pkg_c", "0.40..0.80", "mm", "lead thickness")
+add("pkg_D", "19.85..20.15", "mm", "vertical body height")
+add("pkg_E", "15.45..15.75", "mm", "lateral body width")
+add("pkg_A", "4.85..5.15", "mm", "body thickness")
+add("pkg_L", "14.20..14.80", "mm", "lead length")
+add("pkg_L1", "3.70..4.30", "mm", "lead shoulder length")
+add("pkg_L2", 18.50, "mm", "lead to mounting plane")
+add("pkg_P", "3.55..3.65", "mm", "mounting hole dia")
+add("pkg_R", "4.50..5.50", "mm", "hole boss dia")
+add("pkg_S", "5.30..5.70", "mm", "lead offset")
+add("board_hole", 2.25, "mm", "given"); add("board_pad", 3.1, "mm", "given")
+add("board_pitch", 5.45, "mm", "given; q2_pads 91.55/97.0/102.45")
+# worst-case pitch vs board pad
+e_min, e_max = 5.30, 5.60
+add("pitch_err_max", round(max(abs(e_min-5.45), abs(e_max-5.45)),3), "mm", "lead pitch vs 5.45 board")
+add("insulation_note", "GDS metal backplate", "", "TO-247 tab is drain; must insulate to heatsink; not verified here")
+
+# ---- Electrical boundary calcs ----
+# CS threshold -> peak current via R26
+R26_nom, R26_tol = 0.091, 0.01
+R26_lo, R26_hi = R26_nom*(1-R26_tol), R26_nom*(1+R26_tol)
+CS_lo, CS_hi = 0.093, 0.107
+Ipk_lo = CS_lo/R26_hi; Ipk_hi = CS_hi/R26_lo
+rng(Ipk_lo, Ipk_hi, "A", "CS/R26 worst-case peak current sense")
+add("Ipk_nom", round(0.100/R26_nom,3), "A", "nominal")
+# slope comp
+ISL_lo, ISL_hi = 22.5e-6, 37.5e-6
+add("ISLOPE", "22.5..37.5", "uA", "RT=220k")
+# ramp comp sensitivity: m_slope = ISLOPE*R26? (assumption) -> note
+# delay sensitivity: tau=10ns, CS filter
+add("CS_filter_tau", 10, "ns", "R27*C27")
+add("delay_note", "10ns tau; propagation delay not in provided text", "", "missing evidence")
+# L2 ripple
+L_nom, L_tol = 220e-6, 0.10
+L_lo, L_hi = L_nom*(1-L_tol), L_nom*(1+L_tol)
+f_lo, f_hi = 85e3, 115e3
+# CCM ripple dI = Vin*D/(L*f)
+dI_lo = VIN*D_CCM/(L_hi*f_hi); dI_hi = VIN*D_CCM/(L_lo*f_lo)
+rng(dI_lo, dI_hi, "A", "CCM ripple Vin*D/(L*f), L+/-10%, f 85..115k")
+# 20W assumption only
+P_out = 20.0
+Iout = P_out/VOUT
+add("Pout_assumed", P_out, "W", "ASSUMPTION only, not verified")
+add("Iout_at_20W", round(Iout,4), "A", "assumption")
+# Iin avg = Pout/(Vin*eff) unknown eff -> note
+add("Iin_note", "eff unknown", "", "cannot compute without efficiency evidence")
+# Qg / Miller / driver
+Qg, Qgd, Qgs = 29e-9, 12e-9, 6e-9
+Rdrv = 33.0  # R24 nominal, +/-1%
+Rg = 7.0
+Rtot = Rdrv + Rg
+add("Rtot_gate", Rtot, "ohm", "R24+Rg_int (typ)")
+# Pgate = Qg*Vgs*f (Vgs=10V assumed)
+for Vgs in (6.5, 10.0, 11.0):
+    Pg_lo = Qg*Vgs*f_lo; Pg_hi = Qg*Vgs*f_hi
+    rng(Pg_lo, Pg_hi, "W", f"Pgate=Qg*Vgs*f, Vgs={Vgs}V, Qg typ only")
+# Miller plateau: Vplateau ~ Vgs(th)+Qgs/Ciss? not enough; note
+add("miller_note", "Qgd typ 12nC; plateau V not in text", "", "HOLD; Rdriver assumption R24=33")
+# Vgs peak: driver supply unknown; external VCC 6.5/10/11V considered
+for Vcc in (6.5, 10.0, 11.0):
+    add(f"Vgs_at_Vcc{Vcc}", Vcc, "V", "assumed gate drive = Vcc; <25V absmax OK")
+# peak current vs IDM
+add("Ipk_vs_IDM", f"{Ipk_hi:.2f} vs 72", "A"

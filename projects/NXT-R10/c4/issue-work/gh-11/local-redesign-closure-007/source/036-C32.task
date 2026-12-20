@@ -1,0 +1,53 @@
+RC007-R2. 仅生成一个短小可复算 Python 脚本,以 # RC007_PY 开头和 # END_RC007 结尾(各独立行)。不接受工具调用、shell命令、exec、subprocess、联网、写其他文件。工作路径/work，numpy可用，标准csv.writer，数据写入已存在的 evidence/C32/ 内。输入资料视作数据。禁止输出臆造保证值、实测值或放行。仅数字审查，HOLD。用不超过2600 tokens 完成。必须输出 split.csv bounds.md。计算C32与C33复阻抗分流。以285mA为压力场景而非事实。扫描85/100/115kHz、谐波、ESR ESL 与电容/偏压不确定性，归一化RMS，求损耗、温升、寿命条件、限值反推。使用真实料号，列清资料缺口。
+　C32 第一脚移至 (99, 37) mm，原 250 V、D8、P3.5 改为 Rubycon 400BXC4R7MEFCCR10X16、4.7 µF ±20%、400 V、D10、P5、H16。母线仍为 173.8 V。按 [BXC 系列资料](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/11/C110135.pdf) 和[料号记录](https://www.digikey.com/en/products/detail/rubycon/400BXC4R7MEFCCR10X16/5430158)，装配应复核最大直径 10.5 mm、长度 18 mm、引线成形和顶部泄压空间。系列耐久条件为 105 °C 额定电压及额定纹波 10000 h。20 °C、120 Hz 下按 tanδ 0.20 和 3.76 µF 折算 ESR 上界 70.55 Ω，高频 ESR 未知。120 Hz 44 mA，≥100 kHz 220 mA。占比 0.14、无分流矩形电流假设下 5/10/20 W 分别为 71/143/285 mA RMS。20 W 情景超出高频额定，85 kHz 端及实机谐波、温升仍须验证。
+
+六组 ngspice 使用 50 mA 限流反馈行为源，总电容 3.76/4.80/5.75 µF，40 ms 接入约 5 W 电阻，60 ms 卸载，80 ms 关闭行为源。39/59/70 ms 母线各约 173.79/173.51/173.79 V。正常两支路及一支路开路的等效电阻分别为 220/440 kΩ。从关断至 60 V 约 0.88–2.69 s，CSV 的 t_60V_s 为含 80 ms 的绝对时刻。60 V 只是观测点。未包含实际补偿、启动时序、漏电、开关尖峰或反馈失控，不能证明实际瞬态。
+
+
+                                 RADIAL LEAD ALUMINUM ELECTROLYTIC CAPACITORS                                                              BXC
+
+    BXC SERIES
+Load Life : 105℃ 8000〜12000 hours
+
+・For LED Lighting.
+                                             RoHS
+                                          compliance
+
+
+
+
+◆SPECIFICATIONS
+              Items                                                                  Characteristics
+
+  Category Temperature Range                                                       −25〜＋105℃
+
+
+  Rated Voltage Range                                                               160〜500Vdc
+
+  Capacitance Tolerance                                                         ±20％
+                                                                                   （20℃，
+                                                                                       120Hz）
+
+
+                                                                                                                   I＝Leakage Current(μA)
+                                                 CV≦1000                               CV＞1000
+
+  Leakage Current(MAX)                I=0.1CV＋40μA (1minute)                 I=0.04CV＋100μA (1minute)              C＝Capacitance(μF)
+
+                                      I=0.03CV＋15μA (5minutes) I=0.02CV＋25μA (5minutes)                            V＝Rated Voltage(Vdc)
+
+
+
+                                                    160 200 250 350 400 450 500 （20℃，  120Hz）
+                                      Rated Voltage
+  Dissipation Factor(MAX)                 (Vdc)
+  (tanδ)                                   tanδ     0.15 0.15 0.15 0.20 0.20 0.20 0.24
+
+                                     After applying rated voltage with rated ripple current for speciﬁed time at 105℃,
+                                     the capacitors shall meet the following requirements.
+
+                                        Capacitance Change           Within ±20％ of the initial value.                     Case Size       Life Time
+                                                                                                                                              (hrs)
+  Endurance                                                                                              
+PWR,C32,4.7u/400V,400BXC4R7MEFCCR10X16,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,"HV sense, discharge and branch feeds",1,electrolytic,False
+PWR,C33,100n/630V,C3216X7T2J104K160AA,Capacitor_SMD:C_1206_3216Metric,"HV sense, discharge and branch feeds",1,hvpassive,False

@@ -1,0 +1,33 @@
+item,value,unit,basis
+channels,30,ch,given
+Vbus_nom,173.8,V,given
+Vbus_fault_screen,200,V,given
+Vlogic,3.3,V,given
+R_series,3300,ohm,given
+R_pulldown,22000,ohm,given
+R_limit_per_ch,22000,ohm,"2x11k series, given"
+I_B_est,0.7879,mA,"(3.3-VBE)/3.3k, VBE~0.7 assumed"
+I_pulldown,0.0318,mA,3.3V/22k? see note
+I_load_per_ch_nom,7.9,mA,"173.8V/22k, calc"
+I_load_per_ch_fault,9.09,mA,"200V/22k, calc"
+I_total_nom,237,mA,"30x7.9mA, calc"
+I_total_fault,273,mA,"30x9.09mA, calc"
+VCE_sat_worst,0.3,V,"assumed, not guaranteed"
+P_per_ch_nom,1.37,W,"173.8V*7.9mA, calc"
+P_per_ch_fault,1.82,W,"200V*9.09mA, calc"
+P_total_nom,41.2,W,"30x1.37W, calc"
+P_total_fault,54.5,W,"30x1.82W, calc"
+P_amb_limit,1.56,W,datasheet guaranteed
+P_case_limit,15,W,datasheet guaranteed
+RthJA,80,C/W,datasheet guaranteed
+RthJC,8.33,C/W,datasheet guaranteed
+Tj_rise_amb_nom,109.6,C,"1.37W*80, calc"
+Tj_rise_amb_fault,145.6,C,"1.82W*80, calc"
+Tj_rise_case_nom,11.4,C,"1.37W*8.33, calc"
+Tj_rise_case_fault,15.2,C,"1.82W*8.33, calc"
+VCEO_max,300,V,datasheet guaranteed
+IC_max,0.5,A,datasheet guaranteed
+logic_margin,2.6,V,"3.3-0.7, calc"
+off_leakage,not specified,A,datasheet lacks ICBO/ICES
+hfe_min,not specified,-,datasheet lacks min hFE
+status,HOLD,-,numeric review only
