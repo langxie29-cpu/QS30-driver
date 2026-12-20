@@ -2,7 +2,7 @@ import re,json,math,xml.etree.ElementTree as ET,csv,collections,hashlib
 from pathlib import Path as P
 from shapely.geometry import LineString,box,Point
 from shapely.strtree import STRtree
-d=json.load(open('now.json'));base=json.load(open('t0.json'))
+d=json.load(open('now.json'));base=json.load(open('evidence/R2/baseline_geometry.json'))
 D=P('evidence/R2');D.mkdir(exist_ok=True)
 def write(file,head,rows):
  with (D/(file+'.csv')).open('w') as out:
