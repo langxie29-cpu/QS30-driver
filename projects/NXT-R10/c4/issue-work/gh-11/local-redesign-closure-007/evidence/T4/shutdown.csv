@@ -1,0 +1,11 @@
+segment,from,to,function,guar_s,typ_s,basis
+S1,HV_BUS,U10.IN-,OV_SENSE 分压,N/A,N/A,"分压网络无动态保证; 仅静态阈值, 无传播延迟保证"
+S2,U10.OUT,U7.CLR_N,/CLR_N 复位链,7.900e-09,7.900e-09,"U7 CLR->Q 7.9ns 保证(3.3V±0.3,125C,max); U10 开漏输出边沿无保证"
+S3,U7.Q,U3.SHDN,/ARMED 关断,N/A,N/A,U3 SHDN->OUT 切断无保证上界; 仅典型 FLT 1e-5s 不等于 OUT 切断
+S4,U3.OUT,Q1.C,/BOOST_UVLO 关断,N/A,N/A,U3 OUT 切断时间无保证; Q1 栅极关断无保证
+S5,U12.GATE,Q2.G,/GATE_DRV 关断,N/A,3.500e-05,U12 SLEEP 典型 3.5e-5s 不是停脉冲保证; Q2 栅极关断无保证
+S6,Q2,HV_BUS,主开关停能,N/A,N/A,Q2 关断时间无保证; 停能不可证明
+E_L2_max,L2,I_peak,energy,3.025800e-03,J,"推定 L2=1mH,Ipk=2.46A"
+E_Cbus_200,C_bus,200V,energy,1.148000e-01,J,推定 C=5.74uF
+tau_bleed,R_bleed,C_bus,time_const,5.7400,s,推定 R=1M
+dt_199.52_to_200,199.5226V,200V,time,2.737005e-05,s,推定 20W 尾能

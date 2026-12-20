@@ -1,0 +1,11 @@
+=== T4 shutdown 实链上界表 ===
+S1 HV_BUS->U10.IN- [OV_SENSE 分压] guar=N/A typ=N/A
+S2 U10.OUT->U7.CLR_N [/CLR_N 复位链] guar=7.900e-09 typ=7.900e-09
+S3 U7.Q->U3.SHDN [/ARMED 关断] guar=N/A typ=N/A
+S4 U3.OUT->Q1.C [/BOOST_UVLO 关断] guar=N/A typ=N/A
+S5 U12.GATE->Q2.G [/GATE_DRV 关断] guar=N/A typ=3.500e-05
+S6 Q2->HV_BUS [主开关停能] guar=N/A typ=N/A
+E_L2_max=3.025800e-03 J  E_Cbus_200=1.148000e-01 J  tau_bleed=5.7400 s
+dt_199.52_to_200=2.737005e-05 s (推定)
+产物: evidence/T4/shutdown.csv, evidence/T4/status.md
+下步: 取得U10原厂手册确认开漏负载; 实装R36=9.76k复测; 设计独立检测锁存+执行关断支路
