@@ -1,3 +1,13 @@
+BLOCKED · 08-T4 本步回退，详见 logs/08-T4.log 和 .regression。:59 PANEL-erc.json
+-rw-rw-r-- 1 jiadama jiadama 158853 Dec 20 13:59 PANEL.xml
+-rw-rw-r-- 1 jiadama jiadama  19417 Dec 20 13:59 PWR-drc.json
+-rw-rw-r-- 1 jiadama jiadama    357 Dec 20 13:59 PWR-erc.json
+-rw-rw-r-- 1 jiadama jiadama 139393 Dec 20 13:59 PWR.xml
+=== 7. 请求文件 ===
+no request.txt
+bash: line 41: syntax error near unexpected token `newline'
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
 BLOCKED · 07-T4 本步回退，详见 logs/07-T4.log 和 .regression。:57 faults.csv
 -rw------- 1 jiadama jiadama  462 Dec 20 13:57 independent_branch_candidates.csv
 -rw------- 1 jiadama jiadama 1394 Dec 20 13:57 numeric.csv

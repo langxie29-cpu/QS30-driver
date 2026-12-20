@@ -2,7 +2,7 @@
 
 执行中 · 见逐项记录
 
-7/25 Flash · ≤ ¥0.306014 按 RC006 未命中费率及未决预留估计
+8/25 Flash · ≤ ¥0.318470 按 RC006 未命中费率及未决预留估计
 
 {'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
@@ -22,16 +22,17 @@ BLOCKED · 尚无该项签核，见下方实际执行记录及 QUEUE 中对应�
 
 ## T4
 
-BLOCKED · 07-T4 本步回退，详见 logs/07-T4.log 和 .regression。:57 faults.csv
--rw------- 1 jiadama jiadama  462 Dec 20 13:57 independent_branch_candidates.csv
--rw------- 1 jiadama jiadama 1394 Dec 20 13:57 numeric.csv
--rw------- 1 jiadama jiadama  969 Dec 20 13:58 status.md
--rw------- 1 jiadama jiadama   25 Dec 20 13:57 u10_mpn.txt
--rw------- 1 jiadama jiadama    0 Dec 20 13:57 u10_sch_ctx.txt
---- request ---
+BLOCKED · 08-T4 本步回退，详见 logs/08-T4.log 和 .regression。:59 PANEL-erc.json
+-rw-rw-r-- 1 jiadama jiadama 158853 Dec 20 13:59 PANEL.xml
+-rw-rw-r-- 1 jiadama jiadama  19417 Dec 20 13:59 PWR-drc.json
+-rw-rw-r-- 1 jiadama jiadama    357 Dec 20 13:59 PWR-erc.json
+-rw-rw-r-- 1 jiadama jiadama 139393 Dec 20 13:59 PWR.xml
+=== 7. 请求文件 ===
+no request.txt
+bash: line 41: syntax error near unexpected token `newline'
 
 修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
-BLOCKED · 06-T4 本步回退，详见 logs/06-T4.log 和 .regression。bash: line 1
+BLOCKED · 07-T4 本步回退，详见 logs/07-T4.log 和 .regression。:57 faults.c
 
 ## T5
 

@@ -1,0 +1,219 @@
+=== 1. 定位首个失败断言 ===
+--- 07-T4.log 尾部 ---
+no 07-T4.log
+--- .regression ---
+--- 06-T4.log 尾部 ---
+no 06-T4.log
+--- 05-T4.log 尾部 ---
+no 05-T4.log
+=== 2. 当前 T4 证据 ===
+PASS HV_BUS_has_R33 :: /HV_BUS R33.1
+PASS OV_SENSE_1_R33_R34 :: /OV_SENSE_1 R33.2 R34.1
+PASS OV_SENSE_2_R34_R35 :: /OV_SENSE_2 R34.2 R35.1
+PASS OV_SENSE_R35_R36_U10IN- :: /OV_SENSE R35.2 R36.1 U10.IN-
+PASS OV_REF_U10IN+_REF :: /OV_REF U10.IN+ U10.REF
+PASS CLR_N_U10OUT_U7CLR :: /CLR_N U10.OUT U7.CLR_N
+PASS ARMED_U7Q_U3SHDN :: /ARMED U7.Q U3.SHDN
+PASS DISARMED_U7QN_R22 :: /DISARMED U7.Q_N R22.1
+PASS DISABLE_BASE_Q1B :: /DISABLE_BASE Q1.B R22.2
+PASS BOOST_UVLO_Q1C :: /BOOST_UVLO Q1.C U12.UVLO
+PASS GATE_DRV_U12GATE :: /GATE_DRV U12.GATE
+PASS BOOST_IN_U3OUT_L2 :: /BOOST_IN U3.OUT L2.1
+PASS HV_BUS_C32_C33 :: /HV_BUS C32.+ C33.1
+PASS HV_BUS_bleed_R45_R51 :: /HV_BUS R45/47/49/50/51.1
+PASS VIN_SW_U3IN :: /VIN_SW U3.IN
+PASS EF_OV_R7_R8_U3OVP :: /EF_OV R7.2 R8.1 U3.OVP
+PASS EF_UV_R101_R6_U3UVLO :: /EF_UV R101.2 R6.1 U3.UVLO
+PASS EF_ILIM_R10_U3ILIM :: /EF_ILIM R10.1 U3.ILIM
+PASS EF_DVDT_C12_U3DVDT :: /EF_DVDT C12.1 U3.DVDT
+PASS EF_MODE_R9_U3MODE :: /EF_MODE R9.1 U3.MODE
+PASS BOOST_FB_R31_R32_U12FB :: /BOOST_FB R31.2 R32.1 U12.FB
+PASS BOOST_CS_C27_R27_U12CS :: /BOOST_CS C27.1 R27.2 U12.CS
+PASS BOOST_COMP_C29_R28_U12COMP :: /BOOST_COMP C29.1 R28.1 U12.COMP
+PASS BOOST_RT_R19_U12RT :: /BOOST_RT R19.1 U12.RT
+PASS BOOST_SS_C26_U12SS :: /BOOST_SS C26.1 U12.SS
+PASS BOOST_BIAS_C24_D4_U12BIAS :: /BOOST_BIAS C24.1 D4.K U12.BIAS
+PASS GATE_BIAS_C25_D5_U12VCC :: /GATE_BIAS C25.1 D5.K U12.VCC
+PASS BIAS_12V_C23_D5_R18_U11OUT :: /BIAS_12V C23.1 D5.A R18.1 U11.OUT
+PASS ARM_EDGE_U6_U7CLK :: /ARM_EDGE U6.Y U7.CLK
+PASS BUS_OK_R41_U13_U14 :: /BUS_OK R41.1 U13.OUT U14.A
+PASS HV_READY_J3_U14Y :: /HV_READY J3.5 U14.Y
+PASS SEEN_BUS_R54_U15Q_U18A :: /SEEN_BUS R54.1 U15.Q U18.A
+PASS BUS_QUALIFIED_U15CLK_U16Y_U17A :: /BUS_QUALIFIED U15.CLK U16.Y U17.A
+--- status ---
+BLOCKED · 07-T4 本步回退，详见 logs/07-T4.log 和 .regression。:57 faults.csv
+-rw------- 1 jiadama jiadama  462 Dec 20 13:57 independent_branch_candidates.csv
+-rw------- 1 jiadama jiadama 1394 Dec 20 13:57 numeric.csv
+-rw------- 1 jiadama jiadama  969 Dec 20 13:58 status.md
+-rw------- 1 jiadama jiadama   25 Dec 20 13:57 u10_mpn.txt
+-rw------- 1 jiadama jiadama    0 Dec 20 13:57 u10_sch_ctx.txt
+--- request ---
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
+BLOCKED · 06-T4 本步回退，详见 logs/06-T4.log 和 .regression。bash: line 1: syntax error near unexpected token `newline'
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
+BLOCKED · 05-T4 本步回退，详见 logs/05-T4.log 和 .regression。bash: line 1: syntax error near unexpected token `newline'
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
+PASS
+依据：tools/t4_chain_audit.py 断言 33/33 通过；输出 numeric.csv/chain_bounds.csv/faults.csv/independent_branch_candidates.csv/u10_mpn.txt。
+阻塞：U10 型号未确认（见 u10_mpn.txt/u10_sch_ctx.txt），无法写精确原厂 datasheet URL 到 /work/request.txt；Vref/失调/迟滞/温漂/开漏传播延迟缺保证值；动态裕量仅能量法假设。
+最短解法：从 BOM/原理图确认 U10 型号后写 /work/request.txt（最多2项精确原厂公开 datasheet https PDF URL），取回后复核阈值与传播延迟。
+--- u10_mpn ---
+U10 not found in BOM.csv
+--- u10_sch_ctx (size) ---
+0 evidence/T4/u10_sch_ctx.txt
+=== 3. 工具脚本 ===
+total 48
+drwx------  2 jiadama jiadama  4096 Dec 20 13:57 .
+drwx------ 13 jiadama jiadama  4096 Dec 20 13:59 ..
+-rw-rw-r--  1 jiadama jiadama   922 Dec 20 13:50 T0.sh
+-rw-------  1 jiadama jiadama  2484 Dec 20 13:50 spinit
+-rw-------  1 jiadama jiadama 16173 Dec 20 13:57 t4_chain_audit.py
+-rw-------  1 jiadama jiadama 13389 Dec 20 13:55 t4_ov_audit.py
+--- t4_chain_audit.py 头部 ---
+#!/usr/bin/env python3
+# T4: 实链 HV_BUS->U10->U7->U3/Q1->U12->Q2 逐段停能上界表 + 能量预算 + 独立保护支路候选
+# 只读 cad/ 与 rc6/evidence/inputs；输出 evidence/T4/
+import os, re, csv, json, math, sys, subprocess
+
+OUT = "evidence/T4"
+os.makedirs(OUT, exist_ok=True)
+
+def read(p):
+    try:
+        with open(p, "r", errors="replace") as f:
+            return f.read()
+    except Exception:
+        return ""
+
+# ---------- 1. 从实际网表断言关键引脚 ----------
+nets_txt = read("rc6/evidence/inputs/PWR-nets.txt")
+nets = {}
+for line in nets_txt.splitlines():
+    line = line.strip()
+    if not line or line.startswith("unconnected"):
+        continue
+    parts = line.split()
+    if parts[0].startswith("/"):
+        nets[parts[0]] = parts[1:]
+
+def has(net, pin):
+    return pin in nets.get(net, [])
+
+assertions = []
+def chk(name, cond, detail):
+    assertions.append((name, bool(cond), detail))
+    return bool(cond)
+
+chk("HV_BUS_has_R33", has("/HV_BUS", "R33.1"), "/HV_BUS R33.1")
+chk("OV_SENSE_1_R33_R34", has("/OV_SENSE_1", "R33.2") and has("/OV_SENSE_1", "R34.1"), "/OV_SENSE_1 R33.2 R34.1")
+chk("OV_SENSE_2_R34_R35", has("/OV_SENSE_2", "R34.2") and has("/OV_SENSE_2", "R35.1"), "/OV_SENSE_2 R34.2 R35.1")
+chk("OV_SENSE_R35_R36_U10IN-", has("/OV_SENSE", "R35.2") and has("/OV_SENSE", "R36.1") and has("/OV_SENSE", "U10.IN-"), "/OV_SENSE R35.2 R36.1 U10.IN-")
+chk("OV_REF_U10IN+_REF", has("/OV_REF", "U10.IN+") and has("/OV_REF", "U10.REF"), "/OV_REF U10.IN+ U10.REF")
+chk("CLR_N_U10OUT_U7CLR", has("/CLR_N", "U10.OUT") and has("/CLR_N", "U7.CLR_N"), "/CLR_N U10.OUT U7.CLR_N")
+chk("ARMED_U7Q_U3SHDN", has("/ARMED", "U7.Q") and has("/ARMED", "U3.SHDN"), "/ARMED U7.Q U3.SHDN")
+chk("DISARMED_U7QN_R22", has("/DISARMED", "U7.Q_N") and has("/DISARMED", "R22.1"), "/DISARMED U7.Q_N R22.1")
+chk("DISABLE_BASE_Q1B", has("/DISABLE_BASE", "Q1.B") and has("/DISABLE_BASE", "R22.2"), "/DISABLE_BASE Q1.B R22.2")
+chk("BOOST_UVLO_Q1C", has("/BOOST_UVLO", "Q1.C") and has("/BOOST_UVLO", "U12.UVLO"), "/BOOST_UVLO Q1.C U12.UVLO")
+chk("GATE_DRV_U12GATE", has("/GATE_DRV", "U12.GATE"), "/GATE_DRV U12.GATE")
+chk("BOOST_IN_U3OUT_L2", has("/BOOST_IN", "U3.OUT") and has("/BOOST_IN", "L2.1"), "/BOOST_IN U3.OUT L2.1")
+chk("HV_BUS_C32_C33", has("/HV_BUS", "C32.+") and has("/HV_BUS", "C33.1"), "/HV_BUS C32.+ C33.1")
+chk("HV_BUS_bleed_R45_R51", all(has("/HV_BUS", f"R{i}.1") for i in (45,47,49,50,51)), "/HV_BUS R45/47/49/50/51.1")
+chk("VIN_SW_U3IN", has("/VIN_SW", "U3.IN"), "/VIN_SW U3.IN")
+chk("EF_OV_R7_R8_U3OVP", has("/EF_OV", "R7.2") and has("/EF_OV", "R8.1") and has("/EF_OV", "U3.OVP"), "/EF_OV R7.2 R8.1 U3.OVP")
+chk("EF_UV_R101_R6_U3UVLO", has("/EF_UV", "R101.2") and has("/EF_UV", "R6.1") and has("/EF_UV", "U3.UVLO"), "/EF_UV R101.2 R6.1 U3.UVLO")
+chk("EF_ILIM_R10_U3ILIM", has("/EF_ILIM", "R10.1") and has("/EF_ILIM", "U3.ILIM"), "/EF_ILIM R10.1 U3.ILIM")
+chk("EF_DVDT_C12_U3DVDT", has("/EF_DVDT", "C12.1") and has("/EF_DVDT", "U3.DVDT"), "/EF_DVDT C12.1 U3.DVDT")
+chk("EF_MODE_R9_U3MODE", has("/EF_MODE", "R9.1") and has("/EF_MODE", "U3.MODE"), "/EF_MODE R9.1 U3.MODE")
+chk("BOOST_FB_R31_R32_U12FB", has("/BOOST_FB", "R31.2") and has("/BOOST_FB", "R32.1") and has("/BOOST_FB", "U12.FB"), "/BOOST_FB R31.2 R32.1 U12.FB")
+chk("BOOST_CS_C27_R27_U12CS", has("/BOOST_CS", "C27.1") and has("/BOOST_CS", "R27.2") and has("/BOOST_CS", "U12.CS"), "/BOOST_CS C27.1 R27.2 U12.CS")
+chk("BOOST_COMP_C29_R28_U12COMP", has("/BOOST_COMP", "C29.1") and has("/BOOST_COMP", "R28.1") and has("/BOOST_COMP", "U12.COMP"), "/BOOST_COMP C29.1 R28.1 U12.COMP")
+chk("BOOST_RT_R19_U12RT", has("/BOOST_RT", "R19.1") and has("/BOOST_RT", "U12.RT"), "/BOOST_RT R19.1 U12.RT")
+chk("BOOST_SS_C26_U12SS", has("/BOOST_SS", "C26.1") and has("/BOOST_SS", "U12.SS"), "/BOOST_SS C26.1 U12.SS")
+chk("BOOST_BIAS_C24_D4_U12BIAS", has("/BOOST_BIAS", "C24.1") and has("/BOOST_BIAS", "D4.K") and has("/BOOST_BIAS", "U12.BIAS"), "/BOOST_BIAS C24.1 D4.K U12.BIAS")
+chk("GATE_BIAS_C25_D5_U12VCC", has("/GATE_BIAS", "C25.1") and has("/GATE_BIAS", "D5.K") and has("/GATE_BIAS", "U12.VCC"), "/GATE_BIAS C25.1 D5.K U12.VCC")
+chk("BIAS_12V_C23_D5_R18_U11OUT", has("/BIAS_12V", "C23.1") and has("/BIAS_12V", "D5.A") and has("/BIAS_12V", "R18.1") and has("/BIAS_12V", "U11.OUT"), "/BIAS_12V C23.1 D5.A R18.1 U11.OUT")
+chk("ARM_EDGE_U6_U7CLK", has("/ARM_EDGE", "U6.Y") and has("/ARM_EDGE", "U7.CLK"), "/ARM_EDGE U6.Y U7.CLK")
+chk("BUS_OK_R41_U13_U14", has("/BUS_OK", "R41.1") and has("/BUS_OK", "U13.OUT") and has("/BUS_OK", "U14.A"), "/BUS_OK R41.1 U13.OUT U14.A")
+chk("HV_READY_J3_U14Y", has("/HV_READY", "J3.5") and has("/HV_READY", "U14.Y"), "/HV_READY J3.5 U14.Y")
+chk("SEEN_BUS_R54_U15Q_U18A", has("/SEEN_BUS", "R54.1") and has("/SEEN_BUS", "U15.Q") and has("/SEEN_BUS", "U18.A"), "/SEEN_BUS R54.1 U15.Q U18.A")
+chk("BUS_QUALIFIED_U15CLK_U16Y_U17A", has("/BUS_QUALIFIED", "U15.CLK") and has("/BUS_QUALIFIED", "U16.Y") and has("/BUS_QUALIFIED", "U17.A"), "/BUS_QUALIFIED U15.CLK U16.Y U17.A")
+
+# ---------- 2. 从 BOM 确认 U10 型号 ----------
+bom = read("cad/BOM.csv")
+u10_rows = [l for l in bom.splitlines() if re.search(r'(^|,|\")U10(,|\")', l)]
+u10_mpn = ""
+for l in u10_rows:
+    u10_mpn += l + "\n"
+with open(f"{OUT}/u10_mpn.txt", "w") as f:
+    f.write(u10_mpn if u10_mpn else "U10 not found in BOM.csv\n")
+
+# 尝试从原理图/网表/refs 找 U10 型号
+sch = read("cad/NXT-PWR.kicad_sch")
+u10_sch = ""
+=== 4. 回归脚本 ===
+set -eu
+mkdir -p evidence/final
+for b in CTRL PANEL DRV PWR; do
+  kicad-cli sch erc --severity-all --format json -o evidence/final/$b-erc.json cad/$b/NXT-$b.kicad_sch
+  kicad-cli pcb drc --all-track-errors --severity-all --schematic-parity --format json -o evidence/final/$b-drc.json cad/$b/NXT-$b.kicad_pcb
+  kicad-cli sch export netlist --format kicadxml -o evidence/final/$b.xml cad/$b/NXT-$b.kicad_sch
+  jq -e '([.sheets[].violations[]]|length)==0' evidence/final/$b-erc.json
+  jq -e '(.violations|length)==0 and (.schematic_parity|length)==0' evidence/final/$b-drc.json
+  jq -e '(.board.design_settings.drc_exclusions|length)==0' cad/$b/NXT-$b.kicad_pro
+  cmp cad/$b/NXT-$b.kicad_pro baseline/$b/NXT-$b.kicad_pro
+  if test -e baseline/$b/NXT-$b.kicad_dru; then cmp cad/$b/NXT-$b.kicad_dru baseline/$b/NXT-$b.kicad_dru; fi
+done
+jq -s 'map(.unconnected_items|length)' evidence/final/{CTRL,PANEL,DRV,PWR}-drc.json
+=== 5. 当前 CAD 状态 ===
+total 1184
+drwxrwxr-x 3 jiadama jiadama   4096 Dec 20 13:59 .
+drwxrwxr-x 8 jiadama jiadama   4096 Dec 20 08:36 ..
+-rw-rw-r-- 1 jiadama jiadama  15549 Dec 20 12:02 BOM.csv
+-rw-rw-r-- 1 jiadama jiadama    987 Dec 20 08:36 NXT-PWR.kicad_dru
+-rw-rw-r-- 1 jiadama jiadama 871083 Dec 20 12:03 NXT-PWR.kicad_pcb
+-rw-rw-r-- 1 jiadama jiadama   8360 Dec 20 08:36 NXT-PWR.kicad_pro
+-rw-rw-r-- 1 jiadama jiadama 251342 Dec 20 12:02 NXT-PWR.kicad_sch
+drwxrwxr-x 2 jiadama jiadama   4096 Dec 20 12:00 NXT_Local.pretty
+-rw-rw-r-- 1 jiadama jiadama  30060 Dec 20 08:36 R10.kicad_sym
+-rw-rw-r-- 1 jiadama jiadama   1846 Dec 20 12:00 fp-lib-table
+-rw-rw-r-- 1 jiadama jiadama    120 Dec 20 08:36 sym-lib-table
+--- 开路 ---
+<class 'dict'> ['CTRL', 'DRV', 'PANEL', 'PWR']
+=== 6. 证据目录 ===
+evidence/T4/:
+total 44
+drwx------ 2 jiadama jiadama 4096 Dec 20 13:57 .
+drwx------ 5 jiadama jiadama 4096 Dec 20 13:59 ..
+-rw------- 1 jiadama jiadama 3475 Dec 20 13:56 00_env.log
+-rw------- 1 jiadama jiadama 1741 Dec 20 13:57 assertions.txt
+-rw------- 1 jiadama jiadama  969 Dec 20 13:57 chain_bounds.csv
+-rw------- 1 jiadama jiadama 1277 Dec 20 13:57 conclusion_zh.md
+-rw------- 1 jiadama jiadama 1136 Dec 20 13:57 faults.csv
+-rw------- 1 jiadama jiadama  462 Dec 20 13:57 independent_branch_candidates.csv
+-rw------- 1 jiadama jiadama 1394 Dec 20 13:57 numeric.csv
+-rw------- 1 jiadama jiadama 1469 Dec 20 13:59 status.md
+-rw------- 1 jiadama jiadama   25 Dec 20 13:57 u10_mpn.txt
+-rw------- 1 jiadama jiadama    0 Dec 20 13:57 u10_sch_ctx.txt
+
+evidence/final/:
+total 568
+drwxrwxr-x 2 jiadama jiadama   4096 Dec 20 13:51 .
+drwx------ 5 jiadama jiadama   4096 Dec 20 13:59 ..
+-rw-rw-r-- 1 jiadama jiadama    274 Dec 20 13:59 CTRL-drc.json
+-rw-rw-r-- 1 jiadama jiadama    358 Dec 20 13:59 CTRL-erc.json
+-rw-rw-r-- 1 jiadama jiadama  65370 Dec 20 13:59 CTRL.xml
+-rw-rw-r-- 1 jiadama jiadama  27064 Dec 20 13:59 DRV-drc.json
+-rw-rw-r-- 1 jiadama jiadama    357 Dec 20 13:59 DRV-erc.json
+-rw-rw-r-- 1 jiadama jiadama 130400 Dec 20 13:59 DRV.xml
+-rw-rw-r-- 1 jiadama jiadama    275 Dec 20 13:59 PANEL-drc.json
+-rw-rw-r-- 1 jiadama jiadama    359 Dec 20 13:59 PANEL-erc.json
+-rw-rw-r-- 1 jiadama jiadama 158853 Dec 20 13:59 PANEL.xml
+-rw-rw-r-- 1 jiadama jiadama  19417 Dec 20 13:59 PWR-drc.json
+-rw-rw-r-- 1 jiadama jiadama    357 Dec 20 13:59 PWR-erc.json
+-rw-rw-r-- 1 jiadama jiadama 139393 Dec 20 13:59 PWR.xml
+=== 7. 请求文件 ===
+no request.txt
+bash: line 41: syntax error near unexpected token `newline'
