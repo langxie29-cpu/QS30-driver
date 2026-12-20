@@ -41,8 +41,8 @@ add("pkg_b", "1.0..1.40", "mm", "lead width")
 add("pkg_b1", "2.0..2.40", "mm", "lead shoulder width")
 add("pkg_b2", "3.0..3.40", "mm", "lead base width")
 add("pkg_c", "0.40..0.80", "mm", "lead thickness")
-add("pkg_D", "19.85..20.15", "mm", "body width")
-add("pkg_E", "15.45..15.75", "mm", "body height")
+add("pkg_D", "19.85..20.15", "mm", "vertical body height")
+add("pkg_E", "15.45..15.75", "mm", "lateral body width")
 add("pkg_A", "4.85..5.15", "mm", "body thickness")
 add("pkg_L", "14.20..14.80", "mm", "lead length")
 add("pkg_L1", "3.70..4.30", "mm", "lead shoulder length")
@@ -139,7 +139,7 @@ add("hole_min_fab", round(hole_min,3), "mm", "2.25 - 0.08 fab negative tolerance
 # Two-side center distance error each 0.15 mm -> worst-case radial offset
 # single-side positioning 0.10 mm scenario
 for label, pos_err in [("two_side_0.15_each", 0.15), ("single_side_0.10", 0.10)]:
-    # worst-case radial misalignment: for two-side each 0.15 -> combined radial 0.15*sqrt(2)? 
+    # worst-case radial misalignment: for two-side each 0.15 -> combined radial 0.15*sqrt(2)?
     # Use conservative radial offset = pos_err (per side) and also combined
     radial_off = pos_err
     radial_clear = (hole_min - pin_diag)/2.0 - radial_off

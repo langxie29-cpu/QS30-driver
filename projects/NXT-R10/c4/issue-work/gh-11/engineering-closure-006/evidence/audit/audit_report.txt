@@ -1,0 +1,35 @@
+== 1. refs and pad numbers/nets ==
+CTRL: refs=60 pads unchanged OK
+PANEL: refs=79 pads unchanged OK
+DRV: refs=135 pads unchanged OK
+PWR: refs=145 pads unchanged OK
+== 2. baseline copper preservation ==
+CTRL: baseline copper 1230 entries all preserved OK
+PANEL: baseline copper 2644 entries all preserved OK
+DRV: baseline copper 1551 entries all preserved OK
+PWR: baseline copper 1197 entries all preserved OK
+== 3. outline and M3 holes ==
+CTRL: box=[80.05, 60.05] M3 holes=4 unchanged OK
+PANEL: box=[100.05, 70.05] M3 holes=4 unchanged OK
+DRV: box=[100.05, 80.05] M3 holes=4 unchanged OK
+PWR: box=[130.05, 100.05] M3 holes=4 unchanged OK
+== 4. component position changes ==
+PWR/C32: moved [37.719698, 43.275] -> [99.0, 37.0] (allowed)
+PWR/Q2: moved [99.980001, 39.425] -> [97.0, 58.0] (allowed)
+position check OK
+== 5. zones ==
+DRV: no zones OK
+PWR: no zones OK
+== 6. DRV/PWR different-net min distances ==
+DRV: 7626 different-net pairs on shared layers
+PWR: 4656 different-net pairs on shared layers
+== 7. HV nets ==
+hv_paths.csv: 801 rows
+== 8. focus refs nearest different-net ==
+focus_refs.csv: 14 rows
+== 9. power loop lengths and vias ==
+power_loop.csv: 23 rows
+== 10. coords.csv trial placements ==
+coords_trials.csv: 120 rows
+== 11. safety qualification ==
+SAFETY QUALIFICATION: BLOCKED (2mm is layout target only, not safety clearance)
