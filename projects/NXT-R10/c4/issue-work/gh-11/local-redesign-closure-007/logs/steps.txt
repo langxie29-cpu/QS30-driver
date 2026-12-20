@@ -35,3 +35,5 @@ T0 PASS 5d2a7a3 CTRL 0 PANEL 0 DRV 34 PWR 24 · ERC DRC parity exclusions 0
 
 18-T5 从当前DRV布局定向完成余线，若阵列仍阻塞针对最小局部障碍改进，保持绝缘，拒绝盲 exit=2 regression=0 本步失败，CAD已回退{'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
+19-T5 按当前PWR开路及铜障碍定向布线，保护链、栅驱、回流、检测优先。不能盲目重复。保 exit=1 regression=0 本步失败，CAD已回退{'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
+
