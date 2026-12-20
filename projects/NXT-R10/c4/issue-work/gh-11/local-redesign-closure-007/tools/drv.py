@@ -27,6 +27,8 @@ geo=json.load(open('t0.json'))['DRV']['fp']
 order=sorted((p['xy'][0],p['xy'][1],p['net']) for j in ('J3','J4','J5') for p in geo[j]['pads'] if p['net'].startswith('/K'))
 C={p['net']:ref for ref,v in geo.items() if ref.startswith('Q') for p in v['pads'] if p['net'].startswith('/K')}
 out=[];ids={}
+exec(P('tools/wire.py').read_text())
+order=sorted((x,y,n) for n,(x,y) in targets.items() if n.startswith('/K'))
 for col in range(10):
  group=sorted(order[col*3:col*3+3],key=lambda p:-p[1])
  for row,(_,_,net) in enumerate(group):
@@ -37,7 +39,7 @@ for col in range(10):
   q.Reference().SetVisible(False);q.Value().SetVisible(False)
   board.Delete(old);board.Add(q);refs[r]=q
   for p in q.Pads():p.SetNet(nets[{'1':'1','2':'3','3':'2'}[p.GetNumber()]])
-  x=5+10*col;y=[23.7,36.8,52.5][row];a=[180,0,180][row]
+  x=(4.36 if col==0 else 4.1+10*col);y=[23.7,36.8,52.5][row];a=[180,0,180][row]
   place(r,x,y,a)
   rr=10+2*i+2*(i//10);sign=1 if a else -1
   ry=[16.95,43.65,45.65][row]
