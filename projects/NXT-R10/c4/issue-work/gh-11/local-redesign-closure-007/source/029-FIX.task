@@ -1,0 +1,1 @@
+Flash修复回放发现两份完整程序直接无换行拼接时，两枚连在一行的内层标记绕过了逐行重复检测。写一段纯Python补丁，工作目录当前临时测试目录，读取gate.py，找到唯一 "    lines = text.split(" 行前面，新增对text.count(START)和text.count(END)必须分别为1的检查，否则调用fail("marker count")，保留原字节其余内容，写出gate.fixed.py。只操作这两个文件，不运行。短程序，不超过220 tokens。源代码中通过变量名引用标记。按system给的首尾协议。

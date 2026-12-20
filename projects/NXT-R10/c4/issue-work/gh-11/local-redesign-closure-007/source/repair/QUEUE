@@ -1,0 +1,21 @@
+T4|PWR|沿实际原理图和网表完成过压检测优化。复用rc6/tools/protect.py及T4v2结果，原条件179.52–194.70V，20W尾能假设82.6us。核定正常最高电压边界、误触发、温度、Vref、失调、迟滞、偏置、公差、动态裕量，提出定量收窄并验证，准备新检测器件资料和下一步接线/参数。不得无目的扫描。|rc6/evidence/inputs/PWR-nets.txt rc6/tools/protect.py
+T4|PWR|建立实链HV_BUS→U10→U7→U3/Q1→U12→Q2逐段停能上界表和能量预算，区分保证最大/典型/未知，考虑过驱负载、开关停止、储能与续流。无法证明则设计独立检测锁存+执行关断支路并验证时限需求、失效模式和接入方案，给出可实施原理图变更所需局部片段。|rc6/evidence/inputs/PWR-nets.txt rc6/evidence/T4v2/numeric.csv
+T4|PWR|实施经论证的检测链优化与必要独立保护支路，同步原理图/PCB/BOM/库。若具体器件保证值不足则输出可计算可仿真的独立支路候选和差距，不得将概念等同实装。复核启动与正常。|rc6/evidence/inputs/PWR-nets.txt
+T4|PWR|对实际保护和增补候选分别完成SPICE/时域计算与单点故障注入表，含独立性、共因、失电、误触发、锁存、切断能力与元件短开；修正发现的问题。报告最终允许峰值受限项和真实停能时间能否证明。|rc6/evidence/inputs/PWR-nets.txt
+T1|DRV|依据refs/mjd.txt核对MJD340-13引脚、封装、机械包络、电气与30路映射。结束SOT223。实现带实际焊盘和净空的TO252阵列布局几何求解，结合t0.json所有固定障碍、删铜范围、基极电阻与阴极出口及高低压分区。打印可行解与Q/R/符号/PCB局部格式供下一步。|rc6/evidence/array/MJD340-13.kicad_mod rc6/evidence/array/bit_chain.csv rc6/tools/measure.py
+T1|DRV|实际替换30路MJD340-13 TO252，1B 2C散热片 3E；同步sch pcb BOM及本地库，正确改编号与网络。删除受影响旧铜孔，重排三十路和基极电阻，正面SMT 100×80。保存前后差异和实际DRC。|rc6/evidence/array/MJD340-13.kicad_mod rc6/evidence/array/bit_chain.csv
+T1|DRV|优化合规布局与30路阴极、回流、控制扇出，按实际拥塞改变方法，验证绝缘与可布性；如未实现换料优先解决。不可能时保留实际几何证据、最小改动和待决项，严禁扩框。|rc6/evidence/array/bit_chain.csv
+T1|DRV|全量30路实际网表和焊盘回归；核算基流、饱和压降、关断漏电、逻辑/上电兼容性，区分保证与推定，复查器件/导体间距。输出前后对照及未决。|rc6/evidence/array/bit_chain.csv rc6/evidence/array/drive_capability.csv
+T2|PWR|从当前t0及实板几何/开路提取U12 Q2 R24 R26和相关器件电流路径，实施栅驱、采样Kelvin、去耦、驱动回流局部重排/拆铜与短路径布线。保留STW25N60M2-EP。输出剩余端点与策略。|rc6/evidence/inputs/PWR-nets.txt rc6/tools/measure.py
+T2|PWR|闭合主开关、功率回流、驱动回流、检测和高频旁路。按真实引脚与铜障碍重排重布、定向解开路，复查环路与净空。|rc6/evidence/inputs/PWR-nets.txt
+T2|PWR|实际回归栅驱能力、开关时间、峰流动态SOA、导通与开关损耗、结温、检测误差及寄生、金属背板机械与绝缘、TO247公差。关键开路严禁判动态通过。|rc6/tools/mos.py
+T3|-|仅处理4.7µF/400V C32剩余资格。核对C33实件，获得可信高频ESR/阻抗范围，计算频谱分流、纹波、损耗温升边界和公差净空；如实物未知做带条件计算，列EVT，不得套120Hz上界。|rc6/tools/bench.py
+T3|-|按当前保护与电路完成启动、负载突变、残压泄放回归和可计算剩余项，含故障，保留可复算模型和原始结果。实测项仅列EVT，勿重复数字研究。|rc6/evidence/inputs/PWR-nets.txt
+T5|DRV|从当前DRV布局定向完成余线，若阵列仍阻塞针对最小局部障碍改进，保持绝缘，拒绝盲目自动布线。复用既有路由源码检查HV分类，不能直接套用旧布局。|rc6/tools/increment.py
+T5|PWR|按当前PWR开路及铜障碍定向布线，保护链、栅驱、回流、检测优先。不能盲目重复。保持高压隔离和功率线宽。|rc6/tools/increment.py
+T5|DRV|按DRV实际剩余开路分类，解决拥塞、焊盘出口、过孔限制与绝缘问题，针对性更换方法，零开路则查30路和差异，不再自动布线。|rc6/evidence/array/bit_chain.csv
+T5|PWR|按PWR剩余开路逐项解决，清零则复查关键功率与保护回路、寄生及停能假设。|rc6/evidence/inputs/PWR-nets.txt
+T5|-|最终测量全部相关绝缘路径含四板、各高压网对其他网络及相互、过孔、焊盘、区、接插件、机械/三维和器件表面，输出明细判据、实际最小值、裕量、资格状态及阻塞。复用check.py几何部分，禁旧保铜约束。|rc6/tools/measure.py ed/PATH-BUDGET.csv
+T5|-|综合回归，核对原生四板、BOM和库、16孔与规则、30路映射、DRV前后差异、PWR关键开路与最终实测几何、T1–4结论是否仍适用。将每个剩余开路按拥塞/出口/过孔/绝缘/未决设计分类，列坐标、原因和最短解法。|rc6/evidence/array/bit_chain.csv
+FINAL|-|从实际最终报告和全部任务证据建立证据索引并打印摘要，补齐可计算的遗漏，写evidence/EVT.md单列实测计划、条件、判据、仪器与未锁定项，所有实物继续HOLD。|
+FINAL|-|写中文evidence/README.md最终验收矩阵T0至T5及综合回归，每项PASS/FAIL/PARTIAL/BLOCKED、数据、可点击相对证据、具体原因及最短路径，区别试验与落板，给复现方法及HOLD。费用见../ledger，源码../tools和../source，四板../cad。结束。|
