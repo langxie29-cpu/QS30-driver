@@ -12,7 +12,6 @@ try:
     print("unconnected(True):", c.GetUnconnectedCount(True))
 except Exception as e:
     print("err2:", e)
-# per-net pad counts and ratsnest
 nets = {}
 for fp in b.GetFootprints():
     for p in fp.Pads():
@@ -21,10 +20,4 @@ for fp in b.GetFootprints():
         if not n: continue
         nets.setdefault(n, []).append((fp.GetReference(), p.GetNumber(), p.GetPosition().x/1e6, p.GetPosition().y/1e6))
 print("total nets with pads:", len(nets))
-# use ratsnest edges
-try:
-    rn = b.GetConnectivity().GetRatsnestForNet if False else None
-except Exception:
-    pass
-# count open per net via GetUnconnectedCount on net? fallback: use board.GetConnectivity().GetNetCount
 print("netcount:", c.GetNetCount() if hasattr(c,'GetNetCount') else 'n/a')

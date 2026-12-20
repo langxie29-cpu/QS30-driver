@@ -39,3 +39,5 @@ T0 PASS 5d2a7a3 CTRL 0 PANEL 0 DRV 34 PWR 24 · ERC DRC parity exclusions 0
 
 20-T5 按DRV实际剩余开路分类，解决拥塞、焊盘出口、过孔限制与绝缘问题，针对性更换方法 exit=2 regression=0 本步失败，CAD已回退{'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
+21-T5 按PWR剩余开路逐项解决，清零则复查关键功率与保护回路、寄生及停能假设。 exit=0 regression=0 保留并待证据复核{'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
+
