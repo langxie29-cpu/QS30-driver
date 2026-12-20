@@ -1,8 +1,8 @@
 # RC007 · HOLD
 
-T0 PASS · 自治任务执行中
+执行中 · 见逐项记录
 
-0/25 Flash · ≤ ¥0.000000 按 RC006 未命中费率及未决预留估计
+1/25 Flash · ≤ ¥0.060300 按 RC006 未命中费率及未决预留估计
 
 {'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
@@ -22,7 +22,13 @@ BLOCKED · 尚无该项签核，见下方实际执行记录及 QUEUE 中对应�
 
 ## T4
 
-BLOCKED · 尚无该项签核，见下方实际执行记录及 QUEUE 中对应输入和验收目标。
+BLOCKED · 01-T4 本步回退，详见 logs/01-T4.log 和 .regression。Traceback (most recent call last):
+  File "/work/tools/t4_ov_audit.py", line 7, in <module>
+    S = json.load(open("start.json"))
+                  ~~~~^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'start.json'
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
 
 ## T5
 
