@@ -1,0 +1,524 @@
+=== cwd === /work
+DIR cad True 6
+DIR cad/DRV True 9
+DIR baseline True 6
+DIR rc6 True 3
+DIR rc6/tools True 18
+DIR rc6/evidence True 16
+DIR evidence True 4
+DIR tools True 6
+DIR refs True 26
+DIR ed True 16
+DIR web True 13
+DIR incoming True 0
+=== cad/DRV files ===
+  BOM.csv 15249
+  Issue7.pretty 4096
+  NXT-DRV.kicad_dru 337
+  NXT-DRV.kicad_pcb 696559
+  NXT-DRV.kicad_pro 8360
+  NXT-DRV.kicad_sch 240960
+  R10.kicad_sym 21640
+  fp-lib-table 1240
+  sym-lib-table 120
+=== rc6/tools ===
+  T0.sh 922
+  array.py 13029
+  bench.py 3320
+  check.py 19662
+  eda.sh 999
+  flash.py 1386
+  history 4096
+  increment.py 13831
+  isolate.sh 1009
+  logic.py 13622
+  measure.py 2451
+  mos.py 10130
+  native.py 9359
+  protect.py 9966
+  regression.sh 916
+  route.py 12416
+  router.cpp 8793
+  spinit 2484
+=== evidence ===
+  evidence/T0 dir
+  evidence/T0/CTRL-drc.json 274
+  evidence/T0/CTRL-erc.json 358
+  evidence/T0/DRV-drc.json 27064
+  evidence/T0/DRV-erc.json 357
+  evidence/T0/PANEL-drc.json 275
+  evidence/T0/PANEL-erc.json 359
+  evidence/T0/PWR-drc.json 19430
+  evidence/T0/PWR-erc.json 357
+  evidence/T0/raw dir
+  evidence/T0/raw/CTRL-drc.json 274
+  evidence/T0/raw/CTRL-erc.json 358
+  evidence/T0/raw/CTRL.xml 65370
+  evidence/T0/raw/DRV-drc.json 27051
+  evidence/T0/raw/DRV-erc.json 357
+  evidence/T0/raw/DRV.xml 130400
+  evidence/T0/raw/PANEL-drc.json 275
+  evidence/T0/raw/PANEL-erc.json 359
+  evidence/T0/raw/PANEL.xml 158853
+  evidence/T0/raw/PWR-drc.json 19417
+  evidence/T0/raw/PWR-erc.json 357
+  evidence/T0/raw/PWR.xml 139393
+  evidence/T0/run.txt 8508
+  evidence/T0/smoke.cir 61
+  evidence/T0/spice.txt 2522
+  evidence/T1 dir
+  evidence/T1/status.md 500
+  evidence/T4 dir
+  evidence/T4/00_env.log 3475
+  evidence/T4/assertions.txt 1741
+  evidence/T4/chain_bounds.csv 969
+  evidence/T4/conclusion_zh.md 1277
+  evidence/T4/faults.csv 1136
+  evidence/T4/independent_branch_candidates.csv 462
+  evidence/T4/numeric.csv 1394
+  evidence/T4/status.md 1977
+  evidence/T4/u10_mpn.txt 25
+  evidence/T4/u10_sch_ctx.txt 0
+  evidence/final dir
+  evidence/final/CTRL-drc.json 274
+  evidence/final/CTRL-erc.json 358
+  evidence/final/CTRL.xml 65370
+  evidence/final/DRV-drc.json 27064
+  evidence/final/DRV-erc.json 357
+  evidence/final/DRV.xml 130400
+  evidence/final/PANEL-drc.json 275
+  evidence/final/PANEL-erc.json 359
+  evidence/final/PANEL.xml 158853
+  evidence/final/PWR-drc.json 19430
+  evidence/final/PWR-erc.json 357
+  evidence/final/PWR.xml 139393
+=== baseline ===
+  baseline/CTRL dir
+  baseline/CTRL/BOM.csv 6481
+  baseline/CTRL/Candidate.pretty dir
+  baseline/CTRL/Candidate.pretty/ESP32-S3-WROOM-1-TH030.kicad_mod 15876
+  baseline/CTRL/NXT-CTRL.kicad_pcb 770959
+  baseline/CTRL/NXT-CTRL.kicad_pro 8361
+  baseline/CTRL/NXT-CTRL.kicad_sch 123403
+  baseline/CTRL/R10.kicad_sym 21390
+  baseline/CTRL/fp-lib-table 1043
+  baseline/CTRL/sym-lib-table 120
+  baseline/DRV dir
+  baseline/DRV/BOM.csv 15249
+  baseline/DRV/Issue7.pretty dir
+  baseline/DRV/Issue7.pretty/Jingdao_MMBTA42_nominal.kicad_mod 832
+  baseline/DRV/NXT-DRV.kicad_dru 337
+  baseline/DRV/NXT-DRV.kicad_pcb 696559
+  baseline/DRV/NXT-DRV.kicad_pro 8360
+  baseline/DRV/NXT-DRV.kicad_sch 240960
+  baseline/DRV/R10.kicad_sym 21640
+  baseline/DRV/fp-lib-table 1240
+  baseline/DRV/sym-lib-table 120
+  baseline/ED004.pretty dir
+  baseline/ED004.pretty/VH_244.kicad_mod 4307
+  baseline/PANEL dir
+  baseline/PANEL/BOM.csv 10822
+  baseline/PANEL/NXT-PANEL.kicad_pcb 1325905
+  baseline/PANEL/NXT-PANEL.kicad_pro 8362
+  baseline/PANEL/NXT-PANEL.kicad_sch 319772
+  baseline/PANEL/R10.kicad_sym 28465
+  baseline/PANEL/fp-lib-table 891
+  baseline/PANEL/sym-lib-table 120
+  baseline/PWR dir
+  baseline/PWR/BOM.csv 15549
+  baseline/PWR/NXT-PWR.kicad_dru 987
+  baseline/PWR/NXT-PWR.kicad_pcb 871083
+  baseline/PWR/NXT-PWR.kicad_pro 8360
+  baseline/PWR/NXT-PWR.kicad_sch 251342
+  baseline/PWR/NXT_Local.pretty dir
+  baseline/PWR/NXT_Local.pretty/STW25N60M2-EP.kicad_mod 1437
+  baseline/PWR/R10.kicad_sym 30060
+  baseline/PWR/fp-lib-table 1846
+  baseline/PWR/sym-lib-table 120
+  baseline/R10_Review.pretty dir
+  baseline/R10_Review.pretty/Littelfuse_451_2410.kicad_mod 587
+  baseline/R10_Review.pretty/QS30-1_Wire_Terminations.kicad_mod 1353
+  baseline/R10_Review.pretty/TI_DGQ0010D.kicad_mod 2382
+  baseline/R10_Review.pretty/TI_DSS0012B.kicad_mod 2715
+=== t0.json head ===
+{"CTRL": {"box": [80.05, 60.05], "copper": [["C7.1", "/CTRL_3V3", "F", "pad", [73.970001, 29.355001, 0.225, 0.24999999999999997], 0.225], ["C7.2", "/GND", "F", "pad", [75.520001, 29.355001, 0.225, 0.24999999999999997], 0.225], ["C2.1", "/CTRL_3V3", "F", "pad", [40.24, 29.775001, 0.32500034999999994, 0.65000035], 0.24999965], ["C2.2", "/GND", "F", "pad", [43.19, 29.775001, 0.32500034999999994, 0.65000035], 0.24999965], ["R19.1", "/KEY_DATA", "F", "pad", [69.95, 33.415, 0.2, 0.27499999999999997], 0.2], ["R19.2", "/GND", "F", "pad", [71.6, 33.415, 0.2, 0.27499999999999997], 0.2], ["C3.1", "/CTRL_3V3", "F", "pad", [45.335, 29.605001, 0.25, 0.475], 0.25], ["C3.2", "/GND", "F", "pad", [47.235, 29.605001, 0.25, 0.475], 0.25], ["U2.1", "/ESP_EN", "F", "pad", [21.1475, 29.55, 0.5125, 0.15], 0.15], ["U2.2", "/GND", "F", "pad", [21.1475, 30.5, 0.5125, 0.15], 0.15], ["U2.3", "/CTRL_3V3", "F", "pad", [21.1475, 31.45, 0.5125, 0.15], 0.15], ["U2.4", "/WDI", "F", "pad", [23.4225, 31.45, 0.5125, 0.15], 0.15], ["U2.5", "/CTRL_3V3", "F", "pad", [23.4225, 29.55, 0.5125, 0.15], 0.15], ["R5.1", "/ARM_CLK", "F", "pad", [63.330001, 31.385001, 0.2, 0.27499999999999997], 0.2], ["R5.2", "/GND", "F", "pad", [
+=== rc6/README.md ===
+# NXT RC006 数字候选检查点
+
+基线 `cb5f52b305d760ce4ed1aee4c1d5df3e82ac141c` · 本地分支 `xl/nxt-engineering-closure-006` · 等待人工验收
+
+**制造、采购、投板、EVT、高压上电全部 HOLD。** 58 项未连接，保护链不能证明及时停能，绝缘未获资格。禁止把本候选用于实物放行。
+
+## 验收矩阵
+
+|任务|状态|本地证据|未闭合条件|
+|---|---|---|---|
+|T0|PASS|[运行记录](evidence/T0/run.txt)、[封装库修改](evidence/T0/libraries.patch)、[原始 PWR 检查](evidence/T0/before.json)|本机验证，工具路径见复现说明|
+|T1|PARTIAL|[PWR 原生工程](cad/PWR)、[物料变更](evidence/BOM.diff)、[六组仿真](evidence/bench/rc_sweep.csv)|真实控制环、频谱、分流、温升、装配和寿命余量|
+|T2|PARTIAL|[5.45 mm 封装](cad/PWR/NXT_Local.pretty/STW25N60M2-EP.kicad_mod)、[计算](evidence/mos/mos_review.csv)|栅驱与电流取样仍有开路，缺最坏动态 SOA、散热、背板绝缘及装配签核|
+|T3|PARTIAL|[试排](evidence/audit/DRV-placement.csv)、[30 路网络](evidence/array/bit_chain.csv)、[逻辑模型](evidence/array/logic_states.csv)|四组试排均有重叠，未选定替代件。缺器件表面、最坏空气间隙、驱动及成本证据|
+|T4|PARTIAL|[阈值](evidence/T4v2/numeric.csv)、[故障](evidence/T4v2/faults.csv)、[能量扫描](evidence/bench/energy_budget.csv)|无实际停能上界，独立保护尚未实装和验证，200 V 仅为筛选值|
+|T5|PARTIAL|[原始 KiCad 报告和 XML 网表](evidence/final)、[开路两端及坐标](evidence/final/opens.csv)、[几何回归](evidence/audit/audit_report.txt)|DRV 34 项、PWR 24 项未连接，绝缘专项 BLOCKED|
+
+|板|基线未连接|当前未连接|新增线段 / 过孔|ERC|常规 DRC|图板差异|排除|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|CTRL|0|0|0 / 0|0|0|0|0|
+|PANEL|0|0|0 / 0|0|0|0|0|
+|DRV|41|34|23 / 4|0|0|0|0|
+|PWR|88|24|233 / 52|0|0|0|0|
+
+四板原有走线、过孔、位号和焊盘网络保留。仅 PWR C32、Q2 移位并换焊盘。外框尺寸、16 个 M3 孔、接口和项目规则保持，DRV 保持正面 SMT。常规 DRC 列单独计数，未连接在前两列。0.05 mm 二次增量没有改善，更换优先级和 0.08 mm 网格得到 DRV 34、PWR 25，保留第一轮。未采用有高压分类风险的缩小过孔草稿。
+
+## 实际变更和计算边界
+
+**T0**　七次旧作业均在只读 /usr 下创建 KiCad 目录失败。现在在隔离的 /usr/share 暂存挂载点回挂只读资源，保留无网络沙箱。四板补 MountingHole，DRV 再补六个标准库映射。ngspice 加载本地模型，分压器算得 0.5 V。Git 忽略范围限于仓库根 tools，实际脚本随候选归档。
+
+**T1**　C32 第一脚移至 (99, 37) mm，原 250 V、D8、P3.5 改为 Rubycon 400BXC4R7MEFCCR10X16、4.7 µF ±20%、400 V、D10、P5、H16。母线仍为 173.8 V。按 [BXC 系列资料](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2024/11/C1101
+=== rc6/tools/measure.py ===
+"""Extract KiCad primitives in mm. Orthogonal pad core rectangle + disk, track segment + disk."""
+import pcbnew as k, json,sys,collections,math
+from pathlib import Path
+out={}
+def xy(p):return [p.x/1e6,p.y/1e6]
+for b in ('CTRL','PANEL','DRV','PWR'):
+ board=k.LoadBoard('cad/'+b+'/NXT-'+b+'.kicad_pcb')
+ assert board.GetCopperLayerCount()==2
+ zones=[z for z in board.Zones() if not z.GetIsRuleArea()]
+ assert all(z.IsFilled() for z in zones) and (not zones if b in ('DRV','PWR') else len(zones)==2)
+ assert not [x for x in list(board.GetDrawings())+[i for f in board.GetFootprints() for i in f.GraphicalItems()] if x.GetLayer() in (k.F_Cu,k.B_Cu)]
+ data=out[b]=dict(fp={},copper=[],zones=[(z.GetLayer(),z.GetNetname()) for z in zones],tracks=len(board.GetTracks()),pads=len(board.GetPads()),box=list(map(lambda x:round(x/1e6,5),[board.GetBoardEdgesBoundingBox().GetWidth(),board.GetBoardEdgesBoundingBox().GetHeight()])))
+ def layers(p):return ''.join(c for c,l in [('F',k.F_Cu),('B',k.B_Cu)] if p.IsOnLayer(l))
+ for f in board.GetFootprints():
+  ref=f.GetReference()
+  ft=dict(id=str(f.GetFPIDAsString()),pos=xy(f.GetPosition()),theta=f.GetOrientationDegrees(),side=f.GetLayerName(),pads=[],paste=0,back=0)
+  data['fp'][ref]=ft
+  for p in f.Pads():
+   q=p.GetNumber();w,h=xy(p.GetSize());x,y=xy(p.GetPosition());s=int(p.GetShape());a=p.GetOrientationDegrees()
+   drill=xy(p.GetDrillSize())[0];paste=int(p.IsOnLayer(k.F_Paste))
+   ft['paste']+=paste;ft['back']+=int(p.IsOnLayer(k.B_Paste))
+   assert s in [0,1,2,4] and abs(a%90)<1e-6
+   rad={0:.5,1:0,2:.5,4:p.GetRoundRectRadiusRatio()}[s]*min(w,h)
+   ft['pads'].append(dict(num=q,net=p.GetNetname(),xy=[x,y],wh=[w,h],drill=drill,shape=['circle','rect','oval','-','roundrect'][s],r=rad,angle=a,paste=paste,margin=xy(p.GetSolderPasteMargin(k.F_Cu)),layers=layers(p)))
+   if not layers(p) or p.GetAttribute()==k.PAD_ATTRIB_NPTH:continue
+   if round(a/90)%2:w,h=h,w
+   data['copper'].append([ref+'.'+q,p.GetNetname(),layers(p),'pad',[x,y,w/2-rad,h/2-rad],rad])
+ for t in board.GetTracks():
+  via=t.GetClass()=='PCB_VIA';assert via or t.GetClass()=='PCB_TRACK'
+  if via:g=xy(t.GetPosition())+[0,0];r=t.GetWidth(k.F_Cu)/2e6
+  else:g=xy(t.GetStart())+xy(t.GetEnd());r=t.GetWidth()/2e6
+  data['copper'].append([t.m_Uuid.AsString(),t.GetNetname(),layers(t),'via' if via else 'line',g,r])
+ print(b,data['box'],data['pads'],data['tracks'],len(zones))
+Path(sys.argv[1]).write_text(json.dumps(out,sort_keys=True))
+
+=== rc6/tools/increment.py head ===
+#!/usr/bin/env python3
+"""Incremental router for NXT boards.
+
+Usage:
+    increment.py BOARD /work/router [grid] [--priority-order NET1,NET2,...]
+
+BOARD is DRV or PWR.
+Baseline is /work/pre/<BOARD>/NXT-<BOARD>.kicad_pcb (no 'cad' level).
+Output goes to /work/cad/<BOARD>/NXT-<BOARD>.kicad_pcb.
+All existing copper is preserved; only new segments/vias are appended.
+"""
+import sys
+import subprocess
+import uuid
+import re
+import argparse
+from pathlib import Path
+from collections import defaultdict
+
+import pcbnew as k
+
+SCRIPT = Path(__file__).resolve()
+ROOT = SCRIPT.parents[2]          # /work
+OUT_ROOT = SCRIPT.parents[1]      # /work
+
+
+def mm(v):
+    return v / 1e6
+
+
+def nm(v):
+    return int(round(v * 1e6))
+
+
+def xy(p):
+    return (mm(p.x), mm(p.y))
+
+
+def layers_str(p):
+    s = ''
+    if p.IsOnLayer(k.F_Cu):
+        s += 'F'
+    if p.IsOnLayer(k.B_Cu):
+        s += 'B'
+    return s
+
+
+def pad_geom(p):
+    w, h = mm(p.GetSize().x), mm(p.GetSize().y)
+    x, y = xy(p.GetPosition())
+    s = int(p.GetShape())
+    a = p.GetOrientationDegrees()
+    rad = {0: .5, 1: 0, 2: .5, 4: p.GetRoundRectRadiusRatio()}[s] * min(w, h)
+    if round(a / 90) % 2:
+        w, h = h, w
+    return (x, y, w / 2 - rad, h / 2 - rad, rad)
+
+
+def track_geom(t):
+    if t.GetClass() == 'PCB_VIA':
+        x, y = xy(t.GetPosition())
+        r = mm(t.GetWidth(k.F_Cu)) / 2
+        return ('via', x, y, r)
+    x1, y1 = xy(t.GetStart())
+    x2, y2 = xy(t.GetEnd())
+    r = mm(t.GetWidth()) / 2
+    return ('line', x1, y1, x2, y2, r)
+
+
+class DSU:
+    def __init__(self):
+        self.p = {}
+
+    def find(self, x):
+        if x not in self.p:
+            self.p[x] = x
+            return x
+        while self.p[x] != x:
+            self.p[x] = self.p[self.p[x]]
+            x = self.p[x]
+        return x
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra != rb:
+            self.p[ra] = rb
+            return True
+        return False
+
+
+def is_high_drv(net):
+    if net.startswith('/K') and re.match(r'^/K[123]_', net):
+        return True
+    if net.startswith('/A') and re.match(r'^/A[123]', net):
+        return True
+    if net.startswith('/HV'):
+        return True
+    return False
+
+
+def is_high_pwr(net):
+    if net.startswith('/HV'):
+        return True
+    if net == '/BOOST_SW':
+        return True
+    if net.startswith('/BLEED_'):
+        return True
+    if re.match(r'^/(BOOST_FB|OV_SENSE|READY_SENSE)_[12]$', net):
+        return True
+    return False
+
+
+# PWR priority order (de
+=== rc6/tools/router.cpp head ===
+#include <bits/stdc++.h>
+using namespace std;
+struct Obs{double x,y,a,b,r,gap;string net;int group,layers,type;};
+struct Seg{double x1,y1,x2,y2,w;int layer;string net;};
+struct Via{double x,y;string net;};
+static double distRR(double px,double py,double cx,double cy,double a,double b,double r){
+ double dx=fabs(px-cx)-a, dy=fabs(py-cy)-b;
+ if(dx<=0&&dy<=0) return max(dx,dy)-r;
+ double ex=max(dx,0.0), ey=max(dy,0.0);
+ return sqrt(ex*ex+ey*ey)-r;
+}
+static double distSeg(double px,double py,double x1,double y1,double x2,double y2){
+ double vx=x2-x1,vy=y2-y1,l2=vx*vx+vy*vy;
+ double t=l2>0?((px-x1)*vx+(py-y1)*vy)/l2:0;
+ t=max(0.0,min(1.0,t));
+ double qx=x1+t*vx,qy=y1+t*vy;
+ return hypot(px-qx,py-qy);
+}
+int main(){
+ ios::sync_with_stdio(false);cin.tie(nullptr);
+ double W,H,step;if(!(cin>>W>>H>>step))return 0;
+ int nx=(int)floor(W/step+1e-9)+1, ny=(int)floor(H/step+1e-9)+1, N=nx*ny;
+ vector<Obs> obs; vector<Seg> outSegs; vector<Via> outVias;
+ string net;int group,layers,type;double x,y,a,b,r,gap,width,ownGap;
+ vector<string> order; map<string,double> netWidth,netOwnGap;
+ while(cin>>net>>group>>layers>>type>>x>>y>>a>>b>>r>>gap>>width>>ownGap){
+  if(type!=4) obs.push_back({x,y,a,b,r,gap,net,group,layers,type});
+  if(width>0){
+   if(!netWidth.count(net)) order.push_back(net);
+   netWidth[net]=width; netOwnGap[net]=ownGap;
+  }
+ }
+ for(auto&myNet:order){
+  double width=netWidth[myNet], ownGap=netOwnGap[myNet];
+  vector<unsigned char> blocked(2*N,0), noVia(N,0);
+  double margin=0.012;
+  for(auto&o:obs){
+   if(o.net==myNet) continue;
+   double g=max(o.gap,ownGap);
+   double bx0,by0,bx1,by1;
+   if(o.type==1){
+    bx0=min(o.x,o.x+o.a)-o.r; bx1=max(o.x,o.x+o.a)+o.r;
+    by0=min(o.y,o.y+o.b)-o.r; by1=max(o.y,o.y+o.b)+o.r;
+   }else{
+    bx0=o.x-o.a-o.r; bx1=o.x+o.a+o.r;
+    by0=o.y-o.b-o.r; by1=o.y+o.b+o.r;
+   }
+   double ex=g+width/2+margin+0.32;
+   int x0=max(0,(int)floor((bx0-ex)/step)), x1=min(nx-1,(int)ceil((bx1+ex)/step));
+   int y0=max(0,(int)floor((by0-ex)/step)), y1=min(ny-1,(int)ceil((by1+ex)/step));
+   for(int iy=y0;iy<=y1;iy++)for(int ix=x0;ix<=x1;ix++){
+    double px=ix*step,py=iy*step,d;
+    if(o.type==1) d=distSeg(px,py,o.x,o.y,o.x+o.a,o.y+o.b)-o.r;
+    else d=distRR(px,py,o.x,o.y,o.a,o.b,o.r);
+    if(d<g+width/2+margin){
+     if(o.layers&1) blocked[iy*nx+ix]=1;
+     if(o.layers&2) blocked[N+iy*nx+ix]=1;
+    }
+    if(d<g+0.3+margin) noVia[iy*nx+ix]=1;
+   }
+  }
+  for(auto&o:obs){
+   if(o.net!=myNet) continue;
+   if(o.type!=0&&o.type!=2) continue;
+   double bx0=o
+=== cad/DRV/fp-lib-table ===
+(fp_lib_table (version 7)
+  (lib (name "Capacitor_SMD") (type "KiCad") (uri "${KICAD9_FOOTPRINT_DIR}/Capacitor_SMD.pretty") (options "") (descr ""))
+  (lib (name "Connector_JST") (type "KiCad") (uri "${KICAD9_FOOTPRINT_DIR}/Connector_JST.pretty") (options "") (descr ""))
+  (lib (name "Diode_SMD") (type "KiCad") (uri "${KICAD9_FOOTPRINT_DIR}/Diode_SMD.pretty") (options "") (descr ""))
+  (lib (name "Package_SO") (type "KiCad") (uri "${KICAD9_FOOTPRINT_DIR}/Package_SO.pretty") (options "") (descr ""))
+  (lib (name "Package_TO_SOT_SMD") (type "KiCad") (uri "${KICAD9_FOOTPRINT_DIR}/Package_TO_SOT_SMD.pretty") (options "") (descr ""))
+  (lib (name "Resistor_SMD") (type "KiCad") (uri "${KICAD9_FOOTPRINT_DIR}/Resistor_SMD.pretty") (options "") (descr ""))
+  (lib (name "MountingHole") (type "KiCad") (uri "${KICAD9_FOOTPRINT_DIR}/MountingHole.pretty") (options "") (descr ""))
+ (lib (name "R10_Review") (type "KiCad") (uri "${KIPRJMOD}/../R10_Review.pretty") (options "") (descr "C4 source library"))
+ (lib (name "Issue7") (type "KiCad") (uri "${KIPRJMOD}/Issue7.pretty") (options "") (descr "Conditional DRV candidate"))
+ (lib (name "ED004") (type "KiCad") (uri "${KIPRJMOD}/../ED004.pretty") (options "") (descr "ED004 non-release"))
+)
+=== cad/DRV/sym-lib-table ===
+(sym_lib_table (version 7) (lib (name "R10") (type "KiCad") (uri "${KIPRJMOD}/R10.kicad_sym") (options "") (descr "")))
+=== cad/DRV/NXT-DRV.kicad_dru ===
+(version 1)
+(rule "ED004-J2-pad-gap"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J2') && B.memberOfFootprint('J2')")
+ (constraint clearance (min 1.50mm)))
+(rule "ED004-J2-external"
+ (condition "A.Type == 'Pad' && A.memberOfFootprint('J2') && !B.memberOfFootprint('J2')")
+ (constraint clearance (min 2.00mm)))
+=== BOM head ===
+board,ref,value,mpn,footprint,group,system_qty,cost_key,dnp
+DRV,J1,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Logic interface and local blanking,3,xh,False
+DRV,J2,B4P-VH(LF)(SN),B4P-VH(LF)(SN),ED004:VH_244,Logic interface and local blanking,3,vh,False
+DRV,D1,SS14-13-F,SS14-13-F,Diode_SMD:D_SMA,Logic interface and local blanking,3,lvpassive,False
+DRV,U1,TLV75533PDBVR,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,Logic interface and local blanking,3,ldo,False
+=== BOM MJD/Q rows ===
+5:DRV,U1,TLV75533PDBVR,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,Logic interface and local blanking,3,ldo,False
+9:DRV,D2,BZX84C3V9-7-F,BZX84C3V9-7-F,Package_TO_SOT_SMD:SOT-23,Logic interface and local blanking,3,clamp,False
+16:DRV,U3,TLV803EA29VDBZR,TLV803EA29VDBZR,Package_TO_SOT_SMD:SOT-23,Logic interface and local blanking,3,supervisor,False
+21:DRV,U5,SN74LVC1G08DBVR,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,Logic interface and local blanking,3,gate,False
+24:DRV,Q1,2N7002-7-F,2N7002-7-F,Package_TO_SOT_SMD:SOT-23,Logic interface and local blanking,3,blank_mos,False
+38:DRV,Q2,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 1 static cathodes and anode limiter,3,issue7_cathode,False
+41:DRV,Q3,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 1 static cathodes and anode limiter,3,issue7_cathode,False
+44:DRV,Q4,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 1 static cathodes and anode limiter,3,issue7_cathode,False
+47:DRV,Q5,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 1 static cathodes and anode limiter,3,issue7_cathode,False
+50:DRV,Q6,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 1 static cathodes and anode limiter,3,issue7_cathode,False
+53:DRV,Q7,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 1 static cathodes and anode limiter,3,issue7_cathode,False
+56:DRV,Q8,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 1 static cathodes and anode limiter,3,issue7_cathode,False
+59:DRV,Q9,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 1 static cathodes and anode limiter,3,issue7_cathode,False
+62:DRV,Q10,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 1 static cathodes and anode limiter,3,issue7_cathode,False
+65:DRV,Q11,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 1 static cathodes and anode limiter,3,issue7_cathode,False
+71:DRV,Q12,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 2 static cathodes and anode limiter,3,issue7_cathode,False
+74:DRV,Q13,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 2 static cathodes and anode limiter,3,issue7_cathode,False
+77:DRV,Q14,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 2 static cathodes and anode limiter,3,issue7_cathode,False
+80:DRV,Q15,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 2 static cathodes and anode limiter,3,issue7_cathode,False
+83:DRV,Q16,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 2 static cathodes and anode limiter,3,issue7_cathode,False
+86:DRV,Q17,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 2 static cathodes and anode limiter,3,issue7_cathode,False
+89:DRV,Q18,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 2 static cathodes and anode limiter,3,issue7_cathode,False
+92:DRV,Q19,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 2 static cathodes and anode limiter,3,issue7_cathode,False
+95:DRV,Q20,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 2 static cathodes and anode limiter,3,issue7_cathode,False
+98:DRV,Q21,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 2 static cathodes and anode limiter,3,issue7_cathode,False
+104:DRV,Q22,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 3 static cathodes and anode limiter,3,issue7_cathode,False
+107:DRV,Q23,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 3 static cathodes and anode limiter,3,issue7_cathode,False
+110:DRV,Q24,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 3 static cathodes and anode limiter,3,issue7_cathode,False
+113:DRV,Q25,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 3 static cathodes and anode limiter,3,issue7_cathode,False
+116:DRV,Q26,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 3 static cathodes and anode limiter,3,issue7_cathode,False
+119:DRV,Q27,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 3 static cathodes and anode limiter,3,issue7_cathode,False
+122:DRV,Q28,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 3 static cathodes and anode limiter,3,issue7_cathode,False
+125:DRV,Q29,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 3 static cathodes and anode limiter,3,issue7_cathode,False
+128:DRV,Q30,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 3 static cathodes and anode limiter,3,issue7_cathode,False
+131:DRV,Q31,MMBTA42,MMBTA42,Issue7:Jingdao_MMBTA42_nominal,Tube 3 static cathodes and anode limiter,3,issue7_cathode,False
+=== Issue7.pretty ===
+total 12
+drwxrwxr-x 2 jiadama jiadama 4096 Dec 20 08:36 .
+drwxrwxr-x 3 jiadama jiadama 4096 Dec 20 14:00 ..
+-rw-rw-r-- 1 jiadama jiadama  832 Dec 20 08:36 Jingdao_MMBTA42_nominal.kicad_mod
+=== kicad-cli version ===
+9.0.2
+=== python pcbnew ===
+9.0.2+dfsg-1
+=== shapely/numpy ===
+2.2.0 2.5.5
+=== g++ ===
+g++ (Debian 14.2.0-19) 14.2.0
+=== jq ===
+jq-1.7
+=== ngspice ===
+******
+** ngspice-44.2 : Circuit level simulation program
+=== evidence/final ===
+total 568
+drwxrwxr-x 2 jiadama jiadama   4096 Dec 20 13:51 .
+drwx------ 6 jiadama jiadama   4096 Dec 20 14:00 ..
+-rw-rw-r-- 1 jiadama jiadama    274 Dec 20 14:00 CTRL-drc.json
+-rw-rw-r-- 1 jiadama jiadama    358 Dec 20 14:00 CTRL-erc.json
+-rw-rw-r-- 1 jiadama jiadama  65370 Dec 20 14:00 CTRL.xml
+-rw-rw-r-- 1 jiadama jiadama  27064 Dec 20 14:00 DRV-drc.json
+-rw-rw-r-- 1 jiadama jiadama    357 Dec 20 14:00 DRV-erc.json
+-rw-rw-r-- 1 jiadama jiadama 130400 Dec 20 14:00 DRV.xml
+-rw-rw-r-- 1 jiadama jiadama    275 Dec 20 14:00 PANEL-drc.json
+-rw-rw-r-- 1 jiadama jiadama    359 Dec 20 14:00 PANEL-erc.json
+-rw-rw-r-- 1 jiadama jiadama 158853 Dec 20 14:00 PANEL.xml
+-rw-rw-r-- 1 jiadama jiadama  19430 Dec 20 14:00 PWR-drc.json
+-rw-rw-r-- 1 jiadama jiadama    357 Dec 20 14:00 PWR-erc.json
+-rw-rw-r-- 1 jiadama jiadama 139393 Dec 20 14:00 PWR.xml
+=== evidence/T0 ===
+total 104
+drwx------ 3 jiadama jiadama  4096 Dec 20 13:54 .
+drwx------ 6 jiadama jiadama  4096 Dec 20 14:00 ..
+-rw-rw-r-- 1 jiadama jiadama   274 Dec 20 13:50 CTRL-drc.json
+-rw-rw-r-- 1 jiadama jiadama   358 Dec 20 13:50 CTRL-erc.json
+-rw-rw-r-- 1 jiadama jiadama 27064 Dec 20 13:50 DRV-drc.json
+-rw-rw-r-- 1 jiadama jiadama   357 Dec 20 13:50 DRV-erc.json
+-rw-rw-r-- 1 jiadama jiadama   275 Dec 20 13:50 PANEL-drc.json
+-rw-rw-r-- 1 jiadama jiadama   359 Dec 20 13:50 PANEL-erc.json
+-rw-rw-r-- 1 jiadama jiadama 19430 Dec 20 13:50 PWR-drc.json
+-rw-rw-r-- 1 jiadama jiadama   357 Dec 20 13:50 PWR-erc.json
+drwxrwxr-x 2 jiadama jiadama  4096 Dec 20 13:51 raw
+-rw-rw-r-- 1 jiadama jiadama  8508 Dec 20 13:54 run.txt
+-rw------- 1 jiadama jiadama    61 Dec 20 13:50 smoke.cir
+-rw-rw-r-- 1 jiadama jiadama  2522 Dec 20 13:50 spice.txt
+=== evidence/T4 ===
+total 44
+drwx------ 2 jiadama jiadama 4096 Dec 20 13:57 .
+drwx------ 6 jiadama jiadama 4096 Dec 20 14:00 ..
+-rw------- 1 jiadama jiadama 3475 Dec 20 13:56 00_env.log
+-rw------- 1 jiadama jiadama 1741 Dec 20 13:57 assertions.txt
+-rw------- 1 jiadama jiadama  969 Dec 20 13:57 chain_bounds.csv
+-rw------- 1 jiadama jiadama 1277 Dec 20 13:57 conclusion_zh.md
+-rw------- 1 jiadama jiadama 1136 Dec 20 13:57 faults.csv
+-rw------- 1 jiadama jiadama  462 Dec 20 13:57 independent_branch_candidates.csv
+-rw------- 1 jiadama jiadama 1394 Dec 20 13:57 numeric.csv
+-rw------- 1 jiadama jiadama 1977 Dec 20 13:59 status.md
+-rw------- 1 jiadama jiadama   25 Dec 20 13:57 u10_mpn.txt
+-rw------- 1 jiadama jiadama    0 Dec 20 13:57 u10_sch_ctx.txt
+=== logs ===
+=== .regression ===
+=== QUEUE ===
