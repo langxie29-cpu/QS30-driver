@@ -138,7 +138,7 @@ int main(int argc,char**argv){
   bool strict=iter==(argc>1?atoi(argv[1]):65);
   if(iter)shuffle(dirty.begin(),dirty.end(),gen);
   if(strict)for(int n:dirty){stamp(n,-1);nets[n].paths.clear();}
-  float price=1.7f+iter*.7;
+  float price=1.7f+min(iter,32)*.58;
   for(int n:dirty){stamp(n,-1);route(n,price,strict);stamp(n,1);}
   dirty.clear();int count=0,miss=0;
   for(int n:order){
@@ -153,6 +153,7 @@ int main(int argc,char**argv){
   }
   cerr<<"iter "<<iter<<" nets "<<dirty.size()<<" collisions "<<count<<" missing "<<miss<<" time "<<clock()/1e6<<endl;
   if(dirty.empty())break;
+  if(iter%14==13&&!strict){for(int v:order)if(cs[nets[v].c].g<1&&find(dirty.begin(),dirty.end(),v)==dirty.end())dirty.push_back(v);}
  }
  emit(cout);
 }

@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-20T20:48:06+0800",
+    "date": "2026-12-20T20:50:00+0800",
     "kicad_version": "9.0.2",
     "schematic_parity": [],
     "source": "NXT-DRV.kicad_pcb",
@@ -10,20 +10,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 6 [/BIT14] of U7 on F.Cu",
+                    "description": "Pad 15 [/BIT00] of U6 on F.Cu",
                     "pos": {
-                        "x": 26.1375,
-                        "y": 13.875
+                        "x": 9.8625,
+                        "y": 11.275
                     },
-                    "uuid": "24d943ee-2033-4534-bae1-0dfbf450c452"
+                    "uuid": "1bc7ec3f-ee9d-4d08-af34-11fad995d80d"
                 },
                 {
-                    "description": "Pad 1 [/BIT14] of R40 on F.Cu",
+                    "description": "Pad 1 [/BIT00] of R10 on F.Cu",
                     "pos": {
-                        "x": 33.025,
+                        "x": 13.025,
                         "y": 43.65
                     },
-                    "uuid": "a02dc473-8bcc-45f4-9a4e-ba18ee5f427d"
+                    "uuid": "1707a4a6-f449-4994-865a-c1283bd932dc"
                 }
             ],
             "severity": "error",
@@ -33,43 +33,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [/GND] of R17 on F.Cu",
+                    "description": "Pad 2 [/BIT26] of U9 on F.Cu",
                     "pos": {
-                        "x": 6.835,
+                        "x": 90.1375,
+                        "y": 11.275
+                    },
+                    "uuid": "dd7ca5a1-733f-4362-9ece-f07c66d2209d"
+                },
+                {
+                    "description": "Pad 1 [/BIT26] of R66 on F.Cu",
+                    "pos": {
+                        "x": 93.025,
                         "y": 43.65
                     },
-                    "uuid": "57c9cd93-604c-4373-94eb-faad587af671"
-                },
-                {
-                    "description": "Pad 2 [/GND] of R19 on F.Cu",
-                    "pos": {
-                        "x": 1.885,
-                        "y": 45.65
-                    },
-                    "uuid": "05fe74e5-b282-478f-bd5f-7555c63866e5"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [/HV] of R52 on F.Cu",
-                    "pos": {
-                        "x": 69.5375,
-                        "y": 75.2
-                    },
-                    "uuid": "b3ae993f-e481-4cb8-ac82-9ff9f4a443d3"
-                },
-                {
-                    "description": "PTH pad 1 [/HV] of J2",
-                    "pos": {
-                        "x": 72.92,
-                        "y": 5.725001
-                    },
-                    "uuid": "420c376d-0b87-44b0-a810-6b68bdc29266"
+                    "uuid": "9c3eb96e-ab23-4020-8dcf-eae3b75bff50"
                 }
             ],
             "severity": "error",

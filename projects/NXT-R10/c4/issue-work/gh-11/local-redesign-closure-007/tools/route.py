@@ -118,7 +118,7 @@ PWR_PRIORITY = [
 
 # PWR wide nets (0.45mm)
 PWR_WIDE = {
-    '/BOOST_SW', '/VIN_RAW', '/VIN_SW', '/BOOST_IN', '/BUCK_SW', '/SHUNT_HI',
+    '/CUT_IN', '/BOOST_SW', '/VIN_RAW', '/VIN_SW', '/BOOST_IN', '/BUCK_SW', '/SHUNT_HI',
 }
 
 # PWR medium nets (0.3mm)
