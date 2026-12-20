@@ -39,7 +39,7 @@ for col in range(10):
   q.Reference().SetVisible(False);q.Value().SetVisible(False)
   board.Delete(old);board.Add(q);refs[r]=q
   for p in q.Pads():p.SetNet(nets[{'1':'1','2':'3','3':'2'}[p.GetNumber()]])
-  x=(4.36 if col==0 else 4.1+10*col);y=[23.7,36.8,52.5][row];a=[180,0,180][row]
+  x=(4.36 if col==0 else (93.35 if col==9 else (83.72 if col==8 else 4.1+10*col)));y=[23.7,36.8,52.5][row];a=[180,0,180][row]
   place(r,x,y,a)
   rr=10+2*i+2*(i//10);sign=1 if a else -1
   ry=[16.95,43.65,45.65][row]

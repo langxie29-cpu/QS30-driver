@@ -67,8 +67,9 @@ int turns=0;
 void route(int n,float price,bool strict){
  auto& u=nets[n];auto &c=cs[u.c];auto &pads=u.pads;u.paths.clear();u.misses=0;
  if(pads.size()<2)return;
+ bool cath=u.name.rfind("/K",0)==0; double cx=-1,side=0; if(cath){for(auto &o:pads)if(o.l==1)cx=o.x; for(auto &o:pads)if(o.l==3)side=o.x>cx?1:-1;}
  auto legal=[&](int p){return (!c.fixed[p]||c.fixed[p]==n)&&(!strict||!c.occ[p]);};
- auto cost=[&](int p){return hist[p]+(c.occ[p]?price:0.f);};
+ auto cost=[&](int p){return ((u.name=="/HV"&&y(p)*h>24&&y(p)*h<64&&x(p)*h<99)?30.f:0.f)+((cath&&p>=N&&y(p)*h<54&&(x(p)*h-cx)*side<3.25)?12.f:0.f)+hist[p]+(c.occ[p]?price:0.f);};
  ++tt;
  vector<int> active;vector<bool> done(pads.size());
  auto attach=[&](int p){if(tree[p]!=tt)tree[p]=tt,active.push_back(p);};
@@ -103,7 +104,7 @@ void route(int n,float price,bool strict){
    if(seen[v]!=tick&&viaBan[i]!=tt&&legal(i+2*N)&&legal(v))
     push(v,p,d+3.5/h+cost(i+2*N)*2+cost(v));
   }
-  if(found<0){u.misses++;include(a);continue;}
+  if(found<0){if(turns++<20)cerr<<u.name<<"@"<<pads[a].x<<","<<pads[a].y<<" ";u.misses++;include(a);continue;}
   vector<int> path;
   for(int p=found;p!=-1;p=prevx[p]){
    attach(p);path.push_back(p);
@@ -138,13 +139,13 @@ int main(int argc,char**argv){
   bool strict=iter==(argc>1?atoi(argv[1]):65);
   if(iter)shuffle(dirty.begin(),dirty.end(),gen);
   if(strict)for(int n:dirty){stamp(n,-1);nets[n].paths.clear();}
-  float price=1.7f+min(iter,32)*.58;
+  float price=2.0f+min(iter,50)*1.3;
   for(int n:dirty){stamp(n,-1);route(n,price,strict);stamp(n,1);}
   dirty.clear();int count=0,miss=0;
   for(int n:order){
    auto &u=nets[n];stamp(n,-1);int conflicts=0;
    for(auto &v:u.paths)for(int p:v)if(cs[u.c].occ[p]){
-    conflicts++;hist[p]+=1.75;
+    conflicts++;hist[p]+=4; if(iter%10==9&&conflicts==1)cerr<<u.name<<" at "<<x(p)*h<<","<<y(p)*h<<","<<p/N<<" ";for(int j=-6;j<=6;j++)for(int i=-6;i<=6;i++)if(i*i+j*j<=36&&unsigned(p+i+j*X)<3*N)hist[p+i+j*X]+=.15f;
     for(int k:{1,-1,X,-X})hist[p+k]+=.28;
    }
    if(iter%10==9&&conflicts)cerr<<u.name<<"#"<<conflicts<<" ";if(conflicts)dirty.push_back(n);count+=conflicts;miss+=u.misses;
@@ -153,7 +154,7 @@ int main(int argc,char**argv){
   }
   cerr<<"iter "<<iter<<" nets "<<dirty.size()<<" collisions "<<count<<" missing "<<miss<<" time "<<clock()/1e6<<endl;
   if(dirty.empty())break;
-  if(iter%14==13&&!strict){for(int v:order)if(cs[nets[v].c].g<1&&find(dirty.begin(),dirty.end(),v)==dirty.end())dirty.push_back(v);}
+  if(iter%21==20&&!strict){for(int v:order)if(cs[nets[v].c].g<1&&find(dirty.begin(),dirty.end(),v)==dirty.end())dirty.push_back(v);}
  }
  emit(cout);
 }

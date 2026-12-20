@@ -8,7 +8,7 @@ for i in range(30):
  j,idx=divmod(i,10)
  p=[9,10,11,12,13,3,4,5,6,7][idx]
  net=next(pad['net'] for pad in geo['J'+str(3+j)]['pads'] if pad['num']==str(p))
- targets[net]=((4.36 if col==0 else 4.1+10*col)+[-2.45,0,(2.0 if col==9 else 2.45)][slot],64.9 if slot!=1 else 61.05)
+ targets[net]=((4.36 if col==0 else (93.35 if col==9 else (83.72 if col==8 else 4.1+10*col)))+[-2.45,0,2.45][slot],64.9 if slot!=1 else 61.05)
 for j in range(3):
  r='J'+str(3+j);name='QS30_R2_'+r;old=refs[r];nets={p.GetNumber():p.GetNet() for p in old.Pads()}
  targets['/A'+str(1+j)]=([22,49,77][j],70.35)

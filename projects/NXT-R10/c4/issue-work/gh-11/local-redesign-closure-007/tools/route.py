@@ -99,6 +99,7 @@ def is_high_drv(net):
 
 
 def is_high_pwr(net):
+    if net=='/HV_READY':return False # U14 3.3V logic to CTRL, not a bus node
     if net.startswith(('/HV','/OV2_H')):
         return True
     if net == '/BOOST_SW':
@@ -314,6 +315,7 @@ def main():
         # (previously added here; now intentionally omitted)
         pass
 
+    necks=[]
     # Add pads
     for it in sorted(pads, key=lambda z: z['uuid']):
         net = it['net']
@@ -328,6 +330,14 @@ def main():
             gap = 2.0
         if board_name == 'PWR' and it['ref'] in ('J5', 'J6', 'J7'):
             gap = 2.0
+        if board_name=='PWR' and it['ref'] in ('U1','U12') and it['num'] and not net.startswith('unconnected-') and abs(x-(64.5 if it['ref']=='U1' else 88))>.6:
+            sign=1 if x>(64.5 if it['ref']=='U1' else 88) else -1
+            length=hw+rad+.48+(.56 if net=="/BUCK_SW" else 0)
+            if net_width(net)>.21:
+                necks.append((net,1,x,y,x+sign*length,y,.25))
+                hw+=length/2-(rad+hw-.125)/2
+                x+=sign*(length-hw-rad+.125)
+                hh=.125-rad
         obstacles.append((net, it['group'], lcode, 0, x, y, hw, hh, rad, gap, 0.0, 0.0))
 
     # Add tracks and vias
@@ -388,7 +398,7 @@ def main():
         sys.exit(1)
 
     # Parse output: net layer x1 y1 x2 y2 width
-    new_segments = []
+    new_segments = necks
     new_vias = []
     for line in result.stdout.strip().split('\n'):
         if not line.strip():
