@@ -5,7 +5,7 @@ test "$(git -C repo branch --show-current)" = xl/nxt-rc007-recovery
 for x in ledger source logs handoff/cad handoff/tools handoff/evidence; do
   cp -a "$x"/. "$d/${x##*/}/"
 done
-for x in checkpoint r2p0.sh flash.py isolate.sh r2*.py R2*.md; do if test -f "$x";then cp "$x" "$d/";fi;done
+for x in checkpoint verify runboard routeboard r2p0.sh flash.py isolate.sh r2*.py R2*.md; do if test -f "$x";then cp "$x" "$d/";fi;done
 if ! test -e ledger/STOP; then rm -f "$d/ledger/STOP";fi
 git -C repo add -f -- "$d"
 git -C repo -c core.hooksPath=/dev/null -c user.name='NXT RC007 R2' -c user.email='noreply@users.noreply.github.com' commit -qm "RC007-R2 $* [HOLD]" -- "$d"

@@ -1,80 +1,10 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-20T20:53:31+0800",
+    "date": "2026-12-20T20:55:49+0800",
     "kicad_version": "9.0.2",
     "schematic_parity": [],
     "source": "NXT-PWR.kicad_pcb",
-    "unconnected_items": [
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 1 [/BOOST_SS] of C26 on F.Cu",
-                    "pos": {
-                        "x": 83.725,
-                        "y": 52.0
-                    },
-                    "uuid": "a2528819-3070-4b0d-a8f1-831be8fe8ae5"
-                },
-                {
-                    "description": "Pad 9 [/BOOST_SS] of U12 on F.Cu",
-                    "pos": {
-                        "x": 87.05,
-                        "y": 51.8
-                    },
-                    "uuid": "e5436060-05fd-405a-8a1b-b694cbb1ede0"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        }
-    ],
-    "violations": [
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [/BOOST_BIAS] on F.Cu, length 0.7300 mm",
-                    "pos": {
-                        "x": 88.95,
-                        "y": 53.3
-                    },
-                    "uuid": "4044c54c-2164-5857-932e-11db2d652ed1"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [/GND] on F.Cu, length 0.7300 mm",
-                    "pos": {
-                        "x": 88.95,
-                        "y": 51.8
-                    },
-                    "uuid": "c30efe10-11a7-5378-b298-4201551a2088"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [/BOOST_COMP] on F.Cu, length 0.7300 mm",
-                    "pos": {
-                        "x": 88.95,
-                        "y": 50.8
-                    },
-                    "uuid": "e7ac7c89-59eb-5b8c-ac01-b4233de18e0a"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        }
-    ]
+    "unconnected_items": [],
+    "violations": []
 }

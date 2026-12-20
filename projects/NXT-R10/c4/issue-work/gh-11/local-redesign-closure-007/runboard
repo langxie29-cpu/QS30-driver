@@ -1,0 +1,2 @@
+set -eu
+bash isolate.sh bash -ec "python3 tools/$1.py >/tmp/log; bash tools/check.sh $2; python3 rc6/tools/measure.py now.json; kicad-cli sch export netlist --format kicadxml -o evidence/final/$2.xml cad/$2/NXT-$2.kicad_sch" 2>logs/$1.err|tail -15

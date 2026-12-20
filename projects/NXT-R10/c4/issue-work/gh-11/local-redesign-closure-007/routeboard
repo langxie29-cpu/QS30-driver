@@ -1,0 +1,4 @@
+set -eu
+b=$1
+bash isolate.sh bash -ec "python3 tools/route.py $b input $2; ./router $3 <$b.in >$b.out 2>$b.stats; python3 tools/route.py $b apply $2; bash tools/check.sh $b; python3 rc6/tools/measure.py now.json" >logs/$b-route.log 2>&1
+grep -v Debug logs/$b-route.log|tail -17
