@@ -1,0 +1,12 @@
+* test
+Cbus bus 0 5.75e-06 ic=0
+Rbleed bus 0 440000
+Bcharge 0 bus I = (time < 0.08) ? min(0.05,max(0,(173.8-v(bus))/10)) : 0
+Bload bus 0 I = (time >= 0.04 && time < 0.06) ? v(bus)/6041.288 : 0
+.tran 100u 5 0 100u uic
+.control
+run
+wrdata evidence/bench/C5p75e-06_R440000.dat v(bus)
+quit
+.endc
+.end

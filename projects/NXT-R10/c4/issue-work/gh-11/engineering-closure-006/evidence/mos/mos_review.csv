@@ -1,0 +1,104 @@
+item,value,unit,note
+D_CCM,0.86191,,1-24/173.8; CCM only
+fsw,85..115,kHz,"R19=220k, LM51551 fsw1"
+R24,33 +/-1%,ohm,gate resistor
+R26,0.091 +/-1%,ohm,shunt
+R27_C27_tau,10.0,ns,100R*100pF=10ns
+CS_th,93..107,mV,VCLTH
+L2,220 +/-10%,uH,SRR1260-221K
+VGS_absmax,25,V,Table1
+ID_25C,18,A,TC=25C
+ID_100C,11.3,A,TC=100C
+IDM,72,A,"pulsed, SOA-limited"
+PTOT_25C,150,W,TC=25C
+RthJC,0.83,C/W,Table2
+RthJA,50,C/W,Table2
+RDSon_max,188,mOhm,"VGS=10V, ID=9A, 25C"
+VGSth,3.25..4.75,V,ID=250uA
+Qg_typ,29,nC,"VDD=480V ID=18A VGS=0..10V, typ only"
+Qgs_typ,6,nC,typ only
+Qgd_typ,12,nC,typ only
+Coss_eq_typ,255,pF,time-equivalent 0..480V; NOT for energy
+Coss_100V_typ,56,pF,VDS=100V 1MHz
+Rg_int_typ,7,ohm,typ
+Eoff_typ,"7uJ@2A, 8uJ@4A",,VDD=400V RG=4.7 VGS=10V; must NOT extrapolate
+dvdt_rugged,50,V/ns,VDD<=480V
+dvdt_diode,15,V/ns,ISD<=18A di/dt<=400A/us
+Tj_max,150,C,operating
+pkg_e,5.30..5.60 (typ 5.45),mm,lead pitch; board pads 5.45
+pkg_b,1.0..1.40,mm,lead width
+pkg_b1,2.0..2.40,mm,lead shoulder width
+pkg_b2,3.0..3.40,mm,lead base width
+pkg_c,0.40..0.80,mm,lead thickness
+pkg_D,19.85..20.15,mm,body width
+pkg_E,15.45..15.75,mm,body height
+pkg_A,4.85..5.15,mm,body thickness
+pkg_L,14.20..14.80,mm,lead length
+pkg_L1,3.70..4.30,mm,lead shoulder length
+pkg_L2,18.5,mm,lead to mounting plane
+pkg_P,3.55..3.65,mm,mounting hole dia
+pkg_R,4.50..5.50,mm,hole boss dia
+pkg_S,5.30..5.70,mm,lead offset
+board_hole,2.25,mm,given
+board_pad,3.1,mm,given
+board_pitch,5.45,mm,given; q2_pads 91.55/97.0/102.45
+pitch_err_max,0.15,mm,lead pitch vs 5.45 board
+insulation_note,GDS metal backplate,,TO-247 tab is drain; must insulate to heatsink; not verified here
+range,1.01186..1.1877,A,CS/R26 worst-case peak current sense
+Ipk_nom,1.099,A,nominal
+ISLOPE,22.5..37.5,uA,RT=220k
+CS_filter_tau,10,ns,R27*C27
+delay_note,10ns tau; propagation delay not in provided text,,missing evidence
+range,0.743293..1.22911,A,"CCM ripple Vin*D/(L*f), L+/-10%, f 85..115k"
+Pout_assumed,20.0,W,"ASSUMPTION only, not verified"
+Iout_at_20W,0.1151,A,assumption
+Iin_note,eff unknown,,cannot compute without efficiency evidence
+Rtot_gate,40.0,ohm,R24+Rg_int (typ)
+range,0.0160225..0.0216775,W,"Pgate=Qg*Vgs*f, Vgs=6.5V, Qg typ only"
+range,0.02465..0.03335,W,"Pgate=Qg*Vgs*f, Vgs=10.0V, Qg typ only"
+range,0.027115..0.036685,W,"Pgate=Qg*Vgs*f, Vgs=11.0V, Qg typ only"
+miller_note,Qgd typ 12nC; plateau V not in text,,HOLD; Rdriver assumption R24=33
+Vgs_at_Vcc6.5,6.5,V,assumed gate drive = Vcc; <25V absmax OK
+Vgs_at_Vcc10.0,10.0,V,assumed gate drive = Vcc; <25V absmax OK
+Vgs_at_Vcc11.0,11.0,V,assumed gate drive = Vcc; <25V absmax OK
+Ipk_vs_IDM,1.19 vs 72,A,pulsed limit; SOA not verified
+Pcond_at_1.01A,0.166,W,"I^2*RDSon_max*D, 25C, assumption"
+Pcond_at_1.19A,0.229,W,"I^2*RDSon_max*D, 25C, assumption"
+tr_tf_note,not in provided datasheet text,,scenario only; Eoff must not extrapolate
+range,0.149482..0.237386,W,"scenario V*I*(tr+tf)*f/2, tr+tf=20ns ASSUMPTION"
+range,0.373705..0.593465,W,"scenario V*I*(tr+tf)*f/2, tr+tf=50ns ASSUMPTION"
+range,0.74741..1.18693,W,"scenario V*I*(tr+tf)*f/2, tr+tf=100ns ASSUMPTION"
+Eoff_note,"7uJ@2A, 8uJ@4A @400V RG4.7",,cannot extrapolate to 173.8V/33R; HOLD
+Coss_eq_warning,time-equivalent only,,NOT valid for energy; do not use for Eoss
+SOA_note,not provided in text,,cannot verify; HOLD
+dvdt_note,"50V/ns rugged, 15V/ns diode",,actual dv/dt not measured; HOLD
+VCC_reg,6.5..7.0,V,VVCC-REG; external VCC must be > target
+VCC_ext_consider,6.5/10/11,V,considered; 6.5 at/below target -> not valid external per text
+VERDICT,HOLD,,"insufficient evidence: tr/tf, SOA, Miller plateau, delay, efficiency, thermal path, insulation; no pass/fail asserted"
+pin_diag,1.6125,mm,sqrt(1.4^2+0.8^2) lead cross-section diagonal
+hole_min_fab,2.17,mm,2.25 - 0.08 fab negative tolerance
+radial_clear_two_side_0.15_each,0.1288,mm,((hole_min - pin_diag)/2) - 0.15 radial offset; verify >=0
+radial_clear_single_side_0.10,0.1788,mm,((hole_min - pin_diag)/2) - 0.1 radial offset; verify >=0
+shoulder_z_limit,REQUIRED,,lead shoulder b1 2.0..2.4 cannot enter hole; Z-axis seating/limit needed
+pkg_D_vertical,19.85..20.15,mm,D is vertical height
+pkg_E_lateral,15.45..15.75,mm,E is lateral body width
+mech_verdict,HOLD,,radial clearance and Z-limit must be verified; no board change
+Rdriver_assumed,2.0,ohm,ASSUMPTION
+Rg_total,40.0,ohm,Rg_int 7 + R24 33
+Rgate_tot,42.0,ohm,Rdriver + Rg_total (assumption)
+Vplateau_assumed,5.0,V,ASSUMPTION Miller plateau 5V
+Qgd_typ,1.2e-08,nC,typ only
+t_plateau,100.79999999999998,ns,"Qgd*Rgate_tot/Vplateau, ASSUMPTION"
+t_plateau_Vcc6.5,336.0,ns,"Qgd/((Vcc-Vplateau)/Rgate_tot), Vcc=6.5V ASSUMPTION"
+Poverlap_Vcc6.5_I1.01,5.909,W,"0.5*V*I*(t_on+t_off)*100kHz, t_on=t_off=t_plateau ASSUMPTION"
+Poverlap_Vcc6.5_I1.19,6.936,W,"0.5*V*I*(t_on+t_off)*100kHz, t_on=t_off=t_plateau ASSUMPTION"
+t_plateau_Vcc10.0,100.8,ns,"Qgd/((Vcc-Vplateau)/Rgate_tot), Vcc=10.0V ASSUMPTION"
+Poverlap_Vcc10.0_I1.01,1.773,W,"0.5*V*I*(t_on+t_off)*100kHz, t_on=t_off=t_plateau ASSUMPTION"
+Poverlap_Vcc10.0_I1.19,2.081,W,"0.5*V*I*(t_on+t_off)*100kHz, t_on=t_off=t_plateau ASSUMPTION"
+t_plateau_Vcc11.0,84.0,ns,"Qgd/((Vcc-Vplateau)/Rgate_tot), Vcc=11.0V ASSUMPTION"
+Poverlap_Vcc11.0_I1.01,1.477,W,"0.5*V*I*(t_on+t_off)*100kHz, t_on=t_off=t_plateau ASSUMPTION"
+Poverlap_Vcc11.0_I1.19,1.734,W,"0.5*V*I*(t_on+t_off)*100kHz, t_on=t_off=t_plateau ASSUMPTION"
+thermal_sens_note,RDSon tempco ~0.5%/C ASSUMPTION,,not verified; HOLD
+Vspike_L10nH,0.6,V,"L*di/dt, di=1.2A dt=20ns ASSUMPTION"
+Vspike_L50nH,3.0,V,"L*di/dt, di=1.2A dt=20ns ASSUMPTION"
+missing_evidence,"tr/tf, SOA, Miller plateau, delay, efficiency, thermal path, insulation, ESR@100kHz",,HOLD; CS threshold is NOT true peak current; no pass/fail promise
