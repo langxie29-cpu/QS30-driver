@@ -1,3 +1,12 @@
+BLOCKED · 07-T4 本步回退，详见 logs/07-T4.log 和 .regression。:57 faults.csv
+-rw------- 1 jiadama jiadama  462 Dec 20 13:57 independent_branch_candidates.csv
+-rw------- 1 jiadama jiadama 1394 Dec 20 13:57 numeric.csv
+-rw------- 1 jiadama jiadama  969 Dec 20 13:58 status.md
+-rw------- 1 jiadama jiadama   25 Dec 20 13:57 u10_mpn.txt
+-rw------- 1 jiadama jiadama    0 Dec 20 13:57 u10_sch_ctx.txt
+--- request ---
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
 BLOCKED · 06-T4 本步回退，详见 logs/06-T4.log 和 .regression。bash: line 1: syntax error near unexpected token `newline'
 
 修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。

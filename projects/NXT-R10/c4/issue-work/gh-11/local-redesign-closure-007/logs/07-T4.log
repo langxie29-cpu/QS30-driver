@@ -1,0 +1,82 @@
+/work
+total 2028
+drwx------ 13 jiadama jiadama    4096 Dec 20 13:58 .
+drwxr-xr-x  9 jiadama jiadama     240 Dec 20 13:58 ..
+drwxrwxr-x  8 jiadama jiadama    4096 Dec 20 08:36 baseline
+drwxrwxr-x  8 jiadama jiadama    4096 Dec 20 08:36 cad
+drwxrwxr-x  9 jiadama jiadama    4096 Dec 19 12:35 deps
+drwxrwxr-x  5 jiadama jiadama    4096 Dec 20 11:54 ed
+drwx------  5 jiadama jiadama    4096 Dec 20 13:58 evidence
+drwx------  5 jiadama jiadama    4096 Dec 20 13:50 home
+drwx------  2 jiadama jiadama    4096 Dec 20 13:54 incoming
+-rw-------  1 jiadama jiadama 1009441 Dec 20 13:58 now.json
+drwx------  4 jiadama jiadama    4096 Dec 20 13:50 rc6
+drwxrwxr-x  2 jiadama jiadama    4096 Dec 20 13:50 refs
+-rw-------  1 jiadama jiadama     916 Dec 20 13:50 regression.sh
+-rw-rw-r--  1 jiadama jiadama 1009441 Dec 20 13:51 t0.json
+drwx------  2 jiadama jiadama    4096 Dec 20 13:57 tools
+drwxrwxr-x  2 jiadama jiadama    4096 Dec 20 08:46 web
+--- cad ---
+total 32
+drwxrwxr-x  8 jiadama jiadama 4096 Dec 20 08:36 .
+drwx------ 13 jiadama jiadama 4096 Dec 20 13:58 ..
+drwxrwxr-x  3 jiadama jiadama 4096 Dec 20 13:58 CTRL
+drwxrwxr-x  3 jiadama jiadama 4096 Dec 20 13:58 DRV
+drwxrwxr-x  2 jiadama jiadama 4096 Dec 20 08:36 ED004.pretty
+drwxrwxr-x  2 jiadama jiadama 4096 Dec 20 13:58 PANEL
+drwxrwxr-x  3 jiadama jiadama 4096 Dec 20 13:58 PWR
+drwxrwxr-x  2 jiadama jiadama 4096 Dec 20 08:36 R10_Review.pretty
+--- cad/PWR ---
+total 1184
+drwxrwxr-x 3 jiadama jiadama   4096 Dec 20 13:58 .
+drwxrwxr-x 8 jiadama jiadama   4096 Dec 20 08:36 ..
+-rw-rw-r-- 1 jiadama jiadama  15549 Dec 20 12:02 BOM.csv
+-rw-rw-r-- 1 jiadama jiadama    987 Dec 20 08:36 NXT-PWR.kicad_dru
+-rw-rw-r-- 1 jiadama jiadama 871083 Dec 20 12:03 NXT-PWR.kicad_pcb
+-rw-rw-r-- 1 jiadama jiadama   8360 Dec 20 08:36 NXT-PWR.kicad_pro
+-rw-rw-r-- 1 jiadama jiadama 251342 Dec 20 12:02 NXT-PWR.kicad_sch
+drwxrwxr-x 2 jiadama jiadama   4096 Dec 20 12:00 NXT_Local.pretty
+-rw-rw-r-- 1 jiadama jiadama  30060 Dec 20 08:36 R10.kicad_sym
+-rw-rw-r-- 1 jiadama jiadama   1846 Dec 20 12:00 fp-lib-table
+-rw-rw-r-- 1 jiadama jiadama    120 Dec 20 08:36 sym-lib-table
+--- evidence ---
+total 20
+drwx------  5 jiadama jiadama 4096 Dec 20 13:58 .
+drwx------ 13 jiadama jiadama 4096 Dec 20 13:58 ..
+drwx------  3 jiadama jiadama 4096 Dec 20 13:54 T0
+drwx------  2 jiadama jiadama 4096 Dec 20 13:57 T4
+drwxrwxr-x  2 jiadama jiadama 4096 Dec 20 13:51 final
+--- tools ---
+total 48
+drwx------  2 jiadama jiadama  4096 Dec 20 13:57 .
+drwx------ 13 jiadama jiadama  4096 Dec 20 13:58 ..
+-rw-rw-r--  1 jiadama jiadama   922 Dec 20 13:50 T0.sh
+-rw-------  1 jiadama jiadama  2484 Dec 20 13:50 spinit
+-rw-------  1 jiadama jiadama 16173 Dec 20 13:57 t4_chain_audit.py
+-rw-------  1 jiadama jiadama 13389 Dec 20 13:55 t4_ov_audit.py
+--- T4 status ---
+BLOCKED · 06-T4 本步回退，详见 logs/06-T4.log 和 .regression。bash: line 1: syntax error near unexpected token `newline'
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
+BLOCKED · 05-T4 本步回退，详见 logs/05-T4.log 和 .regression。bash: line 1: syntax error near unexpected token `newline'
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
+PASS
+依据：tools/t4_chain_audit.py 断言 33/33 通过；输出 numeric.csv/chain_bounds.csv/faults.csv/independent_branch_candidates.csv/u10_mpn.txt。
+阻塞：U10 型号未确认（见 u10_mpn.txt/u10_sch_ctx.txt），无法写精确原厂 datasheet URL 到 /work/request.txt；Vref/失调/迟滞/温漂/开漏传播延迟缺保证值；动态裕量仅能量法假设。
+最短解法：从 BOM/原理图确认 U10 型号后写 /work/request.txt（最多2项精确原厂公开 datasheet https PDF URL），取回后复核阈值与传播延迟。
+--- T4 files ---
+total 44
+drwx------ 2 jiadama jiadama 4096 Dec 20 13:57 .
+drwx------ 5 jiadama jiadama 4096 Dec 20 13:58 ..
+-rw------- 1 jiadama jiadama 3475 Dec 20 13:56 00_env.log
+-rw------- 1 jiadama jiadama 1741 Dec 20 13:57 assertions.txt
+-rw------- 1 jiadama jiadama  969 Dec 20 13:57 chain_bounds.csv
+-rw------- 1 jiadama jiadama 1277 Dec 20 13:57 conclusion_zh.md
+-rw------- 1 jiadama jiadama 1136 Dec 20 13:57 faults.csv
+-rw------- 1 jiadama jiadama  462 Dec 20 13:57 independent_branch_candidates.csv
+-rw------- 1 jiadama jiadama 1394 Dec 20 13:57 numeric.csv
+-rw------- 1 jiadama jiadama  969 Dec 20 13:58 status.md
+-rw------- 1 jiadama jiadama   25 Dec 20 13:57 u10_mpn.txt
+-rw------- 1 jiadama jiadama    0 Dec 20 13:57 u10_sch_ctx.txt
+--- request ---
