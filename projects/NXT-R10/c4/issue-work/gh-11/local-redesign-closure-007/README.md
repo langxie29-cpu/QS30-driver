@@ -2,7 +2,7 @@
 
 执行中 · 见逐项记录
 
-16/25 Flash · ≤ ¥0.515262 按 RC006 未命中费率及未决预留估计
+17/25 Flash · ≤ ¥0.533728 按 RC006 未命中费率及未决预留估计
 
 {'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
@@ -30,6 +30,9 @@ PARTIAL T2 提取完成，待重排
 
 ## T3
 
+BLOCKED · 17-T3 本步回退，详见 logs/17-T3.log 和 .regression。bash: line 39: syntax error near unexpected token `newline'
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
 BLOCKED · 16-T3 本步回退，详见 logs/16-T3.log 和 .regression。sharing.csv, ripple_loss_thermal.csv, tolerance_clearance.csv)
 具体阻塞:
 - 原厂 datasheet 未提供 100kHz ESR/阻抗实测范围，仅 120Hz tanδ 上界 70.55 Ω，禁止套用高频
@@ -39,13 +42,7 @@ BLOCKED · 16-T3 本步回退，详见 logs/16-T3.log 和 .regression。sharing.
 - 若需可信高频 ESR，写 /work/request.txt 请求原厂 datasheet PDF（最多2项）
 - EVT 实测 100kHz 阻抗与温升
 ---FILES---
-bash: line 186: syntax error near unexpected token `newline'
-
-修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
-PARTIAL
-依据:
-- C32 实件核对: BOM=[]; PCB封装=[]
-- C33 实件核对: BOM=[]; PCB封
+bash: line 18
 
 ## T4
 

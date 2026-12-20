@@ -1,3 +1,6 @@
+BLOCKED · 17-T3 本步回退，详见 logs/17-T3.log 和 .regression。bash: line 39: syntax error near unexpected token `newline'
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
 BLOCKED · 16-T3 本步回退，详见 logs/16-T3.log 和 .regression。sharing.csv, ripple_loss_thermal.csv, tolerance_clearance.csv)
 具体阻塞:
 - 原厂 datasheet 未提供 100kHz ESR/阻抗实测范围，仅 120Hz tanδ 上界 70.55 Ω，禁止套用高频
