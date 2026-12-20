@@ -2,7 +2,7 @@
 
 执行中 · 见逐项记录
 
-11/25 Flash · ≤ ¥0.371924 按 RC006 未命中费率及未决预留估计
+12/25 Flash · ≤ ¥0.386018 按 RC006 未命中费率及未决预留估计
 
 {'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
@@ -10,17 +10,13 @@ T0 PASS [记录](logs/T0.txt)
 
 ## T1
 
-BLOCKED · 10-T1 本步回退，详见 logs/10-T1.log 和 .regression。dama jiadama  462 Dec 20 13:57 independent_branch_candidates.csv
--rw------- 1 jiadama jiadama 1394 Dec 20 13:57 numeric.csv
--rw------- 1 jiadama jiadama 1977 Dec 20 13:59 status.md
--rw------- 1 jiadama jiadama   25 Dec 20 13:57 u10_mpn.txt
--rw------- 1 jiadama jiadama    0 Dec 20 13:57 u10_sch_ctx.txt
-=== logs ===
-=== .regression ===
-=== QUEUE ===
+BLOCKED · 12-T1 本步回退，详见 logs/12-T1.log 和 .regression。bash: line 7: syntax error near unexpected token `newline'
 
 修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
-BLOCKED · 09-T1 本步回退，详见 logs/09-T1.log 和 .regression。smd rect (at
+BLOCKED · T1 本步回退（10-T1），详见 logs/10-T1.log 与 .regression。
+依据：上一步 11-T1 exit=0 regression=0 保留，但证据复核未通过；本步需先修复首个失败断言或换方法。
+阻塞：需读取 logs/10-T1.log 与 .regression 定位首个失败断言。
+最短解法：读取日志，修复断言或改换方法，再按 QUEUE 复核。
 
 ## T2
 

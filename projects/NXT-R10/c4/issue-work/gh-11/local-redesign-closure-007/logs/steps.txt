@@ -21,3 +21,5 @@ T0 PASS 5d2a7a3 CTRL 0 PANEL 0 DRV 34 PWR 24 · ERC DRC parity exclusions 0
 
 11-T1 优化合规布局与30路阴极、回流、控制扇出，按实际拥塞改变方法，验证绝缘与可布性； exit=0 regression=0 保留并待证据复核{'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
+12-T1 全量30路实际网表和焊盘回归；核算基流、饱和压降、关断漏电、逻辑/上电兼容性，区 exit=2 regression=0 本步失败，CAD已回退{'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
+
