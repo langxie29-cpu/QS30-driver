@@ -2,7 +2,7 @@
 
 执行中 · 见逐项记录
 
-22/25 Flash · ≤ ¥0.701526 按 RC006 未命中费率及未决预留估计
+23/25 Flash · ≤ ¥0.712494 按 RC006 未命中费率及未决预留估计
 
 {'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
@@ -60,17 +60,16 @@ BLOCKED · 07-T4 本步回退，详见 logs/07-T4.log 和 .regression。:57 faul
 
 ## T5
 
-BLOCKED · 22-T5 本步回退，详见 logs/22-T5.log 和 .regression。_chain_audit.py
--rw-------  1 jiadama jiadama 13389 Dec 20 13:55 t4_ov_audit.py
--rw-------  1 jiadama jiadama   869 Dec 20 14:06 t5_diag.py
--rw-------  1 jiadama jiadama   911 Dec 20 14:04 t5_probe.sh
--rw-------  1 jiadama jiadama  7409 Dec 20 14:05 t5_pwr_route.py
-=== check.py ===
--rw-rw-r-- 1 jiadama jiadama 19662 Dec 20 12:09 rc6/tools/check.py
+BLOCKED · 23-T5 本步回退，详见 logs/23-T5.log 和 .regression。0/$b-erc.json
+  jq -e '(.violations|length)==0 and (.schematic_parity|length)==0' evidence/T0/$b-drc.json
+  jq -e '(.board.design_settings.drc_exclusions|length)==0' cad/$b/NXT-$b.kicad_pro
+done
+jq -se 'map(.unconnected_items|length)==[0,0,34,24]' evidence/T0/{CTRL,PANEL,DRV,PWR}-drc.json
+bash: line 18: syntax error near unexpected token `newline'
 
 修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
-PARTIAL T5 绝缘路径测量启动
-依据: 上步21-T5 exit=0 regression=0 保留，开路 CTRL0 P
+PARTIAL T5 综合回归启动
+依据: 上步22-T5 exit=2 regression=0 回退，CAD保持 CTRL0
 
 [执行记录](logs/steps.txt) · [最终矩阵（如已生成）](evidence/README.md) · [原始回归](evidence/final)
 

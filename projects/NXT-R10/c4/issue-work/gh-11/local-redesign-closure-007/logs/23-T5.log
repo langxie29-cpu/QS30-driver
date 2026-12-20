@@ -1,0 +1,205 @@
+=== cad ===
+CTRL
+DRV
+ED004.pretty
+PANEL
+PWR
+R10_Review.pretty
+=== evidence ===
+T0
+T1
+T2
+T3
+T4
+T5
+final
+=== final ===
+CTRL-drc.json
+CTRL-erc.json
+CTRL.xml
+DRV-drc.json
+DRV-erc.json
+DRV.xml
+PANEL-drc.json
+PANEL-erc.json
+PANEL.xml
+PWR-drc.json
+PWR-erc.json
+PWR.xml
+=== t0/now ===
+-rw------- 1 jiadama jiadama 1009441 Dec 20 14:07 now.json
+-rw-rw-r-- 1 jiadama jiadama 1009441 Dec 20 13:51 t0.json
+=== ed ===
+CLEARANCE-RULES.json
+COATING-CONTROL.csv
+COATING-PROCESS-SPEC.md
+COMPONENT-DISPOSITION.csv
+EVT-CASES.csv
+EVT-PLAN.md
+FAULT-ENVELOPE.csv
+INSULATION-DESIGN-BASIS.md
+PATH-BUDGET.csv
+PCB.diff
+PTH-WINDOW.csv
+README.md
+WORST-CASE-MATRIX.csv
+cad
+evidence
+tools
+=== refs ===
+MJD340.pdf
+bxc.pdf
+bxc.txt
+lm51551.pdf
+lm51551.txt
+mjd.txt
+pzta.pdf
+pzta.txt
+sn74lvc1g08.pdf
+sn74lvc1g08.txt
+sn74lvc1g74.pdf
+sn74lvc1g74.txt
+stw25-04.png
+stw25-05.png
+stw25.pdf
+stw25.txt
+stw25fig.png
+stw33n60m6-04.png
+stw33n60m6-05.png
+stw33n60m6.pdf
+stw33n60m6.txt
+stw33n60m6fig.png
+tlv3011.pdf
+tlv3011.txt
+tps2660.pdf
+tps2660.txt
+=== rc6 ===
+rc6/:
+README.md
+evidence
+tools
+
+rc6/evidence/:
+BOM.diff
+DRV1.json
+PWR1.json
+T0
+T4v2
+array
+audit
+bench
+dispatch.json
+final
+inputs
+mos
+native_placement.json
+replay
+swap-drc.json
+swap-erc.json
+=== tools ===
+T0.sh
+spinit
+t1_check.py
+t1_probe.py
+t2_extract.py
+t3_cap_check.sh
+t3_cap_qual.py
+t4_chain_audit.py
+t4_ov_audit.py
+t5_diag.py
+t5_probe.sh
+t5_pwr_route.py
+=== check.py head ===
+#!/usr/bin/env python3
+"""T5/3 final geometry audit. Reads start.json (baseline cb5f52b) and final.json
+(actual candidate), both produced by tools/measure.py. Writes evidence/audit/.
+Geometry only. No network, no git, no background tasks, no model calls."""
+import json, sys, csv, math, collections
+from pathlib import Path
+from shapely.geometry import Point, LineString, box as sbox
+from shapely.ops import unary_union
+
+ROOT = Path("/work")
+START = ROOT / "start.json"
+FINAL = ROOT / "final.json"
+OUT = ROOT / "evidence" / "audit"
+OUT.mkdir(parents=True, exist_ok=True)
+
+BOARDS = ("CTRL", "PANEL", "DRV", "PWR")
+
+HV_NETS = {
+    "DRV": [
+        "/K1_1", "/K1_2", "/K1_3", "/K2_1", "/K2_2", "/K2_3",
+        "/K3_1", "/K3_2", "/K3_3",
+        "/A1/2/3", "/A1/2/3_MID", "/A2/2/3", "/A2/2/3_MID",
+        "/A3/2/3", "/A3/2/3_MID", "/HV",
+    ],
+    "PWR": [
+        "/HV_BUS", "/HV1", "/HV2", "/HV3", "/BOOST_SW",
+        "/BLEED_A", "/BLEED_B", "/BOOST_FB_1", "/BOOST_FB_2",
+        "/OV_SENSE_1", "/OV_SENSE_2", "/READY_SENSE_1", "/READY_SENSE_2",
+    ],
+}
+
+# Q2 / C32 / J2 / J5-7 refs
+FOCUS_REFS = ["Q2", "C32", "J2", "J5", "J6", "J7"]
+
+# ---------------------------------------------------------------------------
+# Geometry helpers
+# ---------------------------------------------------------------------------
+_CORE_CACHE = {}
+def core_geom(entry):
+    """entry = [id, net, layer, kind, p, r]
+    p = [x,y,w/2-rad,h/2-rad] for pad (rect core) or [x1,y1,x2,y2] for line
+    or [x,y,0,0] for via. Returns shapely geometry of the copper core
+    (before adding radius r)."""
+    key = (entry[3], tuple(round(v, 6) for v in entry[4]))
+    if key in _CORE_CACHE:
+        return _CORE_CACHE[key]
+    kind = entry[3]
+    p = entry[4]
+    if kind == "pad":
+        x, y, hw, hh = p
+        if hw <= 0 and hh <= 0:
+            g = Point(x, y)
+        elif hw <= 0:
+            g = LineString([(x, y - hh), (x, y + hh)])
+        elif hh <= 0:
+            g = LineString([(x - hw, y), (x + hw, y)])
+        else:
+            g = sbox(x - hw, y - hh, x + hw, y + hh)
+    elif kind == "line":
+        x1, y1, x2, y2 = p
+=== regression.sh ===
+set -eu
+mkdir -p evidence/final
+for b in CTRL PANEL DRV PWR; do
+  kicad-cli sch erc --severity-all --format json -o evidence/final/$b-erc.json cad/$b/NXT-$b.kicad_sch
+  kicad-cli pcb drc --all-track-errors --severity-all --schematic-parity --format json -o evidence/final/$b-drc.json cad/$b/NXT-$b.kicad_pcb
+  kicad-cli sch export netlist --format kicadxml -o evidence/final/$b.xml cad/$b/NXT-$b.kicad_sch
+  jq -e '([.sheets[].violations[]]|length)==0' evidence/final/$b-erc.json
+  jq -e '(.violations|length)==0 and (.schematic_parity|length)==0' evidence/final/$b-drc.json
+  jq -e '(.board.design_settings.drc_exclusions|length)==0' cad/$b/NXT-$b.kicad_pro
+  cmp cad/$b/NXT-$b.kicad_pro baseline/$b/NXT-$b.kicad_pro
+  if test -e baseline/$b/NXT-$b.kicad_dru; then cmp cad/$b/NXT-$b.kicad_dru baseline/$b/NXT-$b.kicad_dru; fi
+done
+jq -s 'map(.unconnected_items|length)' evidence/final/{CTRL,PANEL,DRV,PWR}-drc.json
+=== T0.sh ===
+set -eu
+pwd
+test -r /usr/share/kicad/schemas/api.v1.schema.json
+python3 --version
+python3 -c 'import pcbnew,shapely; print(pcbnew.GetBuildVersion(),shapely.__version__)'
+git --version
+kicad-cli version
+ngspice -b evidence/T0/smoke.cir > evidence/T0/spice.txt
+grep -E '5\.00000+e-01' evidence/T0/spice.txt
+for b in CTRL PANEL DRV PWR; do
+  kicad-cli sch erc --severity-all --format json -o evidence/T0/$b-erc.json cad/$b/NXT-$b.kicad_sch
+  kicad-cli pcb drc --severity-all --all-track-errors --schematic-parity --format json -o evidence/T0/$b-drc.json cad/$b/NXT-$b.kicad_pcb
+  jq -e '([.sheets[].violations[]]|length)==0' evidence/T0/$b-erc.json
+  jq -e '(.violations|length)==0 and (.schematic_parity|length)==0' evidence/T0/$b-drc.json
+  jq -e '(.board.design_settings.drc_exclusions|length)==0' cad/$b/NXT-$b.kicad_pro
+done
+jq -se 'map(.unconnected_items|length)==[0,0,34,24]' evidence/T0/{CTRL,PANEL,DRV,PWR}-drc.json
+bash: line 18: syntax error near unexpected token `newline'
