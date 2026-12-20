@@ -1,92 +1,47 @@
-# RC007_PY
-import sys, ast
-
-START = "# RC" + "007_PY"
-END = "# END_RC" + "007"
-MAX = 200000
-
-def fail(msg):
-    sys.stderr.write(msg + "\n")
-    sys.exit(42)
-
-def main():
-    if len(sys.argv) != 4:
-        fail("bad args")
-    path, finish, mode = sys.argv[1], sys.argv[2], sys.argv[3]
-    if finish != "stop" or mode != "stdout":
-        fail("finish_reason not stop")
-    try:
-        with open(path, "rb") as f:
-            raw = f.read(MAX * 4 + 1)
-    except OSError:
-        fail("cannot read input")
-    if len(raw) > MAX * 4:
-        fail("too long")
-    if b"\x00" in raw:
-        fail("NUL byte")
-    try:
-        text = raw.decode("utf-8")
-    except UnicodeDecodeError:
-        fail("not utf-8")
-    if len(text) > MAX:
-        fail("too long")
-    for ch in text:
-        o = ord(ch)
-        if o < 32 and ch not in "\n\r\t":
-            fail("control char")
-        if o == 127:
-            fail("control char")
-    low = text.lower()
-    bad = ["<tool", "</tool", "tool_call", "toolcall", "dsml", "｜", "|tool", "function_call", "invoke name", "antml"]
-    for b in bad:
-        if b in low:
-            fail("tool marker")
-    if text.count(START) != 1 or text.count(END) != 1:
-        fail("marker count")
-    lines = text.split("\n")
-    if lines and lines[-1] == "":
-        lines = lines[:-1]
-    if not lines:
-        fail("empty")
-    if lines[0].strip() != START:
-        fail("missing start marker")
-    if lines[-1].strip() != END:
-        fail("missing end marker")
-    body = lines[1:-1]
-    if not body:
-        fail("empty program")
-    if any(l.strip() == START or l.strip() == END for l in body):
-        fail("duplicate marker")
-    src = "\n".join(body)
-    if not src.strip():
-        fail("empty program")
-    if "```" in src:
-        s = src.strip()
-        if s.startswith("```") and s.endswith("```") and s.count("```") == 2:
-            inner = s[3:-3]
-            nl = inner.find("\n")
-            if nl == -1:
-                fail("bad fence")
-            lang = inner[:nl].strip()
-            if lang not in ("", "python", "py"):
-                fail("bad fence lang")
-            src = inner[nl + 1:]
-            if "```" in src:
-                fail("nested fence")
-        else:
-            fail("fence text")
-    if not src.strip():
-        fail("empty program")
-    try:
-        tree = ast.parse(src)
-        compile(tree, "<input>", "exec")
-    except SyntaxError:
-        fail("syntax error")
-    except (ValueError, MemoryError, RecursionError):
-        fail("compile error")
-    sys.stdout.write(src)
-    if not src.endswith("\n"):
-        sys.stdout.write("\n")
-
-main()
-# END_RC007
+"""Non-executing envelope parser. A syntactic pass never authorizes host execution."""
+import ast,io,re,sys,tokenize
+START, END = '# RC007_PY','# END_RC007'
+def need(ok,why):
+ if not ok: raise ValueError(why)
+def unwrap(s):
+ lines=s.strip('\n').splitlines()
+ need(lines,'empty')
+ match=re.fullmatch(r'[ \t]*(`{3,}|~{3,})[ \t]*(python3?|py)?[ \t]*',lines[0],re.I)
+ if not match:return s.strip('\n')
+ mark=match[1]
+ close=r'[ \t]*'+re.escape(mark[0])+'{'+str(len(mark))+r',}[ \t]*'
+ need(len(lines)>2 and [i for i,l in enumerate(lines) if re.fullmatch(close,l)]==[len(lines)-1],'ambiguous or incomplete fence')
+ return '\n'.join(lines[1:-1])
+def extract(raw,finish):
+ need(finish=='stop','truncated or abnormal finish')
+ text=raw.decode('utf8')
+ need(len(text)<=200000 and all(c in '\t\r\n' or (ord(c)>=32 and ord(c)!=127) for c in text),'length/control')
+ need(not any(b in text.lower() for b in ["<tool", "</tool", "tool_call", "toolcall", "dsml", "｜", "|tool", "function_call", "invoke name", "antml"]),'tool marker')
+ need(text.count(START)==text.count(END)==1,'marker count')
+ lines=unwrap(text.replace('\r\n','\n').replace('\r','\n').strip()).split('\n')
+ need(lines[0].strip()==START and lines[-1].strip()==END,'missing envelope')
+ src=unwrap('\n'.join(lines[1:-1]))+'\n'
+ # Preserve literal Markdown embedded in Python strings (034). Reject second blocks.
+ for t in tokenize.generate_tokens(io.StringIO(src).readline):
+  need(tokenize.tok_name[t.type] in ("STRING","FSTRING_MIDDLE") or not re.search(r'`{3,}|~{3,}',t.string),'stray fence')
+ tree=ast.parse(src)
+ need(tree.body,'empty')
+ compile(tree,'<input>','exec')
+ for n in ast.walk(tree):
+  if isinstance(n,(ast.Import,ast.ImportFrom)):
+   for name in ([n.module] if isinstance(n,ast.ImportFrom) else [i.name for i in n.names]):
+    need((name or '').split('.')[0] not in {'socket','http','requests','urllib','ftplib','ctypes','paramiko','pty','telnetlib','webbrowser','pickle','marshal'},'unsafe import')
+  if isinstance(n,ast.Call):
+   name=getattr(n.func,'id',getattr(n.func,'attr',''))
+   need(name not in {'eval','exec','__import__','system','popen','fork','execv','execve','rmtree','removedirs','setuid','kill','killpg','Popen'},'unsafe operation')
+   if name in ('run','call','check_call','check_output'):
+    need(n.args and isinstance(n.args[0],(ast.List,ast.Tuple)) and n.args[0].elts and getattr(n.args[0].elts[0],'value',None) in ('ngspice','python3','kicad-cli','g++','/work/router','./router','gcc','pdftotext') and not any(k.arg in ('shell','executable','preexec_fn') for k in n.keywords),'unsafe process')
+ return src
+if __name__=='__main__':
+ try:
+  _,path,finish,mode=sys.argv
+  need(mode=='stdout','mode')
+  with open(path,'rb') as f: data=f.read(800001)
+  sys.stdout.write(extract(data,finish))
+ except Exception as e:
+  print(type(e).__name__,str(e)[:160],file=sys.stderr);sys.exit(42)

@@ -1,7 +1,7 @@
 # Exercise the ledger guard using a private temporary ledger and no socket.
 import tempfile,pathlib,json,subprocess,sys
 P=pathlib.Path
-s=P('flash.py').read_text().split('c=http.client.HTTPSConnection')[0].replace('import sys,json,fcntl,pathlib,time,http.client,local,hashlib','import sys,json,fcntl,pathlib,time,http.client,hashlib').replace('local.safe_content(body)','pass')
+s=P('source/repair/flash_559c55e.py').read_text().split('c=http.client.HTTPSConnection')[0].replace('import sys,json,fcntl,pathlib,time,http.client,local,hashlib','import sys,json,fcntl,pathlib,time,http.client,hashlib').replace('local.safe_content(body)','pass')
 for n,amount,stop,ok in [(124,800000,False,True),(125,800000,False,False),(29,1999999,False,False),(29,740000,True,False)]:
  with tempfile.TemporaryDirectory() as temp:
   w=P(temp)

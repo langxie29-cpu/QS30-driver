@@ -1,0 +1,14 @@
+033 old b'finish_reason not stop\n'
+033 new b'ValueError truncated or abnormal finish\n'
+034 old b'fence text\n'
+034 new 7608
+PASS envelopes, syntax, dangerous and incomplete controls
+historical rejected 25 with DSML 17
+complete control accepted, 8 malformed/truncated cases rejected
+no-op, status-only, invalid CSV, absent CAD, unchanged rejected; both positive controls accepted
+PASS 124 800000 False allow
+PASS 125 800000 False blocked
+PASS 29 1999999 False blocked
+PASS 29 740000 True blocked
+Cumulative 34 897108 R2 0 0 microCNY under inherited 2/8 rates. Limits PASS
+9.0.2

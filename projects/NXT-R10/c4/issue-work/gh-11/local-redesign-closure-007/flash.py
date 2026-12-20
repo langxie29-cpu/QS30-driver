@@ -9,19 +9,21 @@ local.safe_content(body)
 reserve=2*(len(body)+4096)+8*cap
 with open(d/'lock','w') as lock:
  fcntl.flock(lock,fcntl.LOCK_EX)
- assert len(list(d.glob('*.json')))<125 and sum(json.loads(x.read_text())['micro'] for x in d.glob('*.json'))+reserve<=2000000 and not f.exists() and not (d/'STOP').exists()
+ from r2limits import usage,allow
+ count,spent=usage(d)
+ assert int(n.split('-')[0])==count+1 and (d/'P0.PASS').is_file() and allow(count,spent,reserve) and not f.exists() and not (d/'STOP').exists()
  a=dict(task=n,limit=cap,model='deepseek-flash',micro=reserve,request=hashlib.sha256(body).hexdigest())
- f.write_text(json.dumps(a))
+ local.record(f,a)
 c=http.client.HTTPSConnection('api.deepseek.com',timeout=180)
 c.request('POST','/chat/completions',body,{'Content-Type':'application/json','Authorization':'Bearer '+local.credential('deepseek')})
 r=c.getresponse();o=json.load(r);print(r.status)
 if 'usage' not in o:print(o.get('error',{}).get('type'));exit(1)
-u=o['usage'];a.update(input=u['prompt_tokens'],output=u['completion_tokens'],micro=u['prompt_tokens']*2+u['completion_tokens']*8)
-f.write_text(json.dumps(a));print(a)
+u=o['usage'];a.update(usage=u,input=u['prompt_tokens'],output=u['completion_tokens'],micro=u['prompt_tokens']*2+u['completion_tokens']*8)
+local.record(f,a);print(a)
 choice=o['choices'][0]
 a['finish']=choice['finish_reason']
 a['served']=o.get('model','')
-f.write_text(json.dumps(a))
+local.record(f,a)
 s=choice['message']['content'] or ''
 
 Path(n+'.out').write_text(s)
