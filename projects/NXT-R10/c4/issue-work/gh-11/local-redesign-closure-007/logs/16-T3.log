@@ -1,0 +1,32 @@
+FILES: {"cad/*.kicad_pcb": [], "cad/*.kicad_sch": [], "cad/BOM.csv": [], "cad/*.kicad_pro": [], "cad/*.kicad_dru": []}
+BOM_HEAD: []
+BOM_C32: []
+BOM_C33: []
+PCB_C32_COUNT: 0
+PCB_C33_COUNT: 0
+REF_TXTS: ['refs/bxc.txt', 'refs/lm51551.txt', 'refs/mjd.txt', 'refs/pzta.txt', 'refs/sn74lvc1g08.txt', 'refs/sn74lvc1g74.txt', 'refs/stw25.txt', 'refs/stw33n60m6.txt', 'refs/tlv3011.txt', 'refs/tps2660.txt', 'refs/bxc.txt', 'refs/lm51551.txt', 'refs/mjd.txt', 'refs/pzta.txt', 'refs/sn74lvc1g08.txt', 'refs/sn74lvc1g74.txt', 'refs/stw25.txt', 'refs/stw33n60m6.txt', 'refs/tlv3011.txt', 'refs/tps2660.txt']
+BXC_TXT_HITS: ['refs/bxc.txt', 'refs/bxc.txt']
+BXC_LINES[refs/bxc.txt]: ['Load Life : 105℃ 8000〜12000 hours', 'Category Temperature Range                                                       −25〜＋105℃', '120Hz）', '160 200 250 350 400 450 500 （20℃，  120Hz）', 'Dissipation Factor(MAX)                 (Vdc)', '(tanδ)                                   tanδ     0.15 0.15 0.15 0.20 0.20 0.20 0.24', 'After applying rated voltage with rated ripple current for speciﬁed time at 105℃,', 'Dissipation Factor           Not more than 200％ of the speciﬁed value.', '（120Hz）', 'Impedance Ratio(MAX)', '◆MULTIPLIER FOR RIPPLE CURRENT                                                                         ◆OPTION', '◆STANDARD SIZE                                      Size φD×L(mm), Rated Ripple Current (mA r.m.s./105℃, 100kHz)', '（μF）             Size         Ripple     Size         Ripple         Size          Ripple             Size           Ripple', 'Cap（μF）            Size         Ripple     Size         Ripple         Size          Ripple']
+BXC_LINES[refs/bxc.txt]: ['Load Life : 105℃ 8000〜12000 hours', 'Category Temperature Range                                                       −25〜＋105℃', '120Hz）', '160 200 250 350 400 450 500 （20℃，  120Hz）', 'Dissipation Factor(MAX)                 (Vdc)', '(tanδ)                                   tanδ     0.15 0.15 0.15 0.20 0.20 0.20 0.24', 'After applying rated voltage with rated ripple current for speciﬁed time at 105℃,', 'Dissipation Factor           Not more than 200％ of the speciﬁed value.', '（120Hz）', 'Impedance Ratio(MAX)', '◆MULTIPLIER FOR RIPPLE CURRENT                                                                         ◆OPTION', '◆STANDARD SIZE                                      Size φD×L(mm), Rated Ripple Current (mA r.m.s./105℃, 100kHz)', '（μF）             Size         Ripple     Size         Ripple         Size          Ripple             Size           Ripple', 'Cap（μF）            Size         Ripple     Size         Ripple         Size          Ripple']
+HF_ESR_RANGE: [[1.0, 70.5474038527905, 0.4232844231167429, 70.54867369463138], [0.5, 35.27370192639525, 0.4232844231167429, 35.2762415415111], [0.2, 14.1094807705581, 0.4232844231167429, 14.115828608962426], [0.1, 7.05474038527905, 0.4232844231167429, 7.0674275098185815], [0.05, 3.527370192639525, 0.4232844231167429, 3.5526764810175266]]
+SPECTRUM: [[5, 0.028768699654775604, 0.20549071181982573, 0.0713026120865423, 0.06757464503279431], [10, 0.05753739930955121, 0.41098142363965146, 0.1426052241730846, 0.06757464503279431], [20, 0.11507479861910241, 0.8219628472793029, 0.2852104483461692, 0.06757464503279431]]
+RIPPLE_LOSS_THERMAL_ROWS: 60
+CLEARANCE: [[5, 0.0713026120865423, 0.1486973879134577, -0.027302612086542305, True, False], [10, 0.1426052241730846, 0.0773947758269154, -0.09860522417308461, True, False], [20, 0.2852104483461692, -0.06521044834616921, -0.24121044834616923, False, False]]
+STATUS_WRITTEN
+---STATUS---
+PARTIAL
+依据:
+- C32 实件核对: BOM=[]; PCB封装=[]
+- C33 实件核对: BOM=[]; PCB封装=[]
+- refs 中 BXC 文本命中: ['refs/bxc.txt', 'refs/bxc.txt']
+- 高频 ESR 未知，已做 k_hf 参数化范围计算 (hf_esr_range.csv)
+- 频谱分流/纹波/损耗温升/公差净空已带条件计算 (spectrum_sharing.csv, ripple_loss_thermal.csv, tolerance_clearance.csv)
+具体阻塞:
+- 原厂 datasheet 未提供 100kHz ESR/阻抗实测范围，仅 120Hz tanδ 上界 70.55 Ω，禁止套用高频
+- 热阻 Rth 未知，温升仅参数化边界，不能判定
+- C33 实件参数需从 BOM/PCB 确认（见上）
+最短解法:
+- 若需可信高频 ESR，写 /work/request.txt 请求原厂 datasheet PDF（最多2项）
+- EVT 实测 100kHz 阻抗与温升
+---FILES---
+bash: line 186: syntax error near unexpected token `newline'
