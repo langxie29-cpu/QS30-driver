@@ -23,3 +23,5 @@ T0 PASS 5d2a7a3 CTRL 0 PANEL 0 DRV 34 PWR 24 · ERC DRC parity exclusions 0
 
 12-T1 全量30路实际网表和焊盘回归；核算基流、饱和压降、关断漏电、逻辑/上电兼容性，区 exit=2 regression=0 本步失败，CAD已回退{'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
+13-T2 从当前t0及实板几何/开路提取U12 Q2 R24 R26和相关器件电流路径，实 exit=2 regression=0 本步失败，CAD已回退{'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
+
