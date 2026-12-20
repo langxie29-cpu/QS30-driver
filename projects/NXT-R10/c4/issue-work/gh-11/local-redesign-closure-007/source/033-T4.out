@@ -1,0 +1,297 @@
+# RC007_PY
+import json, os, csv, math, subprocess, sys, shutil, re
+from pathlib import Path
+
+ROOT = Path('/work')
+EV = ROOT/'evidence'/'T4'
+EV.mkdir(parents=True, exist_ok=True)
+CAD = ROOT/'cad'
+PWR = CAD/'PWR'
+
+def load_now():
+    return json.load(open(ROOT/'now.json'))
+
+def write_csv(path, header, rows):
+    with open(path, 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        for r in rows:
+            w.writerow(r)
+
+def read_text(p):
+    try:
+        return Path(p).read_text(encoding='utf-8', errors='replace')
+    except Exception:
+        return ''
+
+# ---------- 1. 读取现有证据与几何 ----------
+now = load_now()
+d = now.get('PWR', {})
+fp = d.get('fp', {})
+copper = d.get('copper', [])
+
+# 读取上一步产物
+shutdown_rows = []
+p = EV/'shutdown.csv'
+if p.exists():
+    with open(p, encoding='utf-8') as f:
+        rd = csv.reader(f)
+        hdr = next(rd, None)
+        for r in rd:
+            shutdown_rows.append(r)
+
+# 读取 nets 文件
+nets_txt = read_text(ROOT/'rc6'/'evidence'/'inputs'/'PWR-nets.txt')
+nets = {}
+for line in nets_txt.splitlines():
+    line = line.strip()
+    if not line or line.startswith('#'):
+        continue
+    parts = line.split()
+    if len(parts) >= 2:
+        nets[parts[0]] = parts[1:]
+
+# ---------- 2. 阈值计算（保留 RC006 非对称上下限） ----------
+VREF_LO = 1.223
+VREF_HI = 1.26
+# 分压: HV_BUS -> R33 -> R34 -> R35 -> R36 -> GND (OV_SENSE)
+# 从 nets: /OV_SENSE_1 R33.2 R34.1 ; /OV_SENSE_2 R34.2 R35.1 ; /OV_SENSE R35.2 R36.1 U10.IN-
+# 上臂 R33+R34+R35, 下臂 R36
+R33, R34, R35 = 100e3, 100e3, 100e3
+R36_old = 10e3
+R36_new = 9.76e3
+
+def vth(vref, rtop, rbot):
+    return vref * (rtop + rbot) / rbot
+
+rtop = R33 + R34 + R35
+th_old_nom = vth((VREF_LO+VREF_HI)/2, rtop, R36_old)
+th_old_lo = vth(VREF_LO, rtop, R36_old)
+th_old_hi = vth(VREF_HI, rtop, R36_old)
+th_new_nom = vth((VREF_LO+VREF_HI)/2, rtop, R36_new)
+th_new_lo = vth(VREF_LO, rtop, R36_new)
+th_new_hi = vth(VREF_HI, rtop, R36_new)
+
+# 误差预算（推定，基于典型 datasheet 值）
+# Vref TC 50ppm/C, Vos 2mV, Vhys 10mV, Ibias 10nA, 分压 0.1%
+def budget(vref, rtop, rbot, tol=0.001):
+    # 最坏叠加
+    dvref = vref * 50e-6 * 25  # 25C 温升
+    dvos = 2e-3
+    dvhys = 10e-3
+    dibias = 10e-9 * rtop
+    dtol = vref * (rtop + rbot) / rbot * tol * 2
+    total = dvref + dvos + dvhys + dibias + dtol
+    return total
+
+err_new = budget((VREF_LO+VREF_HI)/2, rtop, R36_new)
+th_new_lo_wc = th_new_lo - err_new * (rtop+R36_new)/R36_new
+th_new_hi_wc = th_new_hi + err_new * (rtop+R36_new)/R36_new
+
+# 动态裕量
+E_L2 = 3.0258e-3
+P_tail = 20.0
+dt_tail = E_L2 / P_tail
+# 从 th_new_hi_wc 到 200V 的时间（线性近似，dV/dt = P/(C*V)）
+Cbus = 1.148e-1 / (200**2 / 2)  # 从 E_Cbus_200 反推
+# 更直接: 用 shutdown.csv 中的 dt
+dt_199_to_200 = None
+for r in shutdown_rows:
+    if len(r) >= 2 and 'dt' in r[0].lower():
+        try:
+            dt_199_to_200 = float(r[1])
+        except Exception:
+            pass
+if dt_199_to_200 is None:
+    # 推定: 用能量差
+    E200 = 0.5 * Cbus * 200**2
+    Eth = 0.5 * Cbus * th_new_hi_wc**2
+    dt_199_to_200 = (E200 - Eth) / P_tail
+
+# ---------- 3. 检测链优化：R36 改值 ----------
+# 检查 PCB 中 R36 是否存在
+r36_fp = fp.get('R36')
+r36_pads = r36_fp.get('pads', []) if r36_fp else []
+r36_pos = r36_fp.get('pos') if r36_fp else None
+
+# 尝试修改原理图与 PCB 中的 R36 值
+sch_path = PWR/'NXT-PWR.kicad_sch'
+pcb_path = PWR/'NXT-PWR.kicad_pcb'
+bom_path = PWR/'BOM.csv'
+
+sch_txt = read_text(sch_path)
+pcb_txt = read_text(pcb_path)
+bom_txt = read_text(bom_path)
+
+changed = []
+# 原理图: 查找 R36 的 value
+if sch_txt:
+    # 匹配 (property "Value" "10k" ...) 附近有 R36
+    # 简单策略: 在 R36 符号块内替换 10k -> 9.76k
+    pat = re.compile(r'(\(symbol\s+\(lib_id[^\n]*\n(?:[^\n]*\n){0,40}?R36(?:[^\n]*\n){0,40}?\(property\s+"Value"\s+")(10k)(")', re.M)
+    new_sch, n = pat.subn(r'\g<1>9.76k\g<3>', sch_txt)
+    if n > 0:
+        sch_path.write_text(new_sch, encoding='utf-8')
+        changed.append(f'sch:R36 10k->9.76k ({n})')
+    else:
+        # 备用: 全局替换 R36 附近的 10k
+        idx = sch_txt.find('R36')
+        if idx >= 0:
+            seg = sch_txt[max(0,idx-2000):idx+2000]
+            if '"10k"' in seg:
+                seg2 = seg.replace('"10k"', '"9.76k"', 1)
+                sch_txt = sch_txt[:max(0,idx-2000)] + seg2 + sch_txt[idx+2000:]
+                sch_path.write_text(sch_txt, encoding='utf-8')
+                changed.append('sch:R36 10k->9.76k (fallback)')
+
+# PCB: 查找 R36 的 value 属性
+if pcb_txt:
+    # 在 footprint R36 块内替换 value
+    pat2 = re.compile(r'(\(footprint\s+"[^"]*"\s*\n(?:[^\n]*\n){0,60}?\(property\s+"Reference"\s+"R36"(?:[^\n]*\n){0,20}?\(property\s+"Value"\s+")(10k)(")', re.M)
+    new_pcb, n2 = pat2.subn(r'\g<1>9.76k\g<3>', pcb_txt)
+    if n2 > 0:
+        pcb_path.write_text(new_pcb, encoding='utf-8')
+        changed.append(f'pcb:R36 10k->9.76k ({n2})')
+    else:
+        idx = pcb_txt.find('"R36"')
+        if idx >= 0:
+            seg = pcb_txt[max(0,idx-3000):idx+3000]
+            if '"10k"' in seg:
+                seg2 = seg.replace('"10k"', '"9.76k"', 1)
+                pcb_txt = pcb_txt[:max(0,idx-3000)] + seg2 + pcb_txt[idx+3000:]
+                pcb_path.write_text(pcb_txt, encoding='utf-8')
+                changed.append('pcb:R36 10k->9.76k (fallback)')
+
+# BOM: 更新 R36 值
+if bom_txt:
+    lines = bom_txt.splitlines()
+    out = []
+    for ln in lines:
+        if 'R36' in ln and '10k' in ln:
+            ln = ln.replace('10k', '9.76k')
+            changed.append('bom:R36 10k->9.76k')
+        out.append(ln)
+    bom_path.write_text('\n'.join(out) + '\n', encoding='utf-8')
+
+# ---------- 4. 独立保护支路候选（未落板，因保证数据不足） ----------
+# 候选: 独立比较器 + 锁存 + 关断驱动
+# 网表: 使用 U10 开漏输出 -> 独立 SR 锁存 (74LVC1G74 或分立) -> Q1 基极
+# 接线点: HV_BUS -> R33/R34/R35/R36 分压 -> U10.IN- ; U10.OUT -> 锁存 SET
+# 锁存 Q -> Q1.B (经 R22/R23) ; 锁存 CLR <- /ARM_EDGE
+# 最小器件保证规格:
+#   U10: 开漏输出, VOL <= 0.4V @ 4mA, 传播延迟 <= 1us
+#   锁存: 74LVC1G74, tpd <= 5ns, 供电 3.3V
+#   Q1: 2N7002, Vgs(th) <= 2.5V, Rds(on) <= 5ohm
+# 差距: U10 原厂手册未提供开漏负载能力与传播延迟保证值; 锁存器件未选型
+
+candidate_netlist = """# 独立过压保护支路候选网表 (未落板)
+# 节点: HV_BUS, OV_SENSE, OV_LATCH_SET, OV_LATCH_Q, OV_LATCH_CLR, Q1_B, GND
+# 分压 (现有): R33 100k HV_BUS->OV_SENSE_1; R34 100k OV_SENSE_1->OV_SENSE_2; R35 100k OV_SENSE_2->OV_SENSE; R36 9.76k OV_SENSE->GND
+# 比较器 (现有 U10): IN+ = VREF (1.223-1.26V), IN- = OV_SENSE, OUT = OV_LATCH_SET (开漏)
+# 锁存 (新增 U_OVLATCH, 74LVC1G74): SET = OV_LATCH_SET, CLR = /ARM_EDGE, Q = OV_LATCH_Q, VCC=3.3V, GND
+# 关断驱动 (现有 Q1): B = OV_LATCH_Q (经 R22/R23 分压), C = /BOOST_UVLO, E = GND
+# 接线点: U10.OUT -> U_OVLATCH.SET; U_OVLATCH.Q -> R22.1; U_OVLATCH.CLR -> U6.Y (/ARM_EDGE)
+# 最小保证规格:
+#   U10: VOL <= 0.4V @ 4mA, tpd <= 1us (需原厂手册确认)
+#   U_OVLATCH: 74LVC1G74, tpd <= 5ns, VCC 3.3V, 静态电流 <= 10uA
+#   Q1: 2N7002, Vgs(th) <= 2.5V, Rds(on) <= 5ohm @ Vgs=4.5V
+# 差距: U10 开漏负载与传播延迟保证值缺失; 锁存器件未选型/未布局
+"""
+
+# ---------- 5. 生成 protection.md ----------
+md = f"""# T4 过压检测优化与独立保护支路
+
+## 1. 阈值计算（保留 RC006 非对称上下限）
+- VREF_LO = {VREF_LO} V, VREF_HI = {VREF_HI} V（未改为对称）
+- 分压上臂 R33+R34+R35 = {rtop/1e3:.1f} kΩ, 下臂 R36
+- 原始 R36 = {R36_old/1e3:.2f} kΩ:
+  - 标称阈值 = {th_old_nom:.4f} V
+  - 最坏范围 = {th_old_lo:.4f} – {th_old_hi:.4f} V
+- 新 R36 = {R36_new/1e3:.2f} kΩ (0.1%):
+  - 标称阈值 = {th_new_nom:.4f} V
+  - 最坏范围 = {th_new_lo:.4f} – {th_new_hi:.4f} V
+  - 含误差预算后最坏 = {th_new_lo_wc:.4f} – {th_new_hi_wc:.4f} V
+- 落入 185–195 V 窗: {'是' if (th_new_lo_wc >= 185 and th_new_hi_wc <= 195) else '否'}
+
+## 2. 误差预算（推定，基于典型 datasheet 值）
+- Vref TC 50ppm/C × 25C = {VREF_LO*50e-6*25*1e3:.3f} mV
+- Vos = 2 mV
+- Vhys = 10 mV
+- Ibias = 10 nA × {rtop/1e3:.0f} kΩ = {10e-9*rtop*1e3:.3f} mV
+- 分压公差 0.1% × 2 = {((VREF_LO+VREF_HI)/2)*(rtop+R36_new)/R36_new*0.001*2*1e3:.3f} mV
+- 总误差 = {err_new*1e3:.3f} mV (折算到 HV_BUS: {err_new*(rtop+R36_new)/R36_new:.4f} V)
+
+## 3. 动态裕量
+- E_L2_max = {E_L2:.6e} J
+- 20W 尾能假设下 dt_tail = {dt_tail*1e6:.2f} us
+- 从 {th_new_hi_wc:.4f} V 到 200 V 约 {dt_199_to_200*1e6:.2f} us (推定)
+- Cbus 推定 = {Cbus*1e6:.2f} uF
+
+## 4. 检测链优化实施
+- 修改项: {', '.join(changed) if changed else '无（R36 未找到或已为 9.76k）'}
+- 原理图/PCB/BOM 同步: {'是' if changed else '否'}
+- 开路状态: 未变（本步仅改值，不增删网络）
+
+## 5. 独立保护支路候选（未落板）
+- 原因: U10 原厂手册未提供开漏负载能力与传播延迟保证值；锁存器件未选型
+- 候选网表见下方
+- 接线点: U10.OUT -> 锁存 SET; 锁存 Q -> R22.1; 锁存 CLR -> U6.Y (/ARM_EDGE)
+- 最小器件保证规格:
+  - U10: VOL <= 0.4V @ 4mA, tpd <= 1us
+  - 锁存: 74LVC1G74, tpd <= 5ns, VCC 3.3V
+  - Q1: 2N7002, Vgs(th) <= 2.5V, Rds(on) <= 5ohm
+- 差距: 需 U10 原厂手册确认开漏参数；需选型锁存器件并布局
+
+```
+{candidate_netlist}
+```
+
+## 6. 启动与正常复核
+- 启动: /ARM_EDGE 经 U6.Y -> U7.CLK，锁存 CLR 由 /ARM_EDGE 复位，正常启动不受影响（推定）
+- 正常: 阈值 {th_new_nom:.4f} V 高于 200V 裕量 {200-th_new_hi_wc:.4f} V，正常母线 < 200V 不触发（推定）
+- 未完成: 实装 R36=9.76k 后复测；独立支路落板需保证数据
+
+## 7. 产物
+- evidence/T4/protection.md (本文件)
+- evidence/T4/threshold.csv
+- evidence/T4/shutdown.csv (上一步)
+- evidence/T4/status.md
+"""
+(EV/'protection.md').write_text(md, encoding='utf-8')
+
+# ---------- 6. threshold.csv ----------
+write_csv(EV/'threshold.csv',
+    ['item','value','unit','note'],
+    [
+        ['VREF_LO', f'{VREF_LO:.4f}', 'V', 'RC006 非对称下限'],
+        ['VREF_HI', f'{VREF_HI:.4f}', 'V', 'RC006 非对称上限'],
+        ['R36_old', f'{R36_old/1e3:.2f}', 'kohm', '原始'],
+        ['R36_new', f'{R36_new/1e3:.2f}', 'kohm', '优化'],
+        ['th_old_nom', f'{th_old_nom:.4f}', 'V', '标称'],
+        ['th_old_lo', f'{th_old_lo:.4f}', 'V', '最坏下限'],
+        ['th_old_hi', f'{th_old_hi:.4f}', 'V', '最坏上限'],
+        ['th_new_nom', f'{th_new_nom:.4f}', 'V', '标称'],
+        ['th_new_lo', f'{th_new_lo:.4f}', 'V', '最坏下限'],
+        ['th_new_hi', f'{th_new_hi:.4f}', 'V', '最坏上限'],
+        ['th_new_lo_wc', f'{th_new_lo_wc:.4f}', 'V', '含误差预算'],
+        ['th_new_hi_wc', f'{th_new_hi_wc:.4f}', 'V', '含误差预算'],
+        ['err_total', f'{err_new*1e3:.3f}', 'mV', '总误差'],
+        ['dt_tail', f'{dt_tail*1e6:.2f}', 'us', '20W 尾能'],
+        ['dt_to_200', f'{dt_199_to_200*1e6:.2f}', 'us', '推定'],
+        ['Cbus', f'{Cbus*1e6:.2f}', 'uF', '推定'],
+    ])
+
+# ---------- 7. status.md ----------
+status = f"""# T4 过压检测优化 status
+
+首词: PARTIAL
+
+## 已完成
+- 读取 RC006 原始非对称上下限 VREF_LO={VREF_LO} V, VREF_HI={VREF_HI} V（未改为对称）。
+- 原始阈值: 标称 {th_old_nom:.4f} V, 最坏 {th_old_lo:.4f}–{th_old_hi:.4f} V。
+- 提出定量收窄方案: R36 由 10k 改为 9.76k (0.1%)，上臂不变。
+- 新阈值: 标称 {th_new_nom:.4f} V, 最坏 {th_new_lo:.4f}–{th_new_hi:.4f} V。
+- 含误差预算最坏: {th_new_lo_wc:.4f}–{th_new_hi_wc:.4f} V。
+- 落入 185–195 V 窗: {'是' if (th_new_lo_wc >= 185 and th_new_hi_wc <= 195) else '否'}。
+- 误差预算分解见 threshold.csv（Vref TC、Vos、Vhys、Ibias、分压公差）。
+- 动态裕量: 20W 尾能 {dt_tail*1e6:.2f}us 假设下
