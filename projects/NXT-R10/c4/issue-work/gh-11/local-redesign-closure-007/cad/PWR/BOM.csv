@@ -85,24 +85,24 @@ PWR,D6,STTH3R04S,STTH3R04S,Diode_SMD:D_SMC,173.8 V boost and feedback,1,rectifie
 PWR,R28,33k,RC0603FR-0733KL,Resistor_SMD:R_0603_1608Metric,173.8 V boost and feedback,1,generic,False
 PWR,C28,47n,CC0603KRX7R9BB473,Capacitor_SMD:C_0603_1608Metric,173.8 V boost and feedback,1,generic,False
 PWR,C29,100p,CC0603JRNPO9BN101,Capacitor_SMD:C_0603_1608Metric,173.8 V boost and feedback,1,generic,False
-PWR,R29,576k,RT1206BRD07576KL,Resistor_SMD:R_1206_3216Metric,173.8 V boost and feedback,1,divider,False
-PWR,R30,576k,RT1206BRD07576KL,Resistor_SMD:R_1206_3216Metric,173.8 V boost and feedback,1,divider,False
-PWR,R31,576k,RT1206BRD07576KL,Resistor_SMD:R_1206_3216Metric,173.8 V boost and feedback,1,divider,False
+PWR,R29,576k,RT1206BRD07576KL,NXT_Local:R1206_R2,173.8 V boost and feedback,1,divider,False
+PWR,R30,576k,RT1206BRD07576KL,NXT_Local:R1206_R2,173.8 V boost and feedback,1,divider,False
+PWR,R31,576k,RT1206BRD07576KL,NXT_Local:R1206_R2,173.8 V boost and feedback,1,divider,False
 PWR,R32,10k,RT0603BRD0710KL,Resistor_SMD:R_0603_1608Metric,173.8 V boost and feedback,1,divider,False
-PWR,R33,499k,RT1206BRD07499KL,Resistor_SMD:R_1206_3216Metric,"HV sense, discharge and branch feeds",1,divider,False
-PWR,R34,499k,RT1206BRD07499KL,Resistor_SMD:R_1206_3216Metric,"HV sense, discharge and branch feeds",1,divider,False
-PWR,R35,499k,RT1206BRD07499KL,Resistor_SMD:R_1206_3216Metric,"HV sense, discharge and branch feeds",1,divider,False
+PWR,R33,499k,RT1206BRD07499KL,NXT_Local:R1206_R2,"HV sense, discharge and branch feeds",1,divider,False
+PWR,R34,499k,RT1206BRD07499KL,NXT_Local:R1206_R2,"HV sense, discharge and branch feeds",1,divider,False
+PWR,R35,499k,RT1206BRD07499KL,NXT_Local:R1206_R2,"HV sense, discharge and branch feeds",1,divider,False
 PWR,R36,10k,RT0603BRD0710KL,Resistor_SMD:R_0603_1608Metric,"HV sense, discharge and branch feeds",1,divider,False
-PWR,R37,442k,RC1206FR-07442KL,Resistor_SMD:R_1206_3216Metric,"HV sense, discharge and branch feeds",1,hvpassive,False
-PWR,R38,442k,RC1206FR-07442KL,Resistor_SMD:R_1206_3216Metric,"HV sense, discharge and branch feeds",1,hvpassive,False
-PWR,R39,442k,RC1206FR-07442KL,Resistor_SMD:R_1206_3216Metric,"HV sense, discharge and branch feeds",1,hvpassive,False
+PWR,R37,442k,RC1206FR-07442KL,NXT_Local:R1206_R2,"HV sense, discharge and branch feeds",1,hvpassive,False
+PWR,R38,442k,RC1206FR-07442KL,NXT_Local:R1206_R2,"HV sense, discharge and branch feeds",1,hvpassive,False
+PWR,R39,442k,RC1206FR-07442KL,NXT_Local:R1206_R2,"HV sense, discharge and branch feeds",1,hvpassive,False
 PWR,R40,10k,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,"HV sense, discharge and branch feeds",1,generic,False
 PWR,U13,TLV3012BIDBVR,TLV3012BIDBVR,Package_TO_SOT_SMD:SOT-23-6,"HV sense, discharge and branch feeds",1,comp,False
 PWR,C30,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,"HV sense, discharge and branch feeds",1,generic,False
 PWR,U14,SN74LVC1G08DBVR,SN74LVC1G08DBVR,Package_TO_SOT_SMD:SOT-23-5,"HV sense, discharge and branch feeds",1,gate,False
 PWR,C31,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,"HV sense, discharge and branch feeds",1,generic,False
 PWR,C32,4.7u/400V,400BXC4R7MEFCCR10X16,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,"HV sense, discharge and branch feeds",1,electrolytic,False
-PWR,C33,100n/630V,C3216X7T2J104K160AA,Capacitor_SMD:C_1206_3216Metric,"HV sense, discharge and branch feeds",1,hvpassive,False
+PWR,C33,100n/630V,C4532X7R2J104K230KA,NXT_Local:C4532_R2,"HV sense, discharge and branch feeds",1,hvpassive,False
 PWR,U15,SN74LVC1G74DCTR,SN74LVC1G74DCTR,Package_SO:SSOP-8_2.95x2.8mm_P0.65mm,Loss of a previously established HV bus,1,dff,False
 PWR,C34,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
 PWR,R41,10k,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
@@ -120,10 +120,10 @@ PWR,C40,100n,CC0603KRX7R9BB104,Capacitor_SMD:C_0603_1608Metric,Loss of a previou
 PWR,R43,4.7k,RC0603FR-074K7L,Resistor_SMD:R_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
 PWR,R44,22k,RC0603FR-0722KL,Resistor_SMD:R_0603_1608Metric,Loss of a previously established HV bus,1,generic,False
 PWR,Q3,MMBT3904-7-F,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,Loss of a previously established HV bus,1,signal_bjt,False
-PWR,R45,220k,RC1206FR-07220KL,Resistor_SMD:R_1206_3216Metric,HV discharge and branch feeds,1,hvpassive,False
-PWR,R46,220k,RC1206FR-07220KL,Resistor_SMD:R_1206_3216Metric,HV discharge and branch feeds,1,hvpassive,False
-PWR,R47,220k,RC1206FR-07220KL,Resistor_SMD:R_1206_3216Metric,HV discharge and branch feeds,1,hvpassive,False
-PWR,R48,220k,RC1206FR-07220KL,Resistor_SMD:R_1206_3216Metric,HV discharge and branch feeds,1,hvpassive,False
+PWR,R45,220k,RC1206FR-07220KL,NXT_Local:R1206_R2,HV discharge and branch feeds,1,hvpassive,False
+PWR,R46,220k,RC1206FR-07220KL,NXT_Local:R1206_R2,HV discharge and branch feeds,1,hvpassive,False
+PWR,R47,220k,RC1206FR-07220KL,NXT_Local:R1206_R2,HV discharge and branch feeds,1,hvpassive,False
+PWR,R48,220k,RC1206FR-07220KL,NXT_Local:R1206_R2,HV discharge and branch feeds,1,hvpassive,False
 PWR,R49,100R fusible,NFR25H0001000JR500,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,HV discharge and branch feeds,1,fusible,False
 PWR,J5,B4P-VH(LF)(SN),B4P-VH(LF)(SN),ED004:VH_244,HV discharge and branch feeds,1,vh,False
 PWR,R50,100R fusible,NFR25H0001000JR500,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,HV discharge and branch feeds,1,fusible,False
@@ -147,9 +147,9 @@ PWR,U25,TLV76050DBZR,TLV76050DBZR,Package_TO_SOT_SMD:SOT-23,R2 independent HV tr
 PWR,U26,SN74LVC1G17DBVR,SN74LVC1G17DBVR,Package_TO_SOT_SMD:SOT-23-5,R2 independent HV trip,1,r2_review,False
 PWR,U27,SN74LVC1G17DBVR,SN74LVC1G17DBVR,Package_TO_SOT_SMD:SOT-23-5,R2 independent HV trip,1,r2_review,False
 PWR,Q5,MMBT3904-7-F,MMBT3904-7-F,Package_TO_SOT_SMD:SOT-23,R2 independent HV trip,1,r2_review,False
-PWR,R56,499k,RT1206BRD07499KL,Resistor_SMD:R_1206_3216Metric,R2 independent HV trip,1,r2_review,False
-PWR,R57,499k,RT1206BRD07499KL,Resistor_SMD:R_1206_3216Metric,R2 independent HV trip,1,r2_review,False
-PWR,R58,499k,RT1206BRD07499KL,Resistor_SMD:R_1206_3216Metric,R2 independent HV trip,1,r2_review,False
+PWR,R56,499k,RT1206BRD07499KL,NXT_Local:R1206_R2,R2 independent HV trip,1,r2_review,False
+PWR,R57,499k,RT1206BRD07499KL,NXT_Local:R1206_R2,R2 independent HV trip,1,r2_review,False
+PWR,R58,499k,RT1206BRD07499KL,NXT_Local:R1206_R2,R2 independent HV trip,1,r2_review,False
 PWR,R59,3.16k,RT0603BRD073K16L,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
 PWR,R60,10k,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
 PWR,R61,10k,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
