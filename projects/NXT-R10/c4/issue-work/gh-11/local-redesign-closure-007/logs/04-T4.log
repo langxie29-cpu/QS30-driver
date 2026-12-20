@@ -1,0 +1,132 @@
+ASSERTIONS 33 / 33 FAILED []
+V_OV 180.12 194.25 IN True
+V_IND 186.2 193.8 IN185_195 True
+E_Cbus_200 0.1368 E_L2_max 0.003 tau 1.505
+U10_MPN_LINES 0
+STATUS PASS
+--- u10_mpn.txt ---
+U10 not found in BOM.csv
+--- assertions ---
+PASS HV_BUS_has_R33 :: /HV_BUS R33.1
+PASS OV_SENSE_1_R33_R34 :: /OV_SENSE_1 R33.2 R34.1
+PASS OV_SENSE_2_R34_R35 :: /OV_SENSE_2 R34.2 R35.1
+PASS OV_SENSE_R35_R36_U10IN- :: /OV_SENSE R35.2 R36.1 U10.IN-
+PASS OV_REF_U10IN+_REF :: /OV_REF U10.IN+ U10.REF
+PASS CLR_N_U10OUT_U7CLR :: /CLR_N U10.OUT U7.CLR_N
+PASS ARMED_U7Q_U3SHDN :: /ARMED U7.Q U3.SHDN
+PASS DISARMED_U7QN_R22 :: /DISARMED U7.Q_N R22.1
+PASS DISABLE_BASE_Q1B :: /DISABLE_BASE Q1.B R22.2
+PASS BOOST_UVLO_Q1C :: /BOOST_UVLO Q1.C U12.UVLO
+PASS GATE_DRV_U12GATE :: /GATE_DRV U12.GATE
+PASS BOOST_IN_U3OUT_L2 :: /BOOST_IN U3.OUT L2.1
+PASS HV_BUS_C32_C33 :: /HV_BUS C32.+ C33.1
+PASS HV_BUS_bleed_R45_R51 :: /HV_BUS R45/47/49/50/51.1
+PASS VIN_SW_U3IN :: /VIN_SW U3.IN
+PASS EF_OV_R7_R8_U3OVP :: /EF_OV R7.2 R8.1 U3.OVP
+PASS EF_UV_R101_R6_U3UVLO :: /EF_UV R101.2 R6.1 U3.UVLO
+PASS EF_ILIM_R10_U3ILIM :: /EF_ILIM R10.1 U3.ILIM
+PASS EF_DVDT_C12_U3DVDT :: /EF_DVDT C12.1 U3.DVDT
+PASS EF_MODE_R9_U3MODE :: /EF_MODE R9.1 U3.MODE
+PASS BOOST_FB_R31_R32_U12FB :: /BOOST_FB R31.2 R32.1 U12.FB
+PASS BOOST_CS_C27_R27_U12CS :: /BOOST_CS C27.1 R27.2 U12.CS
+PASS BOOST_COMP_C29_R28_U12COMP :: /BOOST_COMP C29.1 R28.1 U12.COMP
+PASS BOOST_RT_R19_U12RT :: /BOOST_RT R19.1 U12.RT
+PASS BOOST_SS_C26_U12SS :: /BOOST_SS C26.1 U12.SS
+PASS BOOST_BIAS_C24_D4_U12BIAS :: /BOOST_BIAS C24.1 D4.K U12.BIAS
+PASS GATE_BIAS_C25_D5_U12VCC :: /GATE_BIAS C25.1 D5.K U12.VCC
+PASS BIAS_12V_C23_D5_R18_U11OUT :: /BIAS_12V C23.1 D5.A R18.1 U11.OUT
+PASS ARM_EDGE_U6_U7CLK :: /ARM_EDGE U6.Y U7.CLK
+PASS BUS_OK_R41_U13_U14 :: /BUS_OK R41.1 U13.OUT U14.A
+PASS HV_READY_J3_U14Y :: /HV_READY J3.5 U14.Y
+PASS SEEN_BUS_R54_U15Q_U18A :: /SEEN_BUS R54.1 U15.Q U18.A
+PASS BUS_QUALIFIED_U15CLK_U16Y_U17A :: /BUS_QUALIFIED U15.CLK U16.Y U17.A
+--- status ---
+PASS
+依据：tools/t4_chain_audit.py 断言 33/33 通过；输出 numeric.csv/chain_bounds.csv/faults.csv/independent_branch_candidates.csv/u10_mpn.txt。
+阻塞：U10 型号未确认（见 u10_mpn.txt/u10_sch_ctx.txt），无法写精确原厂 datasheet URL 到 /work/request.txt；Vref/失调/迟滞/温漂/开漏传播延迟缺保证值；动态裕量仅能量法假设。
+最短解法：从 BOM/原理图确认 U10 型号后写 /work/request.txt（最多2项精确原厂公开 datasheet https PDF URL），取回后复核阈值与传播延迟。
+--- chain_bounds ---
+seg,from,to,t_max_guaranteed_s,t_typ_s,unknown_note,basis
+S1,HV_BUS,U10.IN-,N/A,N/A,"分压网络无延迟, 但阈值精度未知(见numeric)",R33-R36 分压; 无源
+S2,U10.IN-,U10.OUT,N/A,N/A,开漏输出无传播延迟上界; 上拉缺失/慢,U10 开漏; 不可套推挽4us
+S3,U10.OUT,U7.CLR_N,N/A,N/A,"CLR_N 共享网络, 传播取决于U10",/CLR_N 共享
+S4,U7.CLR_N,U7.Q,7.9e-9,N/A,"异步CLR->Q max 7.9ns(3.3V±0.3,125°C)",U7 数据手册假设
+S5,U7.Q,U3.SHDN,N/A,N/A,"/ARMED 网络, 无额外延迟器件",/ARMED U7.Q U3.SHDN
+S6,U3.SHDN,U3.OUT,N/A,1e-5,FLT典型10us不等于OUT切断; SHDN->OUT无保证,U3 FLT典型
+S7,U3.OUT,Q1.C,N/A,N/A,/BOOST_UVLO 经Q1; Q1单故障短路/开路,Q1.C /BOOST_UVLO
+S8,Q1.C,U12.UVLO,N/A,N/A,Q1 开关; 无延迟保证,Q1 单故障
+S9,U12.UVLO,U12.GATE,N/A,3.5e-5,"U12休眠35us典型, 不是停脉冲保证",U12 SLEEP典型
+S10,U12.GATE,Q2,N/A,N/A,GATE_DRV 经R24; Q2单故障短路/开路,/GATE_DRV R24 U12.GATE
+--- numeric ---
+item,value,unit,note
+VREF_LO,1.21458,V,1.242-0.015-100ppm/°C*100°C 假设
+VREF_HI,1.26942,V,1.242+0.015+100ppm/°C*100°C 假设
+k_nom,0.006635700066357001,-,R36/(3*499k+10k)
+k_min,0.006622529726805734,-,"R36-0.1%, 上臂+0.1%"
+k_max,0.006648896422681171,-,"R36+0.1%, 上臂-0.1%"
+V_OV_NOM,187.1694,V,标称阈值
+V_OV_MIN,180.1171087452548,V,最坏下限
+V_OV_MAX,194.24903368768764,V,最坏上限
+V_OV_IN_173_200,1,bool,极值是否在173.8~200V
+C_bus_min,4.56e-06,F,C32-20%+C33-20%
+C_bus_max,6.839999999999999e-06,F,C32+20%+C33+20%
+L2_min,0.00019800000000000002,H,220uH-10%
+L2_max,0.00024200000000000003,H,220uH+10%
+E_L2_max,0.0030250000000000003,J,"0.5*L2max*Imax^2, I扫描0.5..5A"
+E_Cbus_200,0.13679999999999998,J,0.5*Cbusmax*200^2
+E_Cbus_195,0.13004549999999998,J,0.5*Cbusmax*195^2
+E_Cbus_185,0.11704949999999999,J,0.5*Cbusmax*185^2
+tau_bleed,1.5047999999999997,s,220k*Cbusmax
+t_bleed_200_60,1.8117382759496683,s,"RC估算, 不含负载"
+T_U10_OD,N/A,s,"开漏无上界, 不可套推挽4us"
+T_U7_CLR_Q,7.9e-09,s,"3.3V±0.3,125°C,max"
+T_U3_FLT_TYP,1e-05,s,"典型, 不等于OUT切断"
+T_U12_SLEEP_TYP,3.5e-05,s,"典型, 不是停脉冲保证"
+T_5MS,0.005,s,"仅敏感性, 非停止上界"
+V_IND_MIN,186.2,V,独立增补假设下限
+V_IND_MAX,193.8,V,独立增补假设上限
+IND_IN_RANGE,1,bool,是否在185..195V
+IND_IN_173_200,1,bool,是否在173.8~200V
+--- candidates ---
+id,function,candidate,gap,status
+C1,独立基准,TL431/REF3033 等,需原厂Vref精度/温漂保证值,未确认型号
+C2,独立比较器,推挽输出比较器(如TLV3201),需传播延迟max保证值,未确认型号
+C3,独立锁存,SR锁存/触发器,需CLR->Q max保证值,未确认型号
+C4,独立执行器,串联MOS/继电器断能,需动作时间max与失效模式,未确认型号
+C5,独立供电,独立LDO/隔离,需共因失效分析,未确认型号
+--- u10_sch_ctx head ---
+
+--- BOM U10 grep ---
+grep: cad/BOM.csv: No such file or directory
+--- refs U10 grep ---
+--- ed U10 grep ---
+ed/WORST-CASE-MATRIX.csv:12:R29/30/31 open,cycle model,Vin=26V; L=242uH; C=3.76uF; f=115kHz; V0=0V; Rloop=0.58; Rds=1.45; load=0mA; OVP=187.169V; t_end=0.35s; fb_open_high_side @0.125s,end=126.8762 V,126.8762..127.3160,126.8762..187.3367,187.33673,1.06875,50.1913,ovp,125.70435,0,False,UNVERIFIED,UNVERIFIED,UNVERIFIED,共用 FB 的内部 OVP 失效，U10 延时与关断能量未知,HOLD
+ed/WORST-CASE-MATRIX.csv:22:U10 blind,cycle model,Vin=26V; L=242uH; C=3.76uF; f=115kHz; V0=0V; Rloop=0.58; Rds=1.45; load=29.7mA; OVP=infV; t_end=0.16s; load->0mA @0.12s,end=173.8000 V,173.8000..173.8000,173.7106..174.7446,174.74455,0.59377,50.1913,none,,0,False,UNVERIFIED,UNVERIFIED,UNVERIFIED,单独丢失独立保护，FB 正常。该曲线不能证明容错,HOLD
+ed/WORST-CASE-MATRIX.csv:23:FB lost + U10 blind,cycle model,Vin=26V; L=242uH; C=3.76uF; f=115kHz; V0=0V; Rloop=0.58; Rds=1.45; load=0mA; OVP=infV; t_end=0.15s; fb_open_high_side @0.125s,end=193.5536 V,193.5536..194.2244,173.9193..201.6186,201.61862,1.06875,50.1913,none,,1,False,UNVERIFIED,UNVERIFIED,UNVERIFIED,组合诊断，越过器件额定后数值失效。不能用于定耐压,HOLD
+ed/WORST-CASE-MATRIX.csv:26:independent trip,conditional calculation,U10 25C 1.223..1.260 V; 3x499k/10k ±0.1%,183.9403..190.2596 V,,,,,,,,,,UNVERIFIED,UNVERIFIED,UNVERIFIED,CLR_N 传播延迟、失调、供电及复位竞争,HOLD
+ed/cad/PANEL/NXT-PANEL.kicad_sch:2108:(property "Reference" "U10" (at 60.96 368.30 0) (effects (font (size 1.02 1.02))))
+ed/cad/PANEL/NXT-PANEL.kicad_sch:2136: (instances (project "NXT-PANEL" (path "/2a621571-9885-5e9c-af5b-0aeda886609c" (reference "U10") (unit 1)))))
+ed/cad/PANEL/NXT-PANEL.kicad_pcb:19816:		(property "Reference" "U10"
+ed/cad/PANEL/BOM.csv:56:U10,TLC59283PW,Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm,PCB,1,Constant-current stage 2 and LEDs
+ed/cad/PWR/NXT-PWR.kicad_sch:1369:(property "Reference" "U10" (at 60.96 243.84 0) (effects (font (size 1.02 1.02))))
+ed/cad/PWR/NXT-PWR.kicad_sch:1379: (instances (project "NXT-PWR" (path "/29cc7d86-3ab5-5528-8f0f-87996650eef1" (reference "U10") (unit 1)))))
+ed/cad/PWR/NXT-PWR.kicad_pcb:32717:		(property "Reference" "U10"
+ed/cad/PWR/BOM.csv:59:PWR,U10,TLV3011BIDBVR,TLV3011BIDBVR,Package_TO_SOT_SMD:SOT-23-6,Independent shutdown and arm latch,1,comp,False
+ed/tools/stress.py:75: ('R29/30/31 open','fb_open_high_side','共用 FB 的内部 OVP 失效，U10 延时与关断能量未知'),
+ed/tools/stress.py:86:trial('U10 blind',hi,Case('blind',stress,.12),'单独丢失独立保护，FB 正常。该曲线不能证明容错',ovp=float('inf'))
+ed/tools/stress.py:87:trial('FB lost + U10 blind',hi,Case('both',fault='fb_open_high_side',seconds=.15),
+ed/tools/stress.py:96:calc('independent trip','U10 25C 1.223..1.260 V; 3x499k/10k ±0.1%',
+ed/README.md:34:[39 个工况](WORST-CASE-MATRIX.csv)使用 R10 C2 周期模型及条件计算。常温标称 173.8 V，反馈静态高角 175.8874 V，U10 静态动作点 183.94–190.26 V。关断阴极按母线估计。开关节点另加二极管压降代理，未计振铃。分压按全阻差组合枚举，单短列保持母线不变，断口另按可能承受全压评估。浮脚单段可承受全部支路压差。周期末采样无法确定重复峰值、瞬态和故障上限。
+--- web U10 grep ---
+--- rc6 T4v2 u10 ---
+--- rc6 T4 u10 ---
+--- request.txt ---
+no request.txt
+--- incoming ---
+total 8
+drwx------  2 jiadama jiadama 4096 Dec 20 13:54 .
+drwx------ 13 jiadama jiadama 4096 Dec 20 13:57 ..
+--- cad status ---
+--- git/regression marker ---
+--- logs ---
+--- DONE T4 ---

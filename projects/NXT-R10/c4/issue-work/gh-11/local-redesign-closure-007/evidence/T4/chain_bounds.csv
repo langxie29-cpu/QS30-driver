@@ -1,0 +1,11 @@
+seg,from,to,t_max_guaranteed_s,t_typ_s,unknown_note,basis
+S1,HV_BUS,U10.IN-,N/A,N/A,"分压网络无延迟, 但阈值精度未知(见numeric)",R33-R36 分压; 无源
+S2,U10.IN-,U10.OUT,N/A,N/A,开漏输出无传播延迟上界; 上拉缺失/慢,U10 开漏; 不可套推挽4us
+S3,U10.OUT,U7.CLR_N,N/A,N/A,"CLR_N 共享网络, 传播取决于U10",/CLR_N 共享
+S4,U7.CLR_N,U7.Q,7.9e-9,N/A,"异步CLR->Q max 7.9ns(3.3V±0.3,125°C)",U7 数据手册假设
+S5,U7.Q,U3.SHDN,N/A,N/A,"/ARMED 网络, 无额外延迟器件",/ARMED U7.Q U3.SHDN
+S6,U3.SHDN,U3.OUT,N/A,1e-5,FLT典型10us不等于OUT切断; SHDN->OUT无保证,U3 FLT典型
+S7,U3.OUT,Q1.C,N/A,N/A,/BOOST_UVLO 经Q1; Q1单故障短路/开路,Q1.C /BOOST_UVLO
+S8,Q1.C,U12.UVLO,N/A,N/A,Q1 开关; 无延迟保证,Q1 单故障
+S9,U12.UVLO,U12.GATE,N/A,3.5e-5,"U12休眠35us典型, 不是停脉冲保证",U12 SLEEP典型
+S10,U12.GATE,Q2,N/A,N/A,GATE_DRV 经R24; Q2单故障短路/开路,/GATE_DRV R24 U12.GATE
