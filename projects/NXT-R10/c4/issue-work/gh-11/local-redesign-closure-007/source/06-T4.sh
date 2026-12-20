@@ -1,0 +1,3 @@
+cd /work && pwd && ls -la && echo '--- cad ---' && ls -la cad/ && echo '--- cad/PWR ---' && ls -la cad/PWR/ 2>/dev/null && echo '--- evidence ---' && ls -la evidence/ 2>/dev/null | head -50 && echo '--- tools ---' && ls -la tools/ 2>/dev/null | head -80 && echo '--- T4 status ---' && cat evidence/T4/status.md 2>/dev/null | head -60 && echo '--- T4 files ---' && ls -la evidence/T4/ 2>/dev/null | head -60 && echo '--- request ---' && cat /work/request.txt 2>/dev/null && echo '--- incoming ---' && ls -la incoming/ 2>/dev/null | head -20</｜｜DSML｜｜ parameter>
+</｜｜DSML｜｜ invoke>
+</｜｜DSML｜｜ calls>

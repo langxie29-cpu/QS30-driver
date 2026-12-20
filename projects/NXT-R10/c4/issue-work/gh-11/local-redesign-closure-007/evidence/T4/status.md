@@ -1,3 +1,6 @@
+BLOCKED · 06-T4 本步回退，详见 logs/06-T4.log 和 .regression。bash: line 1: syntax error near unexpected token `newline'
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
 BLOCKED · 05-T4 本步回退，详见 logs/05-T4.log 和 .regression。bash: line 1: syntax error near unexpected token `newline'
 
 修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
