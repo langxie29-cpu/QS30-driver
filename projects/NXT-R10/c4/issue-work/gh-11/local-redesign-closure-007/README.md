@@ -2,7 +2,7 @@
 
 执行中 · 见逐项记录
 
-14/25 Flash · ≤ ¥0.420336 按 RC006 未命中费率及未决预留估计
+15/25 Flash · ≤ ¥0.433590 按 RC006 未命中费率及未决预留估计
 
 {'CTRL': 0, 'PANEL': 0, 'DRV': 34, 'PWR': 24}
 
@@ -20,6 +20,9 @@ BLOCKED · T1 本步回退（10-T1），详见 logs/10-T1.log 与 .regression。
 
 ## T2
 
+BLOCKED · 15-T2 本步回退，详见 logs/15-T2.log 和 .regression。bash: line 1: syntax error near unexpected token `newline'
+
+修复首个失败断言或改换方法，再按 QUEUE 对应目标复核。
 PARTIAL T2 提取完成，待重排
 依据: evidence/T2/extract.json
 阻塞: 待分析
