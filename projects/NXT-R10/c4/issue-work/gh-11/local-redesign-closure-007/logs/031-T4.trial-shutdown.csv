@@ -1,0 +1,20 @@
+seg,from,to,signal,guaranteed_max_s,typical_s,unknown_reason,evidence
+S1,HV_BUS,U10.IN-,OV_SENSE 分压,,,U10 开漏输出无上拉负载保证；手册未取得，无法给出传播延迟上界,PWR-nets: /OV_SENSE R35.2 R36.1 U10.IN-; /OV_REF U10.IN+ U10.REF
+S2,U10.OUT,U7.CLR_N,/CLR_N 复位链,7.900e-09,7.900e-09,U7 CLR->Q 传播延迟 7.9ns 为 3.3V±0.3V/125°C 最大值（保证）；但 U10 输出边沿速率未知,PWR-nets: /CLR_N Q3.C R12.2 U10.OUT U21.OUT U4.RESET_N U5.Y U7.CLR_N U8.OUT U9.OUT
+S3,U7.Q,U3.SHDN,/ARMED 关断,,,U7.Q 到 U3.SHDN 路径经 R11.1/U14.B/U15.CLR_N/U20.A/U3.SHDN；U3 SHDN 到 OUT 切断时间无保证值,PWR-nets: /ARMED R11.1 U14.B U15.CLR_N U20.A U3.SHDN U7.Q
+S4,U3.OUT,Q1.C,/BOOST_UVLO 关断,,,U3 FLT 典型 10us 不等于 OUT 切断；Q1 栅极放电经 R22/R23 无保证上界,PWR-nets: /BOOST_UVLO Q1.C R20.2 R21.1 U12.UVLO; /DISABLE_BASE Q1.B R22.2 R23.1
+S5,U12.GATE,Q2.G,/GATE_DRV 关断,,3.500e-05,U12 SLEEP 典型 35us 不是停脉冲保证；Q2 栅极关断时间无保证,PWR-nets: /GATE_DRV R24.1 U12.GATE; /BOOST_IN ... U3.OUT U3.OUT
+S6,Q2,HV_BUS,主开关停能,,,Q2 关断后 HV_BUS 储能经 R29/R33/R37/R45/R47/R49/R50/R51 泄放，tau=1.2628s（RC 估算，不含负载）,PWR-nets: /HV_BUS C32.+ C33.1 D6.K R29.1 R33.1 R37.1 R45.1 R47.1 R49.1 R50.1 R51.1
+
+energy_item,value,unit,note
+E_L2_max,3.025000e-03,J,"0.5*L2max*Imax^2, Imax=5A"
+E_Cbus_200,1.148000e-01,J,0.5*Cbusmax*200^2
+E_Cbus_195,1.091317e-01,J,0.5*Cbusmax*195^2
+E_Cbus_185,9.822575e-02,J,0.5*Cbusmax*185^2
+tau_bleed,1.262800,s,"220k*Cbusmax, RC估算不含负载"
+t_bleed_200_60,1.520377,s,"RC估算, 不含负载"
+dt_199.52_to_200,2.737005e-05,s,推定: C*(V2^2-V1^2)/(2*20W)
+T_U10_OD,N/A,s,"开漏无上界, 不可套推挽4us"
+T_U7_CLR_Q,7.9e-9,s,"3.3V±0.3,125°C,max (保证)"
+T_U3_FLT_TYP,1e-5,s,"典型, 不等于OUT切断"
+T_U12_SLEEP_TYP,3.5e-5,s,"典型, 不是停脉冲保证"
