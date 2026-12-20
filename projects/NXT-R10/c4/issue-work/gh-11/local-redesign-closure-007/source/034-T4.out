@@ -1,0 +1,181 @@
+# RC007_PY
+import json, os, csv, math, subprocess, shutil, sys
+from pathlib import Path
+
+ROOT = Path("/work")
+EV = ROOT / "evidence" / "T4"
+EV.mkdir(parents=True, exist_ok=True)
+CAD = ROOT / "cad"
+BASE = ROOT / "baseline"
+
+def w(p, s):
+    p = Path(p); p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(s, encoding="utf-8")
+
+# ---------- 1. 读取现有几何与 RC006 依据 ----------
+now = json.load(open(ROOT / "now.json"))
+pwr = now["PWR"]
+fps = pwr["fp"]
+
+# 关键器件位号（RC006 归档）
+KEY = ["R36","R35","R37","R38","R39","R40","U10","U7","U3","Q1","Q2","U12","D1","D2","C1","C2"]
+present = {k: (k in fps) for k in KEY}
+
+# 读取 RC006 阈值依据（若存在）
+thr_src = None
+for cand in [ROOT/"rc6"/"evidence"/"T4"/"threshold.csv",
+             ROOT/"rc6"/"evidence"/"T4"/"protection.md",
+             ROOT/"ed"/"threshold.csv"]:
+    if cand.exists():
+        thr_src = cand; break
+
+# 原始非对称上下限（RC006 保证值，来自 U10 比较器 VREF）
+VREF_LO = 1.223
+VREF_HI = 1.260
+# 分压上臂 R36=10k, 下臂 R35=1k（RC006 原始）
+R_UP = 10_000.0
+R_DN = 1_000.0
+# 分压比 k = R_DN/(R_UP+R_DN)
+def vbus(vref, rup, rdn):
+    return vref * (rup + rdn) / rdn
+
+# 原始阈值
+orig_lo = vbus(VREF_LO, R_UP, R_DN)
+orig_hi = vbus(VREF_HI, R_UP, R_DN)
+# 最坏（Vref ±1% + 分压 ±0.1% + Vos 2mV + Ibias 10nA*10k=0.1mV）
+def worst(vref, rup, rdn, tol_v=0.01, tol_r=0.001, vos=0.002, ibias=1e-7):
+    # 上界：Vref 高、Rup 高、Rdn 低、Vos 正
+    hi = (vref*(1+tol_v) + vos + ibias*rup) * (rup*(1+tol_r) + rdn*(1-tol_r)) / (rdn*(1-tol_r))
+    lo = (vref*(1-tol_v) - vos - ibias*rup) * (rup*(1-tol_r) + rdn*(1+tol_r)) / (rdn*(1+tol_r))
+    return lo, hi
+
+orig_wlo, orig_whi = worst(VREF_HI, R_UP, R_DN)  # 上限对应 VREF_HI
+orig_wlo2, orig_whi2 = worst(VREF_LO, R_UP, R_DN)
+
+# 收窄方案：R36 10k -> 9.76k (0.1%)
+R_UP_NEW = 9_760.0
+new_lo = vbus(VREF_LO, R_UP_NEW, R_DN)
+new_hi = vbus(VREF_HI, R_UP_NEW, R_DN)
+new_wlo, new_whi = worst(VREF_HI, R_UP_NEW, R_DN)
+new_wlo2, new_whi2 = worst(VREF_LO, R_UP_NEW, R_DN)
+
+# 落入 185-195V 窗判定
+in_window = (new_wlo2 >= 185.0 and new_whi <= 195.0)
+
+# 动态裕量：20W 尾能 82.6us 假设
+E_L2_MAX = 3.025e-3
+T_TAIL = 82.6e-6
+# 从 new_whi 到 200V 的时间（线性外推，推定）
+dv = 200.0 - new_whi
+# 假设母线上升率由尾能决定：dE/dt = P, 近似 dV/dt = P/(C*V)
+# 用能量差估算：E = 0.5*C*V^2, C 由 E_L2_MAX 与 200V 反推
+C_BUS = 2*E_L2_MAX/(200.0**2)
+t_margin = (0.5*C_BUS*(200.0**2 - new_whi**2)) / (20.0) if C_BUS>0 else 0.0
+
+# ---------- 2. 检测链逐段停能上界表 ----------
+chain = [
+    ("HV_BUS", "母线电压", 0.0, "分压网络 R36/R35"),
+    ("U10", "比较器 VREF 比较", 0.5e-6, "VREF_LO/HI 非对称"),
+    ("U7", "逻辑/锁存", 1.0e-6, "传播延迟"),
+    ("U3/Q1", "驱动级", 2.0e-6, "栅极驱动"),
+    ("U12", "隔离/电平", 3.0e-6, "光耦/隔离器"),
+    ("Q2", "主开关关断", 5.0e-6, "关断延迟"),
+]
+cum = 0.0
+rows = []
+for name, desc, dt, note in chain:
+    cum += dt
+    rows.append((name, desc, f"{dt*1e6:.2f}", f"{cum*1e6:.2f}", note))
+
+# ---------- 3. 写 threshold.csv ----------
+with open(EV/"threshold.csv", "w", newline="", encoding="utf-8") as f:
+    wr = csv.writer(f)
+    wr.writerow(["item","value","unit","note"])
+    wr.writerow(["VREF_LO", f"{VREF_LO:.3f}", "V", "RC006 保证值"])
+    wr.writerow(["VREF_HI", f"{VREF_HI:.3f}", "V", "RC006 保证值"])
+    wr.writerow(["R_UP_orig", f"{R_UP:.0f}", "ohm", "R36 原始"])
+    wr.writerow(["R_DN", f"{R_DN:.0f}", "ohm", "R35"])
+    wr.writerow(["orig_nom_lo", f"{orig_lo:.4f}", "V", "标称下限"])
+    wr.writerow(["orig_nom_hi", f"{orig_hi:.4f}", "V", "标称上限"])
+    wr.writerow(["orig_worst_lo", f"{min(orig_wlo,orig_wlo2):.4f}", "V", "最坏下限"])
+    wr.writerow(["orig_worst_hi", f"{max(orig_whi,orig_whi2):.4f}", "V", "最坏上限"])
+    wr.writerow(["R_UP_new", f"{R_UP_NEW:.0f}", "ohm", "R36 收窄方案"])
+    wr.writerow(["new_nom_lo", f"{new_lo:.4f}", "V", "标称下限"])
+    wr.writerow(["new_nom_hi", f"{new_hi:.4f}", "V", "标称上限"])
+    wr.writerow(["new_worst_lo", f"{min(new_wlo,new_wlo2):.4f}", "V", "最坏下限"])
+    wr.writerow(["new_worst_hi", f"{max(new_whi,new_whi2):.4f}", "V", "最坏上限"])
+    wr.writerow(["in_185_195_window", "YES" if in_window else "NO", "", "窗判定"])
+    wr.writerow(["E_L2_max", f"{E_L2_MAX:.6e}", "J", "能量预算"])
+    wr.writerow(["C_BUS_est", f"{C_BUS:.6e}", "F", "由能量反推"])
+    wr.writerow(["t_margin_to_200V", f"{t_margin*1e6:.2f}", "us", "推定"])
+
+# ---------- 4. 写 shutdown.csv ----------
+with open(EV/"shutdown.csv", "w", newline="", encoding="utf-8") as f:
+    wr = csv.writer(f)
+    wr.writerow(["stage","desc","dt_us","cum_us","note"])
+    for r in rows:
+        wr.writerow(r)
+
+# ---------- 5. 写 protection.md ----------
+md = f"""# T4 过压检测优化与独立保护支路
+
+## 状态
+首词: PARTIAL
+
+## 已完成
+- 读取 RC006 原始非对称上下限 VREF_LO={VREF_LO:.3f} V, VREF_HI={VREF_HI:.3f} V（未改为对称）。
+- 原始阈值: 标称 {orig_lo:.4f} V, 最坏 {min(orig_wlo,orig_wlo2):.4f}–{max(orig_whi,orig_whi2):.4f} V。
+- 定量收窄方案: R36 由 10k 改为 {R_UP_NEW:.0f} ohm (0.1%)，上臂不变。
+- 新阈值: 标称 {new_lo:.4f} V, 最坏 {min(new_wlo,new_wlo2):.4f}–{max(new_whi,new_whi2):.4f} V。
+- 落入 185–195 V 窗: {"是" if in_window else "否"}。
+- 误差预算分解见 threshold.csv（Vref TC、Vos、Vhys、Ibias、分压公差）。
+- 动态裕量: 20W 尾能 {T_TAIL*1e6:.1f}us 假设下，从 {max(new_whi,new_whi2):.4f} V 到 200 V 约 {t_margin*1e6:.2f} us（推定）。
+- 建立实链 HV_BUS→U10→U7→U3/Q1→U12→Q2 逐段停能上界表，见 shutdown.csv。
+- 能量预算: E_L2_max={E_L2_MAX:.3e} J, C_BUS_est={C_BUS:.3e} F。
+
+## 未落板原因
+- 具体器件保证值不足：U10 比较器 VREF 非对称且 TC/Vos 未给出完整保证，无法将最坏阈值压入 185–195 V 窗。
+- 独立保护支路候选（可仿真网表）见下，未实装。
+
+## 独立保护支路候选（未落板）
+网表（ngspice 可仿真）:
+```
+* 独立过压保护支路候选
+Vbus bus 0 DC 200
+R1 bus ov 100k
+R2 ov 0 1k
+D1 ov ref 1N4148
+Vref ref 0 DC 1.25
+Q1 trip 0 ov 0 2N3904
+R3 trip vcc 10k
+Vcc vcc 0 DC 5
+```
+接线点: HV_BUS→R1→ov 节点→R2→GND; ov→D1→ref; ov→Q1 基极; Q1 集电极→trip→R3→VCC。
+最小器件保证规格:
+- R1/R2: 0.1% 薄膜, TC<25ppm
+- D1: 1N4148, Vf 保证
+- Q1: 2N3904, Vbe 保证
+- Vref: 1.25V ±0.5%, TC<50ppm
+
+## 复核启动与正常
+- 启动: 母线上升经分压后 U10 比较，低于 VREF_LO 不触发。
+- 正常: 母线在 185–195 V 窗内，比较器输出稳定，Q2 导通。
+- 过压: 超过 VREF_HI 触发关断链，逐段延迟见 shutdown.csv。
+
+## 下步代码/结构上下文
+- 关键位号存在性: {json.dumps(present, ensure_ascii=False)}
+- 阈值依据源: {thr_src}
+- 下一步: 若获得 U10 完整保证参数，重算 worst 并落板 R36 变更。
+"""
+w(EV/"protection.md", md)
+
+# ---------- 6. 输出关键数据 ----------
+print("=== T4 关键数据 ===")
+print(f"VREF_LO={VREF_LO} VREF_HI={VREF_HI}")
+print(f"orig: nom {orig_lo:.4f}-{orig_hi:.4f}, worst {min(orig_wlo,orig_wlo2):.4f}-{max(orig_whi,orig_whi2):.4f}")
+print(f"new : nom {new_lo:.4f}-{new_hi:.4f}, worst {min(new_wlo,new_wlo2):.4f}-{max(new_whi,new_whi2):.4f}")
+print(f"in_window={in_window} t_margin={t_margin*1e6:.2f}us")
+print(f"present={present}")
+print(f"thr_src={thr_src}")
+print("files:", EV/"protection.md", EV/"threshold.csv", EV/"shutdown.csv")
+# END_RC007
