@@ -1,0 +1,19 @@
+(version 1)
+(rule "ED004-J5-pad-gap"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J5') && B.memberOfFootprint('J5')")
+ (constraint clearance (min 1.50mm)))
+(rule "ED004-J6-pad-gap"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J6') && B.memberOfFootprint('J6')")
+ (constraint clearance (min 1.50mm)))
+(rule "ED004-J7-pad-gap"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('J7') && B.memberOfFootprint('J7')")
+ (constraint clearance (min 1.50mm)))
+(rule "ED004-J5-external"
+ (condition "A.Type == 'Pad' && A.memberOfFootprint('J5') && !B.memberOfFootprint('J5')")
+ (constraint clearance (min 2.00mm)))
+(rule "ED004-J6-external"
+ (condition "A.Type == 'Pad' && A.memberOfFootprint('J6') && !B.memberOfFootprint('J6')")
+ (constraint clearance (min 2.00mm)))
+(rule "ED004-J7-external"
+ (condition "A.Type == 'Pad' && A.memberOfFootprint('J7') && !B.memberOfFootprint('J7')")
+ (constraint clearance (min 2.00mm)))
