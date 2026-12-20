@@ -17,7 +17,8 @@ assert pin('U22',4)==pin('R59',1)=='/OV2_S' and pin('U22',6)==pin('U27',2)=='/OV
 assert pin('U27',4)==pin('U23',6) and pin('U24',7)==pin('R68',2)
 assert pin('U24',15)==pin('L2',1) and pin('U24',1)==pin('U3',15)
 assert pin('U12',12)==pin('Q1',3)==pin('Q5',3)
-assert b['C32']=='4.7u/400V' and b['C33']=='100n/630V'
+assert R(24)==15
+assert b["C32"]=='4.7u/400V' and b['C33']=='100n/630V'
 windows=[]
 for name,top,bot,lo,mid,hi,ib in [('FB',29,32,.99,1,1.01,0),('U10',33,36,1.223-.01242-.017,1.242,1.260+.01242+.017,10e-12),('U22',56,59,.396,.4,.404,15e-9)]:
  rt=sum(R(i) for i in range(top,bot));rb=R(bot)
@@ -95,7 +96,7 @@ write('drive','VOH_assumed VBE_assumed bus_V IB_mA shared_anode_short_mA forced_
 # No C33 credit for the initial 20 W stress or the shutdown energy lower bound.
 mos=[];split=[];dc=[]
 for f in (85000,100000,115000):
- for I,drive,plateau,rg,gd,Ta in itertools.product([.5,1.19,1.5],[10,11.3],[5,6],[42,55],[12,18],[40,60]):
+ for I,drive,plateau,rg,gd,Ta in itertools.product([.5,1.19,1.5],[6.85,10,11.3],[5,6],[24,37,42,55],[12,18],[40,60]):
   ton=rg*gd*1e-9/(drive-plateau);toff=rg*gd*1e-9/plateau
   sw=.5*173.8*I*f*(ton+toff);cond=.188*I**2*.86
   mos.append([f,I,drive,plateau,rg,gd,Ta,ton*1e9,toff*1e9,sw,cond,Ta+50*(sw+cond),(150-Ta)/(sw+cond)])

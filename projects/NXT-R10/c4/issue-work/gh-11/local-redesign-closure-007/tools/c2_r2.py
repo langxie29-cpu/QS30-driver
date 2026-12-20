@@ -196,7 +196,7 @@ def model(d, c, *, startup_deadline=None):
             frac=min(1-duty,peak*d.l*d.freq/max(.1,v+d.vfd-u)) if i<=1e-8 else 1-duty
             cap_sq+=frac*(peak**2+peak*i+i*i)/3-frac*(peak+i)*out_load+out_load**2
             on_sq+=duty*(i0*i0+i0*peak+peak**2)/3
-            if duty>0:switch_p+=.5*v*(i0+peak)*100.8e-9*d.freq
+            if duty>0:switch_p+=.5*v*(i0+peak)*57.6e-9*d.freq
             cnt+=1
         if hit:
             limited += 1
