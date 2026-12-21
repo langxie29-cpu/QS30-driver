@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R-01",
+    "item": "T1 过压保护阈值/延迟",
+    "status": "BLOCKED",
+    "note": "201.83 条件反例复现；等能缩放非保证；R36 MPN 待核"
+  },
+  {
+    "id": "R-02",
+    "item": "T2 47项HV网公差",
+    "status": "HOLD",
+    "note": "标准/材料/3D证据缺口"
+  },
+  {
+    "id": "R-03",
+    "item": "T3 Q2 动态SOA/振铃/Tj",
+    "status": "BLOCKED",
+    "note": "260.6C 超 140C 降额；实测缺失"
+  },
+  {
+    "id": "R-04",
+    "item": "T4 C32 85kHz纹波/温升/寿命",
+    "status": "BLOCKED",
+    "note": "85kHz 无独立保证；实测缺失"
+  },
+  {
+    "id": "R-05",
+    "item": "T5 启动时序/故障",
+    "status": "BLOCKED",
+    "note": "21V FAULT 仍超时；软件候选未落地；跌落复位矛盾"
+  },
+  {
+    "id": "R-06",
+    "item": "T6 四板回归",
+    "status": "PASS(数字)",
+    "note": "ERC/DRC/未连/parity/excl 全零；BOM 差异 1 项 R36"
+  }
+]

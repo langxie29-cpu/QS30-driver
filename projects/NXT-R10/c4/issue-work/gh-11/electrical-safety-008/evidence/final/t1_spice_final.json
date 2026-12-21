@@ -1,0 +1,27 @@
+{
+  "ngspice_version": "******",
+  "cases": [
+    {
+      "case": "orig_as_is",
+      "vtrip": 197.9401865677869,
+      "rc": 0,
+      "vmax": 201.834596,
+      "dat": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/electrical-safety-008/evidence/T1/spice/rc008_backup_OD_30_cut_orig.dat"
+    },
+    {
+      "case": "new_threshold_10.1k",
+      "vtrip": 195.993387,
+      "rc": 0,
+      "vmax": 199.922783,
+      "dat": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/electrical-safety-008/evidence/T1/spice/rc008_backup_OD_30_cut_new.dat"
+    }
+  ],
+  "orig_spice_csv_exists": true,
+  "orig_spice_csv": "stimulus,Vmax_ngspice,Vmax_formula,delta_V,screen_only\nprimary_30_stop,196.861754,196.8535332322718,0.008220767728204237,True\nprimary_100_stop,198.744135,198.735991700278,0.008143299722007669,True\nprimary_30_cut,199.608585,199.54697930633893,0.06160569366107893,True\nbackup_30_stop,194.365518,194.35683950613637,0.008678493863641279,True\nbackup_100_stop,196.27184,196.26324646728403,0.008593532715963192,True\nbackup_30_cut,197.147131,197.08440949773112,0.06272150226888584,True\nbackup_OD_30_stop,199.118475,199.1087145869003,0.009760413099684229,True\nbackup_OD_100_stop,200.979721,200.97005019532526,0.009670804674755118,False\nbackup_OD_30_cut,201.834596,201.77205859261844,0.06253740738156921,False\n",
+  "target_cir": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/local-redesign-closure-007/evidence/R2/spice/backup_OD_30_cut.cir",
+  "target_cir_exists": true,
+  "target_cir_head": "* RC007 R2 model only. 20 W injected fault, delayed ideal threshold/latch\nCbus bus 0 3.76u ic=173.8\nRleak bus 0 1e12\nBcmp a 0 V=(v(bus)>197.9401865677869)?1:0\nTdelay a 0 b 0 Z0=50 TD=30u\nRmatch b 0 50\nBlatch 0 hold I=(v(b)>0.5 && v(hold)<1)?0.01:0\nChold hold 0 1n ic=0\nRhold hold 0 1e12\nBfault 0 bus I=(v(hold)<0.5)?20/max(v(bus),1):0\nBtrig t 0 V=(v(hold)>0.5)?1:0\nTpacket t 0 done 0 Z0=50 TD=10u\nRpacket done 0 50\nBtail 0 bus I=(v(hold)>0.5 && v(done)<0.5)?227.94947999999997/max(v(bus),1):0\n.tran .2u 1.5m 0 .2u uic\n.control\nrun\nwrdata evidence/R2/spice/backup_OD_30_cut.dat v(bus) v(a) v(b) v(hold",
+  "vtrip_orig": 197.9401865677869,
+  "reproduced_201_83": true,
+  "note": "orig_as_is \u590d\u73b0 201.83 \u6761\u4ef6\u53cd\u4f8b\uff1bnew_threshold \u4e3a\u7b49\u80fd\u7f29\u653e\u60c5\u666f\uff0c\u975e\u4fdd\u8bc1"
+}
