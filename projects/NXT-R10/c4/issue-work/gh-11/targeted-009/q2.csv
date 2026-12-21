@@ -1,0 +1,12 @@
+item,value,unit,note
+260.6C_recheck,MISCALC,C,used Vbus=480V (Qgd test cond) instead of 173.8V; exact match 60+(3.783+0.229)*50=260.6
+T3_table_5.758W,MISCALC,W,used Vbus=480V; correct 100k 33ohm = 2.085W
+T3_table_3.290W,MISCALC,W,used Vbus=480V; correct 100k 15ohm = 1.191W
+Vbus_actual_avg,173.800,V,from new_162.2_stable last20ms
+I_avg_trace,0.0000,A,cycle start current (valley)
+peak_avg_trace,0.7974,A,cycle peak current
+duty_avg_trace,0.5978,,last20ms
+on_sq_avg,0.126697,A^2,duty-weighted (i0^2+i0*pk+pk^2)/3
+cond_cold,0.0238,W,0.188*on_sq_avg
+sw_p_avg_100k,0.3991,W,0.5*v*(i0+pk)*57.6ns*100k
+ccm_cycles,0/86,,i>0 and duty>0

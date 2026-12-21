@@ -1,0 +1,16 @@
+from pathlib import Path as P
+import subprocess as sp, json, csv, re, sys, shutil, math
+W=P('/work')
+R=W/'repo'
+H=R/'projects/NXT-R10/c4/issue-work/gh-11'
+A=H/'engineering-closure-006'
+B=H/'local-redesign-closure-007'
+C=H/'electrical-safety-008'
+D=H/'targeted-009'
+def git(*args,**kw):return sp.run(['git',*args],cwd=R,capture_output=True,text=True,**kw)
+def cli(*args,**kw):return sp.run(['kicad-cli',*args],capture_output=True,text=True,**kw)
+def spice(*args,**kw):return sp.run(['ngspice',*args],capture_output=True,text=True,**kw)
+def py(*args,**kw):return sp.run(['python3',*args],capture_output=True,text=True,**kw)
+def pdf(*args,**kw):return sp.run(['pdftotext',*args],capture_output=True,text=True,**kw)
+def gcc(*args,**kw):return sp.run(['gcc',*args],capture_output=True,text=True,**kw)
+def gpp(*args,**kw):return sp.run(['g++',*args],capture_output=True,text=True,**kw)

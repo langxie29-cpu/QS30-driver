@@ -1,0 +1,103 @@
+{
+  "rejected_previous": "/work/rejected7/T1",
+  "cin_uF": {
+    "old_primary": 11.4,
+    "old_backup": 5.76,
+    "new_primary": 2.52,
+    "new_backup": 1.32
+  },
+  "ptail_W": {
+    "old_primary": 424.49219999999985,
+    "old_backup": 227.94947999999997,
+    "new_primary": 115.04195999999999,
+    "new_backup": 73.22435999999999
+  },
+  "r2_repro": {
+    "vpk": 201.834596,
+    "target": 201.834596,
+    "ok": true
+  },
+  "combos": [
+    {
+      "channel": "primary",
+      "energy": "old",
+      "tdelay": 30,
+      "cin_uF": 11.4,
+      "ptail_W": 424.49219999999985,
+      "vth": 195.6715379917879,
+      "vpk": 202.262046,
+      "dat": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/targeted-009/T1/evidence/R2/spice/primary_old_30_cut.dat"
+    },
+    {
+      "channel": "primary",
+      "energy": "old",
+      "tdelay": 100,
+      "cin_uF": 11.4,
+      "ptail_W": 424.49219999999985,
+      "vth": 195.6715379917879,
+      "vpk": 204.094626,
+      "dat": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/targeted-009/T1/evidence/R2/spice/primary_old_100_cut.dat"
+    },
+    {
+      "channel": "primary",
+      "energy": "new",
+      "tdelay": 30,
+      "cin_uF": 2.52,
+      "ptail_W": 115.04195999999999,
+      "vth": 195.6715379917879,
+      "vpk": 198.06818,
+      "dat": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/targeted-009/T1/evidence/R2/spice/primary_new_30_cut.dat"
+    },
+    {
+      "channel": "primary",
+      "energy": "new",
+      "tdelay": 100,
+      "cin_uF": 2.52,
+      "ptail_W": 115.04195999999999,
+      "vth": 195.6715379917879,
+      "vpk": 199.939203,
+      "dat": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/targeted-009/T1/evidence/R2/spice/primary_new_100_cut.dat"
+    },
+    {
+      "channel": "backup_OD",
+      "energy": "old",
+      "tdelay": 30,
+      "cin_uF": 5.76,
+      "ptail_W": 227.94947999999997,
+      "vth": 197.9401865677869,
+      "vpk": 201.834596,
+      "dat": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/targeted-009/T1/evidence/R2/spice/backup_OD_old_30_cut.dat"
+    },
+    {
+      "channel": "backup_OD",
+      "energy": "old",
+      "tdelay": 100,
+      "cin_uF": 5.76,
+      "ptail_W": 227.94947999999997,
+      "vth": 197.9401865677869,
+      "vpk": 203.671022,
+      "dat": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/targeted-009/T1/evidence/R2/spice/backup_OD_old_100_cut.dat"
+    },
+    {
+      "channel": "backup_OD",
+      "energy": "new",
+      "tdelay": 30,
+      "cin_uF": 1.32,
+      "ptail_W": 73.22435999999999,
+      "vth": 197.9401865677869,
+      "vpk": 199.744182,
+      "dat": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/targeted-009/T1/evidence/R2/spice/backup_OD_new_30_cut.dat"
+    },
+    {
+      "channel": "backup_OD",
+      "energy": "new",
+      "tdelay": 100,
+      "cin_uF": 1.32,
+      "ptail_W": 73.22435999999999,
+      "vth": 197.9401865677869,
+      "vpk": 201.59965,
+      "dat": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/targeted-009/T1/evidence/R2/spice/backup_OD_new_100_cut.dat"
+    }
+  ],
+  "note": "ideal threshold/latch only; real link delay validation required; no output-cap ripple calc"
+}

@@ -1,0 +1,53 @@
+# step23.py Q2 Psw 相关源码（行号）
+# file: /work/repo/projects/NXT-R10/c4/issue-work/gh-11/electrical-safety-008/tools/step23.py
+
+   16:         cw = csv.writer(f); cw.writerow(header); cw.writerows(rows)
+   17: 
+   18: # ---------- T3: Q2 开关应力数字核查 ----------
+   19: # 复用 RC007-R2 情景: 总串阻 42Ω(旧33+9) / 新 15+9=24Ω, 平台5V, 驱动10V, Qgd 12nC, 100kHz, 双边1.19A
+   20: def gate_time(Rtot, Vdrv=10.0, Vpl=5.0, Qgd=12e-9, I=1.19):
+   21:     return Qgd / ((Vdrv - Vpl) / Rtot)
+   22: 
+   23: rows = []
+   24: for name, Rg, Rtot in [('old_R24_33', 33.0, 42.0), ('new_R24_15', 15.0, 24.0)]:
+   25:     t = gate_time(Rtot)
+   26:     P_sw = 0.5 * 2 * 1.19 * 480.0 * t * 100e3  # 双边, 每边 0.5*V*I*t*f
+   27:     rows.append([name, Rg, Rtot, round(t*1e9, 1), round(P_sw, 3)])
+   28: # 导通损耗冷态情景 0.188Ω, 1.19A, D=0.86
+   29: P_cond = 1.19**2 * 0.188 * 0.86
+   30: rows.append(['cond_cold_0.188ohm', '', '', '', round(P_cond, 3)])
+   31: # 结温估算 50K/W, 40C 环境
+   32: for name, Rg, Rtot in [('old_R24_33', 33.0, 42.0), ('new_R24_15', 15.0, 24.0)]:
+   33:     t = gate_time(Rtot)
+   34:     P_sw = 0.5 * 2 * 1.19 * 480.0 * t * 100e3
+   35:     Tj = 40 + (P_sw + P_cond) * 50
+   36:     rows.append([name+'_Tj_est', '', '', '', round(Tj, 1)])
+   37: # 115kHz, 60C 新情景
+   38: t_new = gate_time(24.0)
+   39: P_sw_115 = 0.5 * 2 * 1.19 * 480.0 * t_new * 115e3
+   40: Tj_115 = 60 + (P_sw_115 + P_cond) * 50
+   41: rows.append(['new_115kHz_60C_Tj_est', '', '', '', round(Tj_115, 1)])
+   42: wcsv(EV/'T3'/'q2_stress.csv', ['scenario','R24_ohm','Rtot_ohm','t_sw_ns','P_or_Tj'], rows)
+   43: 
+   44: # 门极驱动电流峰值
+   45: Ig_old = (10.0-5.0)/42.0
+   68: - 门极峰值电流：旧 {Ig_old:.3f} A，新 {Ig_new:.3f} A；平台时间缩短比 {ratio:.2f}。
+   69: 
+   70: ## 保证值 / 条件 / 实测 区分
+   71: - **保证值**：STW25N60M2-EP 数据手册 600V/25A/0.188Ω(typ,25C)；Qg 29nC、Qgd 12nC 为 480V/18A 典型值（非保证上限）。
+   72: - **计算**：上表为情景计算，未含热态电阻、Coss、反向恢复、振铃、实际安装热阻。
+   73: - **实测**：无。动态 SOA、振铃、Tj 实测 BLOCKED。
+   74: 
+
+# 提取摘要
+# Psw 赋值行:
+26: P_sw = 0.5 * 2 * 1.19 * 480.0 * t * 100e3  # 双边, 每边 0.5*V*I*t*f
+34: P_sw = 0.5 * 2 * 1.19 * 480.0 * t * 100e3
+35: Tj = 40 + (P_sw + P_cond) * 50
+39: P_sw_115 = 0.5 * 2 * 1.19 * 480.0 * t_new * 115e3
+40: Tj_115 = 60 + (P_sw_115 + P_cond) * 50
+# 电压参数: {'Vdrv': '10.0'}
+# Qgd 参数: {'Vdrv': '10.0'}
+# Rg 参数: {}
+# fsw 参数: {}
+# 判定使用电压: Vdrv=10.0

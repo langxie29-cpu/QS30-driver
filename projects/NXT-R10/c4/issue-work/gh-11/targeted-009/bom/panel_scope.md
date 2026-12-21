@@ -1,0 +1,254 @@
+# PANEL scope analysis (RC009)
+
+- schematic: `/work/repo/projects/NXT-R10/c4/issue-work/gh-11/targeted-009/cad/PANEL/NXT-PANEL.kicad_sch` exists=True
+- BOM: `/work/repo/projects/NXT-R10/c4/issue-work/gh-11/targeted-009/cad/PANEL/BOM.csv` exists=True
+- BOM header: `['ref', 'mpn', 'footprint', 'assembly', 'qty', 'group']`
+- BOM data rows: 156
+- symbols with on_board=no: 81
+
+## on_board=no symbols by lib_id/footprint
+- `R10:D_LED`: 72
+- `R10:SW`: 9
+
+## on_board=no symbol list
+- D1 | KP-1608SYCK | R10:D_LED
+- D2 | KP-1608SYCK | R10:D_LED
+- D3 | KP-1608SYCK | R10:D_LED
+- D4 | KP-1608SYCK | R10:D_LED
+- D5 | KP-1608SYCK | R10:D_LED
+- D6 | KP-1608SYCK | R10:D_LED
+- D7 | KP-1608SYCK | R10:D_LED
+- D8 | KP-1608SYCK | R10:D_LED
+- D9 | KP-1608SYCK | R10:D_LED
+- D10 | KP-1608SYCK | R10:D_LED
+- D11 | KP-1608SYCK | R10:D_LED
+- D12 | KP-1608SYCK | R10:D_LED
+- D13 | KP-1608SYCK | R10:D_LED
+- D14 | KP-1608SYCK | R10:D_LED
+- D15 | KP-1608SYCK | R10:D_LED
+- D16 | KP-1608SYCK | R10:D_LED
+- D17 | KP-1608SYCK | R10:D_LED
+- D18 | KP-1608SYCK | R10:D_LED
+- D19 | KP-1608SYCK | R10:D_LED
+- D20 | KP-1608SYCK | R10:D_LED
+- D21 | KP-1608SYCK | R10:D_LED
+- D22 | KP-1608SYCK | R10:D_LED
+- D23 | KP-1608SYCK | R10:D_LED
+- D24 | KP-1608SYCK | R10:D_LED
+- D25 | KP-1608SYCK | R10:D_LED
+- D26 | KP-1608SYCK | R10:D_LED
+- D27 | KP-1608SYCK | R10:D_LED
+- D28 | KP-1608SYCK | R10:D_LED
+- D29 | KP-1608SYCK | R10:D_LED
+- D30 | KP-1608SYCK | R10:D_LED
+- D31 | KP-1608SYCK | R10:D_LED
+- D32 | KP-1608SYCK | R10:D_LED
+- D33 | KP-1608SYCK | R10:D_LED
+- D34 | KP-1608SYCK | R10:D_LED
+- D35 | KP-1608SYCK | R10:D_LED
+- D36 | KP-1608SYCK | R10:D_LED
+- D37 | KP-1608SYCK | R10:D_LED
+- D38 | KP-1608SYCK | R10:D_LED
+- D39 | KP-1608SYCK | R10:D_LED
+- D40 | KP-1608SYCK | R10:D_LED
+- D41 | KP-1608SYCK | R10:D_LED
+- D42 | KP-1608SYCK | R10:D_LED
+- D43 | KP-1608SYCK | R10:D_LED
+- D44 | KP-1608SYCK | R10:D_LED
+- D45 | KP-1608SYCK | R10:D_LED
+- D46 | KP-1608SYCK | R10:D_LED
+- D47 | KP-1608SYCK | R10:D_LED
+- D48 | KP-1608SYCK | R10:D_LED
+- D49 | KP-1608SYCK | R10:D_LED
+- D50 | KP-1608SYCK | R10:D_LED
+- D51 | KP-1608SYCK | R10:D_LED
+- D52 | KP-1608SYCK | R10:D_LED
+- D53 | KP-1608SYCK | R10:D_LED
+- D54 | KP-1608SYCK | R10:D_LED
+- D55 | KP-1608SYCK | R10:D_LED
+- D56 | KP-1608SYCK | R10:D_LED
+- D57 | KP-1608SYCK | R10:D_LED
+- D58 | KP-1608SYCK | R10:D_LED
+- D59 | KP-1608SYCK | R10:D_LED
+- D60 | KP-1608SYCK | R10:D_LED
+- D61 | KP-1608SYCK | R10:D_LED
+- D62 | KP-1608SYCK | R10:D_LED
+- D63 | KP-1608SYCK | R10:D_LED
+- D64 | KP-1608SYCK | R10:D_LED
+- D65 | KP-1608SYCK | R10:D_LED
+- D66 | KP-1608SYCK | R10:D_LED
+- D67 | KP-1608SYCK | R10:D_LED
+- D68 | KP-1608SYCK | R10:D_LED
+- D69 | KP-1608SYCK | R10:D_LED
+- D70 | KP-1608SYCK | R10:D_LED
+- D71 | KP-1608SYCK | R10:D_LED
+- D72 | KP-1608SYCK | R10:D_LED
+- S1 | B3F-4055 | R10:SW
+- S2 | B3F-4055 | R10:SW
+- S3 | B3F-4055 | R10:SW
+- S4 | B3F-4055 | R10:SW
+- S5 | B3F-4055 | R10:SW
+- S6 | B3F-4055 | R10:SW
+- S7 | B3F-4055 | R10:SW
+- S8 | B3F-4055 | R10:SW
+- S9 | B3F-4055 | R10:SW
+
+## BOM rows (raw)
+- J1 | B13B-XH-A(LF)(SN) | Connector_JST:JST_XH_B13B-XH-A_1x13_P2.50mm_Vertical | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- U1 | TLV75533PDBVR | Package_TO_SOT_SMD:SOT-23-5 | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C1 | GRM21BR71H225KA73L | Capacitor_SMD:C_0805_2012Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C2 | GRM21BR71H225KA73L | Capacitor_SMD:C_0805_2012Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- U2 | TLV803EA29VDBZR | Package_TO_SOT_SMD:SOT-23 | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C3 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R1 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R2 | RC0603FR-0747KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R3 | RC0603FR-0747KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R4 | RC0603FR-0747KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R5 | RC0603FR-0747KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R6 | RC0603FR-0747KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R7 | RC0603FR-0747KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R8 | RC0603FR-0747KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- U3 | SN74LVC125APWR | Package_SO:TSSOP-14_4.4x5mm_P0.65mm | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C4 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- U4 | SN74LVC125APWR | Package_SO:TSSOP-14_4.4x5mm_P0.65mm | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C5 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R9 | RC0603FR-0733RL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- U5 | SN74LVC1G74DCTR | Package_SO:SSOP-8_2.95x2.8mm_P0.65mm | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C6 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- U6 | SN74LVC1G08DBVR | Package_TO_SOT_SMD:SOT-23-5 | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C7 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R10 | RC0603FR-0747KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- U7 | SN74LVC1G08DBVR | Package_TO_SOT_SMD:SOT-23-5 | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C8 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R11 | RC0603FR-0747KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R12 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R13 | RC0603FR-0747KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- Q1 | MMBT3904-7-F | Package_TO_SOT_SMD:SOT-23 | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- R14 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- U8 | TPS22918DBVR | Package_TO_SOT_SMD:SOT-23-6 | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C9 | CC0603KRX7R9BB102 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C10 | CL21A106KPFNNNE | Capacitor_SMD:C_0805_2012Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- C11 | GRM31CR71C226KE11L | Capacitor_SMD:C_1206_3216Metric | PCB | 1 | Input, local reset, fresh latch and hardware blank
+- U9 | TLC59283PW | Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm | PCB | 1 | Constant-current stage 1 and LEDs
+- R15 | RC0603FR-0720KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Constant-current stage 1 and LEDs
+- C12 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Constant-current stage 1 and LEDs
+- D1 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D2 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D3 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D4 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D5 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D6 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D7 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D8 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D9 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D10 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D11 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D12 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D13 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D14 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D15 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D16 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- U10 | TLC59283PW | Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm | PCB | 1 | Constant-current stage 2 and LEDs
+- R16 | RC0603FR-0720KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Constant-current stage 2 and LEDs
+- C13 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Constant-current stage 2 and LEDs
+- D17 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D18 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D19 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D20 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D21 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D22 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D23 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D24 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D25 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D26 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D27 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D28 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D29 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D30 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D31 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D32 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- U11 | TLC59283PW | Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm | PCB | 1 | Constant-current stage 3 and LEDs
+- R17 | RC0603FR-0720KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Constant-current stage 3 and LEDs
+- C14 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Constant-current stage 3 and LEDs
+- D33 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D34 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D35 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D36 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D37 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D38 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D39 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D40 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D41 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D42 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D43 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D44 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D45 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D46 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D47 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D48 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- U12 | TLC59283PW | Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm | PCB | 1 | Constant-current stage 4 and LEDs
+- R18 | RC0603FR-0720KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Constant-current stage 4 and LEDs
+- C15 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Constant-current stage 4 and LEDs
+- D49 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D50 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D51 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D52 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D53 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D54 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D55 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D56 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D57 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D58 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D59 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D60 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D61 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D62 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D63 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D64 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- U13 | TLC59283PW | Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm | PCB | 1 | Constant-current stage 5 and LEDs
+- R19 | RC0603FR-0720KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Constant-current stage 5 and LEDs
+- C16 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Constant-current stage 5 and LEDs
+- D65 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D66 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D67 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D68 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D69 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D70 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D71 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- D72 | KP-1608SYCK |  | REMOTE | 1 | ENCLOSURE / LEDs
+- U14 | SN74HCS165PWR | Package_SO:TSSOP-16_4.4x5mm_P0.65mm | PCB | 1 | Mode keys stage 1
+- C17 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- R20 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- C18 | CC0603KRX7R9BB103 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- S1 | B3F-4055 |  | REMOTE | 1 | ENCLOSURE / Keys
+- R21 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- C19 | CC0603KRX7R9BB103 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- S2 | B3F-4055 |  | REMOTE | 1 | ENCLOSURE / Keys
+- R22 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- C20 | CC0603KRX7R9BB103 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- S3 | B3F-4055 |  | REMOTE | 1 | ENCLOSURE / Keys
+- R23 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- C21 | CC0603KRX7R9BB103 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- S4 | B3F-4055 |  | REMOTE | 1 | ENCLOSURE / Keys
+- R24 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- C22 | CC0603KRX7R9BB103 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- S5 | B3F-4055 |  | REMOTE | 1 | ENCLOSURE / Keys
+- R25 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- C23 | CC0603KRX7R9BB103 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- S6 | B3F-4055 |  | REMOTE | 1 | ENCLOSURE / Keys
+- R26 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- C24 | CC0603KRX7R9BB103 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- S7 | B3F-4055 |  | REMOTE | 1 | ENCLOSURE / Keys
+- R27 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- C25 | CC0603KRX7R9BB103 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 1
+- S8 | B3F-4055 |  | REMOTE | 1 | ENCLOSURE / Keys
+- U15 | SN74HCS165PWR | Package_SO:TSSOP-16_4.4x5mm_P0.65mm | PCB | 1 | Mode keys stage 2
+- C26 | CC0603KRX7R9BB104 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 2
+- R28 | RC0603FR-0710KL | Resistor_SMD:R_0603_1608Metric | PCB | 1 | Mode keys stage 2
+- C27 | CC0603KRX7R9BB103 | Capacitor_SMD:C_0603_1608Metric | PCB | 1 | Mode keys stage 2
+- S9 | B3F-4055 |  | REMOTE | 1 | ENCLOSURE / Keys
+- J2 | IDC30-V-TBD | Connector_IDC:IDC-Header_2x15_P2.54mm_Vertical | PCB | 1 | DETACHABLE / keyed 30-way vertical IDC, common anodes per branch
+- J3 | IDC30-V-TBD | Connector_IDC:IDC-Header_2x15_P2.54mm_Vertical | PCB | 1 | DETACHABLE / keyed 30-way vertical IDC, common anodes per branch
+- J4 | IDC30-V-TBD | Connector_IDC:IDC-Header_2x15_P2.54mm_Vertical | PCB | 1 | DETACHABLE / keyed 30-way vertical IDC, common anodes per branch
+
+Note: no exemption assumed; classification is evidence-based from native schematic on_board flags and BOM header.
