@@ -1,0 +1,1 @@
+DISABLED / DO NOT USE. step21 results were computed with a wrong divider model (Rup treated as 499k instead of 3*499k=1497k) and wrong normal-operation margin. Superseded by corrected T1.md / T1.csv / evidence/T1. Files here are kept only as a failure record.

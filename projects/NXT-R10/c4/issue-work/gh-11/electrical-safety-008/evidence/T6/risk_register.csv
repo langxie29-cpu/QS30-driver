@@ -1,0 +1,9 @@
+item,status,evidence_type,criteria
+Q2 动态SOA/振铃/Tj,BLOCKED,实测,"85-115kHz 冷热, VGS/VDS/峰流/Tj 带不确定度"
+C32 85kHz纹波/寿命,BLOCKED,实测,RMS谱/壳温/温升/残压回升
+启动状态机硬件实现,BLOCKED,CAD/固件,接口定义与看门狗
+UVLO 卡高停脉冲,BLOCKED,独立路径,需独立停脉冲
+Q2/C32/C33 短路,BLOCKED,故障电流,F1/L2/eFuse 热能
+共地/绝缘/3D,BLOCKED,标准+实测,空气/爬电/介质耐压
+R1206_R2/C33/Q2孔,BLOCKED,工厂见证,尺寸/截面/偏位
+eFuse 共因,BLOCKED,独立模型,限流锁存

@@ -1,0 +1,21 @@
+{
+  "orig_cir_exists": true,
+  "orig_cir_head": "* RC007 R2 model only. 20 W injected fault, delayed ideal threshold/latch\nCbus bus 0 3.76u ic=173.8\nRleak bus 0 1e12\nBcmp a 0 V=(v(bus)>195.6715379917879)?1:0\nTdelay a 0 b 0 Z0=50 TD=30u\nRmatch b 0 50\nBlatch 0 hold I=(v(b)>0.5 && v(hold)<1)?0.01:0\nChold hold 0 1n ic=0\nRhold hold 0 1e12\nBfault 0 bus I=(v(hold)<0.5)?20/max(v(bus),1):0\nBtrig t 0 V=(v(hold)>0.5)?1:0\nTpacket t 0 done 0 Z0=50 TD=10u\nRpa",
+  "vtrip_orig": 195.6715379917879,
+  "vtrip_new": 193.74705165164778,
+  "results": [
+    {
+      "case": "orig",
+      "vtrip": 195.671538,
+      "rc": 0,
+      "vmax": 199.608585
+    },
+    {
+      "case": "new",
+      "vtrip": 193.747052,
+      "rc": 0,
+      "vmax": 197.723673
+    }
+  ],
+  "step22_csv": "case,vtrip,rc,vmax,ok\nprimary_30_cut_old,195.671538,0,199.608585,True\nprimary_30_cut_new,193.747052,0,197.723673,True\n"
+}

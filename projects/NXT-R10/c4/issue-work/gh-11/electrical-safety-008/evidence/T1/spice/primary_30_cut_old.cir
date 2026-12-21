@@ -1,0 +1,21 @@
+* RC007 R2 model only. 20 W injected fault, delayed ideal threshold/latch
+Cbus bus 0 3.76u ic=173.8
+Rleak bus 0 1e12
+Bcmp a 0 V=(v(bus)>195.6715379918)?1:0
+Tdelay a 0 b 0 Z0=50 TD=30u
+Rmatch b 0 50
+Blatch 0 hold I=(v(b)>0.5 && v(hold)<1)?0.01:0
+Chold hold 0 1n ic=0
+Rhold hold 0 1e12
+Bfault 0 bus I=(v(hold)<0.5)?20/max(v(bus),1):0
+Btrig t 0 V=(v(hold)>0.5)?1:0
+Tpacket t 0 done 0 Z0=50 TD=10u
+Rpacket done 0 50
+Btail 0 bus I=(v(hold)>0.5 && v(done)<0.5)?227.94947999999997/max(v(bus),1):0
+.tran .2u 1.5m 0 .2u uic
+.control
+run
+wrdata /work/repo/projects/NXT-R10/c4/issue-work/gh-11/electrical-safety-008/evidence/T1/spice/primary_30_cut_old.dat v(bus) v(a) v(b) v(hold)
+quit
+.endc
+.end

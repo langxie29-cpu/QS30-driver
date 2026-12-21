@@ -1,0 +1,181 @@
+{
+  "versions": {
+    "kicad-cli": "9.0.2",
+    "ngspice": "******",
+    "python3": "Python 3.13.5",
+    "pcbnew": "9.0.2+dfsg-1",
+    "numpy": "2.5.5",
+    "shapely": "2.2.0"
+  },
+  "regression": {
+    "CTRL": {
+      "board": "CTRL",
+      "files_exist": {
+        "sch": true,
+        "pcb": true,
+        "pro": true
+      },
+      "erc_rc": 0,
+      "erc_violations": 0,
+      "drc_rc": 0,
+      "drc_violations": 0,
+      "drc_unconnected": 0,
+      "drc_parity": 0,
+      "netlist_rc": 0,
+      "netlist_exists": true,
+      "drc_exclusions": 0,
+      "pro_same_as_baseline": true,
+      "dru_same_as_baseline": "no_baseline_dru"
+    },
+    "PANEL": {
+      "board": "PANEL",
+      "files_exist": {
+        "sch": true,
+        "pcb": true,
+        "pro": true
+      },
+      "erc_rc": 0,
+      "erc_violations": 0,
+      "drc_rc": 0,
+      "drc_violations": 0,
+      "drc_unconnected": 0,
+      "drc_parity": 0,
+      "netlist_rc": 0,
+      "netlist_exists": true,
+      "drc_exclusions": 0,
+      "pro_same_as_baseline": true,
+      "dru_same_as_baseline": "no_baseline_dru"
+    },
+    "DRV": {
+      "board": "DRV",
+      "files_exist": {
+        "sch": true,
+        "pcb": true,
+        "pro": true
+      },
+      "erc_rc": 0,
+      "erc_violations": 0,
+      "drc_rc": 0,
+      "drc_violations": 0,
+      "drc_unconnected": 0,
+      "drc_parity": 0,
+      "netlist_rc": 0,
+      "netlist_exists": true,
+      "drc_exclusions": 0,
+      "pro_same_as_baseline": true,
+      "dru_same_as_baseline": true
+    },
+    "PWR": {
+      "board": "PWR",
+      "files_exist": {
+        "sch": true,
+        "pcb": true,
+        "pro": true
+      },
+      "erc_rc": 0,
+      "erc_violations": 0,
+      "drc_rc": 0,
+      "drc_violations": 0,
+      "drc_unconnected": 0,
+      "drc_parity": 0,
+      "netlist_rc": 0,
+      "netlist_exists": true,
+      "drc_exclusions": 0,
+      "pro_same_as_baseline": true,
+      "dru_same_as_baseline": true
+    }
+  },
+  "geometry": {
+    "CTRL": {
+      "edges_same": true,
+      "holes_same": true,
+      "edge_count": 4,
+      "hole_count": 68
+    },
+    "PANEL": {
+      "edges_same": true,
+      "holes_same": true,
+      "edge_count": 4,
+      "hole_count": 107
+    },
+    "DRV": {
+      "edges_same": true,
+      "holes_same": true,
+      "edge_count": 4,
+      "hole_count": 47
+    },
+    "PWR": {
+      "edges_same": true,
+      "holes_same": true,
+      "edge_count": 4,
+      "hole_count": 40
+    }
+  },
+  "bom": {
+    "CTRL": {
+      "cur": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/electrical-safety-008/cad/CTRL/BOM.csv",
+      "base": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/local-redesign-closure-007/cad/CTRL/BOM.csv",
+      "delim": ",",
+      "rows_cur": 56,
+      "rows_base": 56,
+      "key_col": "ref",
+      "value_col": "value",
+      "mpn_col": "mpn",
+      "diff_count": 0
+    },
+    "PANEL": {
+      "cur": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/electrical-safety-008/cad/PANEL/BOM.csv",
+      "base": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/local-redesign-closure-007/cad/PANEL/BOM.csv",
+      "delim": ",",
+      "rows_cur": 156,
+      "rows_base": 156,
+      "key_col": "ref",
+      "value_col": null,
+      "mpn_col": "mpn",
+      "diff_count": 0
+    },
+    "DRV": {
+      "cur": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/electrical-safety-008/cad/DRV/BOM.csv",
+      "base": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/local-redesign-closure-007/cad/DRV/BOM.csv",
+      "delim": ",",
+      "rows_cur": 131,
+      "rows_base": 131,
+      "key_col": "ref",
+      "value_col": "value",
+      "mpn_col": "mpn",
+      "diff_count": 0
+    },
+    "PWR": {
+      "cur": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/electrical-safety-008/cad/PWR/BOM.csv",
+      "base": "/work/repo/projects/NXT-R10/c4/issue-work/gh-11/local-redesign-closure-007/cad/PWR/BOM.csv",
+      "delim": ",",
+      "rows_cur": 176,
+      "rows_base": 176,
+      "key_col": "ref",
+      "value_col": "value",
+      "mpn_col": "mpn",
+      "diff_count": 1
+    }
+  },
+  "r36_issues": [],
+  "t1_spice": [
+    {
+      "case": "orig",
+      "vtrip": 195.671538,
+      "rc": 0,
+      "vmax": 199.608585
+    },
+    {
+      "case": "new",
+      "vtrip": 193.747052,
+      "rc": 0,
+      "vmax": 197.723673
+    }
+  ],
+  "t2": {
+    "minimum_rows": 52,
+    "under2_rows": 47,
+    "unique_nets": 52,
+    "disposition_rows": 47
+  }
+}

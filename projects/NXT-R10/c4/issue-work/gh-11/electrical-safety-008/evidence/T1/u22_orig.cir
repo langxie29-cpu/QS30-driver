@@ -1,0 +1,10 @@
+* u22_orig
+.param vtrip=193.15956693070268
+.param P=20.0
+.param Etotal=0.004244922
+.param C=3.76e-06
+V1 bus 0 DC 193.15956693070268
+B1 bus 0 V = sqrt(vtrip*vtrip + 2*(P*time + Etotal)/C)
+.tran 1u 200u
+.print tran V(bus)
+.end

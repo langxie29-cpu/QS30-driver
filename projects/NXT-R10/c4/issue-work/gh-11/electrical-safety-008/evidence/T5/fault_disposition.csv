@@ -1,0 +1,23 @@
+fault,effect,mitigation,status,note
+R29_open,共用FB内部保护失效,U22 独立通道仍可触发,PARTIAL,需验证 U22 独立切断
+R32_short,共用FB内部保护失效,U22 独立通道仍可触发,PARTIAL,同上
+R33-35_open,原检测失效,U22 独立通道,PARTIAL,需验证
+R36_short,原检测失效,U22 独立通道,PARTIAL,R36 已改 10.1k
+CLR_N_stuck_high,原锁存失效,U22/U23 独立锁存,PARTIAL,需验证
+R56-58_open,备份检测失效,原通道仍可触发,PARTIAL,需验证
+R59_short,备份检测失效,原通道仍可触发,PARTIAL,R59 保留 3.16k
+U3_stuck,第一级切断失效,U24 串联第二级,PARTIAL,需验证 U24 独立
+U24_stuck,第二级切断失效,U3 第一级,PARTIAL,需验证 U3 独立
+UVLO_stuck_high,两只下拉管均不能停脉冲,无独立停脉冲,BLOCKED,需独立停脉冲路径
+Q2_D-S_short,功率管短路,F1/L2/eFuse/D6 故障电流,BLOCKED,需故障电流热能验证
+C32_short,电容短路,F1/L2/eFuse,BLOCKED,需故障电流验证
+C33_short,电容短路,F1/L2/eFuse,BLOCKED,需故障电流验证
+Q2_D-G_short,漏栅短路传播至控制域,无独立隔离,BLOCKED,需隔离验证
+U25_fault,SAFE5 失效,U22 独立供电,PARTIAL,需验证 U25 热耗/瞬态
+SAFE5_brownout,重新时钟风险,需复位约束,BLOCKED,需验证上电初态
+eFuse_common,两只 eFuse 共因,无独立模型,BLOCKED,需独立硬件模型
+R45-48_open,泄放失效,单路仍可泄放,PARTIAL,5s 残压 28.3V
+R45-48_short,单颗承受全压,220k 182mW,PARTIAL,需耐压热降额
+startup_FSM_stuck,新增状态机卡死,需看门狗,BLOCKED,新增路径
+READY_stuck_high,提前加载,状态机超时,PARTIAL,数字已处置
+line_drop,跌落,状态机撤载锁定,PARTIAL,数字已处置

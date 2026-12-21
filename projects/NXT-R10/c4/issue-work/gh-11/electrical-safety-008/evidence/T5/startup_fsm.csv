@@ -1,0 +1,6 @@
+scenario,state,load_enabled,latched_fault,log
+lowline_21V_early,FAULT,False,True,"[('LOAD_ON', 173.8), ('DROP_LATCH', -4990.9)]"
+normal_24V,LOADED,True,False,"[('LOAD_ON', 173.8)]"
+drop_latch,IDLE,False,False,"[('LOAD_ON', 173.8), ('DROP_LATCH', 173.8), ('RESET_OK', 50.0)]"
+reset_while_hv_high_rejected,True,,,
+reset_after_hv_safe_accepted,False,,,

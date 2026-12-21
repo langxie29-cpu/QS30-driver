@@ -1,0 +1,10 @@
+* u22_conv_30us
+.param vtrip=188.42020768371532
+.param P=20.0
+.param Etotal=0.00087225
+.param C=3.76e-06
+V1 bus 0 DC 188.42020768371532
+B1 bus 0 V = sqrt(vtrip*vtrip + 2*(P*time + Etotal)/C)
+.tran 1u 200u
+.print tran V(bus)
+.end
