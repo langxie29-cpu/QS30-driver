@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "workspace": "C12 supervision",
+  "prior": "2026-12-21-nxt-campaign-012-0-nxt-worker",
+  "source": "prior/paths.sh",
+  "xl": "H/xl harness",
+  "entry": "prior/jobs/dispatch.py → prior/flash/<worker>/flash.py",
+  "sandbox": "R/isolate.sh",
+  "health": "python3 -B health.py",
+  "eda": "lab/isolate.sh",
+  "geometry": "prior/jobs/geometry/OCP",
+  "ledger": [
+    "prior/ledger/runtime.sqlite3",
+    "prior/flash/*/ledger",
+    "recovery/ledger/002-energy.json"
+  ],
+  "resource": "evidence/resources.json",
+  "supervisor": "supervisor.py",
+  "events": "events.jsonl",
+  "network_search_by_astra": 0,
+  "web_tools_permission_switch": false,
+  "automatic_research": false,
+  "external": "research_queue.json",
+  "git": "xl/nxt-c12-delivery",
+  "site": "evidence/site.json"
+}

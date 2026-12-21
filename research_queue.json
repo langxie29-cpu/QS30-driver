@@ -1,0 +1,106 @@
+{
+  "astra_search_limit": 0,
+  "auto_dispatch": false,
+  "policy": "local-first; no model search tool; no outbound contact",
+  "items": [
+    {
+      "id": 1,
+      "line": "W1",
+      "need": "TI 停能、末脉冲、弱过驱、反灌及负载角保证",
+      "local": "RC007 R2-PROTECTION、RC009 T1",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    },
+    {
+      "id": 2,
+      "line": "W1",
+      "need": "KEMET 两节点偏压、老化、温度、阻抗和输入源模型",
+      "local": "RC009 T1/kemet",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    },
+    {
+      "id": 3,
+      "line": "W1",
+      "need": "C32 85 kHz 纹波频率系数、温升与寿命保证",
+      "local": "RC009 T3",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    },
+    {
+      "id": 4,
+      "line": "W1",
+      "need": "Q2 垫片、套管及装配绝缘和热阻",
+      "local": "T3/Q2",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    },
+    {
+      "id": 5,
+      "line": "W1",
+      "need": "R56–59 全寿命累计公差、工作电压和封装证明",
+      "local": "experimental/PWR",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    },
+    {
+      "id": 6,
+      "line": "W1",
+      "need": "标准适用、CTI、蚀刻公差及三维路径",
+      "local": "T4、paths47",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    },
+    {
+      "id": 7,
+      "line": "W2",
+      "need": "95 行含税阶梯价、MOQ、库存交期、损耗、运费、客供与 SMT 固定费用",
+      "local": "RFQ-001 与已缓存线索",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    },
+    {
+      "id": 8,
+      "line": "W2",
+      "need": "VSEEI MJD340 完整后缀、原厂曲线与批次追溯，灯键及逻辑候选资格",
+      "local": "pending_qualification",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    },
+    {
+      "id": 9,
+      "line": "W3",
+      "need": "管座键位、端子压接、散热器与结构件实尺寸及配对图",
+      "local": "interface_registry",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    },
+    {
+      "id": 10,
+      "line": "W4",
+      "need": "板厂 DFM 能力、损耗与首件方向",
+      "local": "RFQ-001",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    },
+    {
+      "id": 11,
+      "line": "infra",
+      "need": "RC010 可核对的提交或工程包",
+      "local": "交付分支仅见 RC009",
+      "executor": "Browser Harness / independent deterministic worker / authorized Flash",
+      "state": "BLOCKED",
+      "reason": "缺有效外部证据，原浏览器访问已熔断或需用户提供"
+    }
+  ]
+}
