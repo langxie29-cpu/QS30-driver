@@ -1,0 +1,95 @@
+{
+  "id": "NXT-PMR-015-A",
+  "branch": "xl/nxt-pmr015",
+  "baseline": "eb8267fe54dd1bde9bfe4ce45435fef8bb521ab3",
+  "commercial_owner": "Σ",
+  "quote_dependency": false,
+  "authorization": "HOLD",
+  "model": "deepseek-flash",
+  "max_calls": 100,
+  "max_CNY": 5,
+  "pro": false,
+  "safety_reviewer": "Astra A1–A8",
+  "implementation": [
+    "Flash",
+    "deterministic scripts"
+  ],
+  "tasks": [
+    {
+      "id": "W0",
+      "priority": 0,
+      "scope": "冻结与人工裁决",
+      "depends": []
+    },
+    {
+      "id": "W1",
+      "priority": 0,
+      "scope": "检测、失电、异构切断及定量反例",
+      "depends": [
+        "W0"
+      ]
+    },
+    {
+      "id": "W2",
+      "priority": 0,
+      "scope": "47条原路径及新增边界",
+      "depends": [
+        "W0"
+      ]
+    },
+    {
+      "id": "W1-F",
+      "priority": 1,
+      "scope": "启动、关断、单故障、闭锁",
+      "depends": [
+        "W1"
+      ]
+    },
+    {
+      "id": "W3-P",
+      "priority": 1,
+      "scope": "Q2/C32、D6、输入储能",
+      "depends": [
+        "W0"
+      ]
+    },
+    {
+      "id": "W4",
+      "priority": 2,
+      "scope": "四板、固件、机械及系统回归",
+      "depends": [
+        "W0"
+      ]
+    },
+    {
+      "id": "W1-CAD",
+      "priority": 2,
+      "scope": "仅候选满足保证后实施",
+      "depends": [
+        "W1",
+        "W1-F",
+        "W2",
+        "W3-P"
+      ]
+    },
+    {
+      "id": "W3-T",
+      "priority": 3,
+      "scope": "候选技术准入、保留人工导入",
+      "depends": [
+        "W0"
+      ]
+    },
+    {
+      "id": "W5",
+      "priority": 2,
+      "scope": "分层数字预审",
+      "depends": [
+        "W1",
+        "W2",
+        "W3-P",
+        "W4"
+      ]
+    }
+  ]
+}
