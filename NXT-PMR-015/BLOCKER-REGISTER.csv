@@ -1,0 +1,11 @@
+﻿编号,范围,责任,依赖,关闭条件,证据,状态
+D1,峰值与故障定义,Σ+x.l,H04 H06,签核输入、负载、瞬态及最严峰值,PROTECTION-VERDICT.md,UNKNOWN
+D2,独立切断及失电,x.l,D1 H04,单路存活实链最坏能量与闭锁全部通过,WORST-CASE-MATRIX.csv,UNKNOWN
+D3b,绝缘,Σ+x.l,H06 H07 H08,逐条双距离及安全边界闭合,INSULATION-47-MATRIX.csv,UNKNOWN
+D4,Q2,x.l,H05 H08,热态动态SOA、安装、D6瞬态通过,POWER-STRESS.md,UNKNOWN
+D5,C32及滤波,x.l,H05,寿末容量、纹波热点、稳定性与寿命满足,POWER-STRESS.md,UNKNOWN
+W2,014商业口径,Σ,H02,由Σ另行管理，不进入本轮资格,HUMAN-DECISIONS.md,TRANSFERRED
+W3,014器件资格,x.l,H03 H05,必要装机料逐项定型，无需签入未选替代,COMPONENT-QUALIFICATION.csv,UNKNOWN
+W4,014装配与工艺,Σ+x.l,H07 H08,材料公差、热界面、安装和线束闭合,REGRESSION-REPORT.md,UNKNOWN
+W5,文件与版本,x.l,D1 D2 D3b D4 D5 W3 W4,同一版本全项审查，禁止旧发布件复用,MANUFACTURING-QUALIFICATION.csv,UNKNOWN
+EVT,实体安全和可靠性验证,Σ+独立审查,W5 单独授权,另批受控试验计划并取得合格证据,HUMAN-REQUESTS.md,PHYSICAL-TEST-REQUIRED

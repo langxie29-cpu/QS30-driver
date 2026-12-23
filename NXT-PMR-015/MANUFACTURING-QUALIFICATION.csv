@@ -1,0 +1,10 @@
+﻿分层,当前,上轮,变化,依据,阻塞,责任,下一步,依赖实物,依赖人工,执行
+电气设计,UNKNOWN,BLOCKED,取得双刀候选及反例,PROTECTION-VERDICT.md,D1 D2,x.l,核输入与真实停能,是,是,HOLD
+安全设计,UNKNOWN,BLOCKED,47项重算及附加分区,INSULATION-VERDICT.md,D3b N01 N02 N03,Σ+x.l,确定规范与边界,是,是,HOLD
+器件资格,UNKNOWN,BLOCKED,新增Q2和C32预算,COMPONENT-QUALIFICATION.csv,D4 D5 W3,x.l,补全原厂保证,是,是,HOLD
+供应链资格,UNKNOWN,BLOCKED,商业转出保留追溯,MJD340-ALTERNATIVE-REPORT.md,W3,Σ,核实际拟用批次,是,是,HOLD
+PCB可制造性,UNKNOWN,BLOCKED,原板回归通过,REGRESSION-REPORT.md,W4 D2 D3b,x.l,定版再核DFM,是,是,HOLD
+机械集成,UNKNOWN,BLOCKED,302端点复核,REGRESSION-REPORT.md,W4 N03,Σ+x.l,装配公差与热界面,是,是,HOLD
+文件一致性,UNKNOWN,BLOCKED,N8配置已修,REGRESSION-REPORT.md,W5,x.l,定版后独立审查,否,是,HOLD
+受控原型准备,UNKNOWN,BLOCKED,增加短路与门控条件,PROTECTION-FAULT-TREE.md,W5 N02 N03,Σ+独立审查,准备限能和停止条件,否,是,HOLD
+实物测试资格,PHYSICAL-TEST-REQUIRED,EVT-REQUIRED,未实施,HUMAN-REQUESTS.md,EVT,Σ+独立审查,另行安全准入,是,是,HOLD

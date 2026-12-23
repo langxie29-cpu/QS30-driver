@@ -1,0 +1,31 @@
+* B2_60W survivor B, conditional only
+Cbus bus 0 3.008u ic=173.8
+Rleak bus 0 1e12
+Bfault 0 bus I=(v(cut)<0.5)?60.0/max(v(bus),1):0
+R1 bus h1 249373.5
+R2 h1 h2 249373.5
+R3 h2 sense 249373.5
+Rlow sense 0 9985.0
+Csense sense 0 100p ic=2.2891180712974646
+Isense sense 0 50n
+Braw raw 0 V=(v(sense)>2.53975)?1:0
+Bl 0 l I=(v(raw)>0.5 && v(l)<1)?0.05:0
+Cl l 0 1n ic=0
+Rl l 0 1e12
+Bhold hold 0 V=(v(l)>0.5)?1:0
+Tchain hold 0 waitout 0 Z0=50 TD=2e-06
+Rw waitout 0 50
+Bdrive 0 sg I=(v(waitout)<0.5)?0.01470588235:0
+Cg sg 0 1.2e-08 ic=10
+Rg sg 0 680
+Bcut cut 0 V=(v(sg)<0.4)?1:0
+Tend cut 0 done 0 Z0=50 TD=10u
+Rend done 0 50
+Btail 0 bus I=(v(cut)>0.5 && v(done)<0.5)?103.22435999999999/max(v(bus),1):0
+.tran 0.05u 1m 0 0.025u uic
+.control
+run
+wrdata B2_60W.dat v(bus) v(sense) v(raw) v(cut) v(done)
+quit
+.endc
+.end

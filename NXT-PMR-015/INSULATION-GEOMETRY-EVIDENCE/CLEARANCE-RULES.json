@@ -1,0 +1,54 @@
+{
+  "revision": "NXT-ENGINEERING-DECISION-004",
+  "parent": "a5ccc438ec5a9990fbe676c1be4f1da743e412ba",
+  "units": "mm",
+  "release": false,
+  "baseline": {
+    "owner_inputs": "https://github.com/langxie29-cpu/QS30-driver/issues/11",
+    "altitude_max_m": 2000,
+    "nominal_bus_V": 173.8,
+    "working_screen_only_V": 250,
+    "verified_peak_limit_V": null,
+    "uncoated_PD": "2 provisional, no persistent condensation or conductive pollution",
+    "coating_credit": false,
+    "CTI_by_material": {"laminate": null, "package": null, "connector": null, "coating_system": null},
+    "safety_boundary_clearance": null,
+    "safety_boundary_creepage": null,
+    "functional_approved_minimum": null
+  },
+  "owner_screen_151_to_250_V": {
+    "source": "#11 only. IPC-2221C 6.3.3.1 category names checked. Values unconfirmed. No waiver or safety use.",
+    "columns": ["reference", "nominal_target"],
+    "B1_internal_not_present": [0.20,0.30],
+    "B2_external_uncoated": [1.25,1.50],
+    "B5_external_coated": [0.40,0.60],
+    "A7_lead_uncoated": [0.80,1.00],
+    "A6_lead_coated": [0.40,0.60],
+    "ordinary_mask_credit": false
+  },
+  "hold_screen": {"historical_nominal": 2.0, "original_pairs": 77, "extension_segments": 12, "route_unlocks": 0},
+  "local_kicad_rules": {
+    "scope": {"DRV":["J2"],"PWR":["J5","J6","J7"]},
+    "ED004-REF-pad-gap": {"min":1.50,"objects":"different-net pads in same listed VH footprint","purpose":"#11 bare copper geometry regression"},
+    "ED004-REF-external": {"min":2.00,"objects":"listed pads vs other-footprint or free copper of different nets","purpose":"retain FQ001 external screening distance"},
+    "global_change":false, "new_exclusions":0, "route_permission":false
+  },
+  "path_map": {
+    "K": ["S8","S19","IEC 60664-3 Type 1 pending","B2/A7 until qualified"],
+    "SW": ["S6","S20","IEC 60664-4 review","mechanical block"],
+    "VH": ["S16","S17","B2/A7","IEC 60664-1 Figure 14","no contact coating"],
+    "C32": ["S14","B2/A7","vent keepout"],
+    "C33": ["S15","B2/A7","exact land pending"],
+    "DIV": ["S11","S12","S13","B2/A7","open element at bus scenario"],
+    "BLEED": ["S11","S13","B2/A7","mate short thermal review"]
+  },
+  "evaluation": {
+    "air": "IEC 60664-1 Ed3.1 5.2 F.2 and F.8, then applicable HF and product requirements",
+    "surface": "5.3 F.5, Fig 14 for intermediate metal; evaluate board, body and connector separately",
+    "sensitivity_per_edge_only": {"etch_extension":0.02,"extra_solder":0.10},
+    "production_tolerances_signed":false,
+    "missing_evidence":"HOLD",
+    "coverage_loss":"return to bare assessment, re-evaluate PD",
+    "above_screen_or_safety":"separate dimensioning required"
+  }
+}

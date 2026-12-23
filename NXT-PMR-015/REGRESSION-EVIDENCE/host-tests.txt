@@ -1,0 +1,49 @@
+ok: GPIO9 configured as OUTPUT
+ok: GPIO9 default LOW
+ok: GPIO9 has no pull-up/pull-down
+ok: GPIO12 configured as INPUT
+ok: GPIO12 pull-down enabled
+ok: GPIO12 pull-up disabled
+ok: GPIO14 configured as INPUT
+ok: GPIO14 pull-up enabled
+ok: tick task created
+ok: all safety outputs low after boot
+ok: no permit: RUN stays low
+ok: no permit: no ARM pulse
+ok: permit+press: RUN high
+ok: exactly one ARM pulse
+ok: ARM pulse width bounded
+ok: READY low: SHOW refused
+ok: READY low: RUN still high
+ok: early request not withdrawn: SHOW stays low
+ok: request withdrawn: SHOW low
+ok: new request after withdraw: SHOW high
+ok: frame_ready drop: SHOW low
+ok: frame_ready recover, old request: SHOW stays low
+ok: withdraw after inhibit: SHOW low
+ok: re-request after inhibit: SHOW high
+ok: READY drop: SHOW low
+ok: READY drop: RUN low
+ok: READY drop: ARM low
+ok: READY drop: fault latched
+ok: fault remains latched, no auto restart
+SUMMARY: fails=0 ticks=195 arm_edges=1 show_edges=2 run_edges=1
+ALL TESTS PASSED
+ok: injected write failure hit exactly once
+ok: fault latched
+ok: state is ST_FAULT
+ok: SHOW output low
+ok: RUN output low
+ok: ARM output low
+ok: READY low
+ok: ARM high write count matches EXPECT
+ARM_HIGH_WRITES=0 EXPECT=0 FAILS=0
+ok: injected write failure hit exactly once
+ok: fault latched
+ok: state is ST_FAULT
+ok: SHOW output low
+ok: RUN output low
+ok: ARM output low
+ok: READY low
+ok: ARM high write count matches EXPECT
+ARM_HIGH_WRITES=0 EXPECT=0 FAILS=0
