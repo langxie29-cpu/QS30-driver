@@ -1,0 +1,653 @@
+{
+  "schema": "RESOURCE_LEDGER/1",
+  "note": "估算非实扣；无预留；Pro0；Astra直接网络搜索0；三个监督阶段非API账单，无Astra实际费用数据",
+  "unit": "micro = 人民币百万分之一",
+  "formula": "input*2+output*8 == micro",
+  "limits": {
+    "max_calls": 60,
+    "max_micro": 3000000
+  },
+  "entries": [
+    {
+      "seq": 1,
+      "file": "001-replay.json",
+      "task": "001-replay",
+      "request": "c7d3935ab103498301571f8da73b9a578ceee75e1b090bb6dbde5aa19756bc72",
+      "finish": "length",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 365,
+        "output": 2300,
+        "total": 2665
+      },
+      "micro": 19130,
+      "cumulative_micro": 19130
+    },
+    {
+      "seq": 2,
+      "file": "002-restore.json",
+      "task": "002-restore",
+      "request": "03ead91130304e35ffdc31d3eabe93ed150acb73d463188c0e58730d6b8150c2",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 396,
+        "output": 1762,
+        "total": 2158
+      },
+      "micro": 14888,
+      "cumulative_micro": 34018
+    },
+    {
+      "seq": 3,
+      "file": "003-tail.json",
+      "task": "003-tail",
+      "request": "c5667829f16c74817092ce5168217e4bd2a60537753578e1752654b1eeae51b9",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1018,
+        "output": 1957,
+        "total": 2975
+      },
+      "micro": 17692,
+      "cumulative_micro": 51710
+    },
+    {
+      "seq": 4,
+      "file": "004-cad.json",
+      "task": "004-cad",
+      "request": "d17416e9a920c1a10174f6b92687087a326490505fc81b36f35a25c60594c888",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 521,
+        "output": 347,
+        "total": 868
+      },
+      "micro": 3818,
+      "cumulative_micro": 55528
+    },
+    {
+      "seq": 5,
+      "file": "005-gate.json",
+      "task": "005-gate",
+      "request": "a292f264b6770ffcdfcb13b06341813fcae127cba7cca4fb48fe52bb29ff31ee",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1296,
+        "output": 1809,
+        "total": 3105
+      },
+      "micro": 17064,
+      "cumulative_micro": 72592
+    },
+    {
+      "seq": 6,
+      "file": "006-fix.json",
+      "task": "006-fix",
+      "request": "f428851cceb29b682c371991019a741cccc2802d2dbedb1441fb6756629c57ba",
+      "finish": "length",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 2090,
+        "output": 1800,
+        "total": 3890
+      },
+      "micro": 18580,
+      "cumulative_micro": 91172
+    },
+    {
+      "seq": 7,
+      "file": "007-gate.json",
+      "task": "007-gate",
+      "request": "3fe6fbcd44b948235e652336b4c8a84c86e64ea43e368cec27c97fb29650cd8b",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 2150,
+        "output": 2337,
+        "total": 4487
+      },
+      "micro": 22996,
+      "cumulative_micro": 114168
+    },
+    {
+      "seq": 8,
+      "file": "008-keys.json",
+      "task": "008-keys",
+      "request": "0bcc7ca2c13b315a405937e879434998258cb55f01afb397fe0f9764e8d2dfa8",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 242,
+        "output": 230,
+        "total": 472
+      },
+      "micro": 2324,
+      "cumulative_micro": 116492
+    },
+    {
+      "seq": 9,
+      "file": "009-ovp.json",
+      "task": "009-ovp",
+      "request": "0e1d1f426c2f8323930e7e464ef82ab9ec72be5ca13ecf3c210e14cf7dc2a928",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1400,
+        "output": 1867,
+        "total": 3267
+      },
+      "micro": 17736,
+      "cumulative_micro": 134228
+    },
+    {
+      "seq": 10,
+      "file": "010-energy.json",
+      "task": "010-energy",
+      "request": "0a9830b8576aef5030892713eeac7998c69998f22d350ae89ea8233beb81b580",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 406,
+        "output": 529,
+        "total": 935
+      },
+      "micro": 5044,
+      "cumulative_micro": 139272
+    },
+    {
+      "seq": 11,
+      "file": "011-spice.json",
+      "task": "011-spice",
+      "request": "137d4abe04e49028f2355e563f0dd524f76f09c2cd6868810038ca277f7179e5",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 630,
+        "output": 1078,
+        "total": 1708
+      },
+      "micro": 9884,
+      "cumulative_micro": 149156
+    },
+    {
+      "seq": 12,
+      "file": "012-window.json",
+      "task": "012-window",
+      "request": "a7348f4cdab5d1edea7d4eb2f185742e047726e2a498e6bad7316e9dd40675bc",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 354,
+        "output": 1249,
+        "total": 1603
+      },
+      "micro": 10700,
+      "cumulative_micro": 159856
+    },
+    {
+      "seq": 13,
+      "file": "013-firmware.json",
+      "task": "013-firmware",
+      "request": "8b7a29d7c1ea9240cf243b885ee1cdfc1cf1cbfb3c505fab916f18653dc82732",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 2153,
+        "output": 2788,
+        "total": 4941
+      },
+      "micro": 26610,
+      "cumulative_micro": 186466
+    },
+    {
+      "seq": 14,
+      "file": "014-geo.json",
+      "task": "014-geo",
+      "request": "7b2a26f1944ad810f6c853d7aa6cb0df22fcca011039571849b0c1014fdebb57",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1002,
+        "output": 2182,
+        "total": 3184
+      },
+      "micro": 19460,
+      "cumulative_micro": 205926
+    },
+    {
+      "seq": 15,
+      "file": "015-fwtest.json",
+      "task": "015-fwtest",
+      "request": "ba70b42e25c447332a35789fa44212864cde26ebee53360bcaceafce13d464e3",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 339,
+        "output": 584,
+        "total": 923
+      },
+      "micro": 5350,
+      "cumulative_micro": 211276
+    },
+    {
+      "seq": 16,
+      "file": "016-pairs.json",
+      "task": "016-pairs",
+      "request": "784f337420325ca24ca663c99299fdb78c38d50f63a8468e3722e01976984ace",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 993,
+        "output": 1160,
+        "total": 2153
+      },
+      "micro": 11266,
+      "cumulative_micro": 222542
+    },
+    {
+      "seq": 17,
+      "file": "017-cycles.json",
+      "task": "017-cycles",
+      "request": "21a18c7dd6e9a6b23c44dcd3ab2b8f1a3436ec56dc45cefc9189b3264bae868a",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1392,
+        "output": 1854,
+        "total": 3246
+      },
+      "micro": 17616,
+      "cumulative_micro": 240158
+    },
+    {
+      "seq": 18,
+      "file": "018-layer.json",
+      "task": "018-layer",
+      "request": "9d461418778497bc59f5ba5ce19113450de4e1aab03b7e94fbca6d25b6d10a98",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1468,
+        "output": 672,
+        "total": 2140
+      },
+      "micro": 8312,
+      "cumulative_micro": 248470
+    },
+    {
+      "seq": 19,
+      "file": "019-table.json",
+      "task": "019-table",
+      "request": "7905c875a7459a8363ebf120a06c71b715f7d93d26bb5d9455b38dcf5c6150df",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 589,
+        "output": 1233,
+        "total": 1822
+      },
+      "micro": 11042,
+      "cumulative_micro": 259512
+    },
+    {
+      "seq": 20,
+      "file": "020-emit.json",
+      "task": "020-emit",
+      "request": "bb4082d8432038837779f38524988e13221028e687d9a1907b0d2477baaca224",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 302,
+        "output": 530,
+        "total": 832
+      },
+      "micro": 4844,
+      "cumulative_micro": 264356
+    },
+    {
+      "seq": 21,
+      "file": "021-input.json",
+      "task": "021-input",
+      "request": "df18b8d1a729c7d7e35afbd3c589fa03946d419269e584814b29b1a5dbf4a89f",
+      "finish": "length",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 364,
+        "output": 2900,
+        "total": 3264
+      },
+      "micro": 23928,
+      "cumulative_micro": 288284
+    },
+    {
+      "seq": 22,
+      "file": "022-local.json",
+      "task": "022-local",
+      "request": "5828d79e97004449f5c10755b75680a9dceb92609a9d8d2108daf66993da7473",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 724,
+        "output": 702,
+        "total": 1426
+      },
+      "micro": 7064,
+      "cumulative_micro": 295348
+    },
+    {
+      "seq": 23,
+      "file": "023-filter.json",
+      "task": "023-filter",
+      "request": "d57bacf487477f03bc2178e763f63e2b38162d31cbf53739148b4cf7cb700615",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 419,
+        "output": 913,
+        "total": 1332
+      },
+      "micro": 8142,
+      "cumulative_micro": 303490
+    },
+    {
+      "seq": 24,
+      "file": "024-pcb.json",
+      "task": "024-pcb",
+      "request": "ecc3df0c1b08b20d1698d81c8b5ee8c2c06f158661430398d51c7b1b1b3c8720",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 509,
+        "output": 1385,
+        "total": 1894
+      },
+      "micro": 12098,
+      "cumulative_micro": 315588
+    },
+    {
+      "seq": 25,
+      "file": "025-stress.json",
+      "task": "025-stress",
+      "request": "dc55a7d6da8fea56a9b7e1a1df96e3e6905c595bd4bc49db2bd9ec8a95b0423f",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1312,
+        "output": 2176,
+        "total": 3488
+      },
+      "micro": 20032,
+      "cumulative_micro": 335620
+    },
+    {
+      "seq": 26,
+      "file": "026-patch.json",
+      "task": "026-patch",
+      "request": "902bacfe63f392fcfb1466a45f4f4550c46d210d963e43e9dba6d07f4826218d",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 479,
+        "output": 1025,
+        "total": 1504
+      },
+      "micro": 9158,
+      "cumulative_micro": 344778
+    },
+    {
+      "seq": 27,
+      "file": "027-gate4.json",
+      "task": "027-gate4",
+      "request": "a67f54bbcb80de097e26ed36b96f2d73d157f50027e63d8a5a31c55724aa4b9b",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1869,
+        "output": 2497,
+        "total": 4366
+      },
+      "micro": 23714,
+      "cumulative_micro": 368492
+    },
+    {
+      "seq": 28,
+      "file": "028-block.json",
+      "task": "028-block",
+      "request": "4bd7dafc9cd65bdf96c07c260e8c62e9dfb3d066769ad5fc825fb85ecdc8a6da",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1169,
+        "output": 463,
+        "total": 1632
+      },
+      "micro": 6042,
+      "cumulative_micro": 374534
+    },
+    {
+      "seq": 29,
+      "file": "029-dual.json",
+      "task": "029-dual",
+      "request": "30acf8659aabdda96f931ca1583325d18903c6f6876641664898e9696d4a1726",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 714,
+        "output": 2367,
+        "total": 3081
+      },
+      "micro": 20364,
+      "cumulative_micro": 394898
+    },
+    {
+      "seq": 30,
+      "file": "030-dual.json",
+      "task": "030-dual",
+      "request": "f42675535ae13cee074c62176c5b18ff3aa23377dea6eb90952a1b1eabf48b49",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 772,
+        "output": 1113,
+        "total": 1885
+      },
+      "micro": 10448,
+      "cumulative_micro": 405346
+    },
+    {
+      "seq": 31,
+      "file": "031-edge.json",
+      "task": "031-edge",
+      "request": "c4044d66a9051d53f7681e45b174533c8da5238eddd4acee839ae07ba578fdb0",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 448,
+        "output": 1828,
+        "total": 2276
+      },
+      "micro": 15520,
+      "cumulative_micro": 420866
+    },
+    {
+      "seq": 32,
+      "file": "032-tail.json",
+      "task": "032-tail",
+      "request": "46999a59c99be42fb29981264b0704fec0d040d49c93725a95e780c2392f3ec6",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 341,
+        "output": 395,
+        "total": 736
+      },
+      "micro": 3842,
+      "cumulative_micro": 424708
+    },
+    {
+      "seq": 33,
+      "file": "033-safety.json",
+      "task": "033-safety",
+      "request": "97ea76f123a42c57d5d35311470bea79c1ac7322c4bed169ae157d3127359252",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 2293,
+        "output": 1581,
+        "total": 3874
+      },
+      "micro": 17234,
+      "cumulative_micro": 441942
+    },
+    {
+      "seq": 34,
+      "file": "034-devices.json",
+      "task": "034-devices",
+      "request": "bc380e645d4ecd5d8294b442978aca1ad7fdc253671167ec0d4632d3654efd7a",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1933,
+        "output": 1521,
+        "total": 3454
+      },
+      "micro": 16034,
+      "cumulative_micro": 457976
+    },
+    {
+      "seq": 35,
+      "file": "035-iso.json",
+      "task": "035-iso",
+      "request": "b88915a0a343cb311b15ba02be1a4f5e25c505519cf6e298dd89f39d6c0af99d",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 1656,
+        "output": 848,
+        "total": 2504
+      },
+      "micro": 10096,
+      "cumulative_micro": 468072
+    },
+    {
+      "seq": 36,
+      "file": "036-records.json",
+      "task": "036-records",
+      "request": "2260322057d99552d98ac605a397df7ac4d3aa13c5735becbd07f6f8376b279e",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 462,
+        "output": 2463,
+        "total": 2925
+      },
+      "micro": 20628,
+      "cumulative_micro": 488700
+    },
+    {
+      "seq": 37,
+      "file": "037-repro.json",
+      "task": "037-repro",
+      "request": "e82eb5f89e337b1f582b892f28d19a00bcced1ebd62cc5d46fc6e80b99093c7a",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 571,
+        "output": 570,
+        "total": 1141
+      },
+      "micro": 5702,
+      "cumulative_micro": 494402
+    },
+    {
+      "seq": 38,
+      "file": "038-package.json",
+      "task": "038-package",
+      "request": "e79550da541d0144fd6eb964b597f3783170994de962fdafda006c8bc744b5bd",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 498,
+        "output": 2367,
+        "total": 2865
+      },
+      "micro": 19932,
+      "cumulative_micro": 514334
+    },
+    {
+      "seq": 39,
+      "file": "039-ledger.json",
+      "task": "039-ledger",
+      "request": "082bb234f16c29190b90500e68a07379984419fb0ef106c71aee5acb0766041a",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 456,
+        "output": 950,
+        "total": 1406
+      },
+      "micro": 8512,
+      "cumulative_micro": 522846
+    },
+    {
+      "seq": 40,
+      "file": "040-report.json",
+      "task": "040-report",
+      "request": "01f2e3337ed1e3b0aab9ce7b6f65b6a8e7372afd8ca516491b3de577c29c28c0",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 577,
+        "output": 764,
+        "total": 1341
+      },
+      "micro": 7266,
+      "cumulative_micro": 530112
+    },
+    {
+      "seq": 41,
+      "file": "041-change.json",
+      "task": "041-change",
+      "request": "49b531bd10d2c814e1cb38b1fdd66b63c8ce163e94c498c17d018bea7be763cd",
+      "finish": "stop",
+      "model": "deepseek-flash",
+      "tokens": {
+        "input": 372,
+        "output": 323,
+        "total": 695
+      },
+      "micro": 3328,
+      "cumulative_micro": 533440
+    }
+  ],
+  "totals": {
+    "calls": 41,
+    "input": 37044,
+    "output": 57419,
+    "tokens": 94463,
+    "micro": 533440
+  },
+  "supervision_stages": [
+    {
+      "stage": "任务分解",
+      "api_billed": null,
+      "astra_cost_data": null
+    },
+    {
+      "stage": "关键架构裁决",
+      "api_billed": null,
+      "astra_cost_data": null
+    },
+    {
+      "stage": "最终审查",
+      "api_billed": null,
+      "astra_cost_data": null
+    }
+  ],
+  "failure_split_principle": "截断输出拒收但照计费用。相同失败两次须停下并拆分或修复。stop 只表示生成完毕。",
+  "acceptance": "stop 不代表工程验收"
+}

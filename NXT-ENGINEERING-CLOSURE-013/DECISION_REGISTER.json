@@ -1,0 +1,121 @@
+{
+  "record_id": "NXT-ENGINEERING-CLOSURE-013",
+  "conclusion": "BLOCKED",
+  "holds": {
+    "manufacturing": "HOLD",
+    "procurement": "HOLD",
+    "SMT": "HOLD",
+    "EVT": "HOLD",
+    "high_voltage_power_on": "HOLD"
+  },
+  "hold_release_rule": "任何放行均不在本记录范围内；须由授权签核方另行书面批准。",
+  "evidence_package": [
+    "t4/accept.json",
+    "t4/paths.csv",
+    "t4/nets52.csv",
+    "fwtest.txt",
+    "dual.csv",
+    "window.csv",
+    "spice.csv",
+    "stress.csv",
+    "cycles.csv",
+    "filter.csv",
+    "soa.csv"
+  ],
+  "tracks": [
+    {
+      "id": "T0",
+      "title": "RC009 与 012 重放",
+      "status": "PASS",
+      "findings": [
+        "36 项基线检查通过，应用逻辑与 RC009 一致"
+      ],
+      "residual": "实物互锁未验证，EVT_REQUIRED",
+      "evidence": [
+        "baseline_manifest.json",
+        "replay.json"
+      ]
+    },
+    {
+      "id": "T1",
+      "title": "电压窗口与保护",
+      "status": "FAIL",
+      "findings": [
+        "±0.35% U10无法仅靠调阻满足",
+        "R36下界10034.7Ω、上界9653.2Ω（区间倒置）",
+        "备路U22 184.335V静态下端不足",
+        "延时无保证",
+        "25W/100us/3.008µF条件下两路超200V（仅内部筛查）"
+      ],
+      "residual": "替代行为级独立检测与切断保持方案未落板",
+      "evidence": [
+        "window.csv",
+        "spice.csv",
+        "dual.csv"
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "R25移线与安全项",
+      "status": "PARTIAL",
+      "findings": [
+        "R25移线几何PASS",
+        "47条安全项未关闭"
+      ],
+      "residual": "47条安全项关闭证据缺失",
+      "evidence": [
+        "t4/paths.csv",
+        "t4/nets52.csv",
+        "t4/accept.json"
+      ]
+    },
+    {
+      "id": "T3",
+      "title": "器件应力与寿命",
+      "status": "BLOCKED",
+      "findings": [
+        "Q2动态SOA、散热、绝缘缺证",
+        "R24脉冲能力缺证",
+        "C32 85k与寿命缺证",
+        "C13/C45偏压、纹波、控制环缺证"
+      ],
+      "residual": "全部缺证项须规格保证或EVT测量",
+      "evidence": [
+        "stress.csv",
+        "cycles.csv",
+        "filter.csv",
+        "soa.csv"
+      ]
+    },
+    {
+      "id": "T4",
+      "title": "系统回归与资格",
+      "status": "BLOCKED",
+      "findings": [
+        "四板与BOM零差异",
+        "固件两次镜像一致",
+        "故障注入结果符合预期",
+        "引脚重核PASS"
+      ],
+      "residual": "T1存在超限反例，T2与T3证据未闭合。实物互锁EVT_REQUIRED",
+      "evidence": [
+        "t4/accept.json",
+        "t4/paths.csv",
+        "t4/nets52.csv",
+        "fwtest.txt",
+        "target4/repeat.txt",
+        "spice.csv"
+      ]
+    }
+  ],
+  "notes": [
+    "200V仅内部筛查，不构成放行依据",
+    "未保证参数均显式标记",
+    "本记录不执行任何实物操作或联网"
+  ],
+  "decisions": [
+    "以已核实 RC009 源重放 012，保留 HOLD 料号。",
+    "终止主路调阻。独立精密检测与切断仅作为仿真候选，需有界时序和独立性证据才可选型落板。",
+    "采用 R25 局部位移及逐项 GPIO 错误处理。禁止把几何和数字互锁测试视为安全合格。"
+  ]
+}
