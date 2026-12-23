@@ -1,0 +1,90 @@
+{
+  "version": "PMR014.1",
+  "parent": "95319838f95749318ea58a271221d947c5d4eb2b",
+  "candidate_tree_sha256": "f207602a485e467a1ae9f034a1c51353eed8a03ab1b7b03f2edfba491f18ad9a",
+  "decision": "BLOCKED",
+  "state": "WAIT_USER",
+  "hold": [
+    "procurement",
+    "bare_PCB",
+    "SMT",
+    "assembly",
+    "EVT",
+    "HV"
+  ],
+  "decisions": [
+    {
+      "id": "T0",
+      "status": "PASS",
+      "decision": "RC013 清单核验，缺独立构建包的限制已记",
+      "needs": ""
+    },
+    {
+      "id": "D1",
+      "status": "BLOCKED",
+      "decision": "200 V 内部筛查，禁止上调",
+      "needs": "H04 H06"
+    },
+    {
+      "id": "D2",
+      "status": "MODIFY",
+      "decision": "精密独立门限、失电闭锁、异构末级，禁止重扫分压或上移切断至大储能前",
+      "needs": "H04"
+    },
+    {
+      "id": "D3a",
+      "status": "PASS",
+      "decision": "仅BIAS_12V四段改线，SW最小2.35mm",
+      "needs": ""
+    },
+    {
+      "id": "D3b",
+      "status": "BLOCKED",
+      "decision": "47项均无安全签核，涂覆不给抵扣",
+      "needs": "H06 H07 H08"
+    },
+    {
+      "id": "D4",
+      "status": "BLOCKED",
+      "decision": "Q2热链、重复SOA、背片绝缘待证",
+      "needs": "H05 H08"
+    },
+    {
+      "id": "D5",
+      "status": "BLOCKED",
+      "decision": "C32寿命、85k纹波、滤波偏压及环路未证",
+      "needs": "H05"
+    },
+    {
+      "id": "W2",
+      "status": "BLOCKED",
+      "decision": "报价口径需对齐",
+      "needs": "H02"
+    },
+    {
+      "id": "W3",
+      "status": "BLOCKED",
+      "decision": "无已批准替代，3.16k禁止替入R59",
+      "needs": "H03 H04 H05"
+    },
+    {
+      "id": "W4",
+      "status": "BLOCKED",
+      "decision": "成品公差、配套和三维未签",
+      "needs": "H07 H08"
+    },
+    {
+      "id": "W5",
+      "status": "BLOCKED",
+      "decision": "不得混用上版制造文件",
+      "needs": "D1–D5 W3 W4"
+    },
+    {
+      "id": "EVT",
+      "status": "EVT-REQUIRED",
+      "decision": "实体测量有需求，尚未获准",
+      "needs": "全部前置条件及独立授权"
+    }
+  ],
+  "reopen": "收到对应新证据后按受影响项增量复核，禁止恢复旧队列"
+}

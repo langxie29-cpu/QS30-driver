@@ -1,0 +1,156 @@
+{
+  "old": "6d06c9e68db5f810a2b6c12b564b4155b078675b96fc7619a750e4b797ab8eed",
+  "new": "cc67263fb9386328e76be84eba40fbbe1a677c256f4f36c48687ae73e71d33f0",
+  "candidate_cad_tree": "f207602a485e467a1ae9f034a1c51353eed8a03ab1b7b03f2edfba491f18ad9a",
+  "changed_tracks": [
+    "601ab20f-18de-584b-a377-f39f3e16fa47",
+    "e3f610ce-8192-5cb5-947f-d50d76977d42",
+    "f02455a3-9c61-5417-b680-28fab32d09ca",
+    "ffab7431-ea66-5c58-826c-0ebdb8dd7da0"
+  ],
+  "footprints_identical": true,
+  "position_bytes_identical": true,
+  "drc": {
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-23T18:58:22+0800",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "NXT-PWR.kicad_pcb",
+    "unconnected_items": [],
+    "violations": []
+  },
+  "before": {
+    "SW_total": {
+      "nominal": [
+        2.042031021678289,
+        1.902031021678289,
+        "L2.2",
+        "e3f610ce-8192-5cb5-947f-d50d76977d42",
+        "/BIAS_12V"
+      ],
+      "sensitive": [
+        2.042031021678289,
+        1.902031021678289,
+        "L2.2",
+        "e3f610ce-8192-5cb5-947f-d50d76977d42",
+        "/BIAS_12V"
+      ]
+    },
+    "SW_BIAS": {
+      "nominal": [
+        2.042031021678289,
+        1.902031021678289,
+        "L2.2",
+        "e3f610ce-8192-5cb5-947f-d50d76977d42",
+        "/BIAS_12V"
+      ],
+      "sensitive": [
+        2.042031021678289,
+        1.902031021678289,
+        "L2.2",
+        "e3f610ce-8192-5cb5-947f-d50d76977d42",
+        "/BIAS_12V"
+      ]
+    },
+    "changed_to_any_other": {
+      "nominal": [
+        1.3017460636105938,
+        1.1617460636105936,
+        "601ab20f-18de-584b-a377-f39f3e16fa47",
+        "U11.2",
+        "/GND"
+      ],
+      "sensitive": [
+        1.3017460636105938,
+        1.1617460636105936,
+        "601ab20f-18de-584b-a377-f39f3e16fa47",
+        "U11.2",
+        "/GND"
+      ]
+    },
+    "changed_to_BOOST_IN": {
+      "nominal": [
+        1.3499999999999859,
+        1.2099999999999858,
+        "e3f610ce-8192-5cb5-947f-d50d76977d42",
+        "L2.1",
+        "/BOOST_IN"
+      ],
+      "sensitive": [
+        1.3499999999999859,
+        1.2099999999999858,
+        "e3f610ce-8192-5cb5-947f-d50d76977d42",
+        "L2.1",
+        "/BOOST_IN"
+      ]
+    }
+  },
+  "after": {
+    "SW_total": {
+      "nominal": [
+        2.350000000000003,
+        2.110000000000003,
+        "Q2.2",
+        "Q2.1",
+        "/GATE"
+      ],
+      "sensitive": [
+        2.350000000000003,
+        2.110000000000003,
+        "Q2.2",
+        "Q2.1",
+        "/GATE"
+      ]
+    },
+    "SW_BIAS": {
+      "nominal": [
+        2.4662950903902194,
+        2.3262950903902193,
+        "L2.2",
+        "e3f610ce-8192-5cb5-947f-d50d76977d42",
+        "/BIAS_12V"
+      ],
+      "sensitive": [
+        2.4662950903902194,
+        2.3262950903902193,
+        "L2.2",
+        "e3f610ce-8192-5cb5-947f-d50d76977d42",
+        "/BIAS_12V"
+      ]
+    },
+    "changed_to_any_other": {
+      "nominal": [
+        1.3017460636105938,
+        1.1617460636105936,
+        "601ab20f-18de-584b-a377-f39f3e16fa47",
+        "U11.2",
+        "/GND"
+      ],
+      "sensitive": [
+        1.3017460636105938,
+        1.1617460636105936,
+        "601ab20f-18de-584b-a377-f39f3e16fa47",
+        "U11.2",
+        "/GND"
+      ]
+    },
+    "changed_to_BOOST_IN": {
+      "nominal": [
+        1.3499999999999859,
+        1.2099999999999858,
+        "e3f610ce-8192-5cb5-947f-d50d76977d42",
+        "L2.1",
+        "/BOOST_IN"
+      ],
+      "sensitive": [
+        1.3499999999999859,
+        1.2099999999999858,
+        "e3f610ce-8192-5cb5-947f-d50d76977d42",
+        "L2.1",
+        "/BOOST_IN"
+      ]
+    }
+  },
+  "status": "PASS geometry only"
+}

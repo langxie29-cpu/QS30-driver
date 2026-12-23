@@ -1,0 +1,21 @@
+* independent heterogeneous series cut screening only
+Cbus bus 0 3.008e-06 ic=173.8
+Rleak bus 0 1e12
+Bcmp a 0 V=(v(bus)>192.9)?1:0
+Tdelay a 0 b 0 Z0=50 TD=30u
+Rmatch b 0 50
+Bl 0 h I=(v(b)>0.5 && v(h)<1)?0.01:0
+Ch h 0 1n ic=0
+Rh h 0 1e12
+Bcut cut 0 V=(1*v(h)>0.5)?1:0
+Bfault 0 bus I=(v(cut)<0.5)?35.0/max(v(bus),1):0
+Tpacket cut 0 done 0 Z0=50 TD=10u
+Rpacket done 0 50
+Btail 0 bus I=(v(cut)>0.5 && v(done)<0.5)?115.042/max(v(bus),1):0
+.tran .05u 1m 0 .05u uic
+.control
+run
+wrdata d30_c2p52.dat v(bus) v(cut)
+quit
+.endc
+.end
