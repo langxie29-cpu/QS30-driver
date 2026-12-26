@@ -1,0 +1,197 @@
+--- cad/PWR/NXT-PWR.kicad_pcb	2026-12-26 11:20:44.356663444 +0800
++++ ../outputs/PMR-016/NON-RELEASE/cad/PWR/NXT-PWR.kicad_pcb	2026-12-26 11:25:31.047559704 +0800
+@@ -12222,7 +12222,7 @@
+ 				)
+ 			)
+ 		)
+-		(property "Value" "22k"
++		(property "Value" "10k"
+ 			(at 0 1.43 0)
+ 			(layer "F.Fab")
+ 			(hide yes)
+@@ -30323,7 +30323,7 @@
+ 				)
+ 			)
+ 		)
+-		(property "Value" "47k"
++		(property "Value" "10k"
+ 			(at 0 1.43 0)
+ 			(layer "F.Fab")
+ 			(hide yes)
+@@ -48158,7 +48158,7 @@
+ 		(uuid "a5a2a167-40c6-52a7-b63b-ea44756e2743")
+ 	)
+ 	(segment
+-		(start 99 87.7)
++		(start 99.25 87.45)
+ 		(end 95.9 90.8)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+@@ -49110,8 +49110,8 @@
+ 		(uuid "fb0980dd-1ebf-50f4-9e10-9b31f62823a3")
+ 	)
+ 	(segment
+-		(start 116.5 87.7)
+-		(end 99 87.7)
++		(start 116.5 87.45)
++		(end 99.25 87.45)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+ 		(net 43)
+@@ -49646,7 +49646,7 @@
+ 		(uuid "14c4e682-d110-5729-b833-5be27c5df72e")
+ 	)
+ 	(segment
+-		(start 108.6 80.2)
++		(start 108.85 79.95)
+ 		(end 108.9 79.9)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+@@ -49663,7 +49663,7 @@
+ 	)
+ 	(segment
+ 		(start 69.7 79.8)
+-		(end 72.4 82.5)
++		(end 72.65 82.75)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+ 		(net 48)
+@@ -49742,8 +49742,8 @@
+ 		(uuid "5f67ed69-17e5-575e-8262-4e5783c08a1e")
+ 	)
+ 	(segment
+-		(start 72.4 82.5)
+-		(end 80.5 82.5)
++		(start 72.65 82.75)
++		(end 80.25 82.75)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+ 		(net 48)
+@@ -49775,7 +49775,7 @@
+ 	)
+ 	(segment
+ 		(start 107.3 82.2)
+-		(end 108.6 80.9)
++		(end 108.85 80.65)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+ 		(net 48)
+@@ -49798,15 +49798,15 @@
+ 		(uuid "96712083-f62e-55f7-b1f0-ebaf31bc93cd")
+ 	)
+ 	(segment
+-		(start 108.6 80.9)
+-		(end 108.6 80.2)
++		(start 108.85 80.65)
++		(end 108.85 79.95)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+ 		(net 48)
+ 		(uuid "972d1a76-af26-5529-9064-355f1adae988")
+ 	)
+ 	(segment
+-		(start 80.5 82.5)
++		(start 80.25 82.75)
+ 		(end 82.8 80.2)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+@@ -49879,14 +49879,14 @@
+ 	)
+ 	(segment
+ 		(start 55.3 76.5)
+-		(end 66.4 76.5)
++		(end 66.8 76.5)
+ 		(width 0.3)
+ 		(layer "B.Cu")
+ 		(net 48)
+ 		(uuid "25ee94e3-af77-5b0d-9004-d3ba91038ba3")
+ 	)
+ 	(segment
+-		(start 67.8 77.9)
++		(start 67.8 77.5)
+ 		(end 67.8 78)
+ 		(width 0.3)
+ 		(layer "B.Cu")
+@@ -49894,8 +49894,8 @@
+ 		(uuid "a978801f-b543-5fcc-9054-73d001afe98d")
+ 	)
+ 	(segment
+-		(start 66.4 76.5)
+-		(end 67.8 77.9)
++		(start 66.8 76.5)
++		(end 67.8 77.5)
+ 		(width 0.3)
+ 		(layer "B.Cu")
+ 		(net 48)
+@@ -54030,8 +54030,8 @@
+ 		(uuid "d18f2e1c-54be-504c-b1a5-40042f3263b8")
+ 	)
+ 	(segment
+-		(start 42.3 59)
+-		(end 50.8 59)
++		(start 42.3 59.25)
++		(end 50.55 59.25)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+@@ -54062,8 +54062,8 @@
+ 		(uuid "51c826f0-85e8-5648-9b54-59a46e9999f8")
+ 	)
+ 	(segment
+-		(start 34.4 59)
+-		(end 41.4 59)
++		(start 34.65 59.25)
++		(end 41.4 59.25)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+@@ -54078,8 +54078,8 @@
+ 		(uuid "75b853e1-2e5a-5c06-8c55-10965ec7b4d5")
+ 	)
+ 	(segment
+-		(start 42.2 58.9)
+-		(end 42.3 59)
++		(start 42.2 59.15)
++		(end 42.3 59.25)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+@@ -54094,15 +54094,15 @@
+ 		(uuid "8ef85395-23ad-5dfc-904d-1f022cf7ccb4")
+ 	)
+ 	(segment
+-		(start 41.4 59)
+-		(end 41.5 58.9)
++		(start 41.4 59.25)
++		(end 41.5 59.15)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+ 		(uuid "8ffea604-592c-5b1f-8199-fd9efe7a96d1")
+ 	)
+ 	(segment
+-		(start 50.8 59)
++		(start 50.55 59.25)
+ 		(end 52 57.8)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+@@ -54110,8 +54110,8 @@
+ 		(uuid "976f4a11-4bdc-5883-a580-4112898536ea")
+ 	)
+ 	(segment
+-		(start 41.5 58.9)
+-		(end 42.2 58.9)
++		(start 41.5 59.15)
++		(end 42.2 59.15)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+@@ -54135,7 +54135,7 @@
+ 	)
+ 	(segment
+ 		(start 32.7 57.3)
+-		(end 34.4 59)
++		(end 34.65 59.25)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)

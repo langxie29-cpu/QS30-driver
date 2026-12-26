@@ -1,0 +1,15 @@
+﻿ID,项目,轨道,前,后,变化,依赖,关闭条件,责任
+D1,峰值与故障定义,Σ,UNKNOWN,BLOCKED,边界待签,H04 H06,签核输入、负载、瞬态及最严峰值,Σ+x.l
+D2,独立切断及失电,数字+实测,UNKNOWN,BLOCKED,两处下拉改值，未切换异构架构,D1 N01 N02 N03,单路存活实链最坏能量与闭锁全部通过,x.l
+D3b,绝缘,数字+工厂+实测,UNKNOWN,BLOCKED,20条改善，0关闭,H06 H07 H08,逐条双距离及安全边界闭合,Σ+x.l
+D4,Q2,机械+实测,UNKNOWN,BLOCKED,重算Rsa，可用包络未知,H05 H08,热态动态SOA、安装、D6瞬态通过,x.l
+D5,C32及滤波,原厂+实测,UNKNOWN,BLOCKED,扩展残压情景,H05,寿末容量、纹波热点、稳定性与寿命满足,x.l
+W2,014商业口径,移交Σ,TRANSFERRED,TRANSFERRED,成本独立,H02,由Σ另行管理，不进入本轮资格,Σ
+W3,014器件资格,原厂+工厂,UNKNOWN,BLOCKED,保留4个PWR占位料号,H03 H05,必要装机料逐项定型，无需签入未选替代,x.l
+W4,014装配与工艺,Σ+工厂,UNKNOWN,BLOCKED,STEP基体复测，工艺未签,H07 H08,材料公差、热界面、安装和线束闭合,Σ+x.l
+W5,文件与版本,数字+依赖,UNKNOWN,BLOCKED,重导四板，冻结前置项未齐,D1 D2 D3b D4 D5 W3 W4,同一版本全项审查，禁止旧发布件复用,x.l
+EVT,实体安全和可靠性验证,实测+Σ,PHYSICAL-TEST-REQUIRED,EVT-PENDING,分期草案,W5 单独授权,另批受控试验计划并取得合格证据,Σ+独立审查
+N01,B2背靠背器件,原厂+实测,UNKNOWN,BLOCKED,40/80nF与再注入反例,H04 H05,全温栅电荷、源跳、反灌与关断SOA达到预算,x.l
+N02,移除U24后的预充与过流,数字+实测,UNKNOWN,BLOCKED,未移除U24，替代后短路限能未证,H04,U3短路时B单独限能，含Q2短路及F1配合,x.l
+N03,双触点及独立状态机落地,数字+Σ,UNKNOWN,BLOCKED,未改旧复位,H04 H08,同步、诊断、PG、失电、复位与硬件接口联合回归,x.l+Σ
+N04,N8构建配置冲突,已关闭,PASS,CLOSED,复用8MB，主机回归,CTRL.U4,两次净构建均为8MB且无尺寸警告,x.l

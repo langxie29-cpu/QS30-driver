@@ -1,0 +1,13 @@
+* PMR016 simulation only open_branch
+C1 bus 0 6.878u ic=200
+R1 bus 0 444400
+I1 0 bus 0
+.tran 1m 12 0 1m uic
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata open_branch.dat v(bus)
+quit
+.endc
+.end

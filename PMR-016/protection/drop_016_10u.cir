@@ -1,0 +1,24 @@
+* PMR016 simulation only drop_016_10u
+* ARMED, OV2_EN, intact sources released together at 20us. Hypothetical 1nF load
+V3 a0 0 3.3
+V5 b0 0 5
+Vctl ctl 0 PWL(0 1 20u 1 20.01u 0)
+Sa a0 armed ctl 0 iso
+Sb b0 b1 ctl 0 iso
+.model iso sw(ron=25 roff=1e12 vt=.5 vh=.05)
+R68 b1 ov2 4747
+R11 armed 0 10100.0
+R67 ov2 0 10100.0
+Ia 0 armed 10u
+Ib 0 ov2 10u
+Ca armed 0 1n
+Cb ov2 0 1n
+.tran 0.1u 500u 0 0.05u uic
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata drop_016_10u.dat v(armed) v(ov2)
+quit
+.endc
+.end

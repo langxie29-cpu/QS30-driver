@@ -1,0 +1,31 @@
+* PMR016 simulation only A_old_slow
+Cbus bus 0 3.008u ic=173.8
+Rleak bus 0 1e12
+Bin 0 bus I=(v(cut)<0.5)?39.6/max(v(bus),26.4):0/max(v(bus),26.4)
+R1 bus h1 499748.5
+R2 h1 h2 499748.5
+R3 h2 sense 499748.5
+Rlo sense 0 19970.0
+Isense sense 0 50n
+Cs sense 0 100p ic=2.2836055868099363
+Braw raw 0 V=(v(sense)>2.533)?1:0
+Bl 0 latch I=(v(raw)>0.5 && v(latch)<1)?0.05:0
+Cl latch 0 1n ic=0
+Rl latch 0 1e12
+Bdrv drv 0 V=(v(latch)>0.5)?1:0
+Tchain drv 0 waitout 0 Z0=50 TD=100u
+Rw waitout 0 50
+
+Bcut cut 0 V=(v(waitout)>0.5)?1:0
+Tend cut 0 done 0 Z0=50 TD=10u
+Re done 0 50
+Btail 0 bus I=(v(cut)>0.5 && v(done)<0.5)?145.04196/max(v(bus),1):0
+.tran 0.1u 2m 0 0.05u uic
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata A_old_slow.dat v(bus) v(sense) v(raw) v(cut) v(done)
+quit
+.endc
+.end
