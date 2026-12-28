@@ -1,0 +1,37 @@
+{
+  "harness": "health probe only; old electrical STOP preserved",
+  "pmr015": {
+    "scope": "015-A only",
+    "calls": 5,
+    "CNY": 0.082364
+  },
+  "GH10": "C011 only",
+  "GH11": "ED004 only; 10 / CNY 2",
+  "PMR016": {
+    "suggested": [
+      25,
+      2
+    ],
+    "authorized": [
+      0,
+      0
+    ],
+    "requests": 0,
+    "charged_CNY": 0,
+    "reason": "未见跨轮授权，历史额度不转入"
+  },
+  "Astra_usage": "平台未提供计费读数",
+  "tools": [
+    "KiCad 9.0.2",
+    "ngspice 44.2",
+    "Python 3.13",
+    "Git",
+    "Shapely 2.2.0"
+  ],
+  "ngspice_cases": 23,
+  "api_cost_CNY": 0,
+  "external_purchases": 0,
+  "reruns": "see PMR-016/FINAL.md §7",
+  "git": "local only, no push",
+  "timing": "per-command wall seconds in logs/*.json, overlapping runs, no billing inference"
+}

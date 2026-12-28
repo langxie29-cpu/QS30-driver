@@ -1,0 +1,519 @@
+diff --git a/DRV/NXT-DRV.kicad_pcb b/DRV/NXT-DRV.kicad_pcb
+index 66d168d..3ead7b3 100644
+--- a/DRV/NXT-DRV.kicad_pcb
++++ b/DRV/NXT-DRV.kicad_pcb
+@@ -34754,14 +34754,14 @@
+ 	)
+ 	(segment
+ 		(start 42 76.7)
+-		(end 44.3 79)
++		(end 44.5 79.2)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 74)
+ 		(uuid "0de5cdd2-c489-59d3-8a7c-bfeec51f10e3")
+ 	)
+ 	(segment
+-		(start 61.2 76.6)
++		(start 61.55 76.6)
+ 		(end 69 76.6)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+@@ -34777,8 +34777,8 @@
+ 		(uuid "41473a1a-52d5-5c04-ace3-2fb92e17e994")
+ 	)
+ 	(segment
+-		(start 31.9 79)
+-		(end 34.4 76.5)
++		(start 32 79.2)
++		(end 34.7 76.5)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 74)
+@@ -34794,38 +34794,38 @@
+ 	)
+ 	(segment
+ 		(start 15 76.7)
+-		(end 17.3 79)
++		(end 17.5 79.2)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 74)
+ 		(uuid "61f0557b-bbef-5de2-80ec-341facb9214e")
+ 	)
+ 	(segment
+-		(start 17.3 79)
+-		(end 31.9 79)
++		(start 17.5 79.2)
++		(end 32 79.2)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 74)
+ 		(uuid "6c3a2f8b-2ad3-514a-9aea-89555365efea")
+ 	)
+ 	(segment
+-		(start 44.3 79)
+-		(end 58.8 79)
++		(start 44.5 79.2)
++		(end 58.95 79.2)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 74)
+ 		(uuid "7776a26a-341c-5961-aa69-da671a1ff465")
+ 	)
+ 	(segment
+-		(start 58.8 79)
+-		(end 61.2 76.6)
++		(start 58.95 79.2)
++		(end 61.55 76.6)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 74)
+ 		(uuid "8f4403ad-1d25-56b5-8809-ed97a6f8c03e")
+ 	)
+ 	(segment
+-		(start 34.4 76.5)
++		(start 34.7 76.5)
+ 		(end 41.1 76.5)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+@@ -35057,7 +35057,7 @@
+ 		(uuid "1d998bcd-02d0-57aa-af14-2077eddd9f51")
+ 	)
+ 	(segment
+-		(start 11.5 62.8)
++		(start 11.5 63.15)
+ 		(end 11.5 64)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+@@ -35081,8 +35081,8 @@
+ 		(uuid "6458ba36-6087-51af-9780-2ceed7166993")
+ 	)
+ 	(segment
+-		(start 10.9 62.2)
+-		(end 11.5 62.8)
++		(start 10.9 62.55)
++		(end 11.5 63.15)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 77)
+@@ -35090,7 +35090,7 @@
+ 	)
+ 	(segment
+ 		(start 10.9 54)
+-		(end 10.9 62.2)
++		(end 10.9 62.55)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 77)
+@@ -35345,7 +35345,7 @@
+ 		(uuid "c5e8fc96-1708-57b8-9abd-6cc370149a5a")
+ 	)
+ 	(segment
+-		(start 51.5 62.8)
++		(start 51.5 63.15)
+ 		(end 51.5 64)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+@@ -35369,8 +35369,8 @@
+ 		(uuid "59a4e2b9-7891-5408-be93-8253e4206f50")
+ 	)
+ 	(segment
+-		(start 50.9 62.2)
+-		(end 51.5 62.8)
++		(start 50.9 62.55)
++		(end 51.5 63.15)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 85)
+@@ -35386,7 +35386,7 @@
+ 	)
+ 	(segment
+ 		(start 50.9 54)
+-		(end 50.9 62.2)
++		(end 50.9 62.55)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 85)
+@@ -35425,7 +35425,7 @@
+ 		(uuid "088205ab-ceee-5cb3-af6a-bdadfbf73c92")
+ 	)
+ 	(segment
+-		(start 46.7 62.8)
++		(start 46.7 63.15)
+ 		(end 46.7 64)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+@@ -35433,8 +35433,8 @@
+ 		(uuid "560c2a1d-4063-5c54-86f3-2d109eb4d44d")
+ 	)
+ 	(segment
+-		(start 47.3 62.2)
+-		(end 46.7 62.8)
++		(start 47.3 62.55)
++		(end 46.7 63.15)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 86)
+@@ -35450,7 +35450,7 @@
+ 	)
+ 	(segment
+ 		(start 47.3 54)
+-		(end 47.3 62.2)
++		(end 47.3 62.55)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 86)
+@@ -35529,8 +35529,8 @@
+ 		(uuid "871ec215-f408-5ed5-90fb-fe1a1f364d07")
+ 	)
+ 	(segment
+-		(start 37.3 62.2)
+-		(end 36.7 62.8)
++		(start 37.3 62.55)
++		(end 36.7 63.15)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 89)
+@@ -35538,14 +35538,14 @@
+ 	)
+ 	(segment
+ 		(start 37.3 54)
+-		(end 37.3 62.2)
++		(end 37.3 62.55)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 89)
+ 		(uuid "3274dcc2-72f6-5beb-a629-4ffffb508a46")
+ 	)
+ 	(segment
+-		(start 36.7 62.8)
++		(start 36.7 63.15)
+ 		(end 36.7 64)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+@@ -35770,7 +35770,7 @@
+ 	)
+ 	(segment
+ 		(start 77.3 54)
+-		(end 77.3 62.2)
++		(end 77.3 62.55)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 97)
+@@ -35785,15 +35785,15 @@
+ 		(uuid "652d845d-accb-55c9-8234-974f1dbde7cb")
+ 	)
+ 	(segment
+-		(start 77.3 62.2)
+-		(end 76.7 62.8)
++		(start 77.3 62.55)
++		(end 76.7 63.15)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 97)
+ 		(uuid "7529a760-86af-5356-b215-2c9e03223285")
+ 	)
+ 	(segment
+-		(start 76.7 62.8)
++		(start 76.7 63.15)
+ 		(end 76.7 64)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+@@ -35841,7 +35841,7 @@
+ 		(uuid "58b84f9a-3d37-5fd4-988f-c10fd6835997")
+ 	)
+ 	(segment
+-		(start 71.5 62.8)
++		(start 71.5 63.15)
+ 		(end 71.5 64)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+@@ -35850,7 +35850,7 @@
+ 	)
+ 	(segment
+ 		(start 70.9 54)
+-		(end 70.9 62.2)
++		(end 70.9 62.55)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 99)
+@@ -35865,8 +35865,8 @@
+ 		(uuid "d41cd3f6-bfc0-54c2-b3d2-f3bc90e72b07")
+ 	)
+ 	(segment
+-		(start 70.9 62.2)
+-		(end 71.5 62.8)
++		(start 70.9 62.55)
++		(end 71.5 63.15)
+ 		(width 0.2)
+ 		(layer "B.Cu")
+ 		(net 99)
+diff --git a/PANEL/NXT-PANEL.kicad_sch b/PANEL/NXT-PANEL.kicad_sch
+index fdd2a10..4985a55 100644
+--- a/PANEL/NXT-PANEL.kicad_sch
++++ b/PANEL/NXT-PANEL.kicad_sch
+@@ -1,4 +1,4 @@
+-(kicad_sch (version 20250114) (generator "nxt_r10") (uuid 2a621571-9885-5e9c-af5b-0aeda886609c) (paper "A0")
++(kicad_sch (version 20250114) (generator "nxt_r10") (uuid 2a621571-9885-5e9c-af5b-0aeda886609c) (paper "A0" portrait)
+ (title_block (title "NXT-PANEL / engineering candidate") (rev "R3 remote PANEL") (company "Sigma Laboratory") (comment 1 "DIGITAL DESIGN ONLY / FAB HOLD"))
+ (lib_symbols
+ (symbol "R10:C" (pin_names (offset 0.65)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+diff --git a/PWR/BOM.csv b/PWR/BOM.csv
+index 19aa63f..65ca3e2 100644
+--- a/PWR/BOM.csv
++++ b/PWR/BOM.csv
+@@ -34,7 +34,7 @@ PWR,R8,10k,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,Boost input cutoff,1,g
+ PWR,R9,402k,RC0603FR-07402KL,Resistor_SMD:R_0603_1608Metric,Boost input cutoff,1,generic,False
+ PWR,R10,24.9k,RC0603FR-0724K9L,Resistor_SMD:R_0603_1608Metric,Boost input cutoff,1,generic,False
+ PWR,C12,22n,CC0603KRX7R9BB223,Capacitor_SMD:C_0603_1608Metric,Boost input cutoff,1,generic,False
+-PWR,R11,47k,RC0603FR-0747KL,Resistor_SMD:R_0603_1608Metric,Boost input cutoff,1,generic,False
++PWR,R11,10k,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,Boost input cutoff,1,generic,False
+ PWR,C13,1u/50V,C1206C105K5RACTU,Capacitor_SMD:C_1206_3216Metric,Boost input cutoff,1,lvpassive,False
+ PWR,R12,10k,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,Independent shutdown and arm latch,1,generic,False
+ PWR,R13,47k,RC0603FR-0747KL,Resistor_SMD:R_0603_1608Metric,Independent shutdown and arm latch,1,generic,False
+@@ -158,7 +158,7 @@ PWR,R63,10k,RT0603BRD0710KL,Resistor_SMD:R_0603_1608Metric,R2 independent HV tri
+ PWR,R64,4.7k,RC0603FR-074K7L,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
+ PWR,R65,4.7k,RC0603FR-074K7L,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
+ PWR,R66,22k,RC0603FR-0722KL,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
+-PWR,R67,22k,RC0603FR-0722KL,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
++PWR,R67,10k,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
+ PWR,R68,4.7k,RC0603FR-074K7L,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
+ PWR,R69,137k,RC0603FR-07137KL,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
+ PWR,R70,1k,RC0603FR-071KL,Resistor_SMD:R_0603_1608Metric,R2 independent HV trip,1,r2_review,False
+diff --git a/PWR/NXT-PWR.kicad_pcb b/PWR/NXT-PWR.kicad_pcb
+index 7d97286..f97156e 100644
+--- a/PWR/NXT-PWR.kicad_pcb
++++ b/PWR/NXT-PWR.kicad_pcb
+@@ -12222,7 +12222,7 @@
+ 				)
+ 			)
+ 		)
+-		(property "Value" "22k"
++		(property "Value" "10k"
+ 			(at 0 1.43 0)
+ 			(layer "F.Fab")
+ 			(hide yes)
+@@ -30323,7 +30323,7 @@
+ 				)
+ 			)
+ 		)
+-		(property "Value" "47k"
++		(property "Value" "10k"
+ 			(at 0 1.43 0)
+ 			(layer "F.Fab")
+ 			(hide yes)
+@@ -48158,7 +48158,7 @@
+ 		(uuid "a5a2a167-40c6-52a7-b63b-ea44756e2743")
+ 	)
+ 	(segment
+-		(start 99 87.7)
++		(start 99.25 87.45)
+ 		(end 95.9 90.8)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+@@ -49110,8 +49110,8 @@
+ 		(uuid "fb0980dd-1ebf-50f4-9e10-9b31f62823a3")
+ 	)
+ 	(segment
+-		(start 116.5 87.7)
+-		(end 99 87.7)
++		(start 116.5 87.45)
++		(end 99.25 87.45)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+ 		(net 43)
+@@ -49646,7 +49646,7 @@
+ 		(uuid "14c4e682-d110-5729-b833-5be27c5df72e")
+ 	)
+ 	(segment
+-		(start 108.6 80.2)
++		(start 108.85 79.95)
+ 		(end 108.9 79.9)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+@@ -49663,7 +49663,7 @@
+ 	)
+ 	(segment
+ 		(start 69.7 79.8)
+-		(end 72.4 82.5)
++		(end 72.65 82.75)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+ 		(net 48)
+@@ -49742,8 +49742,8 @@
+ 		(uuid "5f67ed69-17e5-575e-8262-4e5783c08a1e")
+ 	)
+ 	(segment
+-		(start 72.4 82.5)
+-		(end 80.5 82.5)
++		(start 72.65 82.75)
++		(end 80.25 82.75)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+ 		(net 48)
+@@ -49775,7 +49775,7 @@
+ 	)
+ 	(segment
+ 		(start 107.3 82.2)
+-		(end 108.6 80.9)
++		(end 108.85 80.65)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+ 		(net 48)
+@@ -49798,15 +49798,15 @@
+ 		(uuid "96712083-f62e-55f7-b1f0-ebaf31bc93cd")
+ 	)
+ 	(segment
+-		(start 108.6 80.9)
+-		(end 108.6 80.2)
++		(start 108.85 80.65)
++		(end 108.85 79.95)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+ 		(net 48)
+ 		(uuid "972d1a76-af26-5529-9064-355f1adae988")
+ 	)
+ 	(segment
+-		(start 80.5 82.5)
++		(start 80.25 82.75)
+ 		(end 82.8 80.2)
+ 		(width 0.3)
+ 		(layer "F.Cu")
+@@ -49879,30 +49879,30 @@
+ 	)
+ 	(segment
+ 		(start 55.3 76.5)
+-		(end 66.4 76.5)
++		(end 66.85 76.5)
+ 		(width 0.3)
+ 		(layer "B.Cu")
+ 		(net 48)
+ 		(uuid "25ee94e3-af77-5b0d-9004-d3ba91038ba3")
+ 	)
+ 	(segment
+-		(start 67.8 77.9)
+-		(end 67.8 78)
++		(start 68.05 77.7)
++		(end 68.05 78.25)
+ 		(width 0.3)
+ 		(layer "B.Cu")
+ 		(net 48)
+ 		(uuid "a978801f-b543-5fcc-9054-73d001afe98d")
+ 	)
+ 	(segment
+-		(start 66.4 76.5)
+-		(end 67.8 77.9)
++		(start 66.85 76.5)
++		(end 68.05 77.7)
+ 		(width 0.3)
+ 		(layer "B.Cu")
+ 		(net 48)
+ 		(uuid "b532baf5-092a-5909-85b3-7c86b3214cdc")
+ 	)
+ 	(segment
+-		(start 67.8 78)
++		(start 68.05 78.25)
+ 		(end 68.7 78.9)
+ 		(width 0.3)
+ 		(layer "B.Cu")
+@@ -54030,8 +54030,8 @@
+ 		(uuid "d18f2e1c-54be-504c-b1a5-40042f3263b8")
+ 	)
+ 	(segment
+-		(start 42.3 59)
+-		(end 50.8 59)
++		(start 42.56 59.15)
++		(end 50.65 59.15)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+@@ -54062,8 +54062,8 @@
+ 		(uuid "51c826f0-85e8-5648-9b54-59a46e9999f8")
+ 	)
+ 	(segment
+-		(start 34.4 59)
+-		(end 41.4 59)
++		(start 34.55 59.15)
++		(end 41.45 59.15)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+@@ -54078,8 +54078,8 @@
+ 		(uuid "75b853e1-2e5a-5c06-8c55-10965ec7b4d5")
+ 	)
+ 	(segment
+-		(start 42.2 58.9)
+-		(end 42.3 59)
++		(start 42.31 58.9)
++		(end 42.56 59.15)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+@@ -54094,15 +54094,15 @@
+ 		(uuid "8ef85395-23ad-5dfc-904d-1f022cf7ccb4")
+ 	)
+ 	(segment
+-		(start 41.4 59)
+-		(end 41.5 58.9)
++		(start 41.45 59.15)
++		(end 41.7 58.9)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+ 		(uuid "8ffea604-592c-5b1f-8199-fd9efe7a96d1")
+ 	)
+ 	(segment
+-		(start 50.8 59)
++		(start 50.65 59.15)
+ 		(end 52 57.8)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+@@ -54110,8 +54110,8 @@
+ 		(uuid "976f4a11-4bdc-5883-a580-4112898536ea")
+ 	)
+ 	(segment
+-		(start 41.5 58.9)
+-		(end 42.2 58.9)
++		(start 41.7 58.9)
++		(end 42.31 58.9)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+@@ -54135,7 +54135,7 @@
+ 	)
+ 	(segment
+ 		(start 32.7 57.3)
+-		(end 34.4 59)
++		(end 34.55 59.15)
+ 		(width 0.2)
+ 		(layer "F.Cu")
+ 		(net 100)
+diff --git a/PWR/NXT-PWR.kicad_sch b/PWR/NXT-PWR.kicad_sch
+index b31dfac..125d7df 100644
+--- a/PWR/NXT-PWR.kicad_sch
++++ b/PWR/NXT-PWR.kicad_sch
+@@ -1024,9 +1024,9 @@
+  (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+  (uuid 898f1006-c49f-57b1-9c49-022d2dc4d008)
+ (property "Reference" "R11" (at 723.90 124.46 0) (effects (font (size 1.02 1.02))))
+-(property "Value" "47k" (at 723.90 127.00 0) (effects (font (size 1.02 1.02))))
++(property "Value" "10k" (at 723.90 127.00 0) (effects (font (size 1.02 1.02))))
+ (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 723.90 129.54 0) (effects (font (size 1.02 1.02)) (hide yes)))
+-(property "MPN" "RC0603FR-0747KL" (at 723.90 129.54 0) (effects (font (size 1.02 1.02)) (hide yes)))
++(property "MPN" "RC0603FR-0710KL" (at 723.90 129.54 0) (effects (font (size 1.02 1.02)) (hide yes)))
+ (pin "1" (uuid bd82caca-c0aa-5737-b00c-9f503d47d49a))
+ (pin "2" (uuid 34331855-ed57-538a-baf3-c64d308ac1cc))
+  (instances (project "NXT-PWR" (path "/29cc7d86-3ab5-5528-8f0f-87996650eef1" (reference "R11") (unit 1)))))
+@@ -3043,9 +3043,9 @@
+ (label "GND" (at 695.96 650.24 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid f4c6c8db-145b-5e62-a8bd-6885fc130c9a))
+ (symbol (lib_id "R10:R") (at 772.16 650.24 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 7a7f7b7b-cbb8-50be-8546-296210d0a12a)
+ (property "Reference" "R67" (at 772.16 645.16 0) (effects (font (size 1.02 1.02)) ))
+-(property "Value" "22k" (at 772.16 647.70 0) (effects (font (size 1.02 1.02)) ))
++(property "Value" "10k" (at 772.16 647.70 0) (effects (font (size 1.02 1.02)) ))
+ (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 772.16 650.24 0) (effects (font (size 1.02 1.02)) (hide yes)))
+-(property "MPN" "RC0603FR-0722KL" (at 772.16 652.78 0) (effects (font (size 1.02 1.02)) (hide yes)))
++(property "MPN" "RC0603FR-0710KL" (at 772.16 652.78 0) (effects (font (size 1.02 1.02)) (hide yes)))
+ (pin "1" (uuid 269b582c-1e0a-56f6-83a1-9cb31c42e874))
+ (pin "2" (uuid 71d18b0f-6170-55cc-93d1-717fce79b3f5))
+ (instances (project "NXT-PWR" (path "/29cc7d86-3ab5-5528-8f0f-87996650eef1" (reference "R67") (unit 1)))))
