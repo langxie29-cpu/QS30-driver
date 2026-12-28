@@ -1,0 +1,30 @@
+latency: rows=100 fw_assert_failures=0
+SUMMARY: 仅抽象模型与固件host输出侧延迟/断言检查，不作任何实物结论。
+waves=65536 final_fault=49008 rearmed=94 full_width=1212
+R56:MATCH_ONLY_HOLD
+R57:MATCH_ONLY_HOLD
+R58:MATCH_ONLY_HOLD
+R59:MATCH_ONLY_HOLD
+J2:MATCH_ONLY_HOLD
+J3:MATCH_ONLY_HOLD
+J4:MATCH_ONLY_HOLD
+PASS
+all copper tests passed
+[PWR] 实际焊盘=525 参考焊盘=525
+全部一致
+已写 flash-PWR.json
+[CTRL] 实际焊盘=280 参考焊盘=280
+全部一致
+已写 flash-CTRL.json
+[DRV] 实际焊盘=451 参考焊盘=451
+全部一致
+已写 flash-DRV.json
+[PANEL] 实际焊盘=531 参考焊盘=531
+全部一致
+已写 flash-PANEL.json
+holes.json sha256: 6ad93b76c6c126e63c38474661c98cddea1c4112d699b598f03d3ec2f8771c32
+CTRL: 234 holes
+DRV: 238 holes
+PANEL: 473 holes
+PWR: 204 holes
+PASS
