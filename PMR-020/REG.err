@@ -1,0 +1,8 @@
++ fw=firmware
++ gcc -std=c11 -Ifirmware/mock -Ifirmware/main firmware/mock/test_app_main.c -o mock
++ ./mock
++ gcc -std=c99 -Ifirmware/main firmware/main/test_interlock.c -o interlock
++ ./interlock
++ gcc -std=c11 -Ifirmware/mock -Ifirmware/main -DEXPECT=0 firmware/mock/test_injection.c -o injection
++ ./injection 9
++ ./injection 10
